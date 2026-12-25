@@ -144,7 +144,7 @@ def cama(loc,rotz=0):
         if h<1: continue
         for i in range(9): x=-.62+i*.155; torno([(.009,.36),(.009,.38),(.015,.42),(.011,.36+(h-.46)*.5),(.015,h-.16),(.009,h-.12),(.009,h-.09)],ma,(x,y,0),20,g)
     lino=tejido((.74,.70,.61),'rough_linen',3,.45,.07,.2); col=caja((1.42,2.02,.30),(0,0,.40),lino,.07); col.parent=g; col.modifiers['Bisel'].segments=6
-    ed=tejido((.60,.57,.49),'waffle_pique_cotton',5,.8,.08,.25); o=tela('edredon',ed,grosor=.016,padre=g); tela('doblez',lino,grosor=.004,padre=g,loc=(0,0,.004)); ml=tejido((.26,.030,.032),'poly_wool_herringbone',3.4,1.1,.18,.5); tela('manta',ml,grosor=.007,padre=g,loc=(0,0,.004))
+    ed=tejido((.60,.57,.49),'waffle_pique_cotton',5,.8,.08,.25); o=tela('edredon',ed,grosor=.016,padre=g); [setattr(v.co,'z',max(v.co.z,.30)) for v in o.data.vertices]; tela('doblez',lino,grosor=.004,padre=g,loc=(0,0,.004)); ml=tejido((.26,.030,.032),'poly_wool_herringbone',3.4,1.1,.18,.5); tela('manta',ml,grosor=.007,padre=g,loc=(0,0,.004))
     for k in(1,2): tela(f'almohada{k}',lino,grosor=0,padre=g)
     return g
 def mesa(R=None,vapor=True):
