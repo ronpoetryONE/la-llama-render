@@ -124,7 +124,7 @@ def cuarto(n,frio=True):
         if i>4: bpy.data.objects.remove(o); continue
         mw=o.matrix_world.copy() if o.parent is None else o.parent.matrix_world@o.matrix_parent_inverse@o.matrix_basis; o.data.transform(mw); w=[v.co.x for v in o.data.vertices]; x0,x1=min(w),max(w); o.parent=None; o.data.transform(Matrix.Translation((-x0,.02,-.118))); o.data.transform(Matrix.Rotation(-math.pi/2,4,'Y')); 
         z0=min(v.co.z for v in o.data.vertices); o.data.transform(Matrix.Translation((0,0,-z0))); o.matrix_world=Matrix.Translation((.004*(i%2),-.80,zl))@Matrix.Rotation(1.57+(.10,-.16,.05,.22,-.06)[i],4,'Z'); zl+=x1-x0+.0005
-    F=lampara((0,-.80,zl),1.45,.55 if frio else 3.4,.5,semilla=3,brillo=1.5 if frio else 4.0); solo_reflejo(F[0]); F[2].visible_camera=False
+    F=lampara((0,-.80,zl),1.45,.55 if frio else 5.0,.5,semilla=3,brillo=1.5 if frio else 4.0); solo_reflejo(F[0]); F[2].visible_camera=False
     s=modelo('GreenChair_01','2k',(.50,-4.3,0),(0,0,math.radians(150)),1.0); solo_reflejo(s)
     if not frio:   # la habitacion que el vaho escondia: cuadro, planta y una mancha de sol en el muro
         k=modelo('fancy_picture_frame_01','2k',(.42,-D+.03,1.72),(0,0,math.pi),1.25); solo_reflejo(k); pl=modelo('potted_plant_01','2k',(-.05,-4.75,0),(0,0,.6),1.0); solo_reflejo(pl)
