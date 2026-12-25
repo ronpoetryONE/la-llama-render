@@ -6,6 +6,23 @@ def construir(s,n):
     pared=pbr('grey_plaster_03','2k',.7,.8,tinte=(.30,.36,.42)); w=plano(5,(0,1.55,.8),pared,1); w.rotation_euler=(math.radians(90),0,0)
     viento=[(1,0),(84,0),(98,1.0),(108,.35),(118,.85),(134,-.25),(150,0),(n,0)]; enc=[(1,1),(86,1),(100,.50),(109,.85),(119,.55),(136,1.05),(150,1),(n,1)]
     F=lampara((-.228,.055,0),energia=6.5,rot=.5,semilla=3,encendida=enc,viento=viento)
+    # el asa, recostada hacia atras (la malla del farol trae el asa en alto)
+    import bmesh
+    fa=max(mallas(F[0]),key=lambda o:o.dimensions.z); fa.data=fa.data.copy(); b=bmesh.new(); b.from_mesh(fa.data); vis=set()
+    for v0 in b.verts:
+        if v0 in vis: continue
+        pila=[v0]; isla=[]; vis.add(v0)
+        while pila:
+            v=pila.pop(); isla.append(v)
+            for e in v.link_edges:
+                o_=e.other_vert(v)
+                if o_ not in vis: vis.add(o_); pila.append(o_)
+        z1=max(v.co.z for v in isla); z0=min(v.co.z for v in isla); an=max(v.co.x for v in isla)-min(v.co.x for v in isla)
+        if z1>.27: print('P08 asa',len(isla),round(z0,3),round(z1,3),round(an,3))
+        if z1>.27 and an>.06:
+            R=Matrix.Rotation(math.radians(-104),3,'X'); piv=Vector((0,sum(v.co.y for v in isla)/len(isla),z0+.004))
+            for v in isla: v.co=piv+R@(v.co-piv)
+    b.to_mesh(fa.data); b.free()
     l=lino((.46,.33),3,170,pbr('rough_linen','2k',5,1.0,tinte=(.80,.72,.62),caja=False)); l.location=(.075,-.015,.0004); l.rotation_euler=(0,0,.22)
     a=pan((.105,.088,.060),.030,2.0); a.location=(.015,.050,.008); a.rotation_euler=(0,0,math.radians(-118))
     b=pan((.088,.080,.056),.000,7.3,2); b.location=(.120,-.070,.034); b.rotation_euler=(math.radians(0),math.radians(-48),math.radians(205))
@@ -22,6 +39,10 @@ def construir(s,n):
     modelo('round_spectacles','2k',(.262,-.085,.001),(0,0,-.35))
     # la luna por una ventana alta, a la derecha y atras: borde azul; relleno minimo
     luz('AREA',(1.25,1.0,1.05),26,(.10,.05,.05),.55,LUNA,tam_y=.8); luz('AREA',(-1.3,-.9,1.0),1.6,(.1,.1,.1),.9,FRIO)
+    # huella azul de una ventana en la pared del fondo
+    g=luz('SPOT',(2.3,-.9,1.45),190,(.42,1.55,.10),.012,LUNA,angulo=math.radians(22),mezcla=.2); hu=mat('Marco',(.02,.02,.02),.9); q=g.matrix_basis; D=(Vector((.42,1.55,.10))-Vector((2.3,-.9,1.45))).normalized(); C0=Vector((2.3,-.9,1.45))+D*.62; ro=g.rotation_euler.copy()
+    for tam,off in(((.012,.6,.004),(0,0)),((.6,.010,.004),(0,.036)),((.6,.010,.004),(0,-.036)),((.6,.3,.004),(0,.225)),((.6,.3,.004),(0,-.225)),((.3,.6,.004),(.205,0)),((.3,.6,.004),(-.205,0))):
+        o=caja(tam,(0,0,0),hu,0); o.rotation_euler=ro; o.location=C0+ro.to_matrix()@Vector((*off,0)); o.visible_camera=False
     polvo(120,(-.05,.05,.22),(.9,.7,.40),.00045,(.012,.004,.006),(1,.8,.6))
     c=camara((.03,-1.12,.33),(.045,.05,.098),58,foco=1.12,f=2.8); recorrido(c,[(1,(-.02,-1.14,.345),(.030,.05,.098)),(n,(.085,-1.05,.315),(.062,.05,.096))],.0012,foco=False)
     d=lambda p:(Vector(p)-Vector((.03,-1.10,.33))).length

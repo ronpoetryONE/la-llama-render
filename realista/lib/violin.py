@@ -39,7 +39,7 @@ class Tapa:
         h=15.2*(1-np.exp(-(d/27)**1.45))*(.86+.14*np.sin(np.pi*np.clip(Y/355,0,1)))
         for _ in range(60): h[1:-1,1:-1]=(h[1:-1,1:-1]*4+h[:-2,1:-1]+h[2:,1:-1]+h[1:-1,:-2]+h[1:-1,2:])/8
         h+=-.75*np.exp(-((d-7)/3.6)**2)+.55*np.exp(-(d/3.2)**2); r=2.0; h-=np.where(d<r,1.1*(1-d/r)**2,0)
-        de=np.maximum(s.E,0); h-=.45*np.exp(-de/.22); s.h=h
+        de=np.maximum(s.E,0); h-=.30*np.exp(-de/.5); s.h=h
     def z(s,x,y):
         i=(x-s.xs[0])/s.paso; j=(y-s.ys[0])/s.paso; a,b=int(i),int(j); u,v=i-a,j-b; h=s.h; return (h[a,b]*(1-u)+h[a+1,b]*u)*(1-v)+(h[a,b+1]*(1-u)+h[a+1,b+1]*u)*v
     def malla(s,m,mc,grueso=3.0):
@@ -70,7 +70,7 @@ class Tapa:
             return aba[a]
         for a,b in bor: C.append((b,a,ab(a),ab(b)))
         o=malla('Tapa',[(x*MM,y*MM,z*MM) for x,y,z in V],C,m,True); me=o.data; me.materials.append(mc); at=me.attributes.new('borde','FLOAT','POINT'); at.data.foreach_set('value',np.array(d,'f'))
-        mi=np.zeros(len(C),'i'); mi[nt:]=1; me.polygons.foreach_set('material_index',mi); me.set_sharp_from_angle(angle=math.radians(50)); return o
+        mi=np.zeros(len(C),'i'); mi[nt:]=1; me.polygons.foreach_set('material_index',mi); me.set_sharp_from_angle(angle=math.radians(32)); return o
 def abeto(tapa=True):
     """Abeto barnizado a mano: veta de anillos finos, poros, barniz ambar rojizo gastado, filete en el borde y resina bajo las cuerdas."""
     M=mat('Abeto',(.5,.2,.05),.35,capa=1,ior=1.5); N=M.node_tree; b=N.nodes['Principled BSDF']; K=N.links.new; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(tc,sx.inputs[0])
@@ -86,8 +86,8 @@ def abeto(tapa=True):
     y=_op(N,'ABSOLUTE',_op(N,'SUBTRACT',sx.outputs[1],.222)); x=_op(N,'ABSOLUTE',sx.outputs[0]); zr=_op(N,'MULTIPLY',_rango(N,y,.012,.040,1,0),_rango(N,x,.012,.034,1,0)); rp=_ruido(N,mp(1500,1500,1500),1,3,.8); rb=_ruido(N,mp(90,120),1,4,.7)
     res=_op(N,'MULTIPLY',zr,_op(N,'MULTIPLY',_rango(N,rp,.45,.62,0,1),_rango(N,rb,.38,.62,.15,1))); c=_color(N,c,(.86,.80,.70),_op(N,'MULTIPLY',res,.62)); K(c,b.inputs['Base Color'])
     ray=_ruido(N,mp(900,35),1,3,.7); ray2=_ruido(N,mp(60,1100),1,2,.7); K(_op(N,'ADD',_op(N,'ADD',.045,_op(N,'MULTIPLY',res,.6)),_op(N,'ADD',_rango(N,ray,.55,.8,0,.12),_rango(N,man,.45,.75,0,.13))),b.inputs['Coat Roughness'])
-    h=_op(N,'ADD',_op(N,'MULTIPLY',ani,-.55),_op(N,'ADD',_op(N,'MULTIPLY',poro,.35),_op(N,'ADD',_op(N,'MULTIPLY',ray,.12),_op(N,'MULTIPLY',ray2,.12)))); bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.45; bu.inputs['Distance'].default_value=.00010; K(h,bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal'])
-    bc=N.nodes.new('ShaderNodeBump'); bc.inputs['Strength'].default_value=.22; bc.inputs['Distance'].default_value=.00010; K(h,bc.inputs['Height']); K(bc.outputs[0],b.inputs['Coat Normal']); return M
+    h=_op(N,'ADD',_op(N,'MULTIPLY',ani,-.55),_op(N,'ADD',_op(N,'MULTIPLY',poro,.35),_op(N,'ADD',_op(N,'MULTIPLY',ray,.12),_op(N,'MULTIPLY',ray2,.12)))); bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.30; bu.inputs['Distance'].default_value=.00010; K(h,bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal'])
+    bc=N.nodes.new('ShaderNodeBump'); bc.inputs['Strength'].default_value=.12; bc.inputs['Distance'].default_value=.00010; K(h,bc.inputs['Height']); K(bc.outputs[0],b.inputs['Coat Normal']); return M
 def arce(color=(.62,.36,.15),osc=(.36,.17,.06),capa=0):
     """Arce: flameado transversal y vetitas cortas."""
     M=mat('Arce',color,.42,capa=capa); N=M.node_tree; b=N.nodes['Principled BSDF']; K=N.links.new; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']
