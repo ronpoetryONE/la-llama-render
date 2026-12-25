@@ -1,11 +1,11 @@
 from nucleo import *
 from bloqueg import *
-G_F,G_R=2.7,math.radians(-72)
+G_F,G_R=2.2,math.radians(-72)
 AJUSTES=dict(muestras=48,paso=6)
 def construir(s,n):
     # Friedrich de noche: el cielo entero esperando arriba y el instrumento mirando el barro.
     # --- cielo: Via Lactea fotografiada, girada para que el arco nazca detras del telescopio
-    bg=cielo('rogland_clear_night',G_F,giro=G_R,res='4k',color=(.80,.90,1.10))
+    bg=cielo('rogland_clear_night',G_F,giro=G_R,res='4k',color=(.66,.84,1.12))
     w=s.world.node_tree; so=bg.inputs[0].links[0].from_socket; ga=w.nodes.new('ShaderNodeGamma'); ga.inputs[1].default_value=2.0; w.links.new(so,ga.inputs[0]); w.links.new(ga.outputs[0],bg.inputs[0])
     # --- loma embarrada con un charco
     def crudo(x,y):
@@ -20,10 +20,10 @@ def construir(s,n):
         for i in range(m+1): x,y=f(i),f(j)+1; V.append((x,y,alto(x,y)))
     for j in range(m):
         for i in range(m): a=j*(m+1)+i; C.append((a,a+1,a+m+2,a+m+1))
-    barro=pbr('brown_mud_03','2k',.55,1.4,tinte=(.26,.20,.155),rug=.55); N,K,mt,mz,ruido=nodos(barro); malla('Loma',V,C,barro,True)
+    barro=pbr('brown_mud_03','2k',.55,1.4,tinte=(.20,.095,.042),rug=.55); N,K,mt,mz,ruido=nodos(barro); malla('Loma',V,C,barro,True)
     ag=mat('Charco',(.003,.0035,.004),.008,ior=1.333); pt=[(CX+1.35*math.cos(a*math.pi/32),CY+.90*math.sin(a*math.pi/32),H0-.034) for a in range(64)]; malla('Charco',pt,[tuple(range(64))],ag)   # hasta en el barro esta el cielo
     # --- telescopio refractor de laton sobre tripode de madera
-    lat=metal('LatonTel',(.80,.52,.22),(.14,.08,.035),rug=.20,edad=.5,escala=16,relieve=.0001); osc=metal('LatonOscuro',(.30,.20,.10),(.06,.04,.025),rug=.35,edad=.6,escala=22,relieve=.0001); mad=pbr('dark_wood','2k',2.2,1.0,tinte=(.85,.60,.45),rug=.7)
+    lat=metal('LatonTel',(.80,.52,.22),(.14,.08,.035),rug=.20,edad=.5,escala=16,relieve=.0001); osc=metal('LatonOscuro',(.30,.20,.10),(.06,.04,.025),rug=.35,edad=.6,escala=22,relieve=.0001); mad=pbr('dark_wood','2k',2.2,1.0,tinte=(.55,.46,.38),rug=.7)
     PV=Vector((0,0,1.18)); pv=vacio(tuple(PV)); tu=vacio((0,0,0),(0,math.radians(90),0),pv)       # el eje del tubo es Z local -> +X del pivote
     rz=lambda p,r=.003: redondea(p,r)
     torno(rz([(0,.66),(.050,.66),(.050,.665),(.0505,.70),(.062,.705),(.062,.86),(.066,.862),(.066,.874),(.058,.876),(.056,.872),(.056,.80),(0,.80)]),lat,96,padre=tu)     # parasol y objetivo
@@ -59,7 +59,7 @@ def construir(s,n):
         for o in mallas(q): o.location.z-=50
     except Exception as e: print('pasto',e)
     # luna baja detras: canto frio sobre el laton y brillo en el barro mojado
-    luz('AREA',(-3.2,3.6,2.8),42,(0,0,1.0),.9,(.66,.78,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=34,rot=.7,semilla=6)      # la lampara espera en el suelo
+    luz('AREA',(-3.2,3.6,2.8),30,(0,0,1.0),.9,(.66,.78,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=34,rot=.7,semilla=6)      # la lampara espera en el suelo
     kl=luz('SPOT',(-.62,-.62,.20),75,(.10,0,1.20),.03,LLAMA,angulo=math.radians(58),mezcla=1.0); parpadeo(kl,75,.10,.3,6)   # su luz sube por el laton
     c=camara((.2,-4.2,1.3),(.3,0,.9),21,foco=(0,0,1.1),f=2.8)
     recorrido(c,[(1,(.60,-3.75,1.36),(.46,0,.90)),(n,(.42,-3.25,1.00),(.34,0,1.46))],.006)

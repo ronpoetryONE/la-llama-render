@@ -92,7 +92,7 @@ def construir(s,n):
     caja((1.6,2.2,.04),(-.25,.1,-.02),pbr('wood_table_worn','2k',1.15,1.2,tinte=(.85,.72,.60)),.006)
     # el farol: de el sale la vida que entra
     P,F,l=lampara((-.085,-.205,0),1.0,2.6,rot=.9,semilla=2,brillo=1.3)
-    en=luz('POINT',(0,-.12,.02),0,tam=.012,color=(1,.42,.12)); en.visible_camera=False; en.visible_glossy=False; anima(en,'location',[(1,(-.03,-.13,.045)),(16,(.050,-.045,.022)),(40,(-.010,.068,.026)),(n,(-.022,.090,.040))]); anima(en.data,'energy',[(1,.0),(12,.07),(40,.30),(n,.42)])
+    en=luz('POINT',(0,-.12,.02),0,tam=.012,color=(1,.42,.12)); en.visible_camera=False; en.visible_glossy=False; anima(en,'location',[(1,(-.03,-.13,.045)),(16,(.050,-.045,.022)),(40,(-.002,.052,.026)),(n,(-.006,.064,.030))]); anima(en.data,'energy',[(1,.0),(12,.07),(40,.26),(n,.34)])
     ch=mat('Chispa',(1,.5,.15),.5,emision=(1,.42,.10),fuerza=26); rnd=random.Random(6); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); bm=bpy.context.object.data; bm.materials.append(ch); bpy.data.objects.remove(bpy.context.object)
     for i in range(46):
         q=bpy.data.objects.new('Chispa',bm); s.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; r=rnd.uniform(.00035,.0010); f0=int(-26+i*1.25); dur=rnd.uniform(24,36); fa=rnd.random()*6.28; ra=rnd.uniform(.006,.024)

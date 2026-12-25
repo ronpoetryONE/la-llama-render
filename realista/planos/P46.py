@@ -92,7 +92,7 @@ def construir(s,n):
     # contraluz de laton y relleno minimo
     luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)
     polvo(160,(0,0,.22),(.5,.3,.3),.00022,(.01,.004,.012),(1,.9,.7),0,semilla=4)
-    c=camara((-.1,-.62,.2),tuple(ST),60,foco=tuple(ST),f=3.5)
+    c=camara((-.1,-.62,.2),tuple(ST),60,foco=tuple(ST),f=5.0)
     # empieza letra por letra y se aleja hasta mostrar el cuarto: la bata colgada, nadie
     recorrido(c,[(1,(x0-.10,y0-.27,z+.135),(x0+.020,y0,z+.006),62),(n,(x0-.30,y0-.86,z+.135),(x0+.135,y0,z+.085),44)],.0008)
 import sys

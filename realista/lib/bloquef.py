@@ -1,6 +1,9 @@
 """Piezas del bloque F: contornos por campo de distancia, engranajes de evolvente, metales de relojeria."""
 from nucleo import *
 import numpy as np
+# noise.noise_vector cambia de un proceso a otro (medido); al dibujar por partes la camara y las grietas saltarian. Esta version es fija.
+def _nv(p,**k): p=Vector(p); return Vector((noise.noise(p),noise.noise(p+Vector((31.416,-47.853,12.793))),noise.noise(p+Vector((-77.13,19.77,63.31)))))
+noise.noise_vector=_nv
 # ---------- contornos 2D ----------
 def contorno(campo,x0,x1,y0,y1,paso):
     """Cuadrados marchantes sobre campo(X,Y) (negativo = dentro). Devuelve lista de lazos de puntos (x,y)."""

@@ -55,7 +55,7 @@ def construir(s,n):
     hojas(tuple(Vector((.05,.05,0))-d*1.6),tuple(d),n,170,(1.5,1.3),11,.075,.05)
     luz('AREA',(-1.4,1.3,.9),7,(0,.1,0),.9,(1,.78,.52)); luz('AREA',(1.2,-.7,1.1),1.1,(0,0,0),1.2,(.62,.74,1))
     polvo(150,(0,.25,.22),(.9,.8,.35),.00045,(.012,.004,.006))
-    c=camara((.05,-.52,.40),(.02,.045,.018),50,foco=(.012,.0,.004),f=2.8); recorrido(c,[(1,(.075,-.66,.275),(.045,.12,.035)),(n,(.016,-.51,.245),(.010,.040,.020))],.0015,foco=False)
+    c=camara((.05,-.52,.40),(.02,.045,.018),50,foco=(.012,.0,.004),f=2.8); recorrido(c,[(1,(.075,-.66,.275),(.045,.10,.030)),(n,(.016,-.51,.245),(.016,.018,.016))],.0015,foco=False)
     for f in range(1,n+1):
         s.frame_set(f); c.data.dof.focus_distance=(c.matrix_world.inverted()@P.matrix_world@Vector((0,.045,.004))).z*-1; c.data.dof.keyframe_insert('focus_distance',frame=f)
 def poner_vidrio(g):
