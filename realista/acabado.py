@@ -38,9 +38,10 @@ def terminar(im):
 sal=a.salida or f'{R}/salida/planos/{a.plano}.mov'; os.makedirs(os.path.dirname(sal),exist_ok=True); tmp=sal.replace('.mov','.tmp.mov')
 ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr48le','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-preset','veryfast','-crf','11','-pix_fmt','yuv420p10le','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',tmp],stdin=subprocess.PIPE)
 t0=time.time(); k=0; A=leer(fs[0]); B=leer(fs[1]) if len(fs)>1 else A
-ids=[p['id'] for p in PLAN['planos']]; ix=ids.index(a.plano); TR=PLAN['trans']; hi=0 if a.sin_margen or a.limite else TR.get(a.plano,0)//2; ho=0 if a.sin_margen or a.limite or ix+1>=len(ids) else TR.get(ids[ix+1],0)//2; tot=n+hi+ho
+sys.path.insert(0,f'{R}/lib'); import tiempos
+hi,ho=(0,0) if a.sin_margen or a.limite else tiempos.margenes(PLAN,a.plano); tot=n+hi+ho
 for j in range(tot):
-    f=1+j*(n-1)/(tot-1) if (hi or ho) else j+1   # con fundidos, el plano se estira unos cuadros para cubrirlos
+    f=min(max(tiempos.cuadro(j,n,hi,ho),1),n)
     while k<len(nums)-2 and f>=nums[k+1]: k+=1; A,B=B,leer(fs[k+1])
     im=A if abs(f-nums[k])<.04 else B if abs(f-nums[min(k+1,len(nums)-1)])<.04 else entre(A,B,(f-nums[k])/(nums[k+1]-nums[k])); ff.stdin.write(terminar(im).tobytes())
 ff.stdin.close(); assert ff.wait()==0; os.replace(tmp,sal); print(f'{a.plano}: {tot} cuadros ({len(nums)} dibujados) en {time.time()-t0:.0f} s -> {sal}')

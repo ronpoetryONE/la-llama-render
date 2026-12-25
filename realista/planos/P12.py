@@ -3,6 +3,7 @@ from bloqueg import *
 import numpy as np
 AJUSTES=dict(muestras=48,paso=1)
 REV=74          # cuadro en que la voz dice «ilusion»
+SONIDOS=[(REV,'bubblePop',.16)]
 def material_pompa(origen):
     """Pelicula delgada de agua jabonosa: interferencia calculada por color segun espesor y angulo; el espesor corre y se escurre hacia abajo."""
     M=bpy.data.materials.new('Pompa'); M.use_nodes=True; N,K,mt,mz,ruido=nodos(M); N.nodes.remove(N.nodes['Principled BSDF']); out=N.nodes['Material Output']
