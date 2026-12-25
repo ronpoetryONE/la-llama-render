@@ -18,7 +18,7 @@ def _conv(im,k,ax):
     r=len(k)//2; P=np.pad(im,[(r,r) if a==ax else (0,0) for a in(0,1)]); o=np.zeros_like(im)
     for i,w in enumerate(k): o+=w*(P[i:i+im.shape[0]] if ax==0 else P[:,i:i+im.shape[1]])
     return o
-def hilos(cuadro,fuentes,ancho,alto,W=360,vida=108,puntos=280,sube=.155,turb=.085,escala=.050,semilla=1,trenza=0,abre=1.0,_F={}):
+def hilos(cuadro,fuentes,ancho,alto,W=360,vida=108,puntos=220,sube=.155,turb=.085,escala=.050,semilla=1,trenza=0,abre=1.0,_F={}):
     """fuentes: [(x,y,radio)] relativas al centro inferior de la tarjeta. Devuelve densidad H x W (float) con z=0 abajo."""
     F=_F.setdefault(semilla,_campo(semilla)); H=int(W*alto/ancho); S=3; dt=1/24; h=dt/S; P=np.zeros((0,3),np.float32); E=np.zeros(0,np.float32); Q=np.zeros(0,np.int32); K=np.zeros(0,np.float32); r=np.random.default_rng(semilla+50); base=[r.random(puntos)*2*np.pi for _ in fuentes]; peso=[.35+r.random(puntos)**2 for _ in fuentes]
     for t in range(cuadro-vida,cuadro+1):
@@ -29,7 +29,7 @@ def hilos(cuadro,fuentes,ancho,alto,W=360,vida=108,puntos=280,sube=.155,turb=.08
         z=P[:,2]; s=np.clip(z/alto,0,1.2); v=_lee(F,P/escala*15+np.array([3+T*1.1,7+T*.7,11-T*2.2],np.float32)); v2=_lee(F,P/(escala*2.6)*15+np.array([13+T*.5,21,5-T*.8],np.float32)); am=turb*np.clip(z/.05,.05,1)*(.55+.75*s); d=(v*.55*np.clip(z/.09,.15,1)[:,None]+v2*.75)*am[:,None]*abre; d[:,2]=d[:,2]*.35+sube*(.75+.5*np.clip(z/.10,0,1))
         if trenza and len(fuentes)==2:
             def eje(q):   # linea central de cada hilo; se usa su pendiente para no comprimir el vapor
-                sv=np.clip((q-.06)/.42,0,1); sv=sv*sv*(3-2*sv); f=4.6*q+T*.30+Q*np.pi; xc=sum(f_[0] for f_ in fuentes)/2; x0=np.where(Q==0,fuentes[0][0],fuentes[1][0]); return x0*(1-sv)+(xc+trenza*np.cos(f))*sv, trenza*np.sin(f)*sv
+                sv=np.clip((q-.04)/.30,0,1); sv=sv*sv*(3-2*sv); f=4.6*q+T*.30+Q*np.pi; xc=sum(f_[0] for f_ in fuentes)/2; x0=np.where(Q==0,fuentes[0][0],fuentes[1][0]); return x0*(1-sv)+(xc+trenza*np.cos(f))*sv, trenza*np.sin(f)*sv
             (xa,ya),(xb,yb)=eje(s),eje(s+.02); vz=d[:,2]/(alto*.02); d[:,0]+=(xb-xa)*vz; d[:,1]+=(yb-ya)*vz
         P=P+d.astype(np.float32)*h
     ed=(T-E)/dt; pe=K*np.clip(ed/6,0,1)*np.clip((1-ed/vida)*1.6,0,1)*np.clip((alto*.97-P[:,2])/(alto*.35),0,1); o=np.zeros((H,W),np.float32); px=(P[:,0]/ancho+.5)*W; py=P[:,2]/alto*H

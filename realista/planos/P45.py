@@ -49,13 +49,13 @@ def construir(s,n):
     ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=26); fu=torno([(1e-6,.03),(.34,.03),(.42,.0)],ag,48); fu.visible_glossy=True
     lc=luz('POINT',(0,0,.8),900,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,900,.05,.12,5); lc.visible_glossy=False
     # niebla baja: el paso repetido del bote la ha abierto en un anillo limpio (ha dado muchas vueltas)
-    nb=niebla((170,84,3.4),(0,0,1.7),.030,.25,(.80,.90,1.0),variacion=.9,altura=3.4); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
+    nb=niebla((170,84,3.8),(0,0,1.5),.034,.25,(.80,.90,1.0),variacion=.9,altura=3.3); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
     tn=next(x for x in N.nodes if x.type=='TEX_NOISE'); tn.inputs['Scale'].default_value=.10; tn.inputs['Detail'].default_value=4; tn.inputs['Distortion'].default_value=.8; tn.noise_dimensions='4D'
     for f in(1,n): tn.inputs['W'].default_value=f*.0012; tn.inputs['W'].keyframe_insert('default_value',frame=f)
     g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); q=mt('DIVIDE',mt('SUBTRACT',r,RB),1.25)
     K(mt('MULTIPLY',de,mt('SUBTRACT',1,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),.88))),vs.inputs['Density'])
     # noche: luna fria y rasante, casi nada
-    cielo(None,.075,color=(.22,.42,1.0)); luz('SUN',(-20,14,15),2.6,(0,0,0),.03,LUNA)
+    cielo(None,.13,color=(.22,.42,1.0)); luz('SUN',(-20,14,13),6.5,(0,0,0),.03,LUNA)
     c=camara((0,0,44),(0,.01,0),42); c.data.sensor_width=36
     # baja despacio y gira apenas: comprender es ver el dibujo entero
     for f in range(1,n+1):

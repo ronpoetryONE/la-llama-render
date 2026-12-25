@@ -40,7 +40,7 @@ def mesa():
     for sx in(-1,1):
         for sy in(-1,1): caja((.052,.052,.66),(sx*.46,sy*.255,.33),ma,.008)
     return o
-def arbol(semilla=4,n=2600,vaiven=1.0,centro=None,hueco=.10,ojos=()):
+def arbol(semilla=4,n=2600,vaiven=1.0,centro=None,hueco=.10,ojos=(),dist=5.2,tam=(.075,.045),radio=1.55):
     """follaje frente a la ventana: hojas de verdad (instanciadas) en racimos que se mecen; dibujan la sombra viva sobre la mesa.
     Deja un claro alrededor de la linea mesa-sol para que el sol asome."""
     r=random.Random(semilla); vh=mat('HojaArbol',(.10,.17,.035),.42); N=vh.node_tree; tr=nodo(N,'ShaderNodeBsdfTranslucent'); tr.inputs[0].default_value=(.42,.46,.06,1); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(N.nodes['Principled BSDF'].outputs[0],mx.inputs[1]); N.links.new(tr.outputs[0],mx.inputs[2]); N.links.new(mx.outputs[0],N.nodes['Material Output'].inputs['Surface'])
@@ -48,21 +48,21 @@ def arbol(semilla=4,n=2600,vaiven=1.0,centro=None,hueco=.10,ojos=()):
     V=[];C=[];m=7
     for i in range(m+1): t=i/m; w=.30*math.sin(math.pi*t**.85)**.9*(1-.25*t); y=t; z=-.10*t*t; V+=[(-w,y,z+.10*w),(0,y,z),(w,y,z+.10*w)]
     for i in range(m): a=i*3; C+=[(a,a+1,a+4,a+3),(a+1,a+2,a+5,a+4)]
-    base=malla('Hoja0',V,C,vh,True); base.hide_render=True; ram=mat('Rama',(.045,.030,.020),.9); c0=Vector(centro) if centro else Vector((0,0,ZM))+SOL_DIR*5.2; e1=SOL_DIR.cross(Vector((0,0,1))).normalized(); e2=e1.cross(SOL_DIR).normalized(); F=C2.scene.frame_end; G=[]
+    base=malla('Hoja0',V,C,vh,True); base.hide_render=True; ram=mat('Rama',(.045,.030,.020),.9); c0=Vector(centro) if centro else Vector((0,0,ZM))+SOL_DIR*dist; e1=SOL_DIR.cross(Vector((0,0,1))).normalized(); e2=e1.cross(SOL_DIR).normalized(); F=C2.scene.frame_end; G=[]
     k=0
     for ig in range(26):
-        a=ig*2.39996; rr=1.55*math.sqrt((ig+.6)/26); pc=c0+e1*rr*math.cos(a)*1.35+e2*rr*math.sin(a)+SOL_DIR*(r.random()-.5)*1.4
+        a=ig*2.39996; rr=radio*math.sqrt((ig+.6)/26); pc=c0+e1*rr*math.cos(a)*1.35+e2*rr*math.sin(a)+SOL_DIR*(r.random()-.5)*1.4
         g=vacio('Racimo',tuple(pc)); G.append(g); d=Vector((r.random()-.5,r.random()-.5,.15*(r.random()-.6))).normalized(); L=.85+r.random()*.5; pts=[tuple(d*L*(t-.5)+Vector((0,0,-.18*(t-.3)**2))+noise.noise_vector(Vector((t*2,ig,0)))*.10) for t in [i/7 for i in range(8)]]; tubo(pts,.011,ram,g,radios=[1.5-1.2*i/7 for i in range(8)],res=2)
         for j in range(n//26):
             t=r.random(); p=Vector(pts[0]).lerp(Vector(pts[-1]),t); q=int(t*6.99); p=Vector(pts[q]).lerp(Vector(pts[q+1]),t*7-q)+Vector((r.gauss(0,.13),r.gauss(0,.13),r.gauss(-.04,.10))); w=pc+p; ax=(w-Vector((0,0,ZM))); lat=(ax-SOL_DIR*ax.dot(SOL_DIR)).length
             if lat<hueco*(.6+.8*r.random()) or any(((w-Vector(q))-SOL_DIR*(w-Vector(q)).dot(SOL_DIR)).length<h*(.6+.8*r.random()) for q,h in ojos): continue
-            o=bpy.data.objects.new('H',base.data); C2.scene.collection.objects.link(o); o.parent=g; o.location=p; o.rotation_euler=(r.gauss(-.5,.5),r.gauss(0,.6),r.random()*6.28); s=.075+.045*r.random(); o.scale=(s,s,s); k+=1
+            o=bpy.data.objects.new('H',base.data); C2.scene.collection.objects.link(o); o.parent=g; o.location=p; o.rotation_euler=(r.gauss(-.5,.5),r.gauss(0,.6),r.random()*6.28); s=tam[0]+tam[1]*r.random(); o.scale=(s,s,s); k+=1
         for f in range(1,F+1,4):
             f_=f*vaiven; g.rotation_euler=(.10*math.sin(f_*.041+ig)+.035*math.sin(f_*.13+ig*2),.09*math.sin(f_*.036+ig*1.7)+.03*math.sin(f_*.15+ig),.06*math.sin(f_*.03+ig*.6)); g.keyframe_insert('rotation_euler',frame=f)
     return G
 def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,color=(1,.80,.55),ang=.0105):
     """muros umbra, zocalo de madera, ventanal con visillo de cafe, sol bajo. Devuelve la luz del sol"""
-    cielo(fondo,fuerza,giro=giro,color=color); osc=pbr('dark_wood','2k',.8,.7,tinte=(.62,.42,.32),rug=.9); par=pbr('plastered_wall','2k',.6,.8,tinte=(.42,.30,.19)); pi=pbr('old_wooden_floor_02','1k',.5,1,tinte=(.8,.7,.6)); mr=pintura_oscura()
+    cielo(fondo,fuerza,giro=giro,color=color); osc=pbr('dark_wood','2k',.8,.7,tinte=(1.0,.68,.50),rug=.8); par=pbr('plastered_wall','2k',.6,.8,tinte=(.62,.44,.27)); pi=pbr('old_wooden_floor_02','1k',.5,1,tinte=(.8,.7,.6)); mr=pintura_oscura()
     X0,X1=-3.2,3.2; e=.22
     plano(8,(0,-.6,0),pi); caja((8,6,.1),(0,-.8,3.15),par,0)
     def m(x0,x1,z0,z1,ma=par): caja((x1-x0,e,z1-z0),((x0+x1)/2,YV+e/2,(z0+z1)/2),ma,0)
@@ -103,11 +103,17 @@ def sol_visible(cam,dist=60,tam=1.0,fuerza=260):
     """disco del sol y su resplandor; el resplandor vive en una tarjeta delante de la camara, en la linea del sol"""
     m=mat('Sol',(0,0,0),1,emision=(1,.72,.38),fuerza=fuerza); bpy.ops.mesh.primitive_uv_sphere_add(radius=tam,location=tuple(SOL_DIR*dist)); o=C2.object; o.data.materials.append(m)
     for a in('visible_diffuse','visible_glossy','visible_shadow','visible_transmission'): setattr(o,a,False)
-    M=bpy.data.materials.new('Resplandor'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); tc=nodo(N,'ShaderNodeTexCoord'); ln=nodo(N,'ShaderNodeVectorMath',operation='LENGTH'); N.links.new(tc.outputs['Object'],ln.inputs[0]); r=nodo(N,'ShaderNodeValToRGB'); r.color_ramp.interpolation='EASE'; N.links.new(ln.outputs['Value'],r.inputs[0]); e=r.color_ramp.elements; e[0].position=0; e[0].color=(1,.80,.50,1); e[1].position=.95; e[1].color=(0,0,0,1)
-    for p,c in((.03,(.55,.36,.17,1)),(.12,(.17,.085,.030,1)),(.40,(.035,.014,.004,1))): x=e.new(p); x.color=c
-    em=nodo(N,'ShaderNodeEmission'); N.links.new(r.outputs[0],em.inputs[0]); em.inputs[1].default_value=1; tr=nodo(N,'ShaderNodeBsdfTransparent'); ad=nodo(N,'ShaderNodeAddShader'); N.links.new(tr.outputs[0],ad.inputs[0]); N.links.new(em.outputs[0],ad.inputs[1]); N.links.new(ad.outputs[0],N.nodes['Material Output'].inputs['Surface'])
+    M=bpy.data.materials.new('Resplandor'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); tc=nodo(N,'ShaderNodeTexCoord'); ln=nodo(N,'ShaderNodeVectorMath',operation='LENGTH'); N.links.new(tc.outputs['Object'],ln.inputs[0])
+    def mt(op,x,y,s=False):
+        m_=nodo(N,'ShaderNodeMath',operation=op,use_clamp=s)
+        for i,v in enumerate((x,y)):
+            if isinstance(v,(int,float)): m_.inputs[i].default_value=v
+            else: N.links.new(v,m_.inputs[i])
+        return m_.outputs[0]
+    d=ln.outputs['Value']; caida=mt('POWER',mt('SUBTRACT',1,d,True),2.2); nucleo_=mt('DIVIDE',1,mt('ADD',1,mt('POWER',mt('DIVIDE',d,.030),2))); ancho=mt('DIVIDE',.13,mt('ADD',1,mt('POWER',mt('DIVIDE',d,.22),2))); k_=mt('MULTIPLY',mt('ADD',nucleo_,ancho),caida)
+    em=nodo(N,'ShaderNodeEmission'); em.inputs[0].default_value=(1,.62,.27,1); g_=nodo(N,'ShaderNodeMath',operation='MULTIPLY'); g_.inputs[1].default_value=1; N.links.new(k_,g_.inputs[0]); N.links.new(g_.outputs[0],em.inputs[1]); tr=nodo(N,'ShaderNodeBsdfTransparent'); ad=nodo(N,'ShaderNodeAddShader'); N.links.new(tr.outputs[0],ad.inputs[0]); N.links.new(em.outputs[0],ad.inputs[1]); N.links.new(ad.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     q=malla('Resplandor',[(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[(0,1,2,3)],M)
     for a in('visible_diffuse','visible_glossy','visible_shadow','visible_transmission'): setattr(q,a,False)
     for f in range(1,C2.scene.frame_end+1):
         C2.scene.frame_set(f); q.location=cam.matrix_world.translation+SOL_DIR*.55; q.keyframe_insert('location',frame=f)
-    q.rotation_euler=SOL_DIR.to_track_quat('Z','Y').to_euler(); q.scale=(.42,)*3; return em.inputs[1]
+    q.rotation_euler=SOL_DIR.to_track_quat('Z','Y').to_euler(); q.scale=(.50,)*3; return g_.inputs[1]

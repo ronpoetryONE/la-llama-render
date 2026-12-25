@@ -1,0 +1,78 @@
+from nucleo import *
+from nucleo import _img
+from bloqueg import *
+AJUSTES=dict(muestras=48,paso=3)
+def cinta(n,puntos,ancho,vel):
+    """Tira de papel que sigue un recorrido (x,y,z) suavizado. Las letras avanzan por la cinta: 11,5 mm por letra."""
+    # Catmull-Rom fino con longitud de arco
+    P=[Vector(p) for p in puntos]; P=[P[0]*2-P[1]]+P+[P[-1]*2-P[-2]]; Q=[]
+    for i in range(1,len(P)-2):
+        a,b,c,d=P[i-1:i+3]
+        for k in range(24): t=k/24; Q.append(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
+    Q.append(P[-2]); V=[];U=[];S=0
+    for i,q in enumerate(Q):
+        if i: S+=(q-Q[i-1]).length
+        T=(Q[min(i+1,len(Q)-1)]-Q[max(i-1,0)]).normalized(); lat=Vector((0,1,0)) if abs(T.y)<.9 else Vector((1,0,0)); lat=(lat-T*lat.dot(T)).normalized(); nr=T.cross(lat)
+        for j in range(5): h=(j/4-.5); V.append(q+lat*(h*ancho)+nr*(.0006*(1-4*h*h))); U.append((S,j/4))
+    C=[(i*5+j,i*5+j+1,i*5+j+6,i*5+j+5) for i in range(len(Q)-1) for j in range(4)]
+    M=bpy.data.materials.new('Cinta'); M.use_nodes=True; N,K,mt,mz,ruido=nodos(M); b=N.nodes['Principled BSDF']; tc=N.nodes.new('ShaderNodeTexCoord'); mp=N.nodes.new('ShaderNodeMapping'); LP=48*.0115; mp.inputs['Scale'].default_value=(1/LP,1,1); K(tc.outputs['UV'],mp.inputs[0])
+    im=N.nodes.new('ShaderNodeTexImage'); im.image=_img(os.path.join(os.path.dirname(os.path.abspath(sys.modules['nucleo'].__file__)),'carta_img','tira.png'),True); im.extension='REPEAT'; K(mp.outputs[0],im.inputs[0])
+    for f in(1,n): mp.inputs['Location'].default_value=(-vel*f/24/LP,0,0); mp.inputs['Location'].keyframe_insert('default_value',frame=f)
+    for fc in N.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
+        for p in fc.keyframe_points: p.interpolation='LINEAR'
+    fi=ruido(tc.outputs['UV'],700,3); c=mz(mz((.74,.66,.50),(.60,.48,.32),fi),(.02,.016,.014),mt('MULTIPLY',im.outputs[0],.95)); K(c,b.inputs['Base Color']); b.inputs['Roughness'].default_value=.8
+    tl=N.nodes.new('ShaderNodeBsdfTranslucent'); K(c,tl.inputs[0]); mx=N.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.45; K(b.outputs[0],mx.inputs[1]); K(tl.outputs[0],mx.inputs[2]); K(mx.outputs[0],N.nodes['Material Output'].inputs[0])
+    o=malla('Cinta',V,C,M,True); l=o.data.uv_layers.new(name='UV')
+    for q in o.data.loops: l.data[q.index].uv=U[q.vertex_index]
+    return o
+def bata(m):
+    """Bata blanca colgada de un gancho por el cuello: pano que cae en pliegues, mangas sueltas. Vista siempre desenfocada."""
+    g=vacio(); V=[];C=[]; nu,nv=90,60
+    for j in range(nv+1):
+        v=j/nv; an=.035+.19*suave(v/.22)+.035*v; pr=.035+.05*suave(v/.3)
+        for i in range(nu+1):
+            a=2*math.pi*i/nu; pl=(.10+.22*v)*noise.noise(Vector((math.cos(a)*2.4,math.sin(a)*2.4,v*.7)))+.10*v*math.sin(a*9+3*noise.noise(Vector((v*2,1,1))))
+            V.append((an*(1+pl)*math.cos(a)+.018*math.sin(v*5),pr*(1+pl*1.6)*math.sin(a),-v*1.02-.05*abs(math.cos(a))**2*suave(v/.2)+.012*math.sin(a*3)*v))
+    for j in range(nv):
+        for i in range(nu): a=j*(nu+1)+i; C.append((a,a+1,a+nu+2,a+nu+1))
+    malla('Bata',V,C,m,True).parent=g
+    for l in(-1,1):
+        V=[];C=[]
+        for j in range(41):
+            v=j/40; x=l*(.175+.055*suave(v/.35)+.012*math.sin(v*4+l)); z=-.125-.62*v; y=-.045+.02*math.sin(v*3)
+            for i in range(25): a=2*math.pi*i/24; r=(.058-.012*v)*(1+.28*noise.noise(Vector((math.cos(a)*1.5,math.sin(a)*1.5,v*3+l*5)))); V.append((x+r*math.cos(a),y+r*.8*math.sin(a),z))
+        for j in range(40):
+            for i in range(24): a=j*25+i; C.append((a,a+1,a+26,a+25))
+        malla('Manga',V,C,m,True).parent=g
+    return g
+def construir(s,n):
+    # La maquina de leer: lee cada letra, sin fin, y no hay nadie que pregunte quien escribe.
+    s.cycles.transmission_bounces=8
+    mic=modelo('vintage_microscope','2k',(0,0,0),(0,0,math.radians(62))); R=Matrix.Rotation(math.radians(62),3,'Z')
+    ST=R@Vector((0,-.031,.1335))              # centro de la platina
+    mesa=pbr('dark_wood','2k',1.3,1.0,tinte=(.50,.40,.34),rug=.75); caja((1.7,.95,.04),(.1,.18,-.02),mesa,.006)
+    # la cinta entra por la izquierda, cruza la platina bajo el objetivo y cae en rizos
+    z=ST.z+.0016; x0,y0=ST.x,ST.y
+    cinta(n,[(-.62,y0+.03,.035),(-.42,y0+.02,.050),(-.24,y0+.006,.090),(-.12,y0,z-.004),(-.05,y0,z),(x0,y0,z),(x0+.05,y0,z),(x0+.11,y0,z-.004),(x0+.19,y0-.004,.092),(x0+.25,y0-.01,.040),(x0+.31,y0-.012,.004),(x0+.40,y0-.010,.006),(x0+.46,y0+.004,.040),(x0+.42,y0+.014,.074),(x0+.355,y0+.020,.060),(x0+.36,y0+.026,.018),(x0+.44,y0+.03,.004),(x0+.56,y0+.04,.012),(x0+.72,y0+.05,.003)],.0125,.030)
+    # la luz nace bajo la platina: atraviesa la cinta y enciende el objetivo
+    lu=luz('SPOT',tuple(ST-Vector((0,0,.020))),1.1,tuple(ST),.006,(1.0,.80,.50),angulo=math.radians(120),mezcla=.6); parpadeo(lu,1.1,.04,.2,2)
+    p=luz('POINT',tuple(ST+Vector((0,0,.004))),.10,tam=.003,color=(1.0,.80,.50)); p.visible_glossy=False
+    # vidrieria y libros a media distancia
+    q=modelo('chemistry_set','1k'); b=[o.matrix_world@Vector(c) for o in mallas(q) for c in o.bound_box]; bpy.context.view_layer.update(); print('quimica',[(round(min(v[i] for v in b),2),round(max(v[i] for v in b),2)) for i in range(3)])
+    q.location=(.42,.46,0); q.rotation_euler=(0,0,.25)
+    # fondo: muro verde botella, ventana con luna y la bata en su perchero
+    muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((6,.1,3.4),(0,3.2,.9),muro,0)
+    vm=mat('NocheVidrio',(0,0,0),.2,emision=(.16,.30,.62),fuerza=1.1); marco=mat('Marco',(.05,.045,.035),.5)
+    for i in range(3):
+        for j in range(3): o=caja((.30,.02,.36),(.62+i*.34,3.14,.42+j*.40),vm,.01)
+    caja((1.12,.05,1.30),(.96,3.17,.82),marco,.01)
+    luz('AREA',(.96,3.0,.9),14,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
+    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(-.62,2.35,1.02); bt.rotation_euler=(0,0,.25)
+    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(-.62,2.46,.05),mat('Palo',(.05,.028,.016),.4),.012); curva([(-.62,2.45,1.06),(-.62,2.38,1.03),(-.62,2.34,1.05),(-.62,2.33,1.10)],.009,lat)
+    luz('SPOT',(1.0,1.6,1.7),30,(-.62,2.35,.5),.25,(.45,.65,1.0),angulo=math.radians(34),mezcla=.8)
+    # contraluz de laton y relleno minimo
+    luz('AREA',(-.55,.60,.55),7,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(.35,-.75,.45),.55,(0,0,.16),.5,FRIO)
+    polvo(160,(0,0,.22),(.5,.3,.3),.00022,(.01,.004,.012),(1,.9,.7),0,semilla=4)
+    c=camara((-.1,-.62,.2),tuple(ST),62,foco=tuple(ST),f=3.2)
+    recorrido(c,[(1,(-.17,-.66,.225),(x0+.045,y0,.190)),(n,(-.09,-.44,.185),(x0+.030,y0,.158))],.0008)
+import sys
