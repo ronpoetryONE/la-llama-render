@@ -59,7 +59,7 @@ def material_vaho(M,n,despeje=None,goteras=(),minimo=.86):
     vaho=R.m('MULTIPLY',vaho,R.m('SUBTRACT',1,R.m('MULTIPLY',gotas,.85)))
     bu=R.nodo('ShaderNodeBump'); bu.inputs['Strength'].default_value=1; bu.inputs['Distance'].default_value=.0022; R.une(gotas,bu.inputs['Height'])
     # capa: reflejo muy difuso + un velo lechoso que recoge la luz del cuarto
-    gl=R.nodo('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value=(.80,.84,.86,1); gl.inputs['Roughness'].default_value=.40; di=R.nodo('ShaderNodeBsdfDiffuse'); di.inputs['Color'].default_value=(.62,.67,.70,1)
+    gl=R.nodo('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value=(.80,.84,.86,1); gl.inputs['Roughness'].default_value=.40; di=R.nodo('ShaderNodeBsdfDiffuse'); di.inputs['Color'].default_value=(.46,.50,.53,1)
     mx=R.nodo('ShaderNodeMixShader'); mx.inputs[0].default_value=.42; R.une(gl.outputs[0],mx.inputs[1]); R.une(di.outputs[0],mx.inputs[2])
     lim=R.nodo('ShaderNodeBsdfGlossy'); lim.inputs['Color'].default_value=(.90,.91,.89,1); lim.inputs['Roughness'].default_value=0; R.une(bu.outputs[0],lim.inputs['Normal'])
     f=R.nodo('ShaderNodeMixShader'); R.une(vaho,f.inputs[0]); R.une(lim.outputs[0],f.inputs[1]); R.une(mx.outputs[0],f.inputs[2]); R.une(f.outputs[0],out.inputs['Surface']); return M
@@ -133,7 +133,7 @@ def cuarto(n,frio=True):
     return vid,F
 def resplandor(F,claves,tam=.075):
     """La mancha de la llama dentro del vaho (luz que solo existe en reflejos rugosos)."""
-    L=luz('POINT',(0,-.80,1.32),claves[0][1],tam=tam,color=(1,.27,.045)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); oculta_en_claro(L); return L
+    L=luz('POINT',(0,-.80,1.32),claves[0][1],tam=tam,color=(1,.23,.03)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); oculta_en_claro(L); return L
 def mesa_objetos(claro):
     """Sobre la consola: candelero apagado y jarron con ramas secas."""
     c=modelo('brass_candleholders','2k'); 
