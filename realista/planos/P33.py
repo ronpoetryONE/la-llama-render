@@ -30,10 +30,11 @@ def construir(s,n):
     for sd in(-1,1): h.append(caja((.166,.243,.004),(sd*.086,0,-.0028),cu,.0014))
     h.append(caja((.02,.243,.003),(0,0,-.0032),cu,.001)); cinta=mat('Cinta',(.16,.012,.012),.5); 
     L=grupo('Biblia',h,(x,y-.12,z+.0048),(0,0,math.radians(9)))
-    G=gafas((x+.055,y-.135,z+.0475),(math.radians(-2),0,math.radians(14)))
-    lam=(x-.20,y-.50,z-.001); K0=[(1,0),(20,0),(52,.75),(80,1),(n,1)]
-    lampara(lam,energia=2.4,rot=.6,encendida=K0,semilla=2)
+    G=gafas((x+.055,y-.135,z+.0475),(math.radians(-7),0,math.radians(-15))); cristales(G,.16)
+    lam=(x-.13,y-.405,z-.001); K0=[(1,0),(16,0),(46,.75),(76,1),(n,1)]
+    lampara(lam,energia=4.6,rot=.6,encendida=K0,semilla=2)
     a=luz('AREA',(-.3,4.2,2.4),9,(0,1.6,.8),2.0,(.45,.62,1.0)); a.visible_camera=False; a.visible_glossy=True
     polvo(120,(x,y,z+.12),(.5,.5,.2),.00022,(.004,.004,.006),(1,.9,.75))
-    c=camara((x+.07,y-.62,z+.19),(x+.05,y-.13,z+.05),70,foco=(x+.05,y-.14,z+.05),f=2.8)
-    recorrido(c,[(1,(x+.10,y-.66,z+.215),(x+.045,y-.13,z+.045),62),(n,(x+.055,y-.40,z+.105),(x+.028,y-.142,z+.050),92)],.0006)
+    c=camara((x+.07,y-.62,z+.19),(x+.05,y-.13,z+.05),70,foco=(x+.05,y-.14,z+.05),f=3.2)
+    recorrido(c,[(1,(x+.09,y-.66,z+.205),(x+.045,y-.13,z+.045),62),(n,(x+.075,y-.335,z+.098),(x+.029,y-.137,z+.052),92)],.0006,foco=False)
+    anima(c.data.dof,'focus_distance',[(1,.545),(70,.50),(n-40,.265),(n,.255)]); anima(c.data.dof,'aperture_fstop',[(1,3.2),(90,3.2),(n,7)])

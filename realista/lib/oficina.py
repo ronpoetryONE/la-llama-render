@@ -282,3 +282,15 @@ def gafas(loc,rot=(0,0,0),res='2k',lente=True):
             if M.name.startswith('round_spectacles_glass'):
                 N=M.node_tree; N.nodes.clear(); out=nodo(N,'ShaderNodeOutputMaterial'); tr=nodo(N,'ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.97,.98,.97,1); gl=nodo(N,'ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.0; fr=nodo(N,'ShaderNodeFresnel'); fr.inputs[0].default_value=1.55; mx=nodo(N,'ShaderNodeMixShader'); N.links.new(fr.outputs[0],mx.inputs[0]); N.links.new(tr.outputs[0],mx.inputs[1]); N.links.new(gl.outputs[0],mx.inputs[2]); N.links.new(mx.outputs[0],out.inputs[0])
     return p
+def cristales(g,Rl=.16,refuerzo=2.2):
+    """Cambia los cristales planos de las gafas por casquetes convexos (radio Rl): asi reflejan una llama entera, diminuta, como los de verdad."""
+    o=mallas(g)[0]; me=o.data; k=next(i for i,m in enumerate(me.materials) if 'glass' in m.name); vs={v for p in me.polygons if p.material_index==k for v in p.vertices}; ls=[]
+    M=bpy.data.materials.new('CristalGafas'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); tr=nodo(N,'ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.97,.98,.97,1); gl=nodo(N,'ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=0; fr=nodo(N,'ShaderNodeFresnel'); fr.inputs[0].default_value=1.55; mu=nodo(N,'ShaderNodeMath',operation='MULTIPLY'); mu.use_clamp=True; mu.inputs[1].default_value=refuerzo; mx=nodo(N,'ShaderNodeMixShader'); N.links.new(fr.outputs[0],mu.inputs[0]); N.links.new(mu.outputs[0],mx.inputs[0]); N.links.new(tr.outputs[0],mx.inputs[1]); N.links.new(gl.outputs[0],mx.inputs[2]); N.links.new(mx.outputs[0],N.nodes['Material Output'].inputs[0])
+    nada=bpy.data.materials.new('Nada'); nada.use_nodes=True; T=nada.node_tree; T.nodes.remove(T.nodes['Principled BSDF']); T.links.new(nodo(T,'ShaderNodeBsdfTransparent').outputs[0],T.nodes['Material Output'].inputs[0]); me.materials[k]=nada
+    for s in(-1,1):
+        q=[me.vertices[v].co for v in vs if me.vertices[v].co.x*s>0]; a=[min(c[i] for c in q) for i in range(3)]; b=[max(c[i] for c in q) for i in range(3)]; c=[(u+v)/2 for u,v in zip(a,b)]; r=(b[0]-a[0])/2; V=[(c[0],b[1]-(r*r)/(2*Rl)*1.0-.0002,c[2])];C=[]; sg,an=64,14
+        for i in range(1,an+1):
+            for j in range(sg): t=2*math.pi*j/sg; rr=r*i/an; V.append((c[0]+rr*math.cos(t),V[0][1]+Rl-math.sqrt(Rl*Rl-rr*rr),c[2]+rr*math.sin(t)))
+        C=[(0,1+j,1+(j+1)%sg) for j in range(sg)]+[(1+(i-1)*sg+j,1+i*sg+j,1+i*sg+(j+1)%sg,1+(i-1)*sg+(j+1)%sg) for i in range(1,an) for j in range(sg)]
+        l=malla('CristalGafas',V,C,M,True); l.parent=o; l.visible_shadow=False; ls.append((c,r))
+    return ls
