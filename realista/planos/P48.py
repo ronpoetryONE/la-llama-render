@@ -1,12 +1,12 @@
 from nucleo import *
 from bloqueg import *
-G_F,G_R=1.7,math.radians(-72)
+G_F,G_R=4.2,math.radians(-72)
 AJUSTES=dict(muestras=48,paso=6)
 def construir(s,n):
     # Friedrich de noche: el cielo entero esperando arriba y el instrumento mirando el barro.
     # --- cielo: Via Lactea fotografiada, girada para que el arco nazca detras del telescopio
     bg=cielo('rogland_clear_night',G_F,giro=G_R,res='4k',color=(.62,.80,1.25))
-    w=s.world.node_tree; so=bg.inputs[0].links[0].from_socket; ga=w.nodes.new('ShaderNodeGamma'); ga.inputs[1].default_value=1.45; w.links.new(so,ga.inputs[0]); w.links.new(ga.outputs[0],bg.inputs[0])
+    w=s.world.node_tree; so=bg.inputs[0].links[0].from_socket; ga=w.nodes.new('ShaderNodeGamma'); ga.inputs[1].default_value=2.0; w.links.new(so,ga.inputs[0]); w.links.new(ga.outputs[0],bg.inputs[0])
     # --- loma embarrada con un charco
     def crudo(x,y):
         r=math.hypot(x,y); return -.020*r**1.55*(1 if y>0 else .55)+.30*noise.noise(Vector((x*.22,y*.22,3)))*min(1,r/4)+.05*noise.noise(Vector((x*.9,y*.9,7)))
@@ -20,7 +20,7 @@ def construir(s,n):
         for i in range(m+1): x,y=f(i),f(j)+1; V.append((x,y,alto(x,y)))
     for j in range(m):
         for i in range(m): a=j*(m+1)+i; C.append((a,a+1,a+m+2,a+m+1))
-    barro=pbr('brown_mud_03','2k',.55,1.4,tinte=(.55,.50,.48),rug=.62); N,K,mt,mz,ruido=nodos(barro); malla('Loma',V,C,barro,True)
+    barro=pbr('brown_mud_03','2k',.55,1.4,tinte=(.20,.165,.14),rug=.55); N,K,mt,mz,ruido=nodos(barro); malla('Loma',V,C,barro,True)
     ag=mat('Charco',(.003,.0035,.004),.008,ior=1.333); pt=[(CX+1.35*math.cos(a*math.pi/32),CY+.90*math.sin(a*math.pi/32),H0-.034) for a in range(64)]; malla('Charco',pt,[tuple(range(64))],ag)   # hasta en el barro esta el cielo
     # --- telescopio refractor de laton sobre tripode de madera
     lat=metal('LatonTel',(.80,.52,.22),(.14,.08,.035),rug=.20,edad=.5,escala=16,relieve=.0001); osc=metal('LatonOscuro',(.30,.20,.10),(.06,.04,.025),rug=.35,edad=.6,escala=22,relieve=.0001); mad=pbr('dark_wood','2k',2.2,1.0,tinte=(.85,.60,.45),rug=.7)
@@ -51,14 +51,14 @@ def construir(s,n):
         g=39+.25*math.sin(f*.05)-(39+8)*suave((f-150)/(n-150+38)); pv.rotation_euler=(0,math.radians(g),0); pv.keyframe_insert('rotation_euler',frame=f)
     # pasto seco alrededor
     try:
-        q=modelo('grass_medium_01','1k'); src=[o for o in mallas(q) if o.dimensions.z<1.0 and 'sphere' not in o.name.lower() and len(o.data.polygons)>4]; print('pasto',[(o.name,tuple(round(v,2) for v in o.dimensions)) for o in mallas(q)][:12]); rnd=random.Random(4); co=s.collection.objects
+        q=modelo('grass_medium_01','1k'); src=[o for o in mallas(q) if 'LOD0' in o.name]; rnd=random.Random(4); co=s.collection.objects
         for i in range(260):
             a=rnd.random()*6.28; r=1.5+5.5*rnd.random()**.8; x,y=r*math.cos(a),r*math.sin(a)+.6
             if y<-1.6 and abs(x)<1.3 or math.hypot(x-CX,(y-CY)*1.4)<1.15: continue
-            b=src[rnd.randrange(len(src))]; o=bpy.data.objects.new('Pasto',b.data); co.link(o); o.location=(x,y,alto(x,y)-.01); e=rnd.uniform(.5,1.15); o.scale=(e,)*3; o.rotation_euler=(0,0,rnd.random()*6.28)
+            b=src[rnd.randrange(len(src))]; o=bpy.data.objects.new('Pasto',b.data); co.link(o); o.location=(x,y,alto(x,y)-.01); e=rnd.uniform(.8,2.0); o.scale=(e,)*3; o.rotation_euler=(0,0,rnd.random()*6.28)
         for o in mallas(q): o.location.z-=50
     except Exception as e: print('pasto',e)
     # luna baja detras: canto frio sobre el laton y brillo en el barro mojado
-    luz('AREA',(-3.2,3.6,2.8),80,(0,0,1.0),.9,(.55,.70,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=9,rot=.7,semilla=6)      # la lampara espera en el suelo
+    luz('AREA',(-3.2,3.6,2.8),80,(0,0,1.0),.9,(.55,.70,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=34,rot=.7,semilla=6)      # la lampara espera en el suelo
     c=camara((.2,-4.2,1.3),(.3,0,.9),21,foco=(0,0,1.1),f=2.8)
     recorrido(c,[(1,(.62,-4.15,1.42),(.50,0,.80)),(n,(.45,-3.55,.98),(.36,0,1.42))],.006)

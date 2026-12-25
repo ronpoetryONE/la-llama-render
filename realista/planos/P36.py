@@ -36,7 +36,7 @@ def construir(s,n):
         return c.outputs[0]
     hondo=rampa(R.rango(z,-.85,.0,0,1,False),[(0,(.0005,.0020,.0046)),(.55,(.0024,.0115,.0200)),(1,(.0055,.0275,.0375))])
     cie=rampa(R.rango(z,0,1,0,1,False),[(0,(.01,.03,.045)),(.55,(.03,.055,.05)),(.80,(.36,.17,.045)),(.93,(1.15,.56,.16)),(.982,(2.6,1.35,.42)),(1,(7,4.4,1.8))])
-    su=R.valor([(1,.10),(80,.08),(140,.95),(n,2.1)]); es=R.nodo('ShaderNodeVectorMath',operation='SCALE'); R.une(cie,es.inputs[0]); R.une(su,es.inputs['Scale']); lp=R.nodo('ShaderNodeLightPath'); arr=R.m('MULTIPLY',R.m('GREATER_THAN',z,0),R.m('GREATER_THAN',lp.outputs['Transmission Depth'],.5)); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(arr,mx.inputs[0]); R.une(hondo,mx.inputs[6]); R.une(es.outputs[0],mx.inputs[7]); R.une(mx.outputs[2],N.nodes['Background'].inputs[0]); N.nodes['Background'].inputs[1].default_value=1
+    su=R.valor([(1,.10),(80,.08),(140,1.2),(n,3.3)]); es=R.nodo('ShaderNodeVectorMath',operation='SCALE'); R.une(cie,es.inputs[0]); R.une(su,es.inputs['Scale']); lp=R.nodo('ShaderNodeLightPath'); arr=R.m('MULTIPLY',R.m('GREATER_THAN',z,0),R.m('GREATER_THAN',lp.outputs['Transmission Depth'],.5)); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(arr,mx.inputs[0]); R.une(hondo,mx.inputs[6]); R.une(es.outputs[0],mx.inputs[7]); R.une(mx.outputs[2],N.nodes['Background'].inputs[0]); N.nodes['Background'].inputs[1].default_value=1
     superficie(n)
     B=bpy.data.objects.new('Hundido',None); s.collection.objects.link(B); vida=[(1,.95),(46,.62),(88,.20),(104,.22),(150,.85),(n,1.0)]
     P,F,l=lampara((0,0,-.13),1.0,1.5,rot=.5,semilla=6,encendida=vida,brillo=3.2); P.parent=B
@@ -50,7 +50,7 @@ def construir(s,n):
     ha=plano(1.3,(0,0,0),H); ha.visible_shadow=False; ha.visible_diffuse=False; ha.visible_glossy=False; ha.visible_transmission=False
     # mantos de luz
     haz(n,[(1,0),(86,0),(126,.20),(n,.21)],.16,.42,-1.9,SUP,(1,.64,.28),1,.5); haz(n,[(1,0),(92,0),(140,.09),(n,.11)],.34,.95,-1.7,SUP,(1,.72,.38),2,.4); haz(n,[(1,.045),(84,.040),(150,.07),(n,.09)],.9,2.4,-1.5,SUP,(.26,.66,.72),3,.3)
-    so=luz('SPOT',(0,-.25,SUP-.1),0,(0,0,-2),.12,(1,.72,.40),angulo=math.radians(26),mezcla=1); so.visible_glossy=False; anima(so.data,'energy',[(1,14),(88,8),(132,520),(n,420)])
+    so=luz('SPOT',(0,-.25,SUP-.1),0,(0,0,-2),.12,(1,.72,.40),angulo=math.radians(26),mezcla=1); so.visible_glossy=False; anima(so.data,'energy',[(1,14),(88,8),(132,900),(n,1000)])
     for lo,en,ta,co in(((-1.1,.9,1.0),70,.9,(.25,.66,.90)),((.9,-1.5,.7),26,1.0,(.30,.60,.75))):   # la luz fria del agua acompana al farol
         q=luz('AREA',lo,en,(0,0,0),ta,co); q.visible_glossy=False; sg=bpy.data.objects.new('Sigue',None); s.collection.objects.link(sg); q.parent=sg
         for f in range(1,n+1,2): sg.location=(0,0,zb(f)); sg.keyframe_insert('location',frame=f)
@@ -62,9 +62,9 @@ def construir(s,n):
             t=(f-f0)/24; o.location=(x0+.07*math.sin(f0*.040)+.022*math.sin(t*5+fa)*min(1,t*2)+x0*t*1.3,y0+.020*math.cos(t*4.3+fa)*min(1,t*2)+y0*t*1.3,z0+.10+vz*t); o.keyframe_insert('location',frame=f)
         if f0>1: o.hide_render=True; o.keyframe_insert('hide_render',frame=f0-1); o.hide_render=False; o.keyframe_insert('hide_render',frame=f0)
     # camara: baja con el, se detiene en lo hondo y luego levanta la vista
-    c=camara((0,-1.5,.5),(0,0,.5),45,foco=(0,0,.5),f=2.0); prev=None; zs=zb(1)+.05; xs=0
+    c=camara((0,-1.5,.5),(0,0,.5),45,foco=(0,0,.5),f=2.0); prev=None; zs=zb(1)-.02; xs=0
     for f in range(1,n+1):
-        s.frame_set(f); zs+=(zb(f)-zs)*.24; k=suave((f-104)/(n-112)); xs+=(B.location.x-xs)*.04; l=Vector((.10*math.sin(f*.01),-mezcla(1.25,1.45,k),mezcla(zs-.05,zs-.92,k))); m=Vector((xs*.7,0,mezcla(zs+.02,zb(f)+.30,k))); q=(m-l).to_track_quat('-Z','Y')
+        s.frame_set(f); zs+=(zb(f)-zs)*.24; k=suave((f-104)/(n-112)); xs+=(B.location.x-xs)*.04; l=Vector((.10*math.sin(f*.01),-mezcla(1.25,1.36,k),mezcla(zs-.05,zs-.86,k))); m=Vector((xs*.7,0,mezcla(zs-.03,zb(f)+.30,k))); q=(m-l).to_track_quat('-Z','Y')
         if prev: q.make_compatible(prev)
         prev=q.copy(); c.location=l; c.rotation_quaternion=q; c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_quaternion',frame=f); bl=B.matrix_world@Vector((0,0,-.035)); c.data.dof.focus_distance=(bl-l).length; c.data.dof.keyframe_insert('focus_distance',frame=f); c.data.lens=mezcla(45,28,k); c.data.keyframe_insert('lens',frame=f)
         ha.location=bl+(bl-l).normalized()*.12; ha.rotation_mode='QUATERNION'; ha.rotation_quaternion=(l-bl).to_track_quat('Z','Y'); ha.keyframe_insert('location',frame=f); ha.keyframe_insert('rotation_quaternion',frame=f)

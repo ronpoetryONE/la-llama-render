@@ -39,8 +39,9 @@ def cuero(n,frente):
     cv=R.nodo('ShaderNodeCombineXYZ'); R.une(R.m('MULTIPLY',x,60),cv.inputs[0]); R.une(R.m('MULTIPLY',y,430),cv.inputs[1]); R.une(R.m('MULTIPLY',z,60),cv.inputs[2]); pl=R.ruido(cv.outputs[0],1,3); fin=R.ruido(at.outputs['Vector'],95,4)
     h=R.m('ADD',R.m('MULTIPLY',canto,1.0),R.m('MULTIPLY',ner,.9)); h=R.m('SUBTRACT',h,R.m('MULTIPLY',rib,.6)); h=R.m('ADD',h,R.m('MULTIPLY',punt,.35)); h=R.m('ADD',h,R.m('MULTIPLY',R.m('MULTIPLY',pl,arr),1.3)); h=R.m('ADD',h,R.m('MULTIPLY',fin,.55))
     bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0011; R.une(h,bu.inputs['Height']); nm=next(q for q in N.nodes if q.type=='NORMAL_MAP'); R.une(nm.outputs[0],bu.inputs['Normal']); R.une(bu.outputs[0],b.inputs['Normal'])
-    base=b.inputs['Base Color'].links[0].from_socket; mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',punt,.8),mx.inputs[0]); R.une(base,mx.inputs[6]); mx.inputs[7].default_value=(.55,.36,.17,1); R.une(mx.outputs[2],b.inputs['Base Color'])
-    fr=R.valor(frente); pas=R.rango(R.m('SUBTRACT',fr,y),0,.05); luz_c=R.m('MULTIPLY',R.m('ADD',R.m('MULTIPLY',canto,R.m('ADD',.35,cad)),R.m('MULTIPLY',ner,.7)),pas); b.inputs['Emission Color'].default_value=(1,.33,.07,1); R.une(R.m('MULTIPLY',luz_c,.42),b.inputs['Emission Strength']); b.inputs['Specular IOR Level'].default_value=.45; return M
+    pat=R.nodo('ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); pat.inputs[0].default_value=1; R.une(b.inputs['Base Color'].links[0].from_socket,pat.inputs[6]); cp=R.nodo('ShaderNodeValToRGB'); R.une(R.m('ADD',R.m('MULTIPLY',R.ruido(at.outputs['Vector'],22,5),.75),R.m('MULTIPLY',arr,.10)),cp.inputs[0]); ee=cp.color_ramp.elements; ee[0].position=.26; ee[0].color=(.32,.27,.25,1); ee[1].position=.56; ee[1].color=(1.35,1.18,.98,1); R.une(cp.outputs[0],pat.inputs[7]); base=pat.outputs[2];   # patina: el uso aclara y oscurece
+    mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',punt,.8),mx.inputs[0]); R.une(base,mx.inputs[6]); mx.inputs[7].default_value=(.55,.36,.17,1); R.une(mx.outputs[2],b.inputs['Base Color'])
+    fr=R.valor(frente); pas=R.rango(R.m('SUBTRACT',fr,y),0,.05); luz_c=R.m('MULTIPLY',R.m('ADD',R.m('MULTIPLY',canto,R.m('ADD',.35,cad)),R.m('MULTIPLY',ner,.7)),pas); b.inputs['Emission Color'].default_value=(1,.33,.07,1); R.une(R.m('MULTIPLY',R.m('MULTIPLY',luz_c,R.rango(R.ruido(at.outputs['Vector'],55,2),.3,.7,.35,1.1)),.40),b.inputs['Emission Strength']); b.inputs['Specular IOR Level'].default_value=.45; return M
 def pose(p,y_llena,muneca,dedos,pulgar,aire):
     """p: vertices en reposo. y_llena: hasta donde llego el aire (m). muneca, dedos: grados."""
     x,y,z=p[:,0].copy(),p[:,1].copy(),p[:,2].copy(); I=1-ss(y_llena-.07,y_llena,y); dt=np.linalg.norm(p[:,None,:2]-np.array([[(.046+t*.026),(.106+t*.046)] for t in np.linspace(0,1,9)])[None],axis=2).min(1); esp=(dt<.0165)&(x>.043)&(y>.095)
@@ -50,7 +51,7 @@ def pose(p,y_llena,muneca,dedos,pulgar,aire):
     # vacio: se aplasta, se ensancha y se arruga
     f=.20+.80*I; ru=(1-I); nz=np.array([noise.noise(Vector((a*38,b*30,2)))*.7+noise.noise(Vector((a*90,b*75,5)))*.3 for a,b in p[:,:2]]) if ru.max()>0 else 0
     z=z*f+ru*(.0030*nz+.0012)*(1+.8*(p[:,2]>0)); x=x+ru*(x-(cxm*ded+0*(1-ded)))*(.16*ded+.07)
-    z=z*(1+aire*.05*I)
+    z=z*(1+aire*.05*I); eje=np.interp(y,[-.03,.02,.06,.15,.24],[.0255,.0200,.0175,.0150,.0100])*f   # cada tramo descansa en la mesa segun lo lleno que este
     th=np.zeros_like(y); gr=math.pi/180; dobl=ss(.030,.098,y)*muneca*gr
     for k,(x0,y0,L,r,ab) in enumerate(DED):
         a=[q*dedos*g for q,g in zip((13,24,17),(1,1,1))]; fk=(.80,.95,1.12,1.32)[k]; q=np.zeros_like(y)
@@ -71,7 +72,7 @@ def pose(p,y_llena,muneca,dedos,pulgar,aire):
     a=ang(y); zz=z
     if pulgar: # el pulgar cae un poco
         zz=zz-esp*ss(.0,.05,(y-.10))*.016*pulgar
-    out[:,0]=x; out[:,1]=y00+Y-np.sin(a)*zz; out[:,2]=Z+np.cos(a)*zz; b=out[:,1]<.045; out[:,2]-=np.percentile(out[b,2],.5); 
+    out[:,0]=x; out[:,1]=y00+Y-np.sin(a)*zz; out[:,2]=Z+eje+np.cos(a)*zz; b=out[:,1]<.045; out[:,2]-=np.percentile(out[b,2],.5); 
     out[:,2]=np.where(out[:,2]<.0012,.0012+.0006*np.tanh((out[:,2]-.0012)/.004),out[:,2]); return out
 def construir(s,n):
     # «Era su mano, pero no era el»: del farol sale una luz, entra en el guante vacio, lo llena y lo incorpora.
@@ -87,19 +88,19 @@ def construir(s,n):
             if ff is not None: ks[f'c{f}'].value=va; ks[f'c{f}'].keyframe_insert('value',frame=ff)
     for fc in o.data.shape_keys.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
         for kp in fc.keyframe_points: kp.interpolation='LINEAR'
-    so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.0013; so.offset=-1; so.material_offset=1; so.material_offset_rim=0; o.rotation_euler=(0,0,math.radians(9)); o.location=(0,.0,0)
+    so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.0013; so.offset=-1; so.material_offset=1; so.material_offset_rim=0; o.rotation_euler=(0,0,math.radians(30)); o.location=(.03,.0,0)
     caja((1.6,2.2,.04),(-.25,.1,-.02),pbr('wood_table_worn','2k',1.15,1.2,tinte=(.85,.72,.60)),.006)
     # el farol: de el sale la vida que entra
     P,F,l=lampara((-.085,-.205,0),1.0,2.6,rot=.9,semilla=2,brillo=1.3)
-    en=luz('POINT',(0,-.12,.02),0,tam=.012,color=(1,.42,.12)); en.visible_camera=False; en.visible_glossy=False; anima(en,'location',[(1,(-.03,-.13,.045)),(16,(.0,-.045,.018)),(44,(.010,.066,.020)),(n,(.010,.066,.020))]); anima(en.data,'energy',[(1,.0),(12,.07),(44,.075),(n,.09)])
+    en=luz('POINT',(0,-.12,.02),0,tam=.012,color=(1,.42,.12)); en.visible_camera=False; en.visible_glossy=False; anima(en,'location',[(1,(-.03,-.13,.045)),(16,(.050,-.045,.022)),(44,(.012,.036,.022)),(n,(.012,.036,.022))]); anima(en.data,'energy',[(1,.0),(12,.07),(44,.16),(n,.20)])
     ch=mat('Chispa',(1,.5,.15),.5,emision=(1,.42,.10),fuerza=26); rnd=random.Random(6); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); bm=bpy.context.object.data; bm.materials.append(ch); bpy.data.objects.remove(bpy.context.object)
     for i in range(46):
         q=bpy.data.objects.new('Chispa',bm); s.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; r=rnd.uniform(.00035,.0010); f0=int(-26+i*1.25); dur=rnd.uniform(24,36); fa=rnd.random()*6.28; ra=rnd.uniform(.006,.024)
         for f in range(1,n+1,2):
             t=(f-f0)/dur
-            if 0<=t<=1: e=t*t*(3-2*t); b=Vector(mezcla((-.078,-.175,.115),(.002,-.012,.018),e)); w=ra*math.sin(math.pi*t); q.location=b+Vector((w*math.cos(fa+t*7),w*.6*math.sin(t*5+fa),w*math.sin(fa+t*7)+.018*math.sin(math.pi*t))); k=r*min(1,t*6)*min(1,(1-t)*9)
+            if 0<=t<=1: e=t*t*(3-2*t); b=Vector(mezcla((-.078,-.175,.115),(.034,-.022,.022),e)); w=ra*math.sin(math.pi*t); q.location=b+Vector((w*math.cos(fa+t*7),w*.6*math.sin(t*5+fa),w*math.sin(fa+t*7)+.018*math.sin(math.pi*t))); k=r*min(1,t*6)*min(1,(1-t)*9)
             else: k=0
             q.scale=(k,)*3; q.keyframe_insert('location',frame=f); q.keyframe_insert('scale',frame=f)
-    luz('AREA',(-.9,.75,.62),12,(0,.08,.04),.45,(.50,.66,1)); luz('AREA',(.75,.35,.70),5.0,(0,.10,.04),.5,(1,.80,.60)); cielo(None,.02,color=(.4,.45,.6)); polvo(90,(-.05,.05,.12),(.35,.5,.2),.00035,(.006,.01,.004))
+    luz('AREA',(-.9,.75,.62),15,(0,.08,.04),.45,(.50,.66,1)); luz('AREA',(.75,.35,.70),3.4,(0,.10,.04),.5,(1,.80,.60)); cielo(None,.02,color=(.4,.45,.6)); polvo(90,(-.05,.05,.12),(.35,.5,.2),.00035,(.006,.01,.004))
     pa=plano(5,(-1.3,0,0),pbr('clay_plaster','2k',.6,1,tinte=(.35,.30,.27))); pa.rotation_euler=(0,math.radians(90),0)
     c=camara((.60,-.03,.15),(0,.045,.06),52,foco=(.02,.07,.05),f=2.8); recorrido(c,[(1,(.70,-.03,.155),(0,.045,.045)),(n,(.64,.035,.120),(0,.060,.062))],.0008)

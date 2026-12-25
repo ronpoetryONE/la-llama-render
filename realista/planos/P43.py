@@ -96,6 +96,6 @@ def construir(s,n):
     niebla((A,16,7),(0,1,3.5),.013,.72,(1,.95,.88))
     luz('AREA',(0,-7,6.0),26,(0,0,.5),5,FRIO)
     y0=6.1-6*1.42                             # primera fila, la que se lee
-    luz('AREA',(0,6.4,5.6),620,(0,y0-.3,.4),3.2,(1.0,.72,.42))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
+    luz('AREA',(0,6.4,5.6),440,(0,y0-.3,.4),3.2,(1.0,.72,.42))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
     c=camara((.38,y0-2.2,1.12),(.05,8.5,.4),30,foco=(.86,y0-.05,.50),f=2.0)
     recorrido(c,[(1,(.18,y0-3.25,1.42),(.02,8.5,.22)),(n,(.30,y0-2.75,1.38),(.09,8.5,-.12))],.004)

@@ -30,10 +30,10 @@ def construir(s,n):
     cielo('comfy_cafe',.62,giro=1.2,color=(1,.72,.45)); mm=pbr('wood_table_worn','2k',.95,1.1,tinte=(.95,.80,.66),rug=.95)
     caja((1.7,1.0,.035),(0,-.02,-.0175),mm,.009)
     # la ventana del cafe al fondo, por donde entra el sol: solo bokeh
-    F=mat('Fondo',(0,0,0),1); N=F.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; g=R.nodo('ShaderNodeNewGeometry'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(g.outputs['Position'],sx.inputs[0]); nu=R.ruido(g.outputs['Position'],4.5,3); cr=R.nodo('ShaderNodeValToRGB'); R.une(R.rango(R.m('ADD',nu,R.m('MULTIPLY',sx.outputs[2],.16)),.34,.78,0,1,False),cr.inputs[0]); e=cr.color_ramp.elements; e[0].color=(.10,.075,.02,1); e[1].color=(2.6,1.55,.62,1); q=e.new(.5); q.color=(.62,.36,.10,1); R.une(cr.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1
-    q=malla('Fondo',[(-2.6,0,-.6),(2.6,0,-.6),(2.6,0,1.6),(-2.6,0,1.6)],[(0,1,2,3)],F); q.location=(0,3.0,0); q.visible_diffuse=False; osc=mat('Montante',(.035,.022,.014),.6)
-    for x,w in((-1.75,.10),(-.92,.06),(-.12,.10),(.70,.06),(1.35,.62)): caja((w,.08,2.4),(x,2.85,.4),osc,.01)
-    caja((5.4,.12,.62),(0,2.8,-.28),osc,.01)
+    F=mat('Fondo',(0,0,0),1); N=F.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; g=R.nodo('ShaderNodeNewGeometry'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(g.outputs['Position'],sx.inputs[0]); nu=R.ruido(g.outputs['Position'],4.5,3); cr=R.nodo('ShaderNodeValToRGB'); R.une(R.rango(R.m('ADD',nu,R.m('MULTIPLY',sx.outputs[2],.12)),.26,.62,0,1,False),cr.inputs[0]); e=cr.color_ramp.elements; e[0].color=(.10,.075,.02,1); e[1].color=(2.6,1.55,.62,1); q=e.new(.5); q.color=(.62,.36,.10,1); R.une(cr.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1
+    q=malla('Fondo',[(-2.6,0,-1.6),(2.6,0,-1.6),(2.6,0,1.6),(-2.6,0,1.6)],[(0,1,2,3)],F); q.location=(0,3.0,0); q.visible_diffuse=False; osc=mat('Montante',(.035,.022,.014),.6)
+    for x,w in((-1.75,.10),(-.92,.06),(-.12,.10),(.70,.06),(1.35,.62)): caja((w,.08,3.4),(x,2.85,.0),osc,.01)
+    caja((5.4,.12,.07),(0,2.8,-.46),osc,.01)
     P=cuadernillo(); c0,c1=1,74
     for f in range(1,n+1):
         t=min(1,(f+16)/(c1+16)); e=1-(1-t)**3.2; P.location=mezcla((.27,.60,0),(.012,.0,0),e); P.rotation_euler=(0,0,mezcla(-.62,-.085,e)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
@@ -48,7 +48,7 @@ def construir(s,n):
             if 'cup' in o.name: cup=o
             o.parent=None; o.matrix_world=Matrix.Identity(4); o.data.transform(Matrix.Translation((-cx,-cy,0))); o.matrix_world=Matrix.Translation((x,y,.0075 if 'cup' in o.name else .001))@Matrix.Rotation(g,4,'Z')
         if k==0:
-            pv=[v.co for v in cup.data.vertices if abs(v.co.z-.0585)<.004]; ra=sorted(math.hypot(v.x,v.y) for v in pv)[len(pv)//4]/.90-.0012; V=[(0,0,0)]+[(math.cos(a*math.tau/48)*ra*.90,math.sin(a*math.tau/48)*ra*.90,0) for a in range(48)]; q=malla('Liquido',V,[(0,1+a,1+(a+1)%48) for a in range(48)],cafe,True); q.location=(x,y,.066)
+            pv=[v.co for v in cup.data.vertices if abs(v.co.z-.0585)<.004]; ra=sorted(math.hypot(v.x,v.y) for v in pv)[len(pv)//4]/.90-.0034; V=[(0,0,0)]+[(math.cos(a*math.tau/48)*ra*.90,math.sin(a*math.tau/48)*ra*.90,0) for a in range(48)]; q=malla('Liquido',V,[(0,1+a,1+(a+1)%48) for a in range(48)],cafe,True); q.location=(x,y,.066)
             vapor((x,y,.064),.19,.075,n,(0,-.62,.3),.32,(1,.86,.66),1)
     g=modelo('round_spectacles','2k',(.10,.30,.024),(0,0,-.5)); poner_vidrio(g)
     d=Vector((.80,-.62,-.52)); so=luz('SUN',tuple(-d*5),6.2,(0,0,0),.010,(1,.69,.38))

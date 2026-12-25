@@ -128,7 +128,7 @@ def cuarto(n,frio=True):
     s=modelo('GreenChair_01','2k',(.50,-4.3,0),(0,0,math.radians(150)),1.0); solo_reflejo(s)
     if not frio:   # la habitacion que el vaho escondia: cuadro, planta y una mancha de sol en el muro
         k=modelo('fancy_picture_frame_01','2k',(.42,-D+.03,1.72),(0,0,math.pi),1.25); solo_reflejo(k); pl=modelo('potted_plant_01','2k',(-.05,-4.75,0),(0,0,.6),1.0); solo_reflejo(pl)
-        so=luz('SPOT',(-2.3,-2.2,2.6),260,(.35,-D,1.35),.02,(1,.70,.38),angulo=math.radians(23),mezcla=.12); so.visible_glossy=False
+        so=luz('SPOT',(-2.3,-2.2,2.6),260,(.35,-D,1.35),.02,(1,.70,.38),angulo=math.radians(34),mezcla=1); so.visible_glossy=False
     L=luz('AREA',(1.6,-3.0,2.7),14 if frio else 42,(.2,-5.4,1.2),1.0,(.45,.62,1) if frio else (1,.72,.42)); L.visible_glossy=False
     return vid,F
 def resplandor(F,claves,tam=.075):

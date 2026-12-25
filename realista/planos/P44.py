@@ -1,11 +1,11 @@
 from nucleo import *
 from espejo import *
-AJUSTES=dict(muestras=40,paso=6)
+AJUSTES=dict(muestras=30,paso=6)
 def mat_arilo():
-    M=mat('Arilo',(.62,.008,.02),.07,ior=1.40,trans=.55,sss=.35,radio=(1,.12,.06),sesc=.004,capa=.6); N=M.node_tree; b=N.nodes['Principled BSDF']; R=Red(N); oi=R.nodo('ShaderNodeObjectInfo'); cr=R.nodo('ShaderNodeValToRGB'); R.une(oi.outputs['Random'],cr.inputs[0]); e=cr.color_ramp.elements; e[0].color=(.42,.004,.012,1); e[1].color=(.86,.045,.05,1); R.une(cr.outputs[0],b.inputs['Base Color']); return M
+    M=mat('Arilo',(.62,.008,.02),.07,ior=1.38,trans=.80,sss=.12,radio=(1,.12,.06),sesc=.004,capa=.8); N=M.node_tree; b=N.nodes['Principled BSDF']; R=Red(N); oi=R.nodo('ShaderNodeObjectInfo'); cr=R.nodo('ShaderNodeValToRGB'); R.une(oi.outputs['Random'],cr.inputs[0]); e=cr.color_ramp.elements; e[0].color=(.62,.010,.030,1); e[1].color=(.93,.10,.11,1); R.une(cr.outputs[0],b.inputs['Base Color']); return M
 def arilo_malla(k,m):
     """Grano de granada: gota facetada por la presion de sus vecinos."""
-    rnd=random.Random(40+k); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=1); o=bpy.context.object; me=o.data; pl=[(Vector((rnd.gauss(0,1),rnd.gauss(0,1),rnd.gauss(0,.45))).normalized(),rnd.uniform(.74,.92)) for _ in range(7)]
+    rnd=random.Random(40+k); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=1); o=bpy.context.object; me=o.data; pl=[(Vector((rnd.gauss(0,1),rnd.gauss(0,1),rnd.gauss(0,.45))).normalized(),rnd.uniform(.60,.86)) for _ in range(7)]
     for v in me.vertices:
         p=v.co.copy()
         for q,d in pl:
@@ -15,6 +15,7 @@ def arilo_malla(k,m):
     me.shade_smooth(); me.materials.append(m); bpy.data.objects.remove(o); return me
 def media_granada(col,m_ar,semilla=1,esc=1.0,abre=.0):
     """Granada escaneada cortada por el ecuador, con su corteza, membranas y granos."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=14,ring_count=8,radius=1); PEP=bpy.context.object.data; PEP.shade_smooth(); PEP.materials.append(mat('Pepita',(.78,.50,.34),.5)); bpy.data.objects.remove(bpy.context.object)
     P=bpy.data.objects.new('Media',None); col.objects.link(P); g=modelo('food_pomegranate_01','2k'); o=mallas(g)[0]; bpy.context.view_layer.update(); o.data=o.data.copy(); o.data.transform(o.matrix_world); o.parent=None; o.matrix_world=Matrix.Identity(4); bpy.data.objects.remove(g); o.parent=P
     import bmesh
     bm=bmesh.new(); bm.from_mesh(o.data); c=Vector((-.0025,0,.054)); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=c,plane_no=(0,0,-1),clear_outer=True)   # queda la mitad con la corona
@@ -40,22 +41,23 @@ def media_granada(col,m_ar,semilla=1,esc=1.0,abre=.0):
     for a in ang:
         V=[];C=[];m=26
         for i in range(m+1):
-            t=i/m; p=cen(a,t); d=(cen(a,min(1,t+.02))-cen(a,max(0,t-.02))).normalized(); no=Vector((-d.y,d.x,0)); w=.00055+.0011*(1-t)**3+.0011*t**6+.0002*noise.noise(p*300)
-            top=c.z+.0012+.0014*noise.noise(p*130+Vector((0,0,a))); V+=[tuple(p+no*w+Vector((0,0,top))),tuple(p-no*w+Vector((0,0,top))),tuple(p-no*w*1.6+Vector((0,0,c.z+.028))),tuple(p+no*w*1.6+Vector((0,0,c.z+.028)))]
+            t=i/m; p=cen(a,t); d=(cen(a,min(1,t+.02))-cen(a,max(0,t-.02))).normalized(); no=Vector((-d.y,d.x,0)); w=.00032+.0009*(1-t)**4+.0008*t**6+.00022*noise.noise(p*420)
+            top=c.z+.0016+.0032*noise.noise(p*130+Vector((0,0,a))); V+=[tuple(p+no*w+Vector((0,0,top))),tuple(p-no*w+Vector((0,0,top))),tuple(p-no*w*1.6+Vector((0,0,c.z+.028))),tuple(p+no*w*1.6+Vector((0,0,c.z+.028)))]
         for i in range(m):
             for k in range(4): C.append((4*i+k,4*i+(k+1)%4,4*i+4+(k+1)%4,4*i+4+k))
         q=malla('Tabique',V,C,mem,True); be=q.modifiers.new('B','BEVEL'); be.width=.0003; be.segments=2; q.parent=P
     # granos: relleno por rechazo con relajacion, en tres capas
-    ms=[arilo_malla(k,m_ar) for k in range(7)]; pal=mat('Pepita',(.62,.42,.24),.5)
-    for capa,(z,rm,des) in enumerate(((.0010,.0046,0),(.0074,.0046,.5),(.0135,.0046,.2))):
+    ms=[arilo_malla(k,m_ar) for k in range(7)]
+    for capa,(z,rm,des) in enumerate(((.0008,.0053,0),(.0080,.0050,.5),(.0145,.0048,.2))):
         P2=[]
         for _ in range(9000):
             a=rnd.random()*math.tau; t=math.sqrt(rnd.random())*.90; p=Vector((c.x+math.cos(a)*radio(a)*t,c.y+math.sin(a)*radio(a)*t,0))
-            if t<.07 or any((p-x).length<rm*1.50 for x in P2): continue
-            if any((p-cen(b,i/22)).length<rm*.98 for b in ang for i in range(1,23)): continue
+            if t<.07 or any((p-x).length<rm*1.36 for x in P2): continue
+            if any((p-cen(b,i/22)).length<rm*.84 for b in ang for i in range(1,23)): continue
             P2.append(p)
         for p in P2:
             o=bpy.data.objects.new('Arilo',ms[rnd.randrange(7)]); col.objects.link(o); o.parent=P; rr=rm*rnd.uniform(.94,1.12); o.scale=(rr,rr,rr*1.05); hacia=Vector((p.x-c.x,p.y-c.y,-.030 if capa==0 else -.012)); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(-hacia).to_track_quat('-Z','Y')@Euler((rnd.uniform(-.3,.3),rnd.uniform(-.3,.3),rnd.random()*6.28)).to_quaternion(); o.location=(p.x,p.y,c.z+z+rnd.uniform(-.0011,.0009))
+            if capa<2: q=bpy.data.objects.new('Pepita',PEP); col.objects.link(q); q.parent=o; q.scale=(.40,.34,.62); q.location=(0,0,.08)
     return P,c,ms
 def espejo_grande(y,mira,m_marco,giro=0,ancho=.92,alto=.40,z0=-.004):
     """Espejo viejo: cada reflejo roba luz y deja un poco de verde."""
@@ -67,10 +69,10 @@ def espejo_grande(y,mira,m_marco,giro=0,ancho=.92,alto=.40,z0=-.004):
 def construir(s,n):
     # «Si yo miro desde la carne, concluyo que no soy mas que carne»: la misma fruta, hasta el infinito, cada vez mas oscura.
     global LATON
-    LATON=mat('Laton',(.34,.23,.10),.42,1); s.cycles.max_bounces=26; s.cycles.glossy_bounces=26; s.cycles.transmission_bounces=6; s.cycles.blur_glossy=.2
+    LATON=mat('Laton',(.34,.23,.10),.42,1); s.cycles.max_bounces=26; s.cycles.glossy_bounces=26; s.cycles.transmission_bounces=8; s.cycles.blur_glossy=.2
     negro=pbr('dark_wood','2k',1.4,.8,tinte=(.5,.42,.38)); espejo_grande(.20,1,negro,math.radians(.55)); tr=espejo_grande(-.17,-1,negro,math.radians(-.35))
     for o in tr.children: o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False   # la camara mira a traves del espejo de atras: solo existe en los reflejos
-    mesa=pbr('wood_table_worn','2k',1.3,1.0,tinte=(.42,.34,.30),rug=.62); caja((1.6,1.5,.03),(0,-.40,-.015),mesa,.004)
+    mesa=pbr('wood_table_worn','2k',1.3,1.0,tinte=(.42,.34,.30),rug=.85); caja((1.6,1.5,.03),(0,-.40,-.015),mesa,.004)
     col=s.collection; ma=mat_arilo(); P,c,ms=media_granada(col,ma,1)
     # la mitad abierta: apoyada en su corteza, la cara mira a camara y un poco arriba
     rot=Euler((math.radians(-72),0,math.radians(17))).to_matrix().to_4x4(); base=rot@Matrix.Rotation(0,4,'Z')@Matrix.Translation(-c); bpy.context.view_layer.update(); P.rotation_mode='QUATERNION'
@@ -88,5 +90,5 @@ def construir(s,n):
         for j in range(4):
             for k in range(18): C.append((b+j*18+k,b+j*18+(k+1)%18,b+j*18+18+(k+1)%18,b+j*18+18+k))
     malla('Jugo',V,C,jugo,True)
-    k1=luz('AREA',(-.62,-.90,.60),36,(-.045,.0,.05),.20,(1,.82,.60)); k2=luz('AREA',(.95,.02,.42),9.0,(0,.02,.04),.30,(1,.86,.66)); cielo(None,.008,color=(.35,.7,.55))
+    k1=luz('AREA',(-.62,-.90,.60),32,(-.045,.0,.05),.20,(1,.82,.60)); k2=luz('AREA',(.95,.02,.42),9.0,(0,.02,.04),.30,(1,.86,.66)); cielo(None,.008,color=(.35,.7,.55))
     c=camara((.12,-.50,.14),(.0,.06,.06),42,foco=(-.065,-.045,.055),f=9.0); recorrido(c,[(1,(.205,-.53,.140),(.045,.10,.083)),(n,(.150,-.43,.128),(.030,.10,.076))],.0008)

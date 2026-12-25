@@ -41,13 +41,14 @@ def construir(s,n):
     x=mz(viejo,(.030,.055,.022),mt('MULTIPLY',mus,.55)); x=mz(x,(.008,.010,.012),mt('MULTIPLY',hum,.8)); K(x,bs.inputs['Base Color'])
     # --- agua y bote
     P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=4.4,energia=1500,mece=0,semilla=3)
-    agua(120,(0,0,0),(.004,.009,.012),onda=.020,escala=.9,vel=.35,rug=.02,estela=P)
+    agua(120,(0,0,0),(.004,.009,.012),onda=.055,escala=.9,vel=.35,rug=.02,estela=P)
+    br=luz('POINT',(0,0,0),260,tam=.10,color=LLAMA); br.parent=F; br.location=(0,0,.35); br.visible_camera=False      # destellos de la lampara en el agua
     A0,A1=-1.05,2.45
     for f in range(1,n+1):
         t=(f-1)/(n-1); a=A0+(A1-A0)*t; P.location=(RB*math.cos(a),RB*math.sin(a),.012*math.sin(f*.05)); P.rotation_euler=(.018*math.sin(f*.06),.010*math.sin(f*.045),a+math.pi/2+.05+.03*math.sin(f*.03)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
     # --- la luz del centro: brota del agua, dora por dentro el muro y el aire
     ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=26); fu=torno([(1e-6,.03),(.34,.03),(.42,.0)],ag,48); fu.visible_glossy=True
-    lc=luz('POINT',(0,0,.8),1700,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,1700,.05,.12,5); lc.visible_glossy=False
+    lc=luz('POINT',(0,0,.8),1700,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,1700,.05,.12,5); lc.data.shadow_soft_size=.3
     # niebla baja: el paso repetido del bote la ha abierto en un anillo limpio (ha dado muchas vueltas)
     nb=niebla((170,84,3.8),(0,0,1.5),.034,.25,(.80,.90,1.0),variacion=.9,altura=3.3); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
     tn=next(x for x in N.nodes if x.type=='TEX_NOISE'); tn.inputs['Scale'].default_value=.10; tn.inputs['Detail'].default_value=4; tn.inputs['Distortion'].default_value=.8; tn.noise_dimensions='4D'
