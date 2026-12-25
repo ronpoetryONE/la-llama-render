@@ -1,6 +1,6 @@
 from nucleo import *
 from lago import *
-AJUSTES=dict(muestras=40)
+AJUSTES=dict(muestras=32)
 def construir(s,n):
     # Friedrich: lo pequeno frente a lo inmenso. Lago espejo antes del alba; la llama es lo unico calido.
     P,F,fl,l=escena(s,n)

@@ -42,7 +42,7 @@ def construir(s,n):
         ex=(a.m('SINE',t*5.1+sm)*3.2+a.m('SINE',t*12+1)*1.4)*A; ey=a.m('COSINE',t*4.3+sm*2)*2.6*A; rad=a.vm('LENGTH',a.vec(x-ex,y-ey,0),sal=1)/A
         r1=a.ruido(p,460,5,.6); r2=a.ruido(p,120,4,.6); fr=E(a,a.nodo('ShaderNodeLayerWeight',{0:.35}).outputs['Facing']); nuc=a.rango(rad,.5,8.6,1,0); cor=a.rango(rad+(r2-.5)*3,3.2,9.0,1,0)
         a.pon(Base_Color=a.mix(cor,(1,.90,.82),(1,.62,.30)),Roughness=a.rango(r1,.3,.7,.07,.27),IOR=1.24,Transmission_Weight=a.mix(cor,(.90,)*3,(.55,)*3),Subsurface_Weight=1.0,Subsurface_Radius=(1.0,.40,.16),Subsurface_Scale=.003,Coat_Weight=.4,Coat_Roughness=.06,Normal=a.bump(r1+r2*1.5,.00030,.55),
-            Emission_Color=a.mix(nuc,(1,.17,.03),(1,.52,.18)),Emission_Strength=(a.m('POWER',nuc,1.6)*(r2*1.5+.15)*.80+a.m('POWER',1-fr,2)*.018)*(1 if k==0 else .22)); return M
+            Emission_Color=a.mix(nuc,(1,.17,.03),(1,.52,.18)),Emission_Strength=(a.m('POWER',nuc,1.6)*(r2*1.5+.15)*1.7+a.m('POWER',1-fr,2)*.018)*(1 if k==0 else .22)); return M
     N=(76,44); SEM=(1,5); c1=helice(76,1); c2=helice(44,5,.0008); poner(c1,piel(0)); poner(c2,piel(1))
     def grupo(o,loc,rot,v,f0):
         e=bpy.data.objects.new('Eje',None); s.collection.objects.link(e); e.location=loc; e.rotation_euler=rot; g=bpy.data.objects.new('Giro',None); s.collection.objects.link(g); g.parent=e

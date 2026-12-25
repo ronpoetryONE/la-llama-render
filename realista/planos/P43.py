@@ -1,6 +1,6 @@
 from nucleo import *
 from bloqueg import *
-AJUSTES=dict(muestras=48,paso=6)
+AJUSTES=dict(muestras=28,paso=6)
 def libro_abierto(mp,mt_,semilla):
     """Libro abierto con lomo hundido y hojas que se curvan; el papel lleva renglones grises, no palabras."""
     r=random.Random(semilla); g=vacio(); W,H=.125,.185; ap=r.uniform(.35,.65)
@@ -94,6 +94,7 @@ def construir(s,n):
     for o in [silla,gaf]+libros: o.hide_render=True; o.location.z=-20
     polvo(500,(0,3.0,2.4),(8,9,3.8),.0032,(.10,-.05,.05),(1,.9,.7),0,semilla=5)
     niebla((A,16,7),(0,1,3.5),.013,.72,(1,.95,.88))
+    s.cycles.volume_max_steps=24; s.cycles.adaptive_threshold=.035
     luz('AREA',(0,-7,6.0),26,(0,0,.5),5,FRIO)
     y0=6.1-6*1.42                             # primera fila, la que se lee
     luz('AREA',(0,6.4,5.6),440,(0,y0-.3,.4),3.2,(1.0,.72,.42))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas

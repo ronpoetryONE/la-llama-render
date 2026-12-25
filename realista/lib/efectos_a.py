@@ -95,7 +95,7 @@ def _esf(sub=3,cache={}):
     return cache[k]
 def grano_mat():
     """Grano de granada: pulpa roja translucida y jugosa."""
-    M=mat('Arilo',(.50,.004,.012),.09,trans=.72,ior=1.36,sss=.0,capa=.35); k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; g=k.n('ShaderNodeObjectInfo'); k.pon(b.inputs['Base Color'],k.mix(g.outputs['Random'],(.42,.002,.008),(.78,.022,.035))); return M
+    M=mat('Arilo',(.50,.004,.012),.09,trans=.72,ior=1.36,sss=.0,capa=.35); k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; g=k.n('ShaderNodeObjectInfo'); k.pon(b.inputs['Base Color'],k.mix(g.outputs['Random'],(.55,.004,.012),(.92,.045,.060))); return M
 def granada_abierta(R0=.046,semilla=4,esc=1.0):
     """Media granada: granos reales prensados unos contra otros (cada cara es el plano medio con su vecino), membranas, corteza. La cara cortada mira a +Z."""
     P=bpy.data.objects.new('Granada',None); bpy.context.scene.collection.objects.link(P); R=random.Random(semilla); arM=grano_mat(); seM=mat('Pepita',(.75,.55,.42),.5)
@@ -135,10 +135,10 @@ def granada_abierta(R0=.046,semilla=4,esc=1.0):
     todos=pts+pts2; base=np.array([v.co[:] for v in _esf(3).vertices]); caras=[tuple(p.vertices) for p in _esf(3).polygons]
     for i,p in enumerate(todos):
         if i<len(pts) and R.random()<.05: continue
-        eje=(p-Vector((p.x*.25,p.y*.25,-R0*.75))).normalized(); q=eje.to_track_quat('Z','Y').to_matrix(); s_=np.array((.0039,.0039,.0054))*R.uniform(.92,1.06); v=(base*s_)@np.array(q).T
+        eje=(p-Vector((p.x*.25,p.y*.25,-R0*.75))).normalized(); q=eje.to_track_quat('Z','Y').to_matrix(); s_=np.array((.0050,.0050,.0058))*R.uniform(.92,1.06); v=(base*s_)@np.array(q).T
         for x in todos:
             dd=x-p; l=dd.length
-            if 0<l<.0112: n_=np.array(dd/l); h=v@n_; ex=np.maximum(0,h-(l*.5-.00016)); v=v-np.outer(ex*.93,n_)
+            if 0<l<.0112: n_=np.array(dd/l); h=v@n_; ex=np.maximum(0,h-(l*.5-.00016)); v=v-np.outer(ex*.97,n_)
         o=malla('Arilo',[tuple(x) for x in v],caras,arM,True); o.location=p; o.parent=P
         if i<len(pts): g=bpy.data.objects.new('Pepita',_esf(3).copy()); g.data.materials.clear(); g.data.materials.append(seM); bpy.context.scene.collection.objects.link(g); g.location=p-eje*.0006; g.rotation_euler=q.to_euler(); g.scale=(.0011,.0014,.0026); g.parent=P
     for j in range(gaj):   # membranas

@@ -1,7 +1,7 @@
 from nucleo import *
 from efectos_a import *
 from efectos_a import _N
-AJUSTES=dict(muestras=40,paso=4)
+AJUSTES=dict(muestras=24,paso=4)
 def arco(R0,R1,y0,y1,z,m,pasos=40,bis=.06):
     """Costilla de medio punto (dovelas) entre y0 e y1."""
     V=[];C=[]
@@ -13,8 +13,8 @@ def arco(R0,R1,y0,y1,z,m,pasos=40,bis=.06):
     o=malla('Arco',V,C,m); b=o.modifiers.new('B','BEVEL'); b.width=bis; b.segments=2; b.limit_method='ANGLE'; return o
 def construir(s,n):
     # Una nave de piedra inmensa. Al fondo, sin apoyo, una esfera perfecta de luz: las costillas del templo son anillos que ella dibuja.
-    s.cycles.adaptive_threshold=.035; halo(.55,.72,1.0); cielo(None,.010,color=(.30,.50,1.0)); s.cycles.sample_clamp_indirect=4
-    pie=pbr('large_sandstone_blocks','2k',.105,1.3,tinte=(.72,.74,.80)); mur=pbr('seaworn_stone_tiles','2k',.085,1.4,tinte=(.62,.64,.70)); W=9.0; H=17.0; paso=9.0; N=9; ys=48.0
+    s.cycles.adaptive_threshold=.06; halo(.55,.72,1.0); cielo(None,.010,color=(.30,.50,1.0)); s.cycles.sample_clamp_indirect=4
+    pie=pbr('large_sandstone_blocks','2k',.105,1.3,tinte=(.72,.74,.80)); mur=pbr('seaworn_stone_tiles','2k',.085,1.4,tinte=(.62,.64,.70)); [setattr(q.inputs['Location'],'default_value',(.37,.21,.13)) for M_ in(pie,mur) for q in M_.node_tree.nodes if q.type=='MAPPING']; W=9.0; H=17.0; paso=9.0; N=9; ys=48.0
     for i in range(N):
         y=2+i*paso
         for l in(-1,1):

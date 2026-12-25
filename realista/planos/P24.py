@@ -10,7 +10,7 @@ def trazo():
     for i in range(121):
         u=i/120; th=-math.pi/2+(fin+math.pi/2)*u; v=th/(2*math.pi)+.25   # vueltas
         if v<2.5: r=.95*math.exp(v*1.01); cx=-34; sx=1; av=0
-        else: q=(v-2.5)/3.5; r=(10.4*(1-q)**.85+1.5); av=1
+        else: q=(v-2.5)/3.5; r=(9.2*(1-q)**.85+2.7); av=1
         k=0 if v<2.5 else min(1,(v-2.5)/.5); r=min(r,11.9); cx=-34+(0 if v<2.5 else 46*((v-2.5)/3.5)**.88); y0=2.2 if v<2.5 else 2.2-5.2*k*(1-(v-2.5)/3.5)-1.2*k
         P.append((cx+r*math.cos(th)*(1-.38*k)+.30*k*r*math.sin(th),y0+r*math.sin(th)*(1+.18*k)))
     P+=[(19,-4.2),(28,-1.2),(38,6.0),(45,11.2),(50.5,11.4),(50,6.8),(42,-2.0),(29,-10.2),(8,-15.2),(-14,-17.0),(-33,-15.6),(-43,-13.4),(-41,-11.6),(-30,-12.4),(-8,-14.6),(16,-17.0),(40,-16.4),(56,-12.4)]
@@ -33,7 +33,7 @@ def tinta(A,T,ang):
     n=np.stack([-np.sin(ang),np.cos(ang)],1); Q=np.linspace(-1,1,9); V=[];C=[]; at=[];bo=[]
     for k in range(N):
         for q in Q:
-            p=A[k]+n[k]*w[k]*q*(1+.05*g.normal()*(abs(q)>.9)); V.append((p[0],p[1],.00002+(1-q*q)**.6*w[k]*.11+i[k]/N*.00006)); at.append(T[k]); bo.append(abs(q))
+            p=A[k]+n[k]*w[k]*q*(1+.05*g.normal()*(abs(q)>.9)); V.append((p[0],p[1],.00002+(1-q*q)**.6*w[k]*.17+i[k]/N*.00006)); at.append(T[k]); bo.append(abs(q))
     m=len(Q)
     for k in range(N-1):
         for j in range(m-1): a=k*m+j; C.append((a,a+m,a+m+1,a+1))
@@ -106,8 +106,8 @@ def construir(s,n):
         ex=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el))); ez=Vector((0,0,1)); ez=(ez-ex*ez.dot(ex)).normalized(); ey=ez.cross(ex); M_=Matrix((ex,ey,ez)).transposed().to_4x4(); P.rotation_mode='QUATERNION'; P.rotation_quaternion=M_.to_quaternion()
         P.location=Vector((x,y,.00052))+Vector((.3,.25,1)).normalized()*(.012*baja)+ex*(.13*sube**1.3)+Vector((.02,.01,0))*sube
     cada_cuadro(mover)
-    luz('SPOT',(-.62,.46,.30),46,(.0,.0,0),.020,(1.0,.72,.42),angulo=math.radians(12.5),mezcla=1.0); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.35,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06); cielo('lythwood_room',.05,visible=False)
-    B=luz('AREA',(.05,.85,.44),9,(0,0,0),1.1,(1.0,.80,.52),tam_y=.28); B.visible_diffuse=False   # solo se ve reflejada en el oro y en la tinta humeda
+    luz('SPOT',(-.62,.46,.30),34,(.008,-.002,0),.020,(1.0,.72,.42),angulo=math.radians(9.5),mezcla=1.0); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.35,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06); cielo('lythwood_room',.05,visible=False)
+    B=luz('AREA',(.05,.85,.40),1.5,(0,0,0),1.0,(1.0,.80,.52),tam_y=.12); B.visible_diffuse=False   # solo se ve reflejada en el oro y en la tinta humeda
     # la camara persigue la punta con retraso de mano; al final sube y abarca la firma
     c=camara((0,-.17,.08),(0,0,0),85,foco=.18,f=5.6); sx=[tip(f) for f in range(1,n+40)]; k=np.hanning(75); k/=k.sum(); S=np.array([[np.convolve(np.pad([q[i] for q in sx],37,'edge'),k,'valid')[f] for f in range(n)] for i in(0,1)]).T; prev=None
     for f in range(1,n+1):

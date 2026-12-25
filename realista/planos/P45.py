@@ -1,6 +1,6 @@
 from nucleo import *
 from bloqueg import *
-AJUSTES=dict(muestras=40,paso=4)
+AJUSTES=dict(muestras=28,paso=4)
 def construir(s,n):
     # Cenital: el bote da vueltas junto a la luz del centro. Nosotros vemos la luz; desde el agua, el muro la tapa.
     rnd=random.Random(5); ALT=2.0
@@ -65,6 +65,7 @@ def construir(s,n):
     K(mt('MULTIPLY',de,mt('SUBTRACT',1,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),.55))),vs.inputs['Density'])
     # noche: luna fria y rasante, casi nada
     cielo(None,.13,color=(.22,.42,1.0)); luz('SUN',(-20,14,27),4.2,(0,0,0),.03,LUNA)
+    s.cycles.volume_max_steps=40; s.cycles.adaptive_threshold=.035
     c=camara((0,0,44),(0,.01,0),42); c.data.sensor_width=36
     # baja despacio y gira apenas: comprender es ver el dibujo entero
     for f in range(1,n+1):

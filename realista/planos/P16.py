@@ -2,7 +2,7 @@ from nucleo import *
 from efectos_a import *
 from lago import *
 from lago import _N
-AJUSTES=dict(muestras=40,paso=4)
+AJUSTES=dict(muestras=28,paso=4)
 def construir(s,n):
     # El mismo cuadro de P02, sin llama: el bote deriva, el ultimo humo se suelta y la bruma lo borra todo.
     P,F,fl,l=escena(s,n,energia=0,encendida=[(1,0),(n,0)],calor=0,estrellas=.8,onda=.007,mece=.55,semilla=3,rumbo=-.42,pos=(.1,9,0),vel=.18,ondas_bote=True,fuerza=1.05)

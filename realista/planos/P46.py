@@ -1,7 +1,7 @@
 from nucleo import *
 from nucleo import _img
 from bloqueg import *
-AJUSTES=dict(muestras=48,paso=3)
+AJUSTES=dict(muestras=36,paso=3)
 def cinta(n,puntos,ancho,vel):
     """Tira de papel que sigue un recorrido (x,y,z) suavizado. Las letras avanzan por la cinta: 14,8 mm por letra."""
     # Catmull-Rom fino con longitud de arco

@@ -1,7 +1,7 @@
 from nucleo import *
 from efectos_a import *
 from efectos_a import _N, _esf
-AJUSTES=dict(muestras=48,paso=2)
+AJUSTES=dict(muestras=32,paso=2)
 def cuerda(z0,z1,zr,x=0,y=0,radio=.0125,sem=1):
     """Cuerda de canamo de tres cordones hechos de hebras. En zr dos cordones estan rotos y abiertos; uno solo aguanta."""
     P=bpy.data.objects.new('Cuerda',None); bpy.context.scene.collection.objects.link(P); R=random.Random(sem)
@@ -42,7 +42,7 @@ def cuerda(z0,z1,zr,x=0,y=0,radio=.0125,sem=1):
     P.location=(x,y,0); return P
 def construir(s,n):
     # Un solo travelling: lo que depende (piedra que pende de una cuerda rota), lo que cambia (hielo), lo que se divide (granada). Columnas oscuras cierran y abren cada idea.
-    s.cycles.transmission_bounces=12; s.cycles.max_bounces=14; s.cycles.adaptive_threshold=.03; halo(.22,.5,1.2); cielo(None,.02,color=(.35,.55,1.0))
+    s.cycles.transmission_bounces=12; s.cycles.max_bounces=14; s.cycles.adaptive_threshold=.05; halo(.22,.5,1.2); cielo(None,.02,color=(.35,.55,1.0))
     D=1.65; FR=(.62,.78,1.0)
     suelo=pbr('stone_tiles_02','2k',.55,1,tinte=(.30,.34,.42),rug=.45); plano(16,(D,2,0),suelo)
     pared=pbr('large_sandstone_blocks','2k',.36,1,tinte=(.42,.47,.58)); w=plano(16,(D,4.6,3),pared,1,8); w.rotation_euler=(math.pi/2,0,0)

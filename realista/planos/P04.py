@@ -1,9 +1,9 @@
 from nucleo import *
 from efectos_a import *
-AJUSTES=dict(muestras=48,paso=3)
+AJUSTES=dict(muestras=30,paso=3)
 def construir(s,n):
     # Una lente de laton cuelga de su cadena y pasa como un pendulo lento ante lo que hay en el mundo: piedra, flor, fruto, caracola. Refraccion real.
-    s.cycles.transmission_bounces=12; s.cycles.max_bounces=12; s.cycles.adaptive_threshold=.03; s.cycles.blur_glossy=0
+    s.cycles.transmission_bounces=8; s.cycles.max_bounces=9; s.cycles.diffuse_bounces=2; s.cycles.adaptive_threshold=.06; s.cycles.blur_glossy=0
     halo(.18,.5,1.2); cielo(None,.05,color=(.35,.55,1.0))
     me=pbr('slate_floor','2k',1.15,1.0,tinte=(.42,.46,.55),rug=1.0); plano(3,(0,.6,0),me)
     fo=plano(6,(0,2.6,1.4),pbr('plastered_stone_wall','1k',.35,1,tinte=(.20,.25,.34))); fo.rotation_euler=(math.pi/2,0,0)
@@ -15,7 +15,7 @@ def construir(s,n):
     s.collection.objects.link(bpy.data.objects.new('Tallo',cv))
     modelo('food_pomegranate_01','2k',(X[2]+.012,.075,-.002),(.10,-.12,2.1),.80); g=granada_abierta(.042); g.location=(X[2]-.010,-.012,.041); g.rotation_euler=(math.radians(68),.0,-.20)
     granos_sueltos([(X[2]-.062,-.045,0),(X[2]-.052,-.058,0),(X[2]+.040,-.056,0),(X[2]+.052,-.046,0),(X[2]+.028,-.066,0),(X[2]-.078,-.020,0)])
-    modelo('lambis_shell','2k',(X[3],.012,.012),(math.radians(48),math.radians(-8),.30),1.45)
+    modelo('lambis_shell','2k',(X[3],.012,.021),(math.radians(48),math.radians(-8),.30),1.45)
     # luz de una ventana alta a la izquierda y detras: rasante, fria
     luz('AREA',(-1.25,.95,.85),150,(-.02,0,.03),.55,(.62,.78,1.0),tam_y=.9); luz('AREA',(1.3,.9,.5),22,(.1,0,.05),.4,(.40,.58,1.0)); luz('AREA',(-.5,-1.2,1.1),9,(0,0,.04),.8,(.6,.75,1.0))
     haz((-1.5,1.35,1.15),(.55,.10,-.10),.10,.42,(.45,.62,1.0),.16,.6)

@@ -1,7 +1,7 @@
 from nucleo import *
 from lago import *
 from halo import halo
-AJUSTES=dict(muestras=44,paso=3)
+AJUSTES=dict(muestras=36,paso=3)
 def construir(s,n):
     # La red de Indra: cada gota de rocio guarda, invertido, el lago entero y la misma llama pequena.
     cielo_noche(2.4,0,1.0,); cerros(); agua(5000,loc=(0,0,-.9),onda=.010,escala=.7)

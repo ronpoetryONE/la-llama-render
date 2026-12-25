@@ -2,7 +2,7 @@ from nucleo import *
 from efectos_a import *
 from efectos_a import _N
 from lago import *
-AJUSTES=dict(muestras=48,paso=2)
+AJUSTES=dict(muestras=36,paso=2)
 APAGA=84
 def construir(s,n):
     # «Renunciar a ese pequeno yo soy»: la llama se dobla, resiste, y se extingue. Queda la brasa y un humo hermoso a contraluz azul.
@@ -16,7 +16,7 @@ def construir(s,n):
     k.pon(b.inputs['Base Color'],k.mix(k.mr(z,.0010,.0032),(.030,.022,.015),(.004,.0035,.0035))); b.inputs['Emission Color'].default_value=(1,.10,.008,1)
     cal=k.valor([(1,.12),(APAGA-10,.4),(APAGA-2,7.5),(APAGA+8,5.),(n,1.6)]); k.pon(b.inputs['Emission Strength'],k.m('MULTIPLY',k.m('MULTIPLY',cal,k.mr(z,.0033,.0047)),k.mr(no,.38,.66,.05,1.6)))
     o=malla('Pabilo',[((i/28-.5)*.0074,(j/6-.5)*.0019,0) for j in range(7) for i in range(29)]+[((i/28-.5)*.0074+.0003*noise.noise(Vector((i*.7,j,3))),(j/6-.5)*.0019+.0003*noise.noise(Vector((i*.5,j,8))),.0040+.0011*noise.noise(Vector((i*.45,j*.5,1)))-.0009*abs(i/14-1)**3) for j in range(7) for i in range(29)],[(203+j*29+i,204+j*29+i,233+j*29+i,232+j*29+i) for j in range(6) for i in range(28)]+[(i,i+1,204+i,203+i) for i in range(28)]+[(175+i,174+i,377+i,378+i) for i in range(28,0,-1)]+[(j*29,203+j*29,232+j*29,29+j*29) for j in range(6)]+[(28+j*29,57+j*29,260+j*29,231+j*29) for j in range(6)],M,True); o.location=(0,0,LLAMA_Z-.0030); o.rotation_euler=(0,0,.0); o.parent=P
-    br=luz('POINT',(0,-.004,LLAMA_Z+.006),.0,tam=.003,color=(1,.2,.03)); anima(br.data,'energy',[(APAGA-6,0),(APAGA,.05),(n,.008)])
+    br=luz('POINT',(0,-.004,LLAMA_Z+.006),.0,tam=.003,color=(1,.2,.03)); br.visible_camera=br.visible_glossy=br.visible_transmission=False; anima(br.data,'energy',[(APAGA-6,0),(APAGA,.05),(n,.008)])
     # humo: nace cuando muere la llama; sube recto dentro del vidrio y se rompe afuera
     humo((0,0,LLAMA_Z+.003),APAGA-5,2.4,sube=.24,viento=(.11,.004),ancho=.0010,amax=1.75,color=(.42,.62,1.0),amp=3.6,semilla=2,laminar=.30,filas=320,cols=20,hojas=3,guia=.44,velo=.035,filo=4.5)
 

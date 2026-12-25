@@ -1,11 +1,11 @@
 from nucleo import *
 from bloqueg import *
 from carta import *
-AJUSTES=dict(muestras=48)
+AJUSTES=dict(muestras=40)
 def construir(s,n):
     # La lupa lee letra por letra y se detiene donde deberia estar la firma: solo papel.
     s.cycles.transmission_bounces=10
-    ROT=.12; h=carta((0,0,0),rot=ROT,abre=.35,esquina=.003)
+    ROT=.12; h=carta((0,0,0),rot=ROT,abre=.35,esquina=.003); h.location.z=.00006-min(v.co.z for v in h.data.vertices)   # bien apoyada: sin franja negra en el borde
     def W(x_mm,y_mm,z=0):   # milimetros desde la esquina superior izquierda de la hoja -> mundo
         p=Vector((x_mm/1000-ANCHO/2,ALTO/2-y_mm/1000,z)); return Matrix.Rotation(ROT,3,'Z')@p
     plano(3,(0,0,0),pbr('dark_wood','2k',1.6,1.0,tinte=(.55,.42,.34),rug=.9))
