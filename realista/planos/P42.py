@@ -1,4 +1,5 @@
 from bodegon import *
+from bloquef import _ruido,_rango,_op,_color
 import busto as B
 # «Dejo de ser un monton de partes... empiezo a entenderme como una obra con un Autor»: rima de P10. Lo que se abrio, vuelve; las grietas no se borran, se llenan de oro.
 AJUSTES=dict(muestras=40,paso=3)

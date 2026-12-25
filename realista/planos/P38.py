@@ -1,4 +1,5 @@
 from bodegon import *
+from bloquef import _ruido,_rango,_op,_color
 import busto as B
 # «Si trato de encontrarme mirando solo mis piezas: soy mi ADN, mi oreja, mi mandibula, mi cabeza».
 # Taller a oscuras: un haz recorre la mesa y va nombrando pedazos. Ve cada uno; nunca ve la obra.
