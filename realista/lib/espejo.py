@@ -133,7 +133,7 @@ def cuarto(n,frio=True):
     return vid,F
 def resplandor(F,claves,tam=.075):
     """La mancha de la llama dentro del vaho (luz que solo existe en reflejos rugosos)."""
-    L=luz('POINT',(0,-.80,1.32),claves[0][1],tam=tam,color=(1,.23,.03)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); oculta_en_claro(L); return L
+    L=luz('POINT',(0,-.80,1.302),claves[0][1],tam=tam,color=(1,.23,.03)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); oculta_en_claro(L); return L
 def mesa_objetos(claro):
     """Sobre la consola: candelero apagado y jarron con ramas secas."""
     c=modelo('brass_candleholders','2k'); 
