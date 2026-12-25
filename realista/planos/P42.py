@@ -5,15 +5,16 @@ import busto as B
 AJUSTES=dict(muestras=26,paso=3)
 def construir(s,n):
     G=dict(n=24,semilla=4); rot=(0,0,.62); or_=B.oro(); P,z=B.fragmentos(grosor=.013,rot=rot,borde=or_,**G); r=random.Random(5); ex=[r.uniform(.75,1.35) for _ in z]
-    for k in(4,15): z[k].data.materials[2]=B.roca()   # el corte pasa por la nariz: ahi el canto no lleva oro
+    for k in(4,15): z[k].data.materials[2]=B.roca(); z[k].modifiers['Cascara'].thickness=.0022   # el corte pasa por la nariz: canto fino y sin oro, para que nada asome
+    z[8].modifiers['Cascara'].thickness=.004; z[22].modifiers['Cascara'].thickness=z[21].modifiers['Cascara'].thickness=.004
     for f in range(1,n+1):
         def d(o,i):
             h=o['casa'][2]; ll=66+h*92; t=max(0,min(1,(f-1)/(ll-1))); a=1-suave(t)*1.0; return .060*a*ex[i]*(0 if h<.09 else 1)
         def g(o,i): return d(o,i)*6.0
         B.explotar(z,f,d,g)
     J=B.juntas(radio=.0015,material=or_,padre=P,**G)
-    largo=lambda o:sum((o.data.splines[0].points[i+1].co-o.data.splines[0].points[i].co).length for i in range(len(o.data.splines[0].points)-1)); print('P42 juntas',[(round(largo(o),3),*[round(q,2) for q in o.data.splines[0].points[len(o.data.splines[0].points)//2].co[:3]]) for o in J if largo(o)<.05])
-    for o in [q for q in J if largo(q)<.03]: J.remove(o); bpy.data.objects.remove(o)
+    largo=lambda o:sum((o.data.splines[0].points[i+1].co-o.data.splines[0].points[i].co).length for i in range(len(o.data.splines[0].points)-1))
+    for o in [q for q in J if largo(q)<.011]: J.remove(o); bpy.data.objects.remove(o)
     for o in J:   # el oro sube desde el pie hasta la frente
         h=sum(p.co.z for p in o.data.splines[0].points)/len(o.data.splines[0].points); a=78+h*150; b=a+34; cv=o.data; cv.bevel_factor_mapping_end='SPLINE'
         for f,v in((1,0),(int(a),0),(int(b),1)): cv.bevel_factor_end=v; cv.keyframe_insert('bevel_factor_end',frame=f); o.hide_render=False
