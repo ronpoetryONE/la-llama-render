@@ -3,7 +3,7 @@ from bloquef import _ruido,_rango,_op,_color
 import busto as B
 # «Si trato de encontrarme mirando solo mis piezas: soy mi ADN, mi oreja, mi mandibula, mi cabeza».
 # Taller a oscuras: un haz recorre la mesa y va nombrando pedazos. Ve cada uno; nunca ve la obra.
-AJUSTES=dict(muestras=40,paso=3)
+AJUSTES=dict(muestras=26,paso=3)
 def _casco(P):
     P=sorted(set(map(tuple,np.round(P,5)))); 
     if len(P)<3: return P
@@ -38,6 +38,7 @@ def construir(s,n):
     pol=_op(N,'MULTIPLY',_rango(N,r,.44,.66,0,1),_rango(N,r2,.36,.62,.25,1)); N.links.new(_color(N,bs.inputs['Base Color'].links[0].from_socket,(.62,.60,.56),_op(N,'MULTIPLY',pol,.55)),bs.inputs['Base Color'])   # polvo de marmol
     plano(3.2,(0,.25,0),mesa,1,1.5)
     # la fila que el haz nombra: oreja (22), mandibula (15), cabeza (4)
+    F[22].modifiers['Cascara'].thickness=.004; F[15].modifiers['Cascara'].thickness=.008; F[4].modifiers['Cascara'].thickness=.008   # sin que el interior asome por la oreja o la nariz
     mad=pbr('wood_table_worn','2k',4,1.0,tinte=(.55,.42,.32),rug=.8); lat=metal('Varilla',(.72,.50,.22),.28,esc=20)
     for k,x,y,al,inc,gi,ex in((22,-.045,.0,.105,10,4,-24),(15,.150,.005,.115,8,-6,-14),(4,.350,.010,.110,6,4,-22)): montar(F[k],x,y,al,inc,gi,ex,mad,lat)
     for k,x,y,inc,gi,ex in((19,-.60,.03,58,12,-10),(10,-.415,.05,50,-20,14),(13,-.235,-.025,62,35,20)): acostar(F[k],x,y,inc,gi,0,ex)
