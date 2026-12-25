@@ -46,7 +46,7 @@ class _N:
         for f in range(1,F+1): o.default_value=f/24*vel; o.keyframe_insert('default_value',frame=f)
         return o
 def vacio(nombre): 
-    M=bpy.data.materials.new(nombre); M.use_nodes=True; M.node_tree.nodes.remove(M.node_tree.nodes['Principled BSDF']); return M,_N(M.node_tree),M.node_tree.nodes['Material Output']
+    M=bpy.data.materials.new(nombre); M.use_nodes=True; M.cycles.emission_sampling='NONE'; M.node_tree.nodes.remove(M.node_tree.nodes['Principled BSDF']); return M,_N(M.node_tree),M.node_tree.nodes['Material Output']
 
 def cielo_noche(fuerza=1.0,alba=0.0,estrellas=1.0,az=0.02):
     """Cielo por codigo. alba: 0..1 (numero o claves) enciende una linea de oro en el horizonte, en el acimut az (rad desde +Y)."""
@@ -97,7 +97,7 @@ def cerros(alba=None):
         for i in range(210):
             t=R.random()**1.25; x=lado*(150*(1-t)+ (12 if lado<0 else 46)*t)*1.0+R.uniform(-4,4); y=205+R.uniform(-14,14)+t*42; abeto(x,y,-.3+R.uniform(0,2.2)*(1-t),R.uniform(7,15)*(1.08-.62*t))
     _capa('Abetos',V,C,(.0032,.0080,.019),(.0165,.036,.073),13,alba,.02)
-    V,C=cresta(235,-190,190,4.6,8.7,40,300,lambda x:min(1,abs(x+18)/70)); _capa('Orilla',V,C,(.0034,.0085,.020),(.0155,.034,.069),7)
+    V,C=cresta(235,-190,190,4.6,8.7,40,300,lambda x:min(1,abs(x+18)/70)); _capa('Orilla',V,C,(.0034,.0085,.020),(.0155,.034,.069),7,alba,.03)
 
 def carta_niebla(y,ancho,alto,alfa,sem,llama_obj=None,calor=0,radio=1.2,color=BRUMA,vel=.12,x=0,rizo=1.0,k0=(.40,.68),brillo=None,pie=0):
     """Sabana vertical de niebla que deriva. Si pasa por la lampara, la llama la tine (dispersion ~1/distancia)."""

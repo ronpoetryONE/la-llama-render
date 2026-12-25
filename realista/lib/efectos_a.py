@@ -28,7 +28,7 @@ def humo(origen,f0,densidad=1.0,sube=.12,viento=(.02,0),ancho=.0016,amax=5.0,col
                 w=ancho*(1+5.5*a**1.1); base=noise.noise_vector(Vector((z*7-t*.10,ta*.75,semilla*5.3+h*.8)))*.026*T+noise.noise_vector(Vector((z*19,ta*1.7,semilla*5.3+9)))*.010*T; dd=cur(cierre,ta*24)*densidad*math.exp(-a*.55)*(1 if a<vivo or vivo==0 else 0)*min(1,a*9+.25)
                 for c in range(cols):
                     u=c/(cols-1)*2-1; d=noise.noise_vector(Vector((z*11-t*.05,ta*1.1+u*.55,semilla*3.1+u*.8+h*4)))*.022*T; i=r*cols+c
-                    co[i]=(ox+u*w+base.x+d.x+viento[0]*max(0,a-guia)**1.35,oy+u*w*.35+base.y+d.y+viento[1]*max(0,a-guia)**1.35,oz+z+d.z*.5); de[i]=dd*(1-abs(u)**4)
+                    co[i]=(ox+u*w+base.x+d.x+viento[0]*max(0,a-guia)**1.35,oy+u*w*.35+base.y+d.y+viento[1]*max(0,a-guia)**1.35,oz+z+d.z*.5); de[i]=dd*(1-abs(u)**4)*(.22+2.1*max(0,noise.noise(Vector((u*3.4+h*7,ta*2.6,semilla*2.2))))+1.1*max(0,noise.noise(Vector((u*9+h*3,ta*5.,semilla+4)))))
             o.data.vertices.foreach_set('co',co.ravel()); o.data.attributes['dens'].data.foreach_set('value',de); o.data.update()
     cada_cuadro(pon); return obs
 def haz(p0,p1,r0,r1,color=(1,1,1),fuerza=.1,grano=.5,vel=.05,exp=2.2,caida=1.0):

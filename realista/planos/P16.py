@@ -16,7 +16,7 @@ def construir(s,n):
     s.frame_set(1)
     h=humo(lambda f:pos[max(-60,min(n,int(round(f))))],-90,1.0,sube=.21,viento=(.045,.0),ancho=.006,amax=5.2,color=(.16,.27,.46),amp=2.6,semilla=5,laminar=.6,filas=220,cols=14,cierre=[(-90,.9),(20,.75),(70,.18),(105,0),(n,0)])
     # la luna, sola, dibuja la borda
-    for q,e in(((-9,24,9),22000),((-7,1,5),260)): a=luz('AREA',q,e,(.4,9,.3),5,(.42,.62,1.0)); a.visible_glossy=False
+    for q,e in(((-9,24,9),22000),((-7,1,5),520)): a=luz('AREA',q,e,(.4,9,.3),5,(.42,.62,1.0)); a.visible_glossy=False
     # la bruma avanza hacia nosotros hasta borrar
     crece=[(1,0),(40,.10),(n,1)]
     for y,h_,a,sem in((9.9,3.4,.80,2.2),(8.4,3.0,.88,6.4),(7.0,2.2,.80,9.6),(5.2,1.3,.55,12.8)):
