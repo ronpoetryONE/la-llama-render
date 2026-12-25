@@ -8,7 +8,7 @@ def cielo_doble():
         e=R.nodo('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(hdri(nom,'2k'),check_existing=True); mp=R.nodo('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,giro); R.une(tc.outputs['Generated'],mp.inputs[0]); R.une(mp.outputs[0],e.inputs[0]); m=R.nodo('ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); m.inputs[0].default_value=1; m.inputs[7].default_value=(*[q*fz for q in tin],1); R.une(e.outputs[0],m.inputs[6]); c.append(m.outputs[2])
     k=R.m('DIVIDE',sx.outputs[0],R.m('SQRT',R.m('ADD',R.m('MULTIPLY',sx.outputs[0],sx.outputs[0]),R.m('ADD',R.m('MULTIPLY',sx.outputs[1],sx.outputs[1]),.0001)))); k=R.m('ADD',k,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(tc.outputs['Generated'],3,3),.5),.16))
     x=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.rango(k,-.17,.17),x.inputs[0]); R.une(c[0],x.inputs[6]); R.une(c[1],x.inputs[7]); R.une(x.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=1
-GIRO_SOL=0.0
+GIRO_SOL=math.radians(-113)
 def construir(s,n):
     # «Hablan del mismo pequeno yo soy»: la camara rodea la mesa hasta que las dos luces se parten justo en la llama.
     cielo_doble(); s.cycles.sample_clamp_indirect=4
