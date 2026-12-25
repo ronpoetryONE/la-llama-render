@@ -2,7 +2,7 @@ from bloquef import *
 from bloquef import _ruido,_rango,_color
 import numpy as np
 # «Pero si levanto la vista...»: de las raices al sol. Sequoias; una sola luz, el sol, que entra por la copa y se hace haz en la niebla.
-AJUSTES=dict(muestras=26,paso=6)
+AJUSTES=dict(muestras=16,paso=6)
 SOL_DIR=Vector((.16,.62,.98)).normalized()     # hacia el sol: delante y arriba
 def suelo_z(x,y): return .55*noise.noise(Vector((x*.09,y*.09,3)))+.16*noise.noise(Vector((x*.45,y*.45,7)))+.03*noise.noise(Vector((x*1.9,y*1.9,1)))+.010*max(0,abs(x)-3)**1.4
 def tronco(x,y,r,alto,m,sem,fino=False):
@@ -38,7 +38,7 @@ def limpio(nombre,res='1k',girar=True):
     for x in [P]+hijos(P): bpy.data.objects.remove(x)
     return out
 def construir(s,n):
-    s.cycles.adaptive_threshold=.05; s.cycles.max_bounces=4; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=1; s.cycles.transmission_bounces=2
+    s.cycles.adaptive_threshold=.08; s.cycles.transparent_max_bounces=7; s.cycles.max_bounces=4; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=1; s.cycles.transmission_bounces=2
     rnd=random.Random(11); cor=pbr('japanese_cedar_bark','2k',1.0,2.2,tinte=(1.0,.84,.66),caja=False); tie=pbr('forest_ground_04','2k',.45,1.2,tinte=(.34,.36,.22)); rz=pbr('japanese_cedar_bark','2k',1.2,1.4,tinte=(.50,.46,.34))
     # suelo
     q=170; V=[];C=[]
@@ -81,12 +81,12 @@ def construir(s,n):
     # helecho en primer termino, fuera de foco
     for x,y,e,g in((-.62,.95,1.0,.4),(.95,1.15,1.1,2.2)): instancia(hel[0],(x,y,suelo_z(x,y)-.03),(0,0,g),e)
     # luz: un sol. La niebla es homogenea (barata). El disco solar se ve entre las copas; los claros de la copa dejan pasar haces paralelos.
-    bg=cielo(None,1.0,color=(.30,.86,.58)); W=s.world.node_tree; lp=W.nodes.new('ShaderNodeLightPath'); mx=W.nodes.new('ShaderNodeMix'); mx.data_type='FLOAT'; mx.inputs[2].default_value=.95; mx.inputs[3].default_value=.22; W.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); W.links.new(mx.outputs[0],bg.inputs[1])
+    bg=cielo(None,1.0,color=(.30,.86,.58)); W=s.world.node_tree; lp=W.nodes.new('ShaderNodeLightPath'); mx=W.nodes.new('ShaderNodeMix'); mx.data_type='FLOAT'; mx.inputs[2].default_value=.72; mx.inputs[3].default_value=.22; W.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); W.links.new(mx.outputs[0],bg.inputs[1])
     luz('SUN',(0,0,50),15,tuple(Vector((0,0,50))-SOL_DIR),math.radians(1.0),(1,.70,.38))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=3.4,location=SOL_DIR*300); d=bpy.context.object; d.data.materials.append(mat('Sol',(0,0,0),1,emision=(1,.80,.50),fuerza=160)); d.visible_diffuse=d.visible_glossy=d.visible_shadow=d.visible_volume_scatter=False
     for i,(x,y,w,e) in enumerate(((.9,5.2,.85,1.0),(-1.0,8.0,1.0,1.1),(3.6,10.2,1.2,1.3),(-3.6,11.5,1.0,1.2),(.6,19,1.6,2.2),(-6,18,1.4,1.8),(8.5,17,1.5,1.8),(2.6,29,2.2,3.2),(-3.4,33,2.4,3.4))):
-        p=Vector((x,y,suelo_z(x,y))); q=p+SOL_DIR*26; o=luz('SPOT',q,30000*e,p,.12,(1,.70,.38),angulo=2*math.atan(w/26),mezcla=.35); o.visible_camera=False
-    luz('AREA',(5,-7,8),1800,(0,8,2),4,(.62,1,.76))
-    N=niebla((150,150,80),(0,44,36),.0066,.60,(.92,1,.90))
+        p=Vector((x,y,suelo_z(x,y))); q=p+SOL_DIR*26; o=luz('SPOT',q,52000*e,p,.12,(1,.70,.38),angulo=2*math.atan(w/26),mezcla=.35); o.visible_camera=False
+    luz('AREA',(5,-7,8),1500,(0,8,2),4,(.62,1,.76)).visible_volume_scatter=False
+    N=niebla((150,150,80),(0,44,36),.0048,.62,(.92,1,.90))
     g0=suelo_z(0,0); c=camara((0,-.6,g0+.42),(.2,8,g0+1.0),24,foco=(0,6,1),f=4)
     recorrido(c,[(1,(.05,-.75,g0+.38),(.25,7.2,g0+1.25)),(40,(.10,-.45,g0+.45),(.28,7.4,g0+2.1)),(172,(.22,.35,g0+.95),(1.05,5.4,g0+7.6)),(n,(.24,.45,g0+1.0),(1.08,5.4,g0+7.9))],.01,foco=False)

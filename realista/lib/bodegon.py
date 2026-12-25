@@ -20,8 +20,8 @@ def pan(tam=(.115,.092,.062),corte=.015,sem=0,cortes=3,sub=7):
     co=_color(N,co,(.74,.50,.24),_op(N,'MULTIPLY',at('greta'),.85)); ha=_ruido(N,tc,46,6,.75); ge=N.nodes.new('ShaderNodeNewGeometry'); nz=N.nodes.new('ShaderNodeSeparateXYZ'); K(ge.outputs['Normal'],nz.inputs[0]); co=_color(N,co,(.86,.80,.70),_op(N,'MULTIPLY',_op(N,'MULTIPLY',_rango(N,ha,.48,.66,0,.62),_rango(N,nz.outputs[2],.1,.7,0,1)),_op(N,'SUBTRACT',1,at('greta'))))
     v=N.nodes.new('ShaderNodeTexVoronoi'); v.feature='SMOOTH_F1'; v.inputs['Scale'].default_value=150; v.inputs['Smoothness'].default_value=.25; di=N.nodes.new('ShaderNodeTexNoise'); di.inputs['Scale'].default_value=60; K(tc,di.inputs['Vector']); mv=N.nodes.new('ShaderNodeVectorMath'); mv.operation='MULTIPLY_ADD'; mv.inputs[1].default_value=(.012,)*3; K(di.outputs['Color'],mv.inputs[0]); K(tc,mv.inputs[2]); K(mv.outputs[0],v.inputs['Vector'])
     v2=N.nodes.new('ShaderNodeTexVoronoi'); v2.feature='SMOOTH_F1'; v2.inputs['Scale'].default_value=52; v2.inputs['Smoothness'].default_value=.2; K(mv.outputs[0],v2.inputs['Vector'])
-    al=_op(N,'MINIMUM',_rango(N,v.outputs['Distance'],.10,.42,0,1),_rango(N,v2.outputs['Distance'],.10,.30,0,1)); mi=_color(N,(.42,.25,.11),(.90,.74,.50),al); mi=_color(N,mi,(.95,.86,.68),_op(N,'MULTIPLY',_rango(N,f,.45,.7,0,1),.4)); K(_color(N,co,mi,at('miga')),bs.inputs['Base Color']); K(_rango(N,at('miga'),0,1,.55,.9),bs.inputs['Roughness'])
-    h=_op(N,'ADD',_op(N,'MULTIPLY',_op(N,'MULTIPLY',al,at('miga')),1.0),_op(N,'ADD',_op(N,'MULTIPLY',f,.16),_op(N,'MULTIPLY',g,.12))); bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.9; bu.inputs['Distance'].default_value=.0022; K(h,bu.inputs['Height']); K(bu.outputs[0],bs.inputs['Normal'])
+    al=_op(N,'MINIMUM',_rango(N,v.outputs['Distance'],.10,.42,0,1),_rango(N,v2.outputs['Distance'],.10,.30,0,1)); mi=_color(N,(.46,.29,.13),(.80,.62,.38),al); mi=_color(N,mi,(.88,.74,.52),_op(N,'MULTIPLY',_rango(N,f,.45,.7,0,1),.4)); K(_color(N,co,mi,at('miga')),bs.inputs['Base Color']); K(_rango(N,at('miga'),0,1,.55,.9),bs.inputs['Roughness'])
+    h=_op(N,'ADD',_op(N,'MULTIPLY',_op(N,'MULTIPLY',al,at('miga')),1.0),_op(N,'ADD',_op(N,'MULTIPLY',f,.16),_op(N,'MULTIPLY',g,.12))); bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.65; bu.inputs['Distance'].default_value=.0016; K(h,bu.inputs['Height']); K(bu.outputs[0],bs.inputs['Normal'])
     o=malla('Pan',[tuple(p) for p in P],C,M,True)
     for n_,q in(('miga',miga),('greta',greta)): z=o.data.attributes.new(n_,'FLOAT','POINT'); z.data.foreach_set('value',q.astype('f'))
     return o
@@ -73,7 +73,7 @@ def cordel(pts,r=.0009,color=(.42,.28,.14)):
     cv=bpy.data.curves.new('Cordel','CURVE'); cv.dimensions='3D'; cv.bevel_depth=r; cv.bevel_resolution=3; cv.materials.append(m); sp=cv.splines.new('NURBS'); sp.points.add(len(pts)-1); sp.use_endpoint_u=True; sp.order_u=4
     for p,q in zip(sp.points,pts): p.co=(*q,1)
     o=bpy.data.objects.new('Cordel',cv); bpy.context.scene.collection.objects.link(o); return o
-def fruta(nombre,loc,rot,esc,n,sem=0,encoge=.16,t0=1,t1=None,corteza=.004,oscuro=(.075,.028,.012),cae=.0):
+def fruta(nombre,loc,rot,esc,n,sem=0,encoge=.16,t0=1,t1=None,corteza=.004,oscuro=(.095,.034,.014),cae=.0,baja=.0):
     """Fruta escaneada que envejece: se encoge, se arruga con pliegues reales y se oscurece por manchas. Devuelve el objeto (apoyado en loc)."""
     P=modelo(nombre,'2k'); bpy.context.view_layer.update(); x=mallas(P)[0]; me=x.data; M=me.materials[0].copy(); ob=bpy.data.objects.new(nombre,me.copy()); ob.data.transform(x.matrix_world); bpy.context.scene.collection.objects.link(ob)
     for y in [P]+hijos(P): bpy.data.objects.remove(y)
@@ -81,11 +81,12 @@ def fruta(nombre,loc,rot,esc,n,sem=0,encoge=.16,t0=1,t1=None,corteza=.004,oscuro
     k=len(m2.vertices); co=np.empty(k*3); m2.vertices.foreach_get('co',co); co=co.reshape(-1,3); c0=(co.max(0)+co.min(0))/2; co-=c0; nr=np.empty(k*3); m2.vertices.foreach_get('normal',nr); nr=nr.reshape(-1,3); R=np.linalg.norm(co,axis=1).max(); m2.vertices.foreach_set('co',co.ravel()); u=co/R
     a=ru(u*np.array([1,1,.55]),2.3,sem); b=ru(u*np.array([1,1,.40]),6.5,sem+4); c=ru(u*np.array([1,1,.6]),15,sem+8); pl=1-np.abs(b)*3.2; pl=np.clip(pl,0,1)**1.6; pf=np.clip(1-np.abs(c)*3,0,1)**1.4; hun=np.clip(a+.12,0,1)
     d=co*(1-encoge)-nr*(corteza*(.9*pl+.45*pf)+R*.20*hun)[:,None]; d[:,2]=np.where(d[:,2]>0,d[:,2]*(1-.12-cae),d[:,2])
+    gr=np.array((Euler(rot).to_matrix().transposed()@Vector((0,0,-1)))[:]); e0=(co@gr).max(); d+=gr*(e0-(d@gr).max()+baja/esc)   # al encogerse sigue apoyada
     o.shape_key_add(name='Basis'); kb=o.shape_key_add(name='Vieja'); kb.data.foreach_set('co',d.ravel()); t1=t1 or n
     N=M.node_tree; bs=N.nodes['Principled BSDF'] if 'Principled BSDF' in N.nodes else next(q for q in N.nodes if q.type=='BSDF_PRINCIPLED'); v=N.nodes.new('ShaderNodeValue'); tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; r=_ruido(N,tc,38,6,.62); r2=_ruido(N,tc,170,4,.7); at=m2.attributes.new('pliegue','FLOAT','POINT'); at.data.foreach_set('value',(.6*pl+.4*hun*2).clip(0,1).astype('f')); qa=N.nodes.new('ShaderNodeAttribute'); qa.attribute_name='pliegue'
-    um=_op(N,'ADD',_op(N,'ADD',r,_op(N,'MULTIPLY',qa.outputs['Fac'],.16)),_op(N,'MULTIPLY',_op(N,'SUBTRACT',v.outputs[0],1),.62)); mk=_rango(N,um,.36,.52,0,1); s0=bs.inputs['Base Color'].links[0].from_socket; tono=_color(N,s0,(.46,.30,.22),_op(N,'MULTIPLY',v.outputs[0],.75),'MULTIPLY'); vi=_color(N,oscuro,tuple(q*2.6 for q in oscuro),_rango(N,r2,.4,.65,0,1)); N.links.new(_color(N,tono,vi,_op(N,'MULTIPLY',mk,.88)),bs.inputs['Base Color'])
+    um=_op(N,'ADD',_op(N,'ADD',r,_op(N,'MULTIPLY',qa.outputs['Fac'],.16)),_op(N,'MULTIPLY',_op(N,'SUBTRACT',v.outputs[0],1),.62)); mk=_rango(N,um,.36,.52,0,1); s0=bs.inputs['Base Color'].links[0].from_socket; tono=_color(N,s0,(.46,.30,.22),_op(N,'MULTIPLY',v.outputs[0],.75),'MULTIPLY'); vi=_color(N,oscuro,tuple(q*2.6 for q in oscuro),_rango(N,r2,.4,.65,0,1)); N.links.new(_color(N,tono,vi,_op(N,'MULTIPLY',mk,.74)),bs.inputs['Base Color'])
     ro=bs.inputs['Roughness']; s1=ro.links[0].from_socket if ro.links else None
     if s1: N.links.new(_op(N,'ADD',s1,_op(N,'MULTIPLY',v.outputs[0],.28)),ro)
     for f in range(1,n+1):
         z=max(0,min(1,(f-t0)/(t1-t0))); kb.value=z**1.25; kb.keyframe_insert('value',frame=f); v.outputs[0].default_value=z; v.outputs[0].keyframe_insert('default_value',frame=f)
-    o.location=Vector(loc)+Vector((0,0,-co[:,2].min()*esc)); o.rotation_euler=rot; o.scale=(esc,)*3; return o
+    o.location=Vector(loc)+Vector((0,0,e0*esc)); o.rotation_euler=rot; o.scale=(esc,)*3; return o

@@ -1,6 +1,6 @@
 from violin import *
 # «La madera del violin, la tension de las cuerdas, la vibracion del aire»: un solo viaje lento de la efe al puente y a la cuerda que vibra.
-AJUSTES=dict(muestras=48,paso=3)
+AJUSTES=dict(muestras=26,paso=3)
 def hilo(alfa=1,paso=.00019,color=(.62,.60,.56)):
     """Cuerda entorchada; alfa<1 para las copias que forman el huso de la vibracion."""
     M=mat('Cuerda',color,.24,1); N=M.node_tree; b=N.nodes['Principled BSDF']; K=N.links.new; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(tc,sx.inputs[0])
@@ -30,7 +30,7 @@ def construir(s,n):
         z=zp+ztop(x)+radio[i]; cuerda((x*.92,139,zp+21.5-(42-math.sqrt(42*42-x*x))-.6),(x,PUENTE,z),radio[i],mats[i]); fin=(x*.62,440,z-(440-PUENTE)*.066)
         if i not in(1,2): cuerda((x,PUENTE,z),fin,radio[i],mats[i],n=120); continue
         # la cuerda que vibra: 15 copias translucidas repartidas en el tiempo de una oscilacion = huso real de la cuerda
-        m=mats[i].copy(); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=1; NC=15; amp0={1:2.8,2:2.2}[i]; t0={1:150,2:186}[i]
+        m=mats[i].copy(); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=1; NC=15; amp0={1:3.8,2:3.0}[i]; t0={1:150,2:186}[i]
         def alfa(o_,f,v): o_.default_value=v; o_.keyframe_insert('default_value',frame=f)
         A=m.node_tree.nodes['Principled BSDF'].inputs['Alpha']; quieta=[]
         for c in range(NC):
