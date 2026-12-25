@@ -57,7 +57,7 @@ def media_granada(col,m_ar,semilla=1,esc=1.0,abre=.0):
         for p in P2:
             o=bpy.data.objects.new('Arilo',ms[rnd.randrange(7)]); col.objects.link(o); o.parent=P; rr=rm*rnd.uniform(.94,1.12); o.scale=(rr,rr,rr*1.05); hacia=Vector((p.x-c.x,p.y-c.y,-.030 if capa==0 else -.012)); o.rotation_mode='QUATERNION'; o.rotation_quaternion=(-hacia).to_track_quat('-Z','Y')@Euler((rnd.uniform(-.3,.3),rnd.uniform(-.3,.3),rnd.random()*6.28)).to_quaternion(); o.location=(p.x,p.y,c.z+z+rnd.uniform(-.0011,.0009))
     return P,c,ms
-def espejo_grande(y,mira,m_marco,giro=0,ancho=1.0,alto=.74,z0=-.03):
+def espejo_grande(y,mira,m_marco,giro=0,ancho=.92,alto=.40,z0=-.004):
     """Espejo viejo: cada reflejo roba luz y deja un poco de verde."""
     M=mat('Azogue',(.0,.0,.0),.0,1); N=M.node_tree; R=Red(N); g=R.nodo('ShaderNodeBsdfGlossy'); g.inputs['Color'].default_value=(.70,.86,.75,1); g.inputs['Roughness'].default_value=0; R.une(g.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     E=bpy.data.objects.new('Espejo',None); bpy.context.scene.collection.objects.link(E); o=malla('Luna',[(-ancho/2,0,z0),(ancho/2,0,z0),(ancho/2,0,z0+alto),(-ancho/2,0,z0+alto)],[(0,1,2,3)],M); o.parent=E; a=.045
@@ -68,24 +68,25 @@ def construir(s,n):
     # «Si yo miro desde la carne, concluyo que no soy mas que carne»: la misma fruta, hasta el infinito, cada vez mas oscura.
     global LATON
     LATON=mat('Laton',(.55,.36,.13),.34,1); s.cycles.max_bounces=26; s.cycles.glossy_bounces=26; s.cycles.transmission_bounces=6; s.cycles.blur_glossy=.2
-    negro=pbr('dark_wood','2k',1.4,.8,tinte=(.35,.30,.28)); espejo_grande(.42,1,negro,math.radians(1.1)); espejo_grande(-.46,-1,negro,math.radians(-.6))
-    marmol=pbr('marble_01','2k',1.2,.6,tinte=(.16,.20,.17),rug=.55); caja((1.5,.95,.03),(0,-.02,-.015),marmol,.004)
+    negro=pbr('dark_wood','2k',1.4,.8,tinte=(.5,.42,.38)); espejo_grande(.20,1,negro,math.radians(.55)); tr=espejo_grande(-.17,-1,negro,math.radians(-.35))
+    for o in tr.children: o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False   # la camara mira a traves del espejo de atras: solo existe en los reflejos
+    mesa=pbr('wood_table_worn','2k',1.3,1.0,tinte=(.42,.34,.30),rug=.62); caja((1.6,1.5,.03),(0,-.40,-.015),mesa,.004)
     col=s.collection; ma=mat_arilo(); P,c,ms=media_granada(col,ma,1)
     # la mitad abierta: apoyada en su corteza, la cara mira a camara y un poco arriba
-    rot=Euler((math.radians(-62),0,math.radians(-16))).to_matrix().to_4x4(); base=rot@Matrix.Rotation(0,4,'Z')@Matrix.Translation(-c); bpy.context.view_layer.update(); P.rotation_mode='QUATERNION'
-    zmin=min((base@o.matrix_basis@v.co).z for o in P.children if o.name.startswith('food') for v in o.data.vertices); L0=Matrix.Translation((-.085,.03,-zmin-.0005))@base; P.matrix_world=L0
-    e=modelo('food_pomegranate_01','2k',(.055,.135,0),(0,0,2.1),1.02)
+    rot=Euler((math.radians(-72),0,math.radians(17))).to_matrix().to_4x4(); base=rot@Matrix.Rotation(0,4,'Z')@Matrix.Translation(-c); bpy.context.view_layer.update(); P.rotation_mode='QUATERNION'
+    zmin=min((base@o.matrix_basis@v.co).z for o in P.children if o.name.startswith('food') for v in o.data.vertices); L0=Matrix.Translation((-.045,.005,-zmin-.0005))@base; P.matrix_world=L0
+    e=modelo('food_pomegranate_01','2k',(-.215,.085,0),(0,0,2.1),1.02)
     rnd=random.Random(12); jugo=mat('Jugo',(.30,.002,.006),.03,trans=.8,ior=1.36)
     for i in range(23):
-        o=bpy.data.objects.new('Suelto',ms[i%7]); col.objects.link(o); a=rnd.uniform(-1.9,.5); r=.055+.10*rnd.random()**1.4; k=.0043*rnd.uniform(.9,1.1); o.scale=(k,k,k); o.rotation_euler=(1.35+rnd.uniform(-.3,.3),rnd.uniform(-.4,.4),rnd.random()*6.28); o.location=(-.085+math.cos(a)*r*1.25,.03+math.sin(a)*r,.0036)
+        o=bpy.data.objects.new('Suelto',ms[i%7]); col.objects.link(o); a=rnd.uniform(-1.9,.5); r=.055+.10*rnd.random()**1.4; k=.0043*rnd.uniform(.9,1.1); o.scale=(k,k,k); o.rotation_euler=(1.35+rnd.uniform(-.3,.3),rnd.uniform(-.4,.4),rnd.random()*6.28); o.location=(-.045+math.cos(a)*r*1.25,-.01+math.sin(a)*r*.85,.0036)
     V=[];C=[]
     for i in range(16):
-        a=rnd.uniform(-1.9,.3); r=.05+.09*rnd.random(); x,y=-.085+math.cos(a)*r*1.2,.03+math.sin(a)*r; rr=.0012+.0045*rnd.random()**2; b=len(V)
+        a=rnd.uniform(-1.9,.3); r=.05+.09*rnd.random(); x,y=-.045+math.cos(a)*r*1.2,-.01+math.sin(a)*r*.85; rr=.0012+.0045*rnd.random()**2; b=len(V)
         for j in range(5):
             f=j/4*math.pi/2
             for k in range(18): g=k*math.tau/18; q=1+.12*noise.noise(Vector((math.cos(g)*1.4,math.sin(g)*1.4,i))); V.append((x+rr*q*math.cos(f)*math.cos(g)*1.2,y+rr*q*math.cos(f)*math.sin(g),.0003+rr*.30*math.sin(f)))
         for j in range(4):
             for k in range(18): C.append((b+j*18+k,b+j*18+(k+1)%18,b+j*18+18+(k+1)%18,b+j*18+18+k))
     malla('Jugo',V,C,jugo,True)
-    k1=luz('AREA',(-.95,-.16,.62),15,(-.06,.03,.03),.22,(1,.80,.58)); k2=luz('AREA',(.95,.22,.42),3.2,(0,.05,.04),.35,(.50,.85,.66)); cielo(None,.010,color=(.35,.7,.55))
-    c=camara((.12,-.40,.17),(.0,.06,.06),40,foco=(-.085,.0,.055),f=4.0); recorrido(c,[(1,(.150,-.425,.185),(.030,.10,.066)),(n,(.075,-.375,.150),(.005,.10,.064))],.0008)
+    k1=luz('AREA',(-.75,-.85,.62),17,(-.045,.0,.05),.20,(1,.82,.60)); k2=luz('AREA',(.95,.02,.42),4.5,(0,.02,.04),.30,(.45,.85,.62)); cielo(None,.008,color=(.35,.7,.55))
+    c=camara((.12,-.50,.14),(.0,.06,.06),42,foco=(-.045,-.045,.055),f=5.0); recorrido(c,[(1,(.135,-.53,.135),(.045,.10,.088)),(n,(.085,-.43,.122),(.035,.10,.082))],.0008)

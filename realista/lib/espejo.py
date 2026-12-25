@@ -113,7 +113,7 @@ def cuarto(n,frio=True):
         if f.normal.y<-.95 and abs(f.center.y+.0074)<.0006: f.material_index=1
     # lampara sobre libros: solo se ve en el espejo
     t=modelo('side_table_tall_01','2k',(0,-.80,0),(0,0,.4),1.33); solo_reflejo(t); zl=1.012; li=modelo('book_encyclopedia_set_01','2k'); solo_reflejo(li)
-    for i,o in enumerate(sorted(mallas(li),key=lambda o:o.name)):
+    for i,o in enumerate(sorted(mallas(li),key=lambda o:('_book' not in o.name[-8:],o.name))):   # el archivo trae una esfera de prueba: fuera
         if i>4: bpy.data.objects.remove(o); continue
         mw=o.matrix_world.copy() if o.parent is None else o.parent.matrix_world@o.matrix_parent_inverse@o.matrix_basis; o.data.transform(mw); w=[v.co.x for v in o.data.vertices]; x0,x1=min(w),max(w); o.parent=None; o.data.transform(Matrix.Translation((-x0,.02,-.118))); o.data.transform(Matrix.Rotation(-math.pi/2,4,'Y')); 
         z0=min(v.co.z for v in o.data.vertices); o.data.transform(Matrix.Translation((0,0,-z0))); o.matrix_world=Matrix.Translation((.004*(i%2),-.80,zl))@Matrix.Rotation(1.57+(.10,-.16,.05,.22,-.06)[i],4,'Z'); zl+=x1-x0+.0005

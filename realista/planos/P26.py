@@ -27,7 +27,7 @@ def cuadernillo():
     return P
 def construir(s,n):
     # Dos tazas: alguien estuvo aqui y comparte un discurso. La sombra de las hojas se abre justo sobre el titulo.
-    cielo('comfy_cafe',.32,giro=2.6,color=(1,.72,.45)); mm=pbr('wood_table_worn','2k',.95,1.1,tinte=(.95,.80,.66),rug=.95)
+    cielo('comfy_cafe',.62,giro=1.2,color=(1,.72,.45)); mm=pbr('wood_table_worn','2k',.95,1.1,tinte=(.95,.80,.66),rug=.95)
     caja((1.7,1.0,.035),(0,-.02,-.0175),mm,.009)
     P=cuadernillo(); c0,c1=1,74
     for f in range(1,n+1):
@@ -46,7 +46,7 @@ def construir(s,n):
             vapor((x,y,.064),.19,.075,n,(0,-.62,.3),.32,(1,.86,.66),1)
     g=modelo('round_spectacles','2k',(.10,.30,.024),(0,0,-.5)); poner_vidrio(g)
     d=Vector((.80,-.62,-.52)); so=luz('SUN',tuple(-d*5),6.2,(0,0,0),.010,(1,.69,.38))
-    hojas(tuple(Vector((.02,.02,0))-d*1.6),tuple(d),n,170,(1.5,1.3),11,.075,.05)
+    hojas(tuple(Vector((.05,.05,0))-d*1.6),tuple(d),n,170,(1.5,1.3),11,.075,.05)
     luz('AREA',(-1.4,1.3,.9),7,(0,.1,0),.9,(1,.78,.52)); luz('AREA',(1.2,-.7,1.1),1.1,(0,0,0),1.2,(.62,.74,1))
     polvo(150,(0,.25,.22),(.9,.8,.35),.00045,(.012,.004,.006))
     c=camara((.05,-.52,.40),(.02,.045,.018),50,foco=(.012,.0,.004),f=2.8); recorrido(c,[(1,(.075,-.66,.275),(.045,.12,.035)),(n,(.012,-.475,.235),(.006,.040,.018))],.0015)
