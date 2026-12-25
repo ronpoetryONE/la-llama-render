@@ -1,6 +1,6 @@
 from nucleo import *
 import arena as A, numpy as np
-AJUSTES=dict(muestras=40,paso=6)
+AJUSTES=dict(muestras=28,paso=6)
 def centros():
     """Eje del rio: un tronco que llega de la camara y dos brazos que se abren (izquierda al bosque en sombra, derecha al sol)."""
     def curva(pts,k=90):
@@ -38,7 +38,7 @@ def cielo_partido(az):
         r=N.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=a; r.inputs[2].default_value=b; K(x,r.inputs[0]); c=N.nodes.new('ShaderNodeValToRGB'); c.color_ramp.interpolation='EASE'; e=c.color_ramp.elements; e[0].position,e[0].color=cs[0][0],(*cs[0][1],1); e[1].position,e[1].color=cs[-1][0],(*cs[-1][1],1)
         for p,q in cs[1:-1]: x_=e.new(p); x_.color=(*q,1)
         K(r.outputs[0],c.inputs[0]); return c.outputs[0]
-    z=dot((0,0,1)); lado=dot((math.sin(az),math.cos(az),0)); noche=rampa(z,((0,(.020,.036,.068)),(.25,(.0085,.018,.042)),(1,(.002,.005,.014))),0,.8); alba=rampa(z,((0,(1.25,.52,.17)),(.10,(.80,.42,.22)),(.28,(.26,.24,.27)),(1,(.03,.06,.13))),0,.8)
+    z=dot((0,0,1)); lado=dot((math.sin(az),math.cos(az),0)); noche=rampa(z,((0,(.040,.072,.130)),(.25,(.020,.040,.088)),(1,(.006,.013,.034))),0,.8); alba=rampa(z,((0,(1.25,.52,.17)),(.10,(.80,.42,.22)),(.28,(.26,.24,.27)),(1,(.04,.075,.15))),0,.8)
     m=N.nodes.new('ShaderNodeMix'); m.data_type='RGBA'; r=N.nodes.new('ShaderNodeMapRange'); r.interpolation_type='SMOOTHERSTEP'; r.inputs[1].default_value=.50; r.inputs[2].default_value=1.0; K(lado,r.inputs[0]); K(r.outputs[0],m.inputs[0]); K(noche,m.inputs[6]); K(alba,m.inputs[7]); K(m.outputs[2],bg.inputs[0])
 def bruma(tam,loc,az):
     """Niebla sin ruido: absorbe y emite segun el lado (azul de noche, miel de amanecer), pegada al valle y con jirones."""
@@ -54,7 +54,7 @@ def bruma(tam,loc,az):
     lado=mt('DIVIDE',sx.outputs[0],mt('ADD',mt('ABSOLUTE',sx.outputs[1]),60)); der=rg(lado,-.10,.38,0,1); lej=rg(sx.outputs[1],30,420,.12,1)
     mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.011,.011,.030); K(g,mp.inputs[0]); F=bpy.context.scene.frame_end
     for f in(1,F): mp.inputs['Location'].default_value=(f*.00042,f*.0002,0); mp.inputs['Location'].keyframe_insert('default_value',frame=f)
-    t=N.nodes.new('ShaderNodeTexNoise'); t.inputs['Detail'].default_value=5; t.inputs['Roughness'].default_value=.6; t.inputs['Scale'].default_value=1; K(mp.outputs[0],t.inputs['Vector']); ji=rg(t.outputs[0],.38,.66,.10,1.9)
+    t=N.nodes.new('ShaderNodeTexNoise'); t.inputs['Detail'].default_value=2.5; t.inputs['Roughness'].default_value=.6; t.inputs['Scale'].default_value=1; K(mp.outputs[0],t.inputs['Vector']); ji=rg(t.outputs[0],.38,.66,.10,1.9)
     h=mt('EXPONENT',mt('MULTIPLY',mt('MAXIMUM',sx.outputs[2],0),-.055)); d=mt('MULTIPLY',mt('MULTIPLY',mt('MULTIPLY',h,ji),lej),mt('ADD',.0042,mt('MULTIPLY',mt('SUBTRACT',1,der),.0125)))
     a=N.nodes.new('ShaderNodeVolumeAbsorption'); a.inputs[0].default_value=(0,0,0,1); K(d,a.inputs[1]); e=N.nodes.new('ShaderNodeEmission'); c=N.nodes.new('ShaderNodeMix'); c.data_type='RGBA'; K(der,c.inputs[0]); c.inputs[6].default_value=(.030,.052,.092,1); c.inputs[7].default_value=(.95,.47,.18,1); K(c.outputs[2],e.inputs[0]); K(d,e.inputs[1]); s=N.nodes.new('ShaderNodeAddShader'); K(a.outputs[0],s.inputs[0]); K(e.outputs[0],s.inputs[1]); K(s.outputs[0],N.nodes['Material Output'].inputs['Volume'])
     o=caja(tam,loc,M,0); o.name='Bruma'; o.visible_shadow=o.visible_diffuse=False; return o
@@ -87,13 +87,13 @@ def construir(s,n):
     A.terreno(lambda X,Y:suelo(X,Y),-260,260,-60,420,840,900,mat_ribera(),'Ribera',1.5)
     A.terreno(lambda X,Y:suelo(X,Y)-np.where((np.abs(X)<250)&(Y<410),14,0),-1500,1500,60,2300,520,520,bpy.data.materials['aerial_grass_rock'],'Sierra',1.7)
     print('abetos',bosque())
-    B,F,fl,l=bote((0,34,0),rumbo=math.pi/2-.50,energia=150,mece=.7)
-    for f in(1,n): B.location=(-.4+.2*f/n,33+4.5*f/n,0); B.keyframe_insert('location',frame=f)
+    B,F,fl,l=bote((0,41,0),rumbo=math.pi/2-.50,energia=420,mece=.7)
+    for f in(1,n): B.location=(-.4+.2*f/n,41+4.5*f/n,0); B.keyframe_insert('location',frame=f)
     agua(4200,onda=.030,escala=.42,vel=.5,color=(.006,.012,.014),rug=.03)
-    e=mat('Brasa',LLAMA,1,emision=(1,.36,.08),fuerza=60); bpy.ops.mesh.primitive_uv_sphere_add(radius=.035,segments=16,ring_count=10); o=bpy.context.object; o.scale=(1,1,1.7); o.data.materials.append(e); o.parent=F; o.location=(0,0,LLAMA_Z+.012); o.visible_shadow=False; o.visible_diffuse=False
+    e=mat('Brasa',LLAMA,1,emision=(1,.36,.08),fuerza=110); bpy.ops.mesh.primitive_uv_sphere_add(radius=.035,segments=16,ring_count=10); o=bpy.context.object; o.scale=(1,1,1.7); o.data.materials.append(e); o.parent=F; o.location=(0,0,LLAMA_Z+.012); o.visible_shadow=False; o.visible_diffuse=False
     luz('SUN',(math.sin(az)*100,math.cos(az)*100,13.5),5.5,(0,0,0),.012,(1.0,.60,.30))
     bruma((1800,1500,130),(0,700,62),az)
-    s.cycles.transparent_max_bounces=24; s.cycles.max_bounces=5; s.cycles.volume_step_rate=3; s.cycles.volume_max_steps=128
+    s.cycles.transparent_max_bounces=12; s.cycles.max_bounces=4; s.cycles.adaptive_threshold=.04; s.cycles.volume_step_rate=6; s.cycles.volume_max_steps=48
     import halo; halo.halo(.22,.6,1.3)
     c=camara((0,-30,30),(0,60,4),26)
     recorrido(c,[(1,(.5,-26,25),(0,70,4.5)),(n,(-.5,-18,33),(0,78,3.5))],0)
