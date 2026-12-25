@@ -43,7 +43,7 @@ def construir(s,n):
     # Arena que corre a ras de la duna.
     m=26000; P1=np.c_[rg.uniform(-1.6,1.0,m),rg.uniform(-1.2,1.0,m),np.zeros(m)]; P1[:,2]=suelo(P1[:,0],P1[:,1])+rg.exponential(.006,m); g1=A.Granos(P1,rg.uniform(-55,n,m),A.mat_grano((.70,.64,.55),.4),(.0002,.0006),(.8,.04,.012),.16,(.12,.9),suelo,9,vida=70)
     def cuadro(f):
-        cu.outputs[0].default_value=f; x=np.clip((te-f)/15,0,1); x=1-x*x*(3-2*x); fu=co-no*(h*.96*x)[:,None]; o.data.vertices.foreach_set('co',np.vstack([fu,dentro]).astype(np.float32).ravel()); o.data.update(); g.cuadro(f); g1.cuadro(f)
+        cu.outputs[0].default_value=f; x=np.clip((te-f)/15,0,1); x=1-x*x*(3-2*x); fu=co-no*(h*.96*x)[:,None]; ya=te<f-10; de=dentro.copy(); fu[ya]=de[ya]=(0,0,-3); o.data.vertices.foreach_set('co',np.vstack([fu,de]).astype(np.float32).ravel()); o.data.update(); g.cuadro(f); g1.cuadro(f)
     A.al_cuadro(cuadro); bpy.data.meshes.remove(me)
     A.terreno(suelo,-1.9,2.3,-1.9,2.2,840,760,A.mat_arena((.17,.142,.112)),'Duna',None)
     lej=A.mat_arena((.13,.12,.11),3,rizo=.01,largo=.2); b=lej.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(.35,.58,1,1); b.inputs['Emission Strength'].default_value=.007
@@ -55,6 +55,6 @@ def construir(s,n):
     cg=bpy.data.collections.new('Iluminados'); [cg.objects.link(x) for x in(o,g.o,g1.o)]; ca=bpy.data.collections.new('Suelo'); [ca.objects.link(x) for x in s.collection.objects if x.name.startswith(('Duna','Lejos'))]
     La=luz('AREA',(1.5,2.6,1.25),190,(.15,0,.25),.5,(.62,.78,1.0)); La.light_linking.receiver_collection=cg; Lb=luz('AREA',(2.1,3.4,1.1),46,(.15,0,.1),.5,(.55,.72,1.0)); Lb.light_linking.receiver_collection=ca
     luz('AREA',(-1.7,1.5,.75),38,(0,0,.3),.35,(.55,.72,1.0)); luz('AREA',(-1.2,-2.2,1.2),2.2,(0,0,.25),1.2,(.45,.62,1.0))
-    s.render.use_motion_blur=True; s.render.motion_blur_shutter=.5
+    s.cycles.transparent_max_bounces=24; s.render.use_motion_blur=True; s.render.motion_blur_shutter=.5
     c=camara((.20,-2.55,.22),(.30,0,.175),72,foco=(0,0,.20),f=2.8)
     recorrido(c,[(1,(.12,-2.55,.20),(.27,0,.172)),(n,(.28,-2.25,.17),(.26,0,.185))],.003)

@@ -82,7 +82,7 @@ def fragmentos(n=22,semilla=4,grosor=.017,material=None,interior=None,borde=None
         bmesh.ops.translate(c,verts=c.verts,vec=-g); c.to_mesh(me); c.free(); me.materials.clear()
         for m in(material,interior,borde): me.materials.append(m)
         me.shade_smooth(); o=bpy.data.objects.new(f'Pieza{k}',me); bpy.context.scene.collection.objects.link(o); o.parent=P; o.location=g
-        s=o.modifiers.new('Cascara','SOLIDIFY'); s.thickness=grosor; s.offset=-1; s.use_even_offset=False; s.use_rim=True; s.material_offset=1; s.material_offset_rim=2
+        s=o.modifiers.new('Cascara','SOLIDIFY'); s.thickness=grosor; s.offset=-1; s.use_even_offset=False; s.use_rim=True; s.material_offset=1; s.material_offset_rim=2; es=o.modifiers.new('Filo','EDGE_SPLIT'); es.split_angle=.75
         af=((g-centro)*Vector((1,1,.75))); af=(af.normalized()*.7+(nm.normalized() if nm.length>1e-6 else Vector((0,0,1)))*.3).normalized()
         o['casa']=tuple(g); o['afuera']=tuple(af); o['area']=A; res.append(o)
     _poner(P,loc,rot,esc); return P,res

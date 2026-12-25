@@ -1,5 +1,6 @@
 from nucleo import *
 from efectos_a import *
+from efectos_a import _N, _esf
 AJUSTES=dict(muestras=48,paso=2)
 def cuerda(z0,z1,zr,x=0,y=0,radio=.0125,sem=1):
     """Cuerda de canamo de tres cordones hechos de hebras. En zr dos cordones estan rotos y abiertos; uno solo aguanta."""
@@ -107,10 +108,8 @@ def construir(s,n):
         a=R.uniform(0,6.283); q=R.uniform(.15,.24); e=.0015+.006*R.random()**2; b0=len(V); x,y=q*math.cos(a),q*math.sin(a); V+=[(x-e,y-e,0),(x+e,y-e,0),(x+e,y+e,0),(x-e,y+e,0)]; C.append((b0,b0+1,b0+2,b0+3))
     bo=malla('Gotas',V,C); e=bpy.data.objects.new('g',_esf(3).copy()); s.collection.objects.link(e); e.data.materials.clear(); e.data.materials.append(ag); e.scale=(.5,.5,.22); e.parent=bo; bo.instance_type='FACES'; bo.use_instance_faces_scale=True; bo.show_instancer_for_render=False; bo.location=(D,0,Z)
     # 3. la granada
-    x=2*D; g=granada_abierta(.105); g.location=(x-.055,-.03,Z+.100); g.rotation_euler=(math.radians(64),0,.16)
-    for o in list(bpy.data.objects):   # a escala: los granos crecen con la fruta
-        pass
-    modelo('food_pomegranate_01','2k',(x+.135,.075,Z),(.05,.12,.7),1.35)
+    x=2*D; g=granada_abierta(.046); g.scale=(1.55,)*3; g.location=(x-.045,-.05,Z+.067); g.rotation_euler=(math.radians(66),0,.14); g2=granada_abierta(.044,9); g2.scale=(1.5,)*3; g2.location=(x+.105,-.085,Z+.064); g2.rotation_euler=(math.radians(10),math.radians(8),1.1)
+    modelo('food_pomegranate_01','2k',(x+.075,.085,Z-.002),(.05,.12,.7),1.35)
     granos_sueltos([(x+.055,-.10,Z),(x+.085,-.125,Z),(x+.02,-.155,Z),(x+.115,-.09,Z),(x-.12,-.15,Z),(x+.14,-.13,Z),(x+.07,-.16,Z),(x-.03,-.165,Z)],5,1.5)
     # luz: tres haces de una misma claraboya
     for i,(z,e) in enumerate(((1.05,95),(1.12,120),(1.10,95))):
@@ -119,5 +118,6 @@ def construir(s,n):
     polvo(500,(D,.2,1.35),(5,1.2,1.2),.0006,(.01,.0,-.02),(.7,.82,1.0))
     cl=[]
     for f in range(1,n+1):
-        u=(f-22)/36 if f<94 else 2+10/36*(1-math.exp(-(f-94)/10)); xx=D*(u-.72*math.sin(2*math.pi*u)/(2*math.pi)); cl.append((f,(xx-.03,-1.95,1.24),(xx,0,1.165)))
+        u=(f-22)/36 if f<94 else 2+10/36*(1-math.exp(-(f-94)/10)); xx=D*(u-.72*math.sin(2*math.pi*u)/(2*math.pi)); cl.append((f,(xx-.03,mezcla(-1.95,-1.02,suave((f-62)/46)),mezcla(1.24,1.20,suave((f-62)/46))),(xx,0,mezcla(1.165,1.075,suave((f-62)/46)))))
     c=camara(cl[0][1],cl[0][2],50,foco=(cl[0][2][0],-.03,1.13),f=2.4); recorrido(c,cl,0,foco=False)
+    for f,l,_ in cl: c.data.dof.focus_distance=abs(l[1])-mezcla(.04,.09,suave((f-62)/46)); c.data.dof.keyframe_insert('focus_distance',frame=f)
