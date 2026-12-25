@@ -3,7 +3,7 @@ from bloquef import *
 # La camara no se mueve: crece el mundo alrededor del punto fijo de la semejanza, asi la luz y la profundidad de campo son iguales en cada escala.
 AJUSTES=dict(muestras=24,paso=2)
 ZS,ZP,ZR=28,36,100; MO=2/ZR; RP=ZP*MO/2; RS=ZS*MO/2; DC=RP+RS   # sol, planetas, corona; condicion de montaje (28+100)/4 entera
-S=.262; GIRO=math.radians(38); HUNDE=-.012; NIV=6; VUELTAS=3.15
+S=.262; GIRO=math.radians(38); HUNDE=-.012; NIV=7; VUELTAS=3.15
 def tornillo(r,m,z=0):
     ran=[(-r*1.2,-r*.13),(r*1.2,-r*.13),(r*1.2,r*.13),(-r*1.2,r*.13)]
     def f(X,Y): return np.maximum(np.hypot(X,Y)-r,-np.maximum(np.abs(Y)-r*.13,np.abs(X)-r*2))
@@ -65,7 +65,7 @@ def construir(s,n):
             o=bpy.data.objects.new(me.name,me); c.objects.link(o); o.location=loc; o.rotation_euler.z=g
             if v: fase(o,g,v)
         for j in(0,2):
-            if k+1<NIV and (j==0 or k<4):
+            if k+1<NIV and (j==0 or k<5):
                 e=bpy.data.objects.new('Dentro',None); e.instance_type='COLLECTION'; e.instance_collection=col[k+1]; c.objects.link(e); e.location=(*pos[j],HUNDE); e.scale=(S,)*3; e.rotation_euler.z=GIRO+j*.9
     # punto fijo c = P0 + S R c
     M=Matrix.Rotation(GIRO,2)*S; I=Matrix.Identity(2); c2=(I-M).inverted()@Vector((pos[0][0],pos[0][1])); cz=HUNDE/(1-S)

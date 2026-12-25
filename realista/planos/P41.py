@@ -1,4 +1,5 @@
-from nucleo import *
+from bloquef import *
+from bloquef import _ruido,_rango,_color
 import numpy as np
 # «Pero si levanto la vista...»: de las raices al sol. Sequoias; una sola luz, el sol, que entra por la copa y se hace haz en la niebla.
 AJUSTES=dict(muestras=48,paso=4)
@@ -37,7 +38,7 @@ def limpio(nombre,res='1k',girar=True):
     for x in [P]+hijos(P): bpy.data.objects.remove(x)
     return out
 def construir(s,n):
-    rnd=random.Random(11); cor=pbr('japanese_cedar_bark','2k',1.0,1.6,tinte=(1.0,.70,.52),caja=False); tie=pbr('forest_ground_04','2k',.45,1.2,tinte=(.34,.36,.22)); rz=pbr('japanese_cedar_bark','2k',1.2,1.4,tinte=(.50,.46,.34))
+    rnd=random.Random(11); cor=pbr('japanese_cedar_bark','2k',1.0,1.6,tinte=(.86,.74,.60),caja=False); tie=pbr('forest_ground_04','2k',.45,1.2,tinte=(.34,.36,.22)); rz=pbr('japanese_cedar_bark','2k',1.2,1.4,tinte=(.50,.46,.34))
     # suelo
     q=170; V=[];C=[]
     for j in range(q+1):
@@ -45,8 +46,9 @@ def construir(s,n):
             u=(i/q-.5)*2; v=j/q; x=60*u*abs(u)**.8; y=-6+72*v**1.7; V.append((x,y,suelo_z(x,y)))
     for j in range(q):
         for i in range(q): a=j*(q+1)+i; C.append((a,a+1,a+q+2,a+q+1))
-    malla('Suelo',V,C,tie,True)
-    T=[(-3.5,5.4,.62,50),(4.1,7.2,.74,56),(-6.6,9.6,.70,52),(-1.7,13.5,.80,58),(8.6,11.0,.70,54),(-4.6,16.5,.85,60),(.9,21,.9,60),(6.2,2.0,.6,50),(-5.9,.8,.6,50)]
+    N=tie.node_tree; b=N.nodes['Principled BSDF']; sal=b.inputs['Base Color'].links[0].from_socket; g=N.nodes.new('ShaderNodeNewGeometry'); r=_ruido(N,g.outputs['Position'],1.3,5,.65)
+    N.links.new(_color(N,sal,(.030,.052,.010),_rango(N,r,.42,.60,0,.85)),b.inputs['Base Color']); malla('Suelo',V,C,tie,True)
+    T=[(-3.5,5.4,.62,50),(4.1,7.2,.74,56),(-6.6,9.6,.70,52),(-1.7,13.5,.80,58),(8.6,11.0,.70,54),(-4.6,16.5,.85,60),(.9,21,.9,60),(6.2,2.0,.6,50),(-5.9,.8,.6,50),(10.8,15.5,.8,58),(8.4,20.5,.8,58),(12.5,9.0,.7,54)]
     haz=lambda x,y,m: 11<y<40 and abs(x-y*SOL_DIR.x/SOL_DIR.y)<m   # claro por donde entra el sol hasta la camara
     ram=limpio('fir_sapling'); hel=limpio('fern_02'); tr=limpio('shrub_sorrel_01')
     def copa(x,y,r,h,inc,z0,destino,nb=64,desde=.34):
@@ -78,11 +80,12 @@ def construir(s,n):
     # helecho en primer termino, fuera de foco
     for x,y,e,g in((-.62,.95,1.0,.4),(.95,1.15,1.1,2.2)): instancia(hel[0],(x,y,suelo_z(x,y)-.03),(0,0,g),e)
     # luz: un sol. La niebla es homogenea (barata). El disco solar se ve entre las copas; los claros de la copa dejan pasar haces paralelos.
-    bg=cielo(None,1.0,color=(.42,.80,.62)); W=s.world.node_tree; lp=W.nodes.new('ShaderNodeLightPath'); mx=W.nodes.new('ShaderNodeMix'); mx.data_type='FLOAT'; mx.inputs[2].default_value=.70; mx.inputs[3].default_value=.26; W.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); W.links.new(mx.outputs[0],bg.inputs[1])
+    bg=cielo(None,1.0,color=(.30,.86,.58)); W=s.world.node_tree; lp=W.nodes.new('ShaderNodeLightPath'); mx=W.nodes.new('ShaderNodeMix'); mx.data_type='FLOAT'; mx.inputs[2].default_value=.95; mx.inputs[3].default_value=.22; W.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); W.links.new(mx.outputs[0],bg.inputs[1])
     luz('SUN',(0,0,50),15,tuple(Vector((0,0,50))-SOL_DIR),math.radians(1.0),(1,.70,.38))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=3.4,location=SOL_DIR*300); d=bpy.context.object; d.data.materials.append(mat('Sol',(0,0,0),1,emision=(1,.80,.50),fuerza=160)); d.visible_diffuse=d.visible_glossy=d.visible_shadow=d.visible_volume_scatter=False
     for i,(x,y,w,e) in enumerate(((.9,5.2,.85,1.0),(-1.0,8.0,1.0,1.1),(3.6,10.2,1.2,1.3),(-3.6,11.5,1.0,1.2),(.6,19,1.6,2.2),(-6,18,1.4,1.8),(8.5,17,1.5,1.8),(2.6,29,2.2,3.2),(-3.4,33,2.4,3.4))):
         p=Vector((x,y,suelo_z(x,y))); q=p+SOL_DIR*26; o=luz('SPOT',q,30000*e,p,.12,(1,.70,.38),angulo=2*math.atan(w/26),mezcla=.35); o.visible_camera=False
+    luz('AREA',(5,-7,8),1100,(0,8,2),7,(.62,1,.76))
     N=niebla((150,150,80),(0,44,36),.0066,.60,(.92,1,.90))
     g0=suelo_z(0,0); c=camara((0,-.6,g0+.42),(.2,8,g0+1.0),24,foco=(0,6,1),f=4)
     recorrido(c,[(1,(.05,-.75,g0+.38),(.25,7.2,g0+1.25)),(40,(.10,-.45,g0+.45),(.28,7.4,g0+2.1)),(172,(.22,.35,g0+.95),(1.05,5.4,g0+7.6)),(n,(.24,.45,g0+1.0),(1.08,5.4,g0+7.9))],.01,foco=False)

@@ -30,7 +30,7 @@ def construir(s,n):
         z=zp+ztop(x)+radio[i]; cuerda((x*.92,139,zp+21.5-(42-math.sqrt(42*42-x*x))-.6),(x,PUENTE,z),radio[i],mats[i]); fin=(x*.62,440,z-(440-PUENTE)*.066)
         if i not in(1,2): cuerda((x,PUENTE,z),fin,radio[i],mats[i],n=120); continue
         # la cuerda que vibra: 15 copias translucidas repartidas en el tiempo de una oscilacion = huso real de la cuerda
-        m=mats[i].copy(); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=1; NC=15; amp0={1:2.1,2:1.6}[i]; t0={1:150,2:186}[i]
+        m=mats[i].copy(); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=1; NC=15; amp0={1:2.8,2:2.2}[i]; t0={1:150,2:186}[i]
         def alfa(o_,f,v): o_.default_value=v; o_.keyframe_insert('default_value',frame=f)
         A=m.node_tree.nodes['Principled BSDF'].inputs['Alpha']; quieta=[]
         for c in range(NC):
@@ -38,7 +38,7 @@ def construir(s,n):
             for v0,v1 in zip(me_.vertices,k2.data): t=(v0.co.y/MM-PUENTE)/328; v1.co=v0.co+Vector((.90,0,.44))*MM*de*math.sin(3*math.pi*t)
             k2.slider_max=10; k2.slider_min=0; quieta.append(k2)
         for f in range(1,n+1):
-            u=(f-t0)/24; am=0 if u<0 else amp0*min(1,u/.10)*math.exp(-max(0,u-.10)*.33)*1.0; 
+            u=(f-t0)/24; am=0 if u<0 else amp0*min(1,u/.10)*math.exp(-max(0,u-.10)*.16)*1.0; 
             for k2 in quieta: k2.value=am; k2.keyframe_insert('value',frame=f)
             sep=min(1,am/.55); alfa(A,f,1-(1-.115)*sep**.6)
     # resina en el aire: nace con la vibracion
@@ -49,8 +49,8 @@ def construir(s,n):
         for f,v in((1,.12),(146,.12),(168,1.0),(n,.8)): h.scale=(r*v,)*3; h.keyframe_insert('scale',frame=f)
     # fondo: taller oscuro verde botella con dos lamparas lejanas en bokeh
     plano(6,(0,2.6,0),mat('Fondo',(.010,.030,.022),.9),1).rotation_euler=(math.radians(90),0,0)
-    for x,y,z,r,f in((-.86,1.7,-.36,.030,2.6),(-.38,2.0,-.50,.024,2.0),(-1.25,1.9,-.52,.020,1.6),(.10,2.2,-.44,.018,1.4),(-.62,2.3,-.62,.014,1.8)):
+    for x,y,z,r,f in((-.86,1.7,-.36,.030,2.6),(-.38,2.0,-.50,.024,2.0),(-1.25,1.9,-.52,.020,1.6),(.10,2.2,-.44,.018,1.4),(-.62,2.3,-.62,.014,1.8),(-1.75,1.75,-.36,.034,2.6),(-2.15,1.55,-.52,.022,1.6),(-1.30,2.05,-.20,.018,1.5),(-2.3,1.9,-.30,.026,1.8)):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=r,location=(x,y,z)); o=bpy.context.object; o.data.materials.append(mat('Bombilla',(0,0,0),1,emision=(1,.42,.12),fuerza=f)); o.visible_diffuse=o.visible_glossy=False
     luz('AREA',(-.42,.66,.34),2.9,(.01,.19,.0),.34,(1,.64,.33),tam_y=.16); luz('AREA',(.55,.30,.42),1.5,(0,.19,0),.45,(.45,.85,.70)); luz('AREA',(.16,-.30,.36),.35,(0,.19,.01),.4,(1,.80,.6))
     c=camara((.135,.085,.075),(.036,.196,.006),60,foco=(.036,.194,.0145),f=9)
-    recorrido(c,[(1,(.138,.094,.062),(.0375,.196,.008),60),(88,(.124,.074,.070),(.022,.194,.014),60),(176,(.070,.072,.080),(.000,.200,.030),60),(n,(.052,.112,.092),(-.004,.238,.036),60)],.0004)
+    recorrido(c,[(1,(.138,.094,.062),(.0375,.196,.008),60),(88,(.124,.074,.070),(.022,.194,.014),60),(180,(.088,.092,.074),(.002,.205,.034),58),(n,(.082,.146,.066),(-.002,.232,.0425),58)],.0004)

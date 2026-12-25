@@ -38,7 +38,7 @@ class Tapa:
         s.F=sdf_pol(s.sil,X,Y); s.E=sdf_efe(np.abs(X),Y); d=np.maximum(-s.F,0)
         h=15.2*(1-np.exp(-(d/27)**1.45))*(.86+.14*np.sin(np.pi*np.clip(Y/355,0,1)))
         for _ in range(60): h[1:-1,1:-1]=(h[1:-1,1:-1]*4+h[:-2,1:-1]+h[2:,1:-1]+h[1:-1,:-2]+h[1:-1,2:])/8
-        h+=-.75*np.exp(-((d-7)/3.6)**2)+.55*np.exp(-(d/3.2)**2); r=1.5; h-=np.where(d<r,r-np.sqrt(np.maximum(0,r*r-(r-d)**2)),0)
+        h+=-.75*np.exp(-((d-7)/3.6)**2)+.55*np.exp(-(d/3.2)**2); r=2.0; h-=np.where(d<r,1.1*(1-d/r)**2,0)
         de=np.maximum(s.E,0); h-=.45*np.exp(-de/.22); s.h=h
     def z(s,x,y):
         i=(x-s.xs[0])/s.paso; j=(y-s.ys[0])/s.paso; a,b=int(i),int(j); u,v=i-a,j-b; h=s.h; return (h[a,b]*(1-u)+h[a+1,b]*u)*(1-v)+(h[a,b+1]*(1-u)+h[a+1,b+1]*u)*v
