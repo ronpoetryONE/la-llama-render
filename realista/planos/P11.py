@@ -49,7 +49,7 @@ def rayo(x,y,r0,r1,alto,fuerza,color):
             else: K(v,m.inputs[j])
         return m.outputs[0]
     tc=N.nodes.new('ShaderNodeTexCoord'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(tc.outputs['Object'],sx.inputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); h=mt('DIVIDE',sx.outputs[2],alto); R=mt('ADD',r1,mt('MULTIPLY',h,r0-r1)); q=mt('SUBTRACT',1,mt('DIVIDE',r,R),sat=True)
-    d=mt('ADD',mt('MULTIPLY',mt('POWER',q,3),1.0),mt('MULTIPLY',mt('SMOOTH_MIN',mt('MULTIPLY',q,3),1,.4),.16))
+    d=mt('ADD',mt('MULTIPLY',mt('POWER',q,3),1.0),mt('MULTIPLY',mt('POWER',q,1.4),.22))
     mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.42,.42,.045); K(tc.outputs['Object'],mp.inputs[0]); F=bpy.context.scene.frame_end
     for f in(1,F): mp.inputs['Location'].default_value=(0,0,f*.0032); mp.inputs['Location'].keyframe_insert('default_value',frame=f)
     t=N.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=1; t.inputs['Detail'].default_value=4; K(mp.outputs[0],t.inputs['Vector']); nz=N.nodes.new('ShaderNodeMapRange'); nz.inputs[1].default_value=.3; nz.inputs[2].default_value=.7; nz.inputs[3].default_value=.35; nz.inputs[4].default_value=1.45; K(t.outputs[0],nz.inputs[0])
@@ -85,15 +85,19 @@ def construir(s,n):
     for q in range(len(a)-1): C.append((2*q,2*q+1,2*q+3,2*q+2))
     malla('Boveda',V,C,piedra,True)
     # El bote deriva hacia la luz sin acercarse nunca.
-    B,F,fl,l=bote((0,40,0),rumbo=math.pi/2-.42,energia=30,mece=.8)
-    for f in(1,n): B.location=(-1.0+.5*(f/n),39.0+2.2*(f/n),0); B.keyframe_insert('location',frame=f)
+    B,F,fl,l=bote((0,30,0),rumbo=.50,energia=60,mece=.8)
+    for f in(1,n): B.location=(-1.5+.9*(f/n),30.0+1.4*(f/n),0); B.keyframe_insert('location',frame=f)
     agua(700,onda=.016,escala=.55,vel=.35,color=(.003,.006,.010),estela=B)
-    c1=(.74,.86,1.0); rayo(0,LUZY,2.6,5.2,72,.42,c1)
+    c1=(.74,.86,1.0); rayo(0,LUZY,1.3,3.3,72,.55,c1); rayo(0,LUZY,6,15,72,.010,(.45,.68,1.0))
     # Luz real del haz: baja por el oculo, y una columna luminosa que dibuja el canto de cada pilar.
     luz('SPOT',(0,LUZY,69),90000,(0,LUZY,0),1.5,c1,angulo=.17,mezcla=.8)
     for ang in(0,math.pi*2/3,-math.pi*2/3):
-        o=luz('AREA',(0,LUZY,30),5200,(math.sin(ang)*40,LUZY-math.cos(ang)*40,30),4,(.55,.74,1.0),tam_y=58); o.visible_camera=False; o.visible_glossy=False; o.data.shape='RECTANGLE'
-    for k,(y,fu) in enumerate(((172,.030),(142,.030),(112,.024),(97,.016),(82,.010),(67,.007),(52,.0045),(30,.002))): velo(y,fu,26,k)
+        o=luz('AREA',(0,LUZY,30),9000,(math.sin(ang)*40,LUZY-math.cos(ang)*40,30),4,(.55,.74,1.0),tam_y=58); o.visible_camera=False; o.visible_glossy=False; o.data.shape='RECTANGLE'
+    # Claridad fria que baja de los ventanales altos (fuera de cuadro): separa los pilares del negro sin aplanarlos.
+    for k in range(7):
+        for l in(-1,1): o=luz('AREA',(l*(ANCHO-6),k*PASO*2-8,52),2600 if l<0 else 1500,(l*(ANCHO+5),k*PASO*2+4,8),9,(.36,.56,1.0),tam_y=3); o.visible_camera=False; o.visible_glossy=False
+    cielo(None,1,color=(.0010,.0018,.0036))
+    for k,(y,fu) in enumerate(((172,.040),(142,.040),(112,.034),(97,.026),(82,.018),(67,.013),(52,.009),(37,.005))): velo(y,fu,26,k)
     polvo(900,(0,LUZY-1,14),(9,9,30),.035,(.15,.05,-.35),c1,.9)
     cam=camara((0,-3,2.1),(0,60,13),24,foco=(0,40,1),f=2.8)
     recorrido(cam,[(1,(.0,-4,1.6),(0,60,13.5)),(n,(0,5,2.5),(0,66,14.5))],.01)
