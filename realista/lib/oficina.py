@@ -54,29 +54,36 @@ def gotas(x0,x1,z0,z1,y,n=2600,corren=26,semilla=4,hacia=1,rmin=.0009,rmax=.0052
     """Gotas reales de agua sobre el vidrio, por fuera. Las grandes pesan, resbalan a tirones, se comen a las chicas y dejan un rosario de gotitas.
     separa: [(x,semiancho)] y rieles que no llevan gotas."""
     r=np.random.default_rng(semilla); F=bpy.context.scene.frame_end; seg,ani=14,6; th=np.linspace(0,2*np.pi,seg,endpoint=False); U=[]
-    for k in range(ani+1):
-        a=k/ani*np.pi/2; R=np.cos(a)**.8 if k<ani else 0.0; h=np.sin(a); caido=1+.16*h
-        for t in th: U.append((R*np.cos(t),h*.52,R*np.sin(t)*caido-.18*h+.10*R*(np.sin(t)<0)*np.sin(t)))
+    for k in range(ani+1):      # casquete bajo (angulo de contacto real), con la panza caida
+        R=math.cos(k/ani*math.pi/2) if k<ani else 0.0; h=(1-R*R)**.8
+        for t in th: U.append((R*math.cos(t),h*.40,R*math.sin(t)-.20*h+.10*R*(math.sin(t)<0)*math.sin(t)))
     U=np.array(U); nU=len(U); B=np.array([(np.cos(t),0,np.sin(t)*1.0+.10*(np.sin(t)<0)*np.sin(t)) for t in th]); U=np.vstack((U,B)); nV=len(U)
     ca=[(k*seg+i,k*seg+(i+1)%seg,(k+1)*seg+(i+1)%seg,(k+1)*seg+i) for k in range(ani) for i in range(seg)]; fondo=tuple(reversed([nU+i for i in range(seg)]))
     px=r.uniform(x0,x1,n); pz=r.uniform(z0,z1,n); rr=np.clip(rmin*(1-r.random(n))**-.62,rmin,rmax); el=r.uniform(.85,1.2,n); aparece=np.full(n,-9.); muere=np.full(n,1e9)
+    # las que se tocan se funden: quedan solo las grandes
+    od=np.argsort(-rr); viva=np.ones(n,bool)
+    for a_ in range(n):
+        i=od[a_]
+        if viva[i]: k=(np.hypot(px-px[i],pz-pz[i])<(rr+rr[i])*1.12)&(rr<=rr[i]); k[i]=False; viva&=~k
+    px,pz,rr,el=px[viva],pz[viva],rr[viva],el[viva]; n=len(px); aparece,muere=aparece[:n],muere[:n]
     for (sx,sw) in separa: k=np.abs(px-sx)<sw; px[k]+=np.where(px[k]<sx,-1,1)*sw
     # corredoras
     cab=[]; ex,ez,er,et=[],[],[],[]
     for j in range(corren):
-        x=r.uniform(x0+.02,x1-.02); z=r.uniform(z0+.2*(z1-z0),z1+.12); rj=r.uniform(.0030,.0050); Z=[];X=[]; v=0; fr=r.uniform(-40,F*.75); xf=x
+        x=r.uniform(x0+.02,x1-.02); z=r.uniform(z0+.2*(z1-z0),z1+.12); rj=r.uniform(.0030,.0050); Z=[];X=[]; v=0; fr=r.uniform(-90,F*.6); xf=x
         for f in range(1,F+2):
             tir=max(0,noise.noise(Vector((f*.035,j*3.7,1)))+.18); obj=(.0055*tir*2.6*vel) if f>fr else 0; v+=(obj-v)*.12; z-=v; xf+=.00055*noise.noise(Vector((z*60,j*5.1,4)))*(v>2e-4)*3; Z.append(z); X.append(xf)
-            if v>.0006 and r.random()<.42: ex.append(xf+r.normal(0,.0006)); ez.append(z+rj*1.1); er.append(rj*r.uniform(.12,.40)); et.append(f)
+            if v>.0006 and r.random()<.75: ex.append(xf+r.normal(0,.0006)); ez.append(z+rj*1.1); er.append(rj*r.uniform(.12,.46)); et.append(f)
         Z=np.array(Z);X=np.array(X); cab.append((X,Z,rj))
         for i in range(n):
             if abs(px[i]-x)<.012:
                 g=np.flatnonzero((np.abs(Z-pz[i])<rj)&(np.abs(X-px[i])<rj+rr[i]*.6)); 
                 if len(g): muere[i]=g[0]
     px=np.r_[px,ex]; pz=np.r_[pz,ez]; rr=np.r_[rr,er]; aparece=np.r_[aparece,et]; muere=np.r_[muere,np.full(len(ex),1e9)]; el=np.r_[el,r.uniform(.8,1.3,len(ex))]; ne=len(px); T=ne+corren
+    fa,fb=r.uniform(0,6.28,(2,T)); aa,ab=np.abs(r.normal(0,.10,T)),np.abs(r.normal(0,.055,T)); an=np.arctan2(U[:,2],U[:,0]); defo=1+aa[:,None]*np.cos(2*an[None]+fa[:,None])+ab[:,None]*np.cos(3*an[None]+fb[:,None])
     def pos(f):
         a=np.clip((f-aparece)/3,0,1)*np.clip((muere-f)/2,0,1); R=rr*a; cx=np.r_[px,[c[0][f-1] for c in cab]]; cz=np.r_[pz,[c[1][f-1] for c in cab]]; R=np.r_[R,[c[2] for c in cab]]; E=np.r_[el,[1.35]*corren]
-        fuera=(cz<z0)|(cz>z1); R=np.where(fuera,1e-6,np.maximum(R,1e-6)); P=U[None]*R[:,None,None]; P[:,:,2]*=E[:,None]; P[:,:,0]+=cx[:,None]; P[:,:,2]+=cz[:,None]; P[:,:,1]=y+hacia*(P[:,:,1]+.0001); return P.reshape(-1,3).astype('f')
+        fuera=(cz<z0)|(cz>z1); R=np.where(fuera,1e-6,np.maximum(R,1e-6)); P=U[None]*R[:,None,None]; P[:,:,0]*=defo; P[:,:,2]*=defo; P[:,:,2]*=E[:,None]; P[:,:,0]+=cx[:,None]; P[:,:,2]+=cz[:,None]; P[:,:,1]=y+hacia*(P[:,:,1]+.0001); return P.reshape(-1,3).astype('f')
     base=np.arange(T)*nV; caras=(np.array(ca)[None]+base[:,None,None]).reshape(-1,4); fo=(np.array(fondo)[None]+base[:,None]); me=bpy.data.meshes.new('Gotas'); nq=len(caras); nl=nq*4+T*seg
     me.vertices.add(T*nV); me.loops.add(nl); me.polygons.add(nq+T); me.loops.foreach_set('vertex_index',np.r_[caras.ravel(),fo.ravel()].astype('i')); me.polygons.foreach_set('loop_start',np.r_[np.arange(nq)*4,nq*4+np.arange(T)*seg].astype('i')); me.vertices.foreach_set('co',pos(1).ravel()); me.update(calc_edges=True); me.validate(); me.shade_smooth()
     m=mat('AguaGota',(1,1,1),.0,trans=1,ior=1.333); me.materials.append(m); o=bpy.data.objects.new('Gotas',me); bpy.context.scene.collection.objects.link(o); o.visible_shadow=False; o.visible_diffuse=False
@@ -115,7 +122,7 @@ def cuarto(q,estante=True):
     muro=pbr('beige_wall_001','2k',.6,1.0,tinte=(.17,.21,.16)); piso=pbr('herringbone_parquet','2k',.55,1.0,tinte=(.36,.25,.17),rug=.9); x=2.5; y0=-1.9; al=3.05
     plano(5.0,(0,(YV+y0)/2,0),piso,tam_y=YV-y0+.2)
     for a,b in((-x,-.78),(.78,x)): caja((b-a,.24,al),((a+b)/2,YV+.12,al/2),muro,0)
-    caja((1.6,.24,.76),(0,YV+.12,.38),muro,0); caja((1.6,.24,al-2.70),(0,YV+.12,(al+2.70)/2),muro,0)
+    caja((1.56,.24,.76),(0,YV+.12,.38),muro,0); caja((1.56,.24,al-2.70),(0,YV+.12,(al+2.70)/2),muro,0)
     for s in(-1,1): caja((.2,YV-y0+.4,al),(s*(x+.1),(YV+y0)/2,al/2),muro,0); caja((.03,YV-y0,.16),(s*(x-.015),(YV+y0)/2,.08),q.roble,.006); caja((.035,YV-y0,.05),(s*(x-.017),(YV+y0)/2,.98),q.roble,.01)
     caja((5.2,.2,al),(0,y0-.1,al/2),muro,0); caja((5.2,5.6,.1),(0,(YV+y0)/2,al+.05),mat('Cielorraso',(.25,.23,.2),.9),0)
     if estante: estanteria(q,(-.55,y0+.17,0),3.7,2.55); 
@@ -167,7 +174,7 @@ def lampara_banco(q,loc,rot=0,energia=16,encendida=None,alto=.36):
     """Lampara de banquero (Emeralite, patentada en 1909): laton y pantalla de vidrio verde de doble capa. Devuelve (padre, luz)."""
     L=q.laton; o=[torno([(0,0),(.092,0),(.094,.006),(.088,.013),(.080,.015),(.072,.022),(.040,.028),(.022,.036),(.013,.050),(.010,.070),(.013,.078),(.016,.084),(.013,.090),(.0075,.098),(.0075,alto-.06),(.012,alto-.055),(.012,alto-.045),(.006,alto-.04)],L)]
     for s in(-1,1): o.append(tubo([(0,0,alto-.05),(s*.05,0,alto-.055),(s*.120,0,alto-.045),(s*.142,0,alto-.012),(s*.142,0,alto+.016)],.0042,L)); o.append(torno([(0,-.008),(.009,-.006),(.011,0),(.009,.006),(0,.009)],L,24,(s*.146,0,alto+.018)))
-    M=mat('PantallaVerde',(.006,.11,.045),.10,capa=1); N=M.node_tree; b=N.nodes['Principled BSDF']; tl=nodo(N,'ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(.0012,.070,.018,1); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.40; N.links.new(b.outputs[0],mx.inputs[1]); N.links.new(tl.outputs[0],mx.inputs[2]); di=nodo(N,'ShaderNodeBsdfDiffuse'); di.inputs[0].default_value=(.86,.82,.70,1); ge=nodo(N,'ShaderNodeNewGeometry'); m2=nodo(N,'ShaderNodeMixShader'); N.links.new(ge.outputs['Backfacing'],m2.inputs[0]); N.links.new(mx.outputs[0],m2.inputs[1]); N.links.new(di.outputs[0],m2.inputs[2]); N.links.new(m2.outputs[0],N.nodes['Material Output'].inputs[0])
+    M=mat('PantallaVerde',(.006,.11,.045),.10,capa=1); N=M.node_tree; b=N.nodes['Principled BSDF']; tl=nodo(N,'ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(.0010,.042,.013,1); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.40; N.links.new(b.outputs[0],mx.inputs[1]); N.links.new(tl.outputs[0],mx.inputs[2]); di=nodo(N,'ShaderNodeBsdfDiffuse'); di.inputs[0].default_value=(.86,.82,.70,1); ge=nodo(N,'ShaderNodeNewGeometry'); m2=nodo(N,'ShaderNodeMixShader'); N.links.new(ge.outputs['Backfacing'],m2.inputs[0]); N.links.new(mx.outputs[0],m2.inputs[1]); N.links.new(di.outputs[0],m2.inputs[2]); N.links.new(m2.outputs[0],N.nodes['Material Output'].inputs[0])
     V=[];C=[];nu,nv=72,18; sg=lambda v,e: math.copysign(abs(v)**e,v)
     for j in range(nv+1):
         f=-.10+(math.pi/2+.10)*j/nv; ce=max(0,math.cos(f)); se=math.sin(f)
@@ -222,7 +229,7 @@ def perchero(q,loc,rot=0,sombrero_=True,abrigo=True):
     P=grupo('Perchero',o,loc,(0,0,rot))
     if sombrero_: h=sombrero((0,-.02,1.86),(.20,.10,.6)); h.parent=P
     return P
-def libro_cerrado(loc=(0,0,0),rot=(0,0,0),a=.165,l=.235,g=.062,color=(.050,.016,.010),q=None):
+def libro_cerrado(loc=(0,0,0),rot=(0,0,0),a=.165,l=.235,g=.062,color=(.034,.011,.008),q=None):
     """Tomo grueso encuadernado en cuero: nervios en el lomo, filetes de oro, cantos de hojas reales. Acostado; el lomo mira a -x."""
     cu=cuero(color,.52,620,'Piel',.5,.45,26); o=[]; t=.0042; e=.004
     for z in(t/2,g-t/2): o.append(caja((a,l,t),(0,0,z),cu,.0016))
