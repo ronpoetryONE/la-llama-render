@@ -18,7 +18,6 @@ jobs:
       - id: l
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          gh release view cuadros-la-llama >/dev/null 2>&1 || gh release create cuadros-la-llama --prerelease --title "La llama: cuadros (no es un video para ver)" --notes "Cuadros dibujados por Actions." --target "$GITHUB_SHA"
           echo "lotes=$(python3 -c "import json;print(json.dumps(json.load(open('realista/orden.json'))['lotes']))")" >> "$GITHUB_OUTPUT"
   dibujar:
     needs: plan

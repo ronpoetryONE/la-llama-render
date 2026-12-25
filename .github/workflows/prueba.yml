@@ -33,5 +33,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}', ID: '${{ steps.p.outputs.id }}' }
         run: |
           mkdir -p /tmp/sale; [ -f /tmp/sale/codigo.txt ] || { echo 1 > /tmp/sale/codigo.txt; echo "la maquina fallo antes de dibujar" > /tmp/sale/registro.txt; }
-          tar -cf /tmp/r.tar -C /tmp/sale .
-          gh release create "$ID" /tmp/r.tar --prerelease --title "$ID" --notes "prueba" --target "$GITHUB_SHA"
+          tar -cf "/tmp/$ID.tar" -C /tmp/sale .
+          for i in 1 2 3 4; do gh release upload pruebas "/tmp/$ID.tar" --clobber && exit 0; sleep $((i*5)); done; exit 1
