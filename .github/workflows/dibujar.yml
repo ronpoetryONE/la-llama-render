@@ -4,7 +4,7 @@ on:
   push:
     paths: ['realista/orden.json']
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: la-llama-${{ github.run_id }}
   cancel-in-progress: false
@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 18
       matrix:
         lote: ${{ fromJson(needs.plan.outputs.lotes) }}
     name: ${{ matrix.lote.nombre }}
@@ -46,3 +46,7 @@ jobs:
           set -e
           echo '${{ toJson(matrix.lote.tareas) }}' > tareas.json
           python3 realista/herramientas/lote.py tareas.json
+      - name: Entregar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'cuadros-${{ matrix.lote.nombre }}', path: /tmp/c, retention-days: 14, compression-level: 0, if-no-files-found: ignore }
