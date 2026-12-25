@@ -3,7 +3,7 @@ from nucleo import _img
 from bloqueg import *
 AJUSTES=dict(muestras=48,paso=3)
 def cinta(n,puntos,ancho,vel):
-    """Tira de papel que sigue un recorrido (x,y,z) suavizado. Las letras avanzan por la cinta: 11,5 mm por letra."""
+    """Tira de papel que sigue un recorrido (x,y,z) suavizado. Las letras avanzan por la cinta: 14,8 mm por letra."""
     # Catmull-Rom fino con longitud de arco
     P=[Vector(p) for p in puntos]; P=[P[0]*2-P[1]]+P+[P[-1]*2-P[-2]]; Q=[]
     for i in range(1,len(P)-2):
@@ -15,7 +15,7 @@ def cinta(n,puntos,ancho,vel):
         T=(Q[min(i+1,len(Q)-1)]-Q[max(i-1,0)]).normalized(); lat=Vector((0,1,0)) if abs(T.y)<.9 else Vector((1,0,0)); lat=(lat-T*lat.dot(T)).normalized(); nr=T.cross(lat)
         for j in range(5): h=(j/4-.5); V.append(q+lat*(h*ancho)+nr*(.0006*(1-4*h*h))); U.append((S,j/4))
     C=[(i*5+j,i*5+j+1,i*5+j+6,i*5+j+5) for i in range(len(Q)-1) for j in range(4)]
-    M=bpy.data.materials.new('Cinta'); M.use_nodes=True; N,K,mt,mz,ruido=nodos(M); b=N.nodes['Principled BSDF']; tc=N.nodes.new('ShaderNodeTexCoord'); mp=N.nodes.new('ShaderNodeMapping'); LP=48*.0115; mp.inputs['Scale'].default_value=(1/LP,1,1); K(tc.outputs['UV'],mp.inputs[0])
+    M=bpy.data.materials.new('Cinta'); M.use_nodes=True; N,K,mt,mz,ruido=nodos(M); b=N.nodes['Principled BSDF']; tc=N.nodes.new('ShaderNodeTexCoord'); mp=N.nodes.new('ShaderNodeMapping'); LP=48*.0148; mp.inputs['Scale'].default_value=(1/LP,1,1); K(tc.outputs['UV'],mp.inputs[0])
     im=N.nodes.new('ShaderNodeTexImage'); im.image=_img(os.path.join(os.path.dirname(os.path.abspath(sys.modules['nucleo'].__file__)),'carta_img','tira.png'),True); im.extension='REPEAT'; K(mp.outputs[0],im.inputs[0])
     for f in(1,n): mp.inputs['Location'].default_value=(-vel*f/24/LP,0,0); mp.inputs['Location'].keyframe_insert('default_value',frame=f)
     for fc in N.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
@@ -58,25 +58,26 @@ def construir(s,n):
     mesa=pbr('dark_wood','2k',1.3,1.0,tinte=(.50,.40,.34),rug=.75); caja((1.7,.95,.04),(.1,.18,-.02),mesa,.006)
     # la cinta entra por la izquierda, cruza la platina bajo el objetivo y cae en rizos
     z=ST.z+.0012; x0,y0=ST.x,ST.y
-    cinta(n,[(-.62,y0+.03,.035),(-.42,y0+.02,.050),(-.24,y0+.006,.090),(-.12,y0,z-.004),(-.05,y0,z),(x0,y0,z),(x0+.05,y0,z),(x0+.11,y0,z-.004),(x0+.19,y0-.004,.092),(x0+.25,y0-.01,.040),(x0+.31,y0-.012,.004),(x0+.40,y0-.010,.006),(x0+.46,y0+.004,.040),(x0+.42,y0+.014,.074),(x0+.355,y0+.020,.060),(x0+.36,y0+.026,.018),(x0+.44,y0+.03,.004),(x0+.56,y0+.04,.012),(x0+.72,y0+.05,.003)],.0125,.030)
+    cinta(n,[(-.62,y0+.03,.035),(-.42,y0+.02,.050),(-.24,y0+.006,.090),(-.12,y0,z-.004),(-.05,y0,z),(x0,y0,z),(x0+.05,y0,z),(x0+.11,y0,z-.004),(x0+.19,y0-.004,.092),(x0+.25,y0-.01,.040),(x0+.31,y0-.012,.004),(x0+.40,y0-.010,.006),(x0+.46,y0+.004,.040),(x0+.42,y0+.014,.074),(x0+.355,y0+.020,.060),(x0+.36,y0+.026,.018),(x0+.44,y0+.03,.004),(x0+.56,y0+.04,.012),(x0+.72,y0+.05,.003)],.0162,.034)
     # la luz nace bajo la platina: atraviesa la cinta y enciende el objetivo
     lu=luz('SPOT',tuple(ST-Vector((0,0,.003))),3.2,tuple(ST),.006,(1.0,.80,.50),angulo=math.radians(120),mezcla=.6); parpadeo(lu,3.2,.04,.2,2)
     p=luz('POINT',tuple(ST+Vector((0,0,.004))),.22,tam=.003,color=(1.0,.80,.50)); p.visible_glossy=False
     # vidrieria y libros a media distancia
     q=modelo('chemistry_set','1k'); b=[o.matrix_world@Vector(c) for o in mallas(q) for c in o.bound_box]; bpy.context.view_layer.update(); print('quimica',[(round(min(v[i] for v in b),2),round(max(v[i] for v in b),2)) for i in range(3)])
-    q.location=(.42,.46,0); q.rotation_euler=(0,0,.25)
+    q.location=(.50,.52,0); q.rotation_euler=(0,0,.25)
     # fondo: muro verde botella, ventana con luna y la bata en su perchero
     muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((6,.1,3.4),(0,3.2,.9),muro,0)
     for i in range(3):
-        for j in range(3): tarjeta((.62+i*.34,3.12,.42+j*.40),(.62+i*.34,-3,.42+j*.40),.31,.37,.16+.13*j+.05*i,(.20,.38,.85),.18,i+j*3,.12,camara=True)
-    caja((1.12,.05,1.30),(.96,3.17,.82),mat('Marco',(.05,.045,.035),.5),.01)
-    luz('AREA',(.96,3.0,.9),14,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
-    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(-.62,2.35,1.02); bt.rotation_euler=(0,0,.25)
-    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(-.62,2.46,.05),mat('Palo',(.05,.028,.016),.4),.012); curva([(-.62,2.45,1.06),(-.62,2.38,1.03),(-.62,2.34,1.05),(-.62,2.33,1.10)],.009,lat)
-    luz('SPOT',(1.0,1.3,1.7),190,(-.62,2.35,.5),.25,(.45,.65,1.0),angulo=math.radians(34),mezcla=.8)
+        for j in range(3): tarjeta((.18+i*.34,3.12,.02+j*.40),(.18+i*.34,-3,.02+j*.40),.31,.37,.16+.13*j+.05*i,(.20,.38,.85),.18,i+j*3,.12,camara=True)
+    caja((1.12,.05,1.30),(.52,3.17,.42),mat('Marco',(.05,.045,.035),.5),.01)
+    luz('AREA',(.52,3.0,.6),16,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
+    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(1.78,2.75,.92); bt.rotation_euler=(0,0,.25)
+    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.78,2.86,-.15),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.78,2.85,.96),(1.78,2.78,.93),(1.78,2.74,.95),(1.78,2.73,1.0)],.009,lat)
+    luz('SPOT',(.70,2.2,1.5),70,(1.78,2.75,.45),.25,(.45,.65,1.0),angulo=math.radians(34),mezcla=.8)
     # contraluz de laton y relleno minimo
     luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)
     polvo(160,(0,0,.22),(.5,.3,.3),.00022,(.01,.004,.012),(1,.9,.7),0,semilla=4)
     c=camara((-.1,-.62,.2),tuple(ST),60,foco=tuple(ST),f=3.5)
-    recorrido(c,[(1,(x0-.20,y0-.50,z+.215),(x0+.030,y0,z+.016)),(n,(x0-.13,y0-.34,z+.135),(x0+.022,y0,z+.008))],.0008)
+    # empieza letra por letra y se aleja hasta mostrar el cuarto: la bata colgada, nadie
+    recorrido(c,[(1,(x0-.10,y0-.27,z+.135),(x0+.020,y0,z+.006),62),(n,(x0-.30,y0-.86,z+.135),(x0+.135,y0,z+.085),44)],.0008)
 import sys

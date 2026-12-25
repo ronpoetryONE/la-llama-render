@@ -113,7 +113,7 @@ def patron_chaqueta(largo=.60,h=.0125):
     ab=.006; cu_f=muestrea(curva(cue,(.075,H-.085),(ab,H-.098)),h)[1:]; ce_f=muestrea([(ab,H-.098),(ab,0)],h)[1:]; bj=muestrea([(ab,0),dob],h)[1:-1]
     fd=der+cu_f+ce_f+bj; m_f=costura+[False]*(len(cu_f)+len(ce_f)+len(bj))
     return esp,m_e,fd,m_f,dict(ns=ns,cb=len(cu_b),cf=len(cu_f),cen=len(ce_f))
-def chaqueta(n,flexion=6,tension=30,masa=.5,largo=.60,semilla=1,giro=0,cuadros=150,h=.0125,dx=0):
+def chaqueta(n,flexion=1.5,tension=22,masa=.12,largo=.60,semilla=1,giro=0,cuadros=150,h=.0125,dx=0):
     nueva(1); a=math.atan(.155)
     r=caja((.372,.040,.50),(0,.285-.2475*.155,.957-.2475),None,.016); r.rotation_euler=(-a,0,0); choca(r,.009,40); choca(caja((.434,.470,.022),(0,-.004,.440),None,.008),.004,30)
     for sx in(-1,1): choca(caja((.034,.034,.43),(sx*.182,.205,.215),None,.004),.004,30)
@@ -125,7 +125,7 @@ def chaqueta(n,flexion=6,tension=30,masa=.5,largo=.60,semilla=1,giro=0,cuadros=1
         a=b; c=np.roll(b,-1,0); d=c-a; t=np.clip(((p-a)*d).sum(1)/((d*d).sum(1)+1e-12),0,1); return float(np.hypot(*((a+d*t[:,None]-p).T)).min())
     # el respaldo se inclina: y del respaldo segun z
     def yres(z): return .285+(z-.955)*.155
-    z0=1.135-H
+    z0=.985-(H-.022)
     B0=np.array([p for p,m in zip(esp,me) if m]); 
     def pon(x,y,lado,db):
         z=z0+y; g=.052*min(1,(db/.085))**.5; 
@@ -150,8 +150,8 @@ def chaqueta(n,flexion=6,tension=30,masa=.5,largo=.60,semilla=1,giro=0,cuadros=1
     if giro: 
         c0=Vector((0,.26,0)); R=Matrix.Rotation(giro,3,'Z')
         for v in o.data.vertices: v.co=c0+R@(v.co-c0)
-    m=tela(o,masa,tension,flexion,8,True,0,2,.005,0,8); w=m.settings.effector_weights
-    for f,g in((1,.06),(45,.06),(70,1)): w.gravity=g; w.keyframe_insert('gravity',frame=f)
+    vg=o.vertex_groups.new(name='Fijo'); vg.add([i for i,(x,y) in enumerate(UV) if .115<abs(x)<.20 and y>H-.05 and V[i][1]==yres(V[i][2])],1,'REPLACE'); print('fijos',sum(1 for x in o.data.vertices if x.groups))
+    m=tela(o,masa,tension,flexion,8,True,0,2,.005,0,8); m.settings.vertex_group_mass='Fijo'
     v=correr(o,cuadros); 
     guardar(n,v,o,UV,dict(capa=np.array(cap,np.int8),cuello=np.array(cuello,np.int32),largo=np.float32(H)))
 def servilleta():
@@ -160,6 +160,6 @@ def servilleta():
     tela(o,.2,12,.25,8,True,0,1,.003); v=correr(o,70); guardar('servilleta',v,o,uv)
 if __name__=='__main__':
     for a in sys.argv[1:]:
-        if a=='cuero': chaqueta('chaqueta_cuero',6,30,.45,.575,2,-.04,150,dx=-.004)
-        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',3.5,28,.45,.545,4,.05,150,dx=.006)
+        if a=='cuero': chaqueta('chaqueta_cuero',2.0,24,.12,.575,2,0,90,dx=0)
+        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',.7,20,.12,.545,4,0,90,dx=.0)
         else: globals()[a]()
