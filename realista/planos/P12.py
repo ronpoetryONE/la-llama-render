@@ -26,7 +26,7 @@ def material_pompa(origen):
     fr=mt('ADD',.045,mt('MULTIPLY',mt('POWER',mt('SUBTRACT',1,cos,sat=True),3.6),.95)); refl=mt('MULTIPLY',fr,4.6)
     col=N.nodes.new('ShaderNodeVectorMath'); col.operation='SCALE'; K(cb.outputs[0],col.inputs[0]); K(refl,col.inputs['Scale'])
     mn=N.nodes.new('ShaderNodeVectorMath'); mn.operation='MINIMUM'; K(col.outputs[0],mn.inputs[0]); mn.inputs[1].default_value=(1,1,1)
-    gl=N.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=0; K(mn.outputs[0],gl.inputs[0])
+    gl=N.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=0; BR=N.nodes.new('ShaderNodeVectorMath'); BR.operation='MULTIPLY_ADD'; K(mn.outputs[0],BR.inputs[2]); BR.inputs[1].default_value=(1,.86,.62); K(BR.outputs[0],gl.inputs[0])
     tr=N.nodes.new('ShaderNodeBsdfTransparent'); iv=N.nodes.new('ShaderNodeVectorMath'); iv.operation='SUBTRACT'; iv.inputs[0].default_value=(1,1,1); s2=N.nodes.new('ShaderNodeVectorMath'); s2.operation='SCALE'; s2.inputs['Scale'].default_value=.85; K(mn.outputs[0],s2.inputs[0]); K(s2.outputs[0],iv.inputs[1]); K(iv.outputs[0],tr.inputs[0])
     ad=N.nodes.new('ShaderNodeAddShader'); K(gl.outputs[0],ad.inputs[0]); K(tr.outputs[0],ad.inputs[1])
     # agujero que se abre: angulo desde el punto de ruptura, con borde festoneado
@@ -34,6 +34,7 @@ def material_pompa(origen):
     ang=mt('ADD',ang,mt('ADD',mt('MULTIPLY',mt('SUBTRACT',ruido(nz.outputs[0],7,2),.5),.16),mt('MULTIPLY',mt('SUBTRACT',ruido(nz.outputs[0],26,2),.5),.07)))
     fre=N.nodes.new('ShaderNodeValue'); fre.name='Frente'
     for f in range(1,F+1): fre.outputs[0].default_value=frente(f); fre.outputs[0].keyframe_insert('default_value',frame=f)
+    bd=mt('MULTIPLY',mt('POWER',mt('SUBTRACT',1,mt('DIVIDE',mt('ABSOLUTE',mt('SUBTRACT',ang,fre.outputs[0])),.045),sat=True),2),.8); K(bd,BR.inputs[0])   # cordon de liquido en el borde
     viva=mt('GREATER_THAN',ang,fre.outputs[0]); t0=N.nodes.new('ShaderNodeBsdfTransparent'); mx=N.nodes.new('ShaderNodeMixShader'); K(viva,mx.inputs[0]); K(t0.outputs[0],mx.inputs[1]); K(ad.outputs[0],mx.inputs[2]); K(mx.outputs[0],out.inputs[0]); return M
 def frente(f):
     if f<REV: return -1.0
@@ -41,7 +42,7 @@ def frente(f):
 def construir(s,n):
     # Vanitas: lo perfecto que no dura. El palacio dorado existe solo en el reflejo.
     s.cycles.transparent_max_bounces=24; s.cycles.glossy_bounces=3
-    w=s.world; N=w.node_tree; bg=N.nodes['Background']; cielo('old_hall',.62,giro=.6,res='2k',color=(1.0,.66,.30)); K=N.links.new
+    w=s.world; N=w.node_tree; bg=N.nodes['Background']; cielo('old_hall',1.0,giro=.6,res='2k',color=(1.0,.66,.30)); K=N.links.new
     # la camara ve un fondo azul de noche; el palacio solo lo ven los reflejos
     lp=N.nodes.new('ShaderNodeLightPath'); b2=N.nodes.new('ShaderNodeBackground'); mx=N.nodes.new('ShaderNodeMixShader'); tc=N.nodes.new('ShaderNodeTexCoord'); gr=N.nodes.new('ShaderNodeValToRGB')
     dp=N.nodes.new('ShaderNodeVectorMath'); dp.operation='DISTANCE'; K(tc.outputs['Window'],dp.inputs[0]); dp.inputs[1].default_value=(.60,.42,0); K(dp.outputs['Value'],gr.inputs[0]); e=gr.color_ramp.elements; gr.color_ramp.interpolation='EASE'; e[0].color=(.020,.040,.085,1); e[1].position=.85; e[1].color=(.0012,.0025,.006,1)
@@ -61,15 +62,11 @@ def construir(s,n):
     grupo=rng.normal(size=(ng,3)); vel=tg*rng.uniform(.15,.75,ng)[:,None]+v*rng.normal(.06,.12,ng)[:,None]+grupo*.05
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); ico=bpy.context.object; iv=np.array([q.co[:] for q in ico.data.vertices],np.float32); ic=np.array([p.vertices[:] for p in ico.data.polygons]); bpy.data.objects.remove(ico); m=len(iv)
     caras=(ic[None]+np.arange(ng)[:,None,None]*m).reshape(-1,3); G=malla('Gotas',np.zeros((ng*m,3)).tolist(),caras.tolist(),mat('Gota',(1,1,1),0,trans=1,ior=1.33),True)
-    # gota que cuelga del polo de la pompa
-    gp=esfera(.0062,mat('GotaPolo',(1,1,1),0,trans=1,ior=1.33),(0,0,0),24); gp.scale=(.0052,.0052,.0068)
     def cuadro(sc,*_):
         f=sc.frame_current; t=f/24; c=C0+Vector((.022*math.sin(t*.7),0,.018*math.sin(t*.9+1)+.012*t/4)); P.location=c
         x,y,z=base[:,0],base[:,1],base[:,2]; a=.020*math.sin(t*3.1); b=.013*math.sin(t*4.3+1); e=.007*math.sin(t*6.1+2); r=1+a*(1.5*z*z-.5)+b*(x*x-y*y)+e*(5*x*x*x-3*x)*.5
         P.data.vertices.foreach_set('co',(base*r[:,None]).ravel()); P.data.update(); P.hide_render=frente(f)>math.pi*1.12
         for o,p,k in chicas: o.location=p+Vector((.03*math.sin(t*.6+k),.02*math.sin(t*.5+k*2),.02*math.sin(t*.8+k*3)+.016*t))
-        gp.location=c+Vector((0,0,-R*(1+a)-.004)); td=t-(REV+13)/24
-        if td>0: gp.location.z-=.35*td*td*4; 
         ed=np.maximum(0,(f-nace)/24); viv=f>=nace; k=3.2; fr=(1-np.exp(-k*ed))/k; cp=np.array(c)
         pos=cp+v*R+vel*fr[:,None]*1.7; pos[:,2]-=1.1*(ed-fr)/k*1.6          # camara lenta: gravedad a un cuarto
         d=vel/np.linalg.norm(vel,axis=1)[:,None]; est=1+2.6*np.exp(-ed*9)     # hilos que se recogen en gotas

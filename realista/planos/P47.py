@@ -18,16 +18,16 @@ def construir(s,n):
     eb=mat('Ebano',(.016,.008,.005),.28,capa=.35)
     torno(redondea([(0,.0335),(.0052,.0335),(.0060,.040),(.0070,.055),(.0074,.075),(.0070,.095),(.0062,.108),(.0066,.112),(.0058,.118),(.003,.121),(0,.1215)],.0015),eb,64,padre=ej)
     # recorrido de la lupa: relee la ultima linea y cruza hacia el vacio de la firma
-    alt=.027; T=[W(50,160),W(86,164),W(103,189)]
+    alt=.031; T=[W(50,160),W(86,164),W(103,189)]
     def lup(f):
         q=(f-1)/(n-1); q=.35*q+.65*suave(q); return T[0]*(1-q)**2+T[1]*2*q*(1-q)+T[2]*q*q,q
     for f in range(1,n+1):
-        p,q=lup(f); L.location=(p.x,p.y,alt+.0008*math.sin(f*.05)); L.rotation_euler=(math.radians(6+1.0*math.sin(f*.043)),math.radians(-4+.8*math.sin(f*.031+1)),math.radians(-31+5*q)); L.keyframe_insert('location',frame=f); L.keyframe_insert('rotation_euler',frame=f)
+        p,q=lup(f); L.location=(p.x,p.y,alt+.0008*math.sin(f*.05)); L.rotation_euler=(math.radians(17+1.0*math.sin(f*.043)),math.radians(-4+.8*math.sin(f*.031+1)),math.radians(-31+5*q)); L.keyframe_insert('location',frame=f); L.keyframe_insert('rotation_euler',frame=f)
     # una sola fuente: el haz rasante de una lampara de mesa, atras a la izquierda
     luz('SPOT',(-.27,.12,.125),13,(-.02,-.07,0),.010,(1.0,.74,.46),angulo=math.radians(37),mezcla=1.0)
     luz('AREA',(.6,.9,.7),1.3,(0,0,0),.30,FRIO)
     # la camara enfoca la imagen virtual que forma la lente (16 mm bajo el papel): solo lo que mira la lupa esta nitido
     c=camara((.05,-.30,.20),(0,-.05,0),62,foco=.3,f=5.0); a,_=lup(1); b,_=lup(n); D=c.data.dof
     def pos(p,dx,d,el): return (p.x+dx+.012,p.y-d*math.cos(el),d*math.sin(el))
-    recorrido(c,[(1,pos(a,.03,.325,math.radians(57)),(a.x+.030,a.y+.011,0)),(n,pos(b,-.01,.285,math.radians(60)),(b.x-.018,b.y+.008,0))],.0006)
+    recorrido(c,[(1,pos(a,.03,.325,math.radians(64)),(a.x+.030,a.y+.011,0)),(n,pos(b,-.01,.285,math.radians(67)),(b.x-.018,b.y+.008,0))],.0006)
     for f in range(1,n+1): D.focus_distance=.325+(.285-.325)*(f-1)/(n-1)+.017; D.keyframe_insert('focus_distance',frame=f)
