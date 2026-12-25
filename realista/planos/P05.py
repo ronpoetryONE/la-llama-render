@@ -58,7 +58,7 @@ def construir(s,n):
     dg=bpy.context.evaluated_depsgraph_get(); C0=Vector((0,0,1.07)); MW=r.matrix_world.copy(); IM=MW.inverted()
     nudo=1.02+.03
     top=max((MW@v.co).z for v in r.data.vertices if (MW@v.co).xy.length<.05)
-    hem=mat('CanamoLazo',(.33,.23,.12),.88); kk=_N(hem.node_tree); bb_=hem.node_tree.nodes['Principled BSDF']; uv=kk.n('ShaderNodeTexCoord').outputs['UV']; wv=kk.n('ShaderNodeTexWave'); wv.bands_direction='DIAGONAL'; wv.inputs['Scale'].default_value=1; mm=kk.mapa(uv,(190,1.0,1)); kk.pon(wv.inputs[0],mm.outputs[0]); wv.inputs['Distortion'].default_value=.6; bu=kk.n('ShaderNodeBump'); bu.inputs['Distance'].default_value=.004; kk.pon(bu.inputs['Height'],wv.outputs[1]); kk.pon(bb_.inputs['Normal'],bu.outputs[0]); kk.pon(bb_.inputs['Base Color'],kk.mix(wv.outputs[1],(.13,.085,.04),(.50,.36,.20)))
+    hem=mat('CanamoLazo',(.33,.23,.12),.88); kk=_N(hem.node_tree); bb_=hem.node_tree.nodes['Principled BSDF']; uv=kk.n('ShaderNodeTexCoord').outputs['UV']; wv=kk.n('ShaderNodeTexWave'); wv.bands_direction='DIAGONAL'; wv.inputs['Scale'].default_value=1; mm=kk.mapa(uv,(38,1.885,1)); kk.pon(wv.inputs[0],mm.outputs[0]); wv.inputs['Distortion'].default_value=.6; bu=kk.n('ShaderNodeBump'); bu.inputs['Distance'].default_value=.004; kk.pon(bu.inputs['Height'],wv.outputs[1]); kk.pon(bb_.inputs['Normal'],bu.outputs[0]); kk.pon(bb_.inputs['Base Color'],kk.mix(wv.outputs[1],(.13,.085,.04),(.50,.36,.20)))
     for a in(.35,1.5,2.6):
         d=Vector((math.cos(a),math.sin(a),0)); ps=[]
         for i in range(97):
@@ -77,13 +77,14 @@ def construir(s,n):
     # 2. el hielo
     bpy.ops.mesh.primitive_cube_add(size=1); h=bpy.context.object; sb=h.modifiers.new('S','SUBSURF'); sb.subdivision_type='SIMPLE'; sb.levels=6; bpy.ops.object.modifier_apply(modifier='S'); h.location=(D,.0,Z); h.rotation_euler=(0,0,.5); me=h.data; h.shape_key_add(name='Basis'); k2=h.shape_key_add(name='Derrite')
     for i,v in enumerate(me.vertices):
-        c=v.co.copy(); q=c*2; sph=q.normalized()*max(abs(q.x),abs(q.y),abs(q.z)); q=q.lerp(sph,.26)
+        c=v.co.copy(); q=c*2; sph=q.normalized()*max(abs(q.x),abs(q.y),abs(q.z)); q=q.lerp(sph,.40)
         for K,(sx,sz,am) in enumerate(((.205,.235,1.),(.192,.215,1.25))):
             t=(q.z+1)/2; w=1+.10*(1-t)**3-.10*t; e=Vector((q.x*sx/2*w,q.y*sx*.80/2*w,t*sz)); nn=noise.noise(Vector((c.x*4,c.y*4,c.z*1.7)))*.011*am+noise.noise(Vector((c.x*11,c.y*11,c.z*2.2)))*.0045*am+noise.noise(c*22)*.0012; di=Vector((q.x,q.y,q.z*.4)).normalized(); e+=di*nn*(1 if t>.03 else .3)
+            e.z-=t*(.020*q.x+.013*q.y); e.x+=.022*t*t
             if t>.97: e.z+=noise.noise(Vector((c.x*6,c.y*6,2)))*.008-.010*(1-abs(q.x))*(1-abs(q.y))
             (k2 if K else me.shape_keys.key_blocks[0]).data[i].co=e
     me.shade_smooth(); anima(k2,'value',[(1,0),(n,1)])
-    hi=mat('Hielo',(.93,.97,1),.02,trans=1,ior=1.31); k=_N(hi.node_tree); b=hi.node_tree.nodes['Principled BSDF']; tc=k.n('ShaderNodeTexCoord').outputs['Object']; r1=k.ruido(k.mapa(tc,(22,22,5)).outputs[0],1,5,w=k.tiempo(.25)); r2=k.ruido(tc,90,3); k.pon(b.inputs['Roughness'],k.mr(k.ruido(tc,14,4),.5,.72,.015,.20)); bu=k.n('ShaderNodeBump'); bu.inputs['Strength'].default_value=.35; bu.inputs['Distance'].default_value=.004; k.pon(bu.inputs['Height'],k.m('ADD',r1,k.m('MULTIPLY',r2,.12))); k.pon(b.inputs['Normal'],bu.outputs[0]); poner(h,hi)
+    hi=mat('Hielo',(.93,.97,1),.02,trans=1,ior=1.31); k=_N(hi.node_tree); b=hi.node_tree.nodes['Principled BSDF']; tc=k.n('ShaderNodeTexCoord').outputs['Object']; r1=k.ruido(k.mapa(tc,(22,22,5)).outputs[0],1,5,w=k.tiempo(.25)); r2=k.ruido(tc,90,3); k.pon(b.inputs['Roughness'],k.mr(k.ruido(tc,14,4),.5,.72,.015,.20)); bu=k.n('ShaderNodeBump'); bu.inputs['Strength'].default_value=.35; bu.inputs['Distance'].default_value=.004; k.pon(bu.inputs['Height'],k.m('ADD',r1,k.m('MULTIPLY',r2,.12))); k.pon(b.inputs['Normal'],bu.outputs[0]); poner(h,hi); h.visible_shadow=False
     R=random.Random(9); gr=mat('Grieta',(.85,.93,1),.25,trans=.0); kg=_N(gr.node_tree); bg=gr.node_tree.nodes['Principled BSDF']; kg.pon(bg.inputs['Alpha'],kg.m('MULTIPLY',kg.mr(kg.ruido(kg.n('ShaderNodeTexCoord').outputs['Object'],46,6,rug=.66),.47,.62),.92))
     for i in range(15):   # grietas internas
         V=[];C=[];m=16; sz=R.uniform(.03,.065)

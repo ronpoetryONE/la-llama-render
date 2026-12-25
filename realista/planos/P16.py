@@ -19,9 +19,10 @@ def construir(s,n):
     for q,e in(((-9,24,9),22000),((-7,1,5),260)): a=luz('AREA',q,e,(.4,9,.3),5,(.42,.62,1.0)); a.visible_glossy=False
     # la bruma avanza hacia nosotros hasta borrar
     crece=[(1,0),(40,.10),(n,1)]
-    for y,h_,a,sem in((9.9,2.6,.62,2.2),(8.6,2.1,.66,6.4),(7.2,1.5,.52,9.6),(5.4,1.1,.40,12.8)):
-        o=carta_niebla(y,26,h_,a,sem,vel=.22,rizo=.8,k0=(.20,.62),color=(.036,.070,.128),pie=.55); N=o.data.materials[0].node_tree
+    for y,h_,a,sem in((9.9,3.4,.80,2.2),(8.4,3.0,.88,6.4),(7.0,2.2,.80,9.6),(5.2,1.3,.55,12.8)):
+        o=carta_niebla(y,26,h_,a,sem,vel=.22,rizo=.8,k0=(.12,.55),color=(.036,.070,.128),pie=.55); N=o.data.materials[0].node_tree
         ms=next(q for q in N.nodes if q.type=='MIX_SHADER'); k=_N(N); ms_l=ms.inputs[0].links[0].from_socket; k.pon(ms.inputs[0],k.m('MULTIPLY',ms_l,k.valor(crece)))
     juncos((-1.55,-3.3,0),30,.34,(.55,1.15),3)
     c=camara((-.6,-5.5,.85),(.25,9,1.15),40,foco=(1.2,8.2,.6),f=2.0)
     recorrido(c,[(1,(-.9,-6.0,1.10),(-.2,9,1.12)),(n,(-.82,-6.5,1.18),(-.16,9,1.16))],.008)
+    nunca_cero()

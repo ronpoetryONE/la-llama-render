@@ -7,10 +7,10 @@ def cada_cuadro(fn):
     """fn(cuadro) se ejecuta antes de dibujar cada cuadro (determinista, sin cache)."""
     def h(esc,dep=None): fn(esc.frame_current)
     bpy.app.handlers.frame_change_pre.append(h); return h
-def humo(origen,f0,densidad=1.0,sube=.12,viento=(.02,0),ancho=.0016,amax=5.0,color=(.45,.62,.95),amp=1.0,semilla=0,cierre=None,laminar=.55,filas=260,cols=16,hojas=2):
+def humo(origen,f0,densidad=1.0,sube=.12,viento=(.02,0),ancho=.0016,amax=5.0,color=(.45,.62,.95),amp=1.0,semilla=0,cierre=None,laminar=.55,filas=260,cols=16,hojas=2,guia=0.,velo=.10,filo=3.2):
     """Hilo de humo: laminas que se pliegan y brillan de canto, como el humo real. origen: funcion f->(x,y,z) o punto. f0: cuadro en que nace. cierre: [(cuadro,densidad)]."""
     og=origen if callable(origen) else (lambda f:origen); N=filas*cols; C=[(r*cols+c,r*cols+c+1,(r+1)*cols+c+1,(r+1)*cols+c) for r in range(filas-1) for c in range(cols-1)]; obs=[]
-    M,k,out=vacio('Humo'); lw=k.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; at=k.n('ShaderNodeAttribute',attribute_name='dens'); fa=k.m('ADD',.10,k.m('MULTIPLY',k.m('POWER',lw.outputs['Facing'],3.2),1.9))
+    M,k,out=vacio('Humo'); lw=k.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; at=k.n('ShaderNodeAttribute',attribute_name='dens'); fa=k.m('ADD',velo,k.m('MULTIPLY',k.m('POWER',lw.outputs['Facing'],filo),1.9))
     e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(*color,1); k.pon(e.inputs[1],k.m('MULTIPLY',fa,at.outputs['Fac'])); tr=k.n('ShaderNodeBsdfTransparent'); ad=k.n('ShaderNodeAddShader'); k.pon(ad.inputs[0],e.outputs[0]); k.pon(ad.inputs[1],tr.outputs[0]); k.pon(out.inputs[0],ad.outputs[0])
     for h in range(hojas):
         o=malla('Humo',[(0,0,0)]*N,C,M,True); o.data.attributes.new('dens','FLOAT','POINT'); o.visible_shadow=False; o.visible_diffuse=False; obs.append(o)
@@ -28,7 +28,7 @@ def humo(origen,f0,densidad=1.0,sube=.12,viento=(.02,0),ancho=.0016,amax=5.0,col
                 w=ancho*(1+5.5*a**1.1); base=noise.noise_vector(Vector((z*7-t*.10,ta*.75,semilla*5.3+h*.8)))*.026*T+noise.noise_vector(Vector((z*19,ta*1.7,semilla*5.3+9)))*.010*T; dd=cur(cierre,ta*24)*densidad*math.exp(-a*.55)*(1 if a<vivo or vivo==0 else 0)*min(1,a*9+.25)
                 for c in range(cols):
                     u=c/(cols-1)*2-1; d=noise.noise_vector(Vector((z*11-t*.05,ta*1.1+u*.55,semilla*3.1+u*.8+h*4)))*.022*T; i=r*cols+c
-                    co[i]=(ox+u*w+base.x+d.x+viento[0]*a**1.35,oy+u*w*.35+base.y+d.y+viento[1]*a**1.35,oz+z+d.z*.5); de[i]=dd*(1-abs(u)**4)
+                    co[i]=(ox+u*w+base.x+d.x+viento[0]*max(0,a-guia)**1.35,oy+u*w*.35+base.y+d.y+viento[1]*max(0,a-guia)**1.35,oz+z+d.z*.5); de[i]=dd*(1-abs(u)**4)
             o.data.vertices.foreach_set('co',co.ravel()); o.data.attributes['dens'].data.foreach_set('value',de); o.data.update()
     cada_cuadro(pon); return obs
 def haz(p0,p1,r0,r1,color=(1,1,1),fuerza=.1,grano=.5,vel=.05,exp=2.2,caida=1.0):
@@ -163,6 +163,15 @@ def granos_sueltos(pts,semilla=3,esc=1.0):
                 if e>0: c-=n_*e*.85
             t=(c.z+1)/2; f=1-.38*t**2; b.append((c.x*.0036*f,c.y*.0036*f,c.z*.0052))
         o=malla('Arilo',b,[tuple(p.vertices) for p in _esf(4).polygons],M,True); o.parent=P; g=bpy.data.objects.new('P',_esf(3).copy()); g.data.materials.clear(); g.data.materials.append(se); bpy.context.scene.collection.objects.link(g); g.scale=(.0011,.0014,.0028); g.parent=P
+def nunca_cero(minimo=1e-4):
+    """Una luz que llega a energia 0 hace que Cycles pierda las demas al reusar datos entre cuadros: se deja en casi cero."""
+    for o in bpy.data.objects:
+        if o.type!='LIGHT': continue
+        an=o.data.animation_data
+        if an and an.action:
+            for fc in an.action.layers[0].strips[0].channelbags[0].fcurves:
+                for q in fc.keyframe_points: q.co.y=max(minimo,q.co.y); q.handle_left.y=max(minimo,q.handle_left.y); q.handle_right.y=max(minimo,q.handle_right.y)
+        elif o.data.energy<minimo: o.data.energy=minimo
 def solo_lod(p,n=0):
     """Deja solo el nivel de detalle n y lo devuelve."""
     q=None
