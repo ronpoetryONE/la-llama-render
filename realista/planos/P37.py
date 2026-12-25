@@ -81,12 +81,38 @@ def bosque(sem=5):
     for a,b,c in zip(x[cl],y[cl],z[cl]):
         o=bpy.data.objects.new('Abeto',base[k%3]); k+=1; col.objects.link(o); e=float(r.uniform(.45,1.15)*(1 if r.random()<.8 else .5)); o.location=(a,b,c-.15); o.scale=(e*r.uniform(.9,1.1),e*r.uniform(.9,1.1),e); o.rotation_euler=(r.normal(0,.025),r.normal(0,.025),r.uniform(0,6.28))
     o=bpy.data.objects.new('Abeto solo',base[1]); col.objects.link(o); y0=112.; o.location=(1.5,y0,float(suelo(np.array([1.5]),np.array([y0]))[0])-.15); o.scale=(.95,)*3; return k
+def tomar(nm,filtro,centrar=True):
+    """Mallas de un modelo que pasan el filtro, centradas en su base, sin dejar el original en la escena."""
+    p=modelo(nm,'1k'); r=[]
+    for o in mallas(p):
+        if filtro(o.name):
+            me=o.data; c=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',c); c=c.reshape(-1,3); me.transform(Matrix.Translation((-float(c[:,0].mean()),-float(c[:,1].mean()),0))); r.append(me)
+    for o in list(p.children_recursive)+[p]: bpy.data.objects.remove(o)
+    return r
+def ribera(sem=8):
+    """Lo que hace creible una orilla vista desde el aire: matas altas que prende el sol, arbustos y piedras medio hundidas."""
+    r=np.random.default_rng(sem); s=bpy.context.scene; col=bpy.data.collections.new('Matas'); s.collection.children.link(col)
+    def siembra(ms,N,x0,x1,y0,y1,d0,d1,e0,e1,hunde,junta=0.,aire=.12):
+        x=r.uniform(x0,x1,N); y=r.uniform(y0,y1,N); d=orilla(x,y); q=(d>d0)&(d<d1)
+        if junta: q&=(A.fbm(x*.09,y*.09,3,44)*.9+.5)>r.random(N)*junta
+        x,y,d=x[q],y[q],d[q]; z=suelo(x,y,d)
+        for i in range(len(x)): o=bpy.data.objects.new('Mata',ms[int(r.integers(len(ms)))]); col.objects.link(o); e=float(e0+(e1-e0)*r.random()**2.2); o.location=(x[i],y[i],z[i]-hunde*e); o.scale=(e*r.uniform(.85,1.15),e*r.uniform(.85,1.15),e*r.uniform(.8,1.3)); o.rotation_euler=(r.normal(0,aire),r.normal(0,aire),r.uniform(0,6.28))
+        return len(x)
+    h=tomar('grass_medium_01',lambda k:'geonodes' not in k and k.startswith('grass_medium_01_large') and k.endswith('LOD2'))
+    for me in h:
+        for m in me.materials:
+            b=next((q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED'),None)
+            if b and b.inputs['Base Color'].links and not m.get('seca'):
+                N=m.node_tree; m['seca']=1; x=N.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[0].default_value=.55; N.links.new(b.inputs['Base Color'].links[0].from_socket,x.inputs[6]); x.inputs[7].default_value=(.30,.21,.085,1); N.links.new(x.outputs[2],b.inputs['Base Color'])
+    n=siembra(h,30000,-75,75,-20,135,1.2,75,2.2,6.5,.01,1.0)
+    n+=siembra(tomar('wild_rooibos_bush',lambda k:k.endswith('LOD3')),2600,-85,85,-20,170,2.5,80,2.0,5.5,.02,1.2)
+    n+=siembra(tomar('rock_moss_set_01',lambda k:'rock0' in k),1500,-60,60,-20,170,-.6,3.2,.16,.75,.15,1.1,.3); return n
 def construir(s,n):
     # Del mismo lugar parten dos caminos: uno se pierde en la niebla, el otro entra en la luz.
     az=math.radians(27); cielo_partido(math.radians(34))
     A.terreno(lambda X,Y:suelo(X,Y),-260,260,-60,420,840,900,mat_ribera(),'Ribera',1.5)
     A.terreno(lambda X,Y:suelo(X,Y)-np.where((np.abs(X)<250)&(Y<410),14,0),-1500,1500,60,2300,520,520,bpy.data.materials['aerial_grass_rock'],'Sierra',1.7)
-    print('abetos',bosque())
+    print('abetos',bosque(),'matas',ribera()); s.view_settings.exposure=.40
     B,F,fl,l=bote((0,41,0),rumbo=math.pi/2-.50,energia=420,mece=.7)
     for f in(1,n): B.location=(-.4+.2*f/n,41+4.5*f/n,0); B.keyframe_insert('location',frame=f)
     agua(4200,onda=.030,escala=.42,vel=.5,color=(.006,.012,.014),rug=.03)
