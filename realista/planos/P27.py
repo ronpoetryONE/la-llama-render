@@ -11,4 +11,5 @@ def construir(s,n):
     v=luz('AREA',(-3.1,-1.7,1.9),40,(0,-.6,1.3),1.6,(1,.80,.60),1.8); anima(v.data,'energy',[(1,34),(70,48),(n,55)])
     cielo(None,.16,color=(1,.78,.55)); s.cycles.glossy_bounces=5
     polvo(260,(-.6,-.8,1.5),(2.6,1.5,1.3),.0011,(.03,.01,-.01))
-    c=camara(CAM['a'],CAM['am'],36.5,foco=(0,0,1.5),f=2.8); recorrido(c,[(1,CAM['a'],CAM['am']),(n,CAM['b'],CAM['bm'])],.002)
+    c=camara(CAM['a'],CAM['am'],36.5,foco=(0,0,1.5),f=2.8); recorrido(c,[(1,CAM['a'],CAM['am']),(n,CAM['b'],CAM['bm'])],.002,foco=False)
+    for f in range(1,n+1): c.data.dof.focus_distance=-c.location.y+mezcla(0,.80,suave((f-50)/80)); c.data.dof.keyframe_insert('focus_distance',frame=f)   # el foco cruza el vidrio y llega a la llama

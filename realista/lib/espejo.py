@@ -89,6 +89,13 @@ def ventana(x,y0,y1,z0,z1,m,hojas_v=2,trav=3,gr=.05):
     for z in(z0,z1): caja((.10,y1-y0,gr*1.4),(x,(y0+y1)/2,z),m,.006)
     for k in range(1,hojas_v): caja((.05,gr,z1-z0),(x,y0+(y1-y0)*k/hojas_v,(z0+z1)/2),m,.005)
     for k in range(1,trav): caja((.04,y1-y0,gr*.55),(x,(y0+y1)/2,z0+(z1-z0)*k/trav),m,.004)
+def afuera(frio):
+    """Lo que se adivina tras la ventana del fondo: cielo, arboleda y bruma, sin foco."""
+    M=mat('Afuera',(0,0,0),1); N=M.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; g=R.nodo('ShaderNodeNewGeometry'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(g.outputs['Position'],sx.inputs[0]); z=R.m('ADD',sx.outputs[2],R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(g.outputs['Position'],2.6,4),.5),1.5)); cr=R.nodo('ShaderNodeValToRGB'); R.une(R.rango(z,.5,2.7,0,1,False),cr.inputs[0]); e=cr.color_ramp.elements
+    cs=[(0,(.05,.09,.16)),(.40,(.07,.13,.24)),(.62,(.13,.25,.52)),(1,(.20,.36,.72))] if frio else [(0,(.16,.14,.05)),(.38,(.36,.27,.09)),(.60,(1.0,.66,.28)),(1,(1.5,1.12,.66))]
+    e[0].color=(*cs[0][1],1); e[1].color=(*cs[-1][1],1)
+    for p,c in cs[1:-1]: q=e.new(p); q.color=(*c,1)
+    R.une(cr.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1; return M
 def cuarto(n,frio=True):
     """La habitacion. El muro del espejo es y=0; la ventana, en el muro izquierdo; al fondo (solo en el reflejo) otra ventana, un sillon y la lampara."""
     muro=pbr('clay_plaster','2k',.55,1.0,tinte=(.95,1.22,1.5) if frio else (.86,.80,.70)); mad=pbr('dark_wood','2k',.9,.6,tinte=(.55,.5,.46)); blanco=mat('Marco',(.55,.54,.50),.45)
@@ -106,7 +113,7 @@ def cuarto(n,frio=True):
     caja((.045,.05,b1-b0),((a0+a1)/2,-D,(b0+b1)/2),blanco,.005)
     for k in(1,2,3): caja((a1-a0,.04,.03),((a0+a1)/2,-D,b0+(b1-b0)*k/4),blanco,.004)
     for x0,x1 in((a1+.05,W),(-W,a0-.05)): caja((x1-x0,.03,.10),((x0+x1)/2,-D+.015,.92),blanco,.008); caja((x1-x0,.025,.14),((x0+x1)/2,-D+.012,.07),blanco,.006)
-    cie=mat('Afuera',(0,0,0),1,emision=(.16,.30,.62) if frio else (1.0,.70,.36),fuerza=1.0 if frio else 1.5); q=plano(3,(-.5,-D-.8,1.4),cie); q.rotation_euler=(math.radians(-90),0,0)
+    cie=afuera(frio); q=plano(3,(-.5,-D-.8,1.4),cie); q.rotation_euler=(math.radians(-90),0,0)
     # consola y espejo
     modelo('ClassicConsole_01','2k',(0,-.34,0)); e=modelo('ornate_mirror_01','2k',(0,-.045,ZE),(math.radians(-1.2),0,0),ESC); o=mallas(e)[0]; vid=o.data.materials[0].copy(); vid.name='Espejo'; o.data.materials.append(vid)
     for f in o.data.polygons:
@@ -119,11 +126,14 @@ def cuarto(n,frio=True):
         z0=min(v.co.z for v in o.data.vertices); o.data.transform(Matrix.Translation((0,0,-z0))); o.matrix_world=Matrix.Translation((.004*(i%2),-.80,zl))@Matrix.Rotation(1.57+(.10,-.16,.05,.22,-.06)[i],4,'Z'); zl+=x1-x0+.0005
     F=lampara((0,-.80,zl),1.45,.55 if frio else .5,.5,semilla=3,brillo=1.5 if frio else 2.2); solo_reflejo(F[0]); F[2].visible_camera=False
     s=modelo('GreenChair_01','2k',(.50,-4.3,0),(0,0,math.radians(150)),1.0); solo_reflejo(s)
+    if not frio:   # la habitacion que el vaho escondia: cuadro, planta y una mancha de sol en el muro
+        k=modelo('fancy_picture_frame_01','2k',(.42,-D+.03,1.72),(0,0,math.pi),1.25); solo_reflejo(k); pl=modelo('potted_plant_01','2k',(-.05,-4.75,0),(0,0,.6),1.0); solo_reflejo(pl)
+        so=luz('SPOT',(-2.3,-2.2,2.6),260,(.35,-D,1.35),.02,(1,.70,.38),angulo=math.radians(23),mezcla=.12); so.visible_glossy=False
     L=luz('AREA',(1.6,-3.0,2.7),14 if frio else 42,(.2,-5.4,1.2),1.0,(.45,.62,1) if frio else (1,.72,.42)); L.visible_glossy=False
     return vid,F
 def resplandor(F,claves,tam=.075):
     """La mancha de la llama dentro del vaho (luz que solo existe en reflejos rugosos)."""
-    L=luz('POINT',(0,-.80,1.32),claves[0][1],tam=tam,color=(1,.36,.08)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); oculta_en_claro(L); return L
+    L=luz('POINT',(0,-.80,1.32),claves[0][1],tam=tam,color=(1,.27,.045)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); oculta_en_claro(L); return L
 def mesa_objetos(claro):
     """Sobre la consola: candelero apagado y jarron con ramas secas."""
     c=modelo('brass_candleholders','2k'); 

@@ -26,7 +26,7 @@ def molde():
     ctx.view_layer.objects.active=obs[0]; bpy.ops.object.join(); o=ctx.object; m=o.modifiers.new('R','REMESH'); m.mode='VOXEL'; m.voxel_size=.00125; m=o.modifiers.new('S','SMOOTH'); m.factor=.5; m.iterations=9
     me=bpy.data.meshes.new_from_object(o.evaluated_get(ctx.evaluated_depsgraph_get())); bpy.data.objects.remove(o); bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,-.0305,0),plane_no=(0,-1,0),clear_outer=True); bm.to_mesh(me); bm.free(); return me
 def cuero(n,frente):
-    M=pbr('brown_leather','2k',5.5,.55,tinte=(.78,.50,.34)); N=M.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; mp=next(x for x in N.nodes if x.type=='MAPPING'); at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); R.une(at.outputs['Vector'],mp.inputs[0]); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(at.outputs['Vector'],sx.inputs[0]); x,y,z=sx.outputs
+    M=pbr('brown_leather','2k',5.5,.55,tinte=(1.5,.98,.66)); N=M.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; mp=next(x for x in N.nodes if x.type=='MAPPING'); at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); R.une(at.outputs['Vector'],mp.inputs[0]); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(at.outputs['Vector'],sx.inputs[0]); x,y,z=sx.outputs
     ab=lambda q:R.m('ABSOLUTE',q); lin=lambda d,w:R.rango(d,0,w,1,0)
     canto=lin(ab(R.m('ADD',z,.0002)),.0011)                      # costura del contorno
     pun=lin(ab(R.m('SUBTRACT',ab(z),.0022)),.00042); cad=R.m('GREATER_THAN',R.m('FRACT',R.m('MULTIPLY',R.m('ADD',y,R.m('MULTIPLY',x,.55)),330)),.38); punt=R.m('MULTIPLY',pun,cad)
@@ -40,7 +40,7 @@ def cuero(n,frente):
     h=R.m('ADD',R.m('MULTIPLY',canto,1.0),R.m('MULTIPLY',ner,.9)); h=R.m('SUBTRACT',h,R.m('MULTIPLY',rib,.6)); h=R.m('ADD',h,R.m('MULTIPLY',punt,.35)); h=R.m('ADD',h,R.m('MULTIPLY',R.m('MULTIPLY',pl,arr),1.3)); h=R.m('ADD',h,R.m('MULTIPLY',fin,.55))
     bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0011; R.une(h,bu.inputs['Height']); nm=next(q for q in N.nodes if q.type=='NORMAL_MAP'); R.une(nm.outputs[0],bu.inputs['Normal']); R.une(bu.outputs[0],b.inputs['Normal'])
     base=b.inputs['Base Color'].links[0].from_socket; mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',punt,.8),mx.inputs[0]); R.une(base,mx.inputs[6]); mx.inputs[7].default_value=(.55,.36,.17,1); R.une(mx.outputs[2],b.inputs['Base Color'])
-    fr=R.valor(frente); pas=R.rango(R.m('SUBTRACT',fr,y),0,.05); luz_c=R.m('MULTIPLY',R.m('ADD',R.m('MULTIPLY',canto,R.m('ADD',.35,cad)),R.m('MULTIPLY',ner,.7)),pas); b.inputs['Emission Color'].default_value=(1,.33,.07,1); R.une(R.m('MULTIPLY',luz_c,.85),b.inputs['Emission Strength']); b.inputs['Specular IOR Level'].default_value=.45; return M
+    fr=R.valor(frente); pas=R.rango(R.m('SUBTRACT',fr,y),0,.05); luz_c=R.m('MULTIPLY',R.m('ADD',R.m('MULTIPLY',canto,R.m('ADD',.35,cad)),R.m('MULTIPLY',ner,.7)),pas); b.inputs['Emission Color'].default_value=(1,.33,.07,1); R.une(R.m('MULTIPLY',luz_c,.42),b.inputs['Emission Strength']); b.inputs['Specular IOR Level'].default_value=.45; return M
 def pose(p,y_llena,muneca,dedos,pulgar,aire):
     """p: vertices en reposo. y_llena: hasta donde llego el aire (m). muneca, dedos: grados."""
     x,y,z=p[:,0].copy(),p[:,1].copy(),p[:,2].copy(); I=1-ss(y_llena-.07,y_llena,y); dt=np.linalg.norm(p[:,None,:2]-np.array([[(.046+t*.026),(.106+t*.046)] for t in np.linspace(0,1,9)])[None],axis=2).min(1); esp=(dt<.0165)&(x>.043)&(y>.095)
@@ -91,7 +91,7 @@ def construir(s,n):
     caja((1.6,2.2,.04),(-.25,.1,-.02),pbr('wood_table_worn','2k',1.15,1.2,tinte=(.85,.72,.60)),.006)
     # el farol: de el sale la vida que entra
     P,F,l=lampara((-.085,-.205,0),1.0,2.6,rot=.9,semilla=2,brillo=1.3)
-    en=luz('POINT',(0,-.12,.02),0,tam=.012,color=(1,.42,.12)); en.visible_camera=False; en.visible_glossy=False; anima(en,'location',[(1,(-.03,-.13,.045)),(16,(.0,-.045,.018)),(44,(.0,.030,.022)),(n,(.0,.030,.022))]); anima(en.data,'energy',[(1,.0),(12,.10),(44,.30),(n,.36)])
+    en=luz('POINT',(0,-.12,.02),0,tam=.012,color=(1,.42,.12)); en.visible_camera=False; en.visible_glossy=False; anima(en,'location',[(1,(-.03,-.13,.045)),(16,(.0,-.045,.018)),(44,(.010,.066,.020)),(n,(.010,.066,.020))]); anima(en.data,'energy',[(1,.0),(12,.07),(44,.075),(n,.09)])
     ch=mat('Chispa',(1,.5,.15),.5,emision=(1,.42,.10),fuerza=26); rnd=random.Random(6); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); bm=bpy.context.object.data; bm.materials.append(ch); bpy.data.objects.remove(bpy.context.object)
     for i in range(46):
         q=bpy.data.objects.new('Chispa',bm); s.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; r=rnd.uniform(.00035,.0010); f0=int(-26+i*1.25); dur=rnd.uniform(24,36); fa=rnd.random()*6.28; ra=rnd.uniform(.006,.024)
@@ -100,6 +100,6 @@ def construir(s,n):
             if 0<=t<=1: e=t*t*(3-2*t); b=Vector(mezcla((-.078,-.175,.115),(.002,-.012,.018),e)); w=ra*math.sin(math.pi*t); q.location=b+Vector((w*math.cos(fa+t*7),w*.6*math.sin(t*5+fa),w*math.sin(fa+t*7)+.018*math.sin(math.pi*t))); k=r*min(1,t*6)*min(1,(1-t)*9)
             else: k=0
             q.scale=(k,)*3; q.keyframe_insert('location',frame=f); q.keyframe_insert('scale',frame=f)
-    luz('AREA',(-.9,.75,.62),7.5,(0,.08,.04),.45,(.50,.66,1)); luz('AREA',(.5,.55,.75),1.6,(0,.10,.04),.5,(1,.80,.60)); cielo(None,.02,color=(.4,.45,.6)); polvo(90,(-.05,.05,.12),(.35,.5,.2),.00035,(.006,.01,.004))
+    luz('AREA',(-.9,.75,.62),12,(0,.08,.04),.45,(.50,.66,1)); luz('AREA',(.75,.35,.70),5.0,(0,.10,.04),.5,(1,.80,.60)); cielo(None,.02,color=(.4,.45,.6)); polvo(90,(-.05,.05,.12),(.35,.5,.2),.00035,(.006,.01,.004))
     pa=plano(5,(-1.3,0,0),pbr('clay_plaster','2k',.6,1,tinte=(.35,.30,.27))); pa.rotation_euler=(0,math.radians(90),0)
-    c=camara((.60,-.03,.15),(0,.045,.06),58,foco=(.02,.07,.05),f=2.8); recorrido(c,[(1,(.56,-.075,.150),(0,.030,.046)),(n,(.565,.0,.115),(0,.052,.070))],.0008)
+    c=camara((.60,-.03,.15),(0,.045,.06),52,foco=(.02,.07,.05),f=2.8); recorrido(c,[(1,(.70,-.03,.155),(0,.045,.045)),(n,(.64,.035,.120),(0,.060,.062))],.0008)

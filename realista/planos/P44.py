@@ -2,7 +2,7 @@ from nucleo import *
 from espejo import *
 AJUSTES=dict(muestras=40,paso=6)
 def mat_arilo():
-    M=mat('Arilo',(.46,.004,.012),.09,ior=1.40,trans=.55,sss=.35,radio=(1,.12,.06),sesc=.004,capa=.6); N=M.node_tree; b=N.nodes['Principled BSDF']; R=Red(N); oi=R.nodo('ShaderNodeObjectInfo'); cr=R.nodo('ShaderNodeValToRGB'); R.une(oi.outputs['Random'],cr.inputs[0]); e=cr.color_ramp.elements; e[0].color=(.30,.002,.008,1); e[1].color=(.66,.030,.035,1); R.une(cr.outputs[0],b.inputs['Base Color']); return M
+    M=mat('Arilo',(.62,.008,.02),.07,ior=1.40,trans=.55,sss=.35,radio=(1,.12,.06),sesc=.004,capa=.6); N=M.node_tree; b=N.nodes['Principled BSDF']; R=Red(N); oi=R.nodo('ShaderNodeObjectInfo'); cr=R.nodo('ShaderNodeValToRGB'); R.une(oi.outputs['Random'],cr.inputs[0]); e=cr.color_ramp.elements; e[0].color=(.42,.004,.012,1); e[1].color=(.86,.045,.05,1); R.une(cr.outputs[0],b.inputs['Base Color']); return M
 def arilo_malla(k,m):
     """Grano de granada: gota facetada por la presion de sus vecinos."""
     rnd=random.Random(40+k); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4,radius=1); o=bpy.context.object; me=o.data; pl=[(Vector((rnd.gauss(0,1),rnd.gauss(0,1),rnd.gauss(0,.45))).normalized(),rnd.uniform(.74,.92)) for _ in range(7)]
@@ -47,11 +47,11 @@ def media_granada(col,m_ar,semilla=1,esc=1.0,abre=.0):
         q=malla('Tabique',V,C,mem,True); be=q.modifiers.new('B','BEVEL'); be.width=.0003; be.segments=2; q.parent=P
     # granos: relleno por rechazo con relajacion, en tres capas
     ms=[arilo_malla(k,m_ar) for k in range(7)]; pal=mat('Pepita',(.62,.42,.24),.5)
-    for capa,(z,rm,des) in enumerate(((.0010,.00395,0),(.0072,.0042,.5),(.0135,.0044,.2))):
+    for capa,(z,rm,des) in enumerate(((.0010,.0046,0),(.0074,.0046,.5),(.0135,.0046,.2))):
         P2=[]
         for _ in range(9000):
             a=rnd.random()*math.tau; t=math.sqrt(rnd.random())*.90; p=Vector((c.x+math.cos(a)*radio(a)*t,c.y+math.sin(a)*radio(a)*t,0))
-            if t<.07 or any((p-x).length<rm*1.62 for x in P2): continue
+            if t<.07 or any((p-x).length<rm*1.50 for x in P2): continue
             if any((p-cen(b,i/22)).length<rm*.98 for b in ang for i in range(1,23)): continue
             P2.append(p)
         for p in P2:
@@ -59,7 +59,7 @@ def media_granada(col,m_ar,semilla=1,esc=1.0,abre=.0):
     return P,c,ms
 def espejo_grande(y,mira,m_marco,giro=0,ancho=.92,alto=.40,z0=-.004):
     """Espejo viejo: cada reflejo roba luz y deja un poco de verde."""
-    M=mat('Azogue',(.0,.0,.0),.0,1); N=M.node_tree; R=Red(N); g=R.nodo('ShaderNodeBsdfGlossy'); g.inputs['Color'].default_value=(.70,.86,.75,1); g.inputs['Roughness'].default_value=0; R.une(g.outputs[0],N.nodes['Material Output'].inputs['Surface'])
+    M=mat('Azogue',(.0,.0,.0),.0,1); N=M.node_tree; R=Red(N); g=R.nodo('ShaderNodeBsdfGlossy'); g.inputs['Color'].default_value=(.76,.83,.76,1); g.inputs['Roughness'].default_value=0; R.une(g.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     E=bpy.data.objects.new('Espejo',None); bpy.context.scene.collection.objects.link(E); o=malla('Luna',[(-ancho/2,0,z0),(ancho/2,0,z0),(ancho/2,0,z0+alto),(-ancho/2,0,z0+alto)],[(0,1,2,3)],M); o.parent=E; a=.045
     for t,l in(((ancho+2*a,.035,a),(0,0,z0+alto+a/2)),((a,.035,alto),(-ancho/2-a/2,0,z0+alto/2)),((a,.035,alto),(ancho/2+a/2,0,z0+alto/2))): q=caja(t,l,m_marco,.008); q.parent=E
     for t,l in(((ancho,.044,.010),(0,0,z0+alto-.002)),((.010,.044,alto),(-ancho/2+.002,0,z0+alto/2)),((.010,.044,alto),(ancho/2-.002,0,z0+alto/2))): q=caja(t,l,LATON,.003); q.parent=E
@@ -88,5 +88,5 @@ def construir(s,n):
         for j in range(4):
             for k in range(18): C.append((b+j*18+k,b+j*18+(k+1)%18,b+j*18+18+(k+1)%18,b+j*18+18+k))
     malla('Jugo',V,C,jugo,True)
-    k1=luz('AREA',(-.75,-.85,.62),17,(-.045,.0,.05),.20,(1,.82,.60)); k2=luz('AREA',(.95,.02,.42),4.5,(0,.02,.04),.30,(.45,.85,.62)); cielo(None,.008,color=(.35,.7,.55))
-    c=camara((.12,-.50,.14),(.0,.06,.06),42,foco=(-.045,-.045,.055),f=5.0); recorrido(c,[(1,(.135,-.53,.135),(.045,.10,.088)),(n,(.085,-.43,.122),(.035,.10,.082))],.0008)
+    k1=luz('AREA',(-.62,-.90,.60),36,(-.045,.0,.05),.20,(1,.82,.60)); k2=luz('AREA',(.95,.02,.42),3.0,(0,.02,.04),.30,(.62,.85,.72)); cielo(None,.008,color=(.35,.7,.55))
+    c=camara((.12,-.50,.14),(.0,.06,.06),42,foco=(-.045,-.045,.055),f=9.0); recorrido(c,[(1,(.135,-.53,.135),(.045,.10,.088)),(n,(.085,-.43,.122),(.035,.10,.082))],.0008)

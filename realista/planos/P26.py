@@ -40,16 +40,17 @@ def construir(s,n):
             xs=[v.co for v in o.data.vertices]; cx=(min(v.x for v in xs)+max(v.x for v in xs))/2; cy=(min(v.y for v in xs)+max(v.y for v in xs))/2
             if 'cup' in o.name:   # la boca es el anillo mas alto
                 zt=max(v.z for v in xs); r=[v for v in xs if v.z>zt-.004]; cx=(min(v.x for v in r)+max(v.x for v in r))/2; cy=(min(v.y for v in r)+max(v.y for v in r))/2; ra=(max(v.x for v in r)-min(v.x for v in r))/2
+            if 'cup' in o.name: cup=o
             o.parent=None; o.matrix_world=Matrix.Identity(4); o.data.transform(Matrix.Translation((-cx,-cy,0))); o.matrix_world=Matrix.Translation((x,y,.0075 if 'cup' in o.name else .001))@Matrix.Rotation(g,4,'Z')
         if k==0:
-            V=[(0,0,0)]+[(math.cos(a*math.tau/48)*ra*.90,math.sin(a*math.tau/48)*ra*.90,0) for a in range(48)]; q=malla('Liquido',V,[(0,1+a,1+(a+1)%48) for a in range(48)],cafe,True); q.location=(x,y,.063)
+            pv=[v.co for v in cup.data.vertices if abs(v.co.z-.0585)<.004]; ra=sorted(math.hypot(v.x,v.y) for v in pv)[len(pv)//4]/.90-.0012; V=[(0,0,0)]+[(math.cos(a*math.tau/48)*ra*.90,math.sin(a*math.tau/48)*ra*.90,0) for a in range(48)]; q=malla('Liquido',V,[(0,1+a,1+(a+1)%48) for a in range(48)],cafe,True); q.location=(x,y,.066)
             vapor((x,y,.064),.19,.075,n,(0,-.62,.3),.32,(1,.86,.66),1)
     g=modelo('round_spectacles','2k',(.10,.30,.024),(0,0,-.5)); poner_vidrio(g)
     d=Vector((.80,-.62,-.52)); so=luz('SUN',tuple(-d*5),6.2,(0,0,0),.010,(1,.69,.38))
     hojas(tuple(Vector((.05,.05,0))-d*1.6),tuple(d),n,170,(1.5,1.3),11,.075,.05)
     luz('AREA',(-1.4,1.3,.9),7,(0,.1,0),.9,(1,.78,.52)); luz('AREA',(1.2,-.7,1.1),1.1,(0,0,0),1.2,(.62,.74,1))
     polvo(150,(0,.25,.22),(.9,.8,.35),.00045,(.012,.004,.006))
-    c=camara((.05,-.52,.40),(.02,.045,.018),50,foco=(.012,.0,.004),f=2.8); recorrido(c,[(1,(.075,-.66,.275),(.045,.12,.035)),(n,(.012,-.475,.235),(.006,.040,.018))],.0015)
+    c=camara((.05,-.52,.40),(.02,.045,.018),50,foco=(.012,.0,.004),f=2.8); recorrido(c,[(1,(.075,-.66,.275),(.045,.12,.035)),(n,(.016,-.51,.245),(.010,.040,.020))],.0015)
 def poner_vidrio(g):
     v=mat('Lente',(1,1,1),.02,trans=1,ior=1.05)
     for o in mallas(g):
