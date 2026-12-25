@@ -1,33 +1,41 @@
 {
+ "version": "previa",
+ "maquinas": 8,
+ "planos": [
+  "P02",
+  "P12",
+  "P46",
+  "P47"
+ ],
  "lotes": [
   {
-   "nombre": "previa 01",
+   "nombre": "previa P02 0de1",
    "tareas": [
     {
-     "plano": "P49",
+     "plano": "P02",
      "parte": "0/1",
      "version": "previa",
-     "paso": 6,
+     "paso": 12,
      "escala": 75,
      "muestras": 20
     }
    ]
   },
   {
-   "nombre": "previa 02",
+   "nombre": "previa P12 0de1",
    "tareas": [
     {
-     "plano": "P45",
+     "plano": "P12",
      "parte": "0/1",
      "version": "previa",
-     "paso": 8,
+     "paso": 2,
      "escala": 75,
      "muestras": 20
     }
    ]
   },
   {
-   "nombre": "previa 03",
+   "nombre": "previa P46 0de1",
    "tareas": [
     {
      "plano": "P46",
@@ -40,13 +48,13 @@
    ]
   },
   {
-   "nombre": "previa 04",
+   "nombre": "previa P47 0de1",
    "tareas": [
     {
-     "plano": "P43",
+     "plano": "P47",
      "parte": "0/1",
      "version": "previa",
-     "paso": 12,
+     "paso": 8,
      "escala": 75,
      "muestras": 20
     }
