@@ -69,7 +69,7 @@ def construir(s,n):
     # Pasillo desde el que miramos, casi negro.
     muro(-1.75,-1.45,-5,-.24,-.3,HT,oscuro); muro(1.45,1.75,-5,-.24,-.3,HT,oscuro); muro(-1.8,1.8,-5,-.2,3.0,3.2,oscuro)
     # Cuarto del fondo: apenas una claridad.
-    muro(FX[0]-1.5,FX[1]+1.5,FY+2.6,FY+2.8,-.3,HT,alto); L=luz('AREA',(FX[0]-.9,FY+1.5,2.3),9,(FX[1],FY+2.4,1.2),.8,(.86,.93,1.0))
+    muro(FX[0]-1.5,FX[1]+1.5,FY+2.6,FY+2.8,-.3,HT,alto); L=luz('AREA',(FX[0]-.9,FY+1.5,2.3),3,(FX[1],FY+2.4,1.2),.8,(.86,.93,1.0))
     # Zocalos, cornisas, friso y marcos con perfil torneado.
     corn=[(0,-.22),(.02,-.22),(.03,-.19),(.03,-.15),(.07,-.12),(.11,-.06),(.12,-.03),(.15,-.03),(.15,0)]; zoc=[(.028,0),(.028,.20),(.022,.225),(.012,.24),(0,.245)]; fri=[(0,0),(.02,.01),(.028,.03),(.018,.05),(0,.055)]
     for p,q in(((-AX,FY,0),(-AX,0,0)),((AX,0,0),(AX,FY,0)),((AX,FY,0),(-AX,FY,0))):
@@ -107,7 +107,7 @@ def construir(s,n):
     for x in hijos(rl):
         if x.type=='MESH' and x.name.startswith('wdg'): x.hide_render=True
     empolva(rl,.45)
-    pon('ArmChair_01',1.55,3.35,.47,(math.radians(6),math.radians(-9),math.radians(-38)),polvoso=.75)
+    pon('ArmChair_01',1.55,3.35,.50,(math.radians(6),math.radians(-4),math.radians(-38)),polvoso=.75)
     c=modelo('Chandelier_03','2k',(-.25,3.5,HT-.02),(math.radians(2.0),math.radians(-1.5),.4),1.45); empolva(c,.5)
     for f in range(1,n+1,3): c.rotation_euler=(math.radians(2)+.010*math.sin(f*.05),math.radians(-1.5)+.012*math.sin(f*.043+1),.4); c.keyframe_insert('rotation_euler',frame=f)
     pon('fancy_picture_frame_02',.12,4.95,.17,(math.radians(-17),math.radians(11),math.radians(-9)),polvoso=.4,esc=1.5)
