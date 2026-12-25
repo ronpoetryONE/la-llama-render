@@ -4,10 +4,10 @@
    "nombre": "previa 01",
    "tareas": [
     {
-     "plano": "P39",
-     "parte": "0/2",
+     "plano": "P49",
+     "parte": "0/1",
      "version": "previa",
-     "paso": 4,
+     "paso": 6,
      "escala": 75,
      "muestras": 20
     }
@@ -17,10 +17,10 @@
    "nombre": "previa 02",
    "tareas": [
     {
-     "plano": "P39",
-     "parte": "1/2",
+     "plano": "P45",
+     "parte": "0/1",
      "version": "previa",
-     "paso": 4,
+     "paso": 8,
      "escala": 75,
      "muestras": 20
     }
@@ -30,10 +30,10 @@
    "nombre": "previa 03",
    "tareas": [
     {
-     "plano": "P02",
+     "plano": "P46",
      "parte": "0/1",
      "version": "previa",
-     "paso": 12,
+     "paso": 6,
      "escala": 75,
      "muestras": 20
     }
@@ -43,23 +43,10 @@
    "nombre": "previa 04",
    "tareas": [
     {
-     "plano": "P12",
+     "plano": "P43",
      "parte": "0/1",
      "version": "previa",
-     "paso": 2,
-     "escala": 75,
-     "muestras": 20
-    }
-   ]
-  },
-  {
-   "nombre": "previa 05",
-   "tareas": [
-    {
-     "plano": "P47",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 8,
+     "paso": 12,
      "escala": 75,
      "muestras": 20
     }
