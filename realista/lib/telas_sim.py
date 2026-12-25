@@ -161,5 +161,5 @@ def servilleta():
 if __name__=='__main__':
     for a in sys.argv[1:]:
         if a=='cuero': chaqueta('chaqueta_cuero',9,34,.55,.60,1,0,150)
-        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',3.5,28,.45,.545,4,.05,150,dx=.006)
+        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',6,34,.55,.545,4,0,150)
         else: globals()[a]()

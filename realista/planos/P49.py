@@ -8,7 +8,7 @@ def construir(s,n):
     E.rotation_euler=(math.radians(90),0,0)
     negro=metal('Anodizado',(.13,.13,.14),(.10,.075,.05),rug=.40,edad=.35,escala=140,cepillo=(1,1,1))
     lat=metal('LatonGastado',(.72,.47,.20),(.10,.055,.03),rug=.24,edad=.62,escala=110)
-    acero=metal('AceroLamina',(.46,.49,.56),(.24,.17,.17),rug=.27,edad=.42,escala=70,cepillo=(1,5,1),relieve=.00002)
+    acero=metal('AceroLamina',(.46,.49,.56),(.24,.17,.17),rug=.25,edad=.40,escala=38,cepillo=(1,4,1),relieve=.000004)
     # cuerpo: aro exterior de laton gastado, roscas interiores, tubo negro hacia el iris (r en metros)
     torno(redondea([(.0290,-.020),(.0290,.0105),(.0300,.0120),(.0330,.0120),(.0338,.0112),(.0338,.0060),(.0352,.0050),(.0352,-.004),(.0400,-.006),(.0400,-.03)],.0005),lat,200,padre=E)
     r=[(.0166,-.0004)]                          # roscas antirreflejo
