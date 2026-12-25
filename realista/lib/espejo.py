@@ -61,11 +61,14 @@ def material_vaho(M,n,despeje=None,goteras=(),minimo=.86):
     # capa: reflejo muy difuso + un velo lechoso que recoge la luz del cuarto
     gl=R.nodo('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value=(.80,.84,.86,1); gl.inputs['Roughness'].default_value=.40; di=R.nodo('ShaderNodeBsdfDiffuse'); di.inputs['Color'].default_value=(.62,.67,.70,1)
     mx=R.nodo('ShaderNodeMixShader'); mx.inputs[0].default_value=.42; R.une(gl.outputs[0],mx.inputs[1]); R.une(di.outputs[0],mx.inputs[2])
-    lim=R.nodo('ShaderNodeBsdfGlossy'); lim.inputs['Color'].default_value=(.90,.91,.89,1); rg=R.rango(R.ruido(v,9,5),.45,.75,.012,.05); R.une(rg,lim.inputs['Roughness']); R.une(bu.outputs[0],lim.inputs['Normal'])
+    lim=R.nodo('ShaderNodeBsdfGlossy'); lim.inputs['Color'].default_value=(.90,.91,.89,1); lim.inputs['Roughness'].default_value=0; R.une(bu.outputs[0],lim.inputs['Normal'])
     f=R.nodo('ShaderNodeMixShader'); R.une(vaho,f.inputs[0]); R.une(lim.outputs[0],f.inputs[1]); R.une(mx.outputs[0],f.inputs[2]); R.une(f.outputs[0],out.inputs['Surface']); return M
 def _sep(s,c):
     q=s.N.nodes.new('ShaderNodeSeparateColor'); s.N.links.new(c,q.inputs[0]); return q.outputs[0]
 Red.nodo_sep=_sep
+def oculta_en_claro(L):
+    """La luz L se ve en el vaho (reflejo rugoso) pero no en el espejo limpio."""
+    d=L.data; d.use_nodes=True; N=d.node_tree; e=next(x for x in N.nodes if x.type=='EMISSION'); lp=N.nodes.new('ShaderNodeLightPath'); m=N.nodes.new('ShaderNodeMath'); m.operation='SUBTRACT'; m.inputs[0].default_value=1; N.links.new(lp.outputs['Is Singular Ray'],m.inputs[1]); N.links.new(m.outputs[0],e.inputs['Strength'])
 def solo_reflejo(o):
     for x in [o]+list(o.children_recursive): x.visible_camera=False
 def hojas(centro,normal,n,cant=60,tam=(1.6,1.6),semilla=2,hoja=.05,mece=.03):
@@ -112,7 +115,7 @@ def cuarto(n,frio=True):
     t=modelo('side_table_tall_01','2k',(0,-.80,0),(0,0,.4),1.33); solo_reflejo(t); zl=1.012; li=modelo('book_encyclopedia_set_01','2k'); solo_reflejo(li)
     for i,o in enumerate(sorted(mallas(li),key=lambda o:o.name)):
         if i>4: bpy.data.objects.remove(o); continue
-        w=[v.co.x for v in o.data.vertices]; x0,x1=min(w),max(w); o.parent=None; o.data.transform(Matrix.Translation((-x0,.02,-.118))); o.data.transform(Matrix.Rotation(-math.pi/2,4,'Y')); 
+        mw=o.matrix_world.copy() if o.parent is None else o.parent.matrix_world@o.matrix_parent_inverse@o.matrix_basis; o.data.transform(mw); w=[v.co.x for v in o.data.vertices]; x0,x1=min(w),max(w); o.parent=None; o.data.transform(Matrix.Translation((-x0,.02,-.118))); o.data.transform(Matrix.Rotation(-math.pi/2,4,'Y')); 
         z0=min(v.co.z for v in o.data.vertices); o.data.transform(Matrix.Translation((0,0,-z0))); o.matrix_world=Matrix.Translation((.004*(i%2),-.80,zl))@Matrix.Rotation(1.57+(.10,-.16,.05,.22,-.06)[i],4,'Z'); zl+=x1-x0+.0005
     F=lampara((0,-.80,zl),1.45,.55 if frio else .5,.5,semilla=3,brillo=1.5 if frio else 2.2); solo_reflejo(F[0]); F[2].visible_camera=False
     s=modelo('GreenChair_01','2k',(.50,-4.3,0),(0,0,math.radians(150)),1.0); solo_reflejo(s)
@@ -120,7 +123,7 @@ def cuarto(n,frio=True):
     return vid,F
 def resplandor(F,claves,tam=.075):
     """La mancha de la llama dentro del vaho (luz que solo existe en reflejos rugosos)."""
-    L=luz('POINT',(0,-.80,1.32),claves[0][1],tam=tam,color=(1,.36,.08)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); return L
+    L=luz('POINT',(0,-.80,1.32),claves[0][1],tam=tam,color=(1,.36,.08)); L.visible_camera=False; L.visible_diffuse=False; L.data.use_shadow=False; anima(L.data,'energy',claves); oculta_en_claro(L); return L
 def mesa_objetos(claro):
     """Sobre la consola: candelero apagado y jarron con ramas secas."""
     c=modelo('brass_candleholders','2k'); 

@@ -4,7 +4,7 @@ AJUSTES=dict(muestras=32,paso=4)
 def cielo_doble():
     """A un lado (x<0) la noche azul; al otro (x>0) el amanecer. El limite pasa por la llama."""
     w=bpy.context.scene.world; N=w.node_tree; R=Red(N); bg=N.nodes['Background']; tc=R.nodo('ShaderNodeTexCoord'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(tc.outputs['Generated'],sx.inputs[0]); c=[]
-    for nom,giro,tin,fz in(('kloofendal_misty_morning_puresky',2.4,(.20,.42,1.0),.13),('qwantani_sunrise_puresky',GIRO_SOL,(1,.72,.46),.50)):
+    for nom,giro,tin,fz in(('kloofendal_misty_morning_puresky',2.4,(.24,.46,1.0),.24),('qwantani_sunrise_puresky',GIRO_SOL,(1,.66,.36),.30)):
         e=R.nodo('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(hdri(nom,'2k'),check_existing=True); mp=R.nodo('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,giro); R.une(tc.outputs['Generated'],mp.inputs[0]); R.une(mp.outputs[0],e.inputs[0]); m=R.nodo('ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); m.inputs[0].default_value=1; m.inputs[7].default_value=(*[q*fz for q in tin],1); R.une(e.outputs[0],m.inputs[6]); c.append(m.outputs[2])
     k=R.m('DIVIDE',sx.outputs[0],R.m('SQRT',R.m('ADD',R.m('MULTIPLY',sx.outputs[0],sx.outputs[0]),R.m('ADD',R.m('MULTIPLY',sx.outputs[1],sx.outputs[1]),.0001)))); k=R.m('ADD',k,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(tc.outputs['Generated'],3,3),.5),.16))
     x=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.rango(k,-.17,.17),x.inputs[0]); R.une(c[0],x.inputs[6]); R.une(c[1],x.inputs[7]); R.une(x.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=1
@@ -15,7 +15,7 @@ def construir(s,n):
     md=pbr('weathered_brown_planks','2k',1.0,1.2,tinte=(.80,.70,.62)); rnd=random.Random(5)
     for i in range(6):   # tablero de tablas gastadas sobre el agua
         o=caja((.142,1.5,.04),((i-2.5)*.1445,0,-.02+rnd.uniform(-.0008,.0008)),md,.0045); o.rotation_euler=(rnd.uniform(-.001,.001),rnd.uniform(-.003,.003),rnd.uniform(-.002,.002)); o.data.transform(Matrix.Identity(4))
-    P,F,l=lampara((0,0,0),1.0,1.15,rot=math.radians(20),semilla=5,brillo=1.15)
+    P,F,l=lampara((0,0,0),1.0,1.5,rot=math.radians(20),semilla=5,brillo=1.9)
     agua(500,(0,0,-1.1),onda=.03,escala=.6,vel=.3)
     for i,(az,dist,h,an) in enumerate(((-78,150,15,95),(-48,190,24,120),(-20,230,17,110),(18,240,15,120),(52,200,22,120),(-110,170,20,120))):
         a=math.radians(az); q=Vector((math.sin(a),math.cos(a),0))*dist; tg=Vector((math.cos(a),-math.sin(a),0)); V=[];C=[];m=70; g=az>0
@@ -34,11 +34,8 @@ def construir(s,n):
         for j in range(4):
             for k in range(14): C.append((b+j*14+k,b+j*14+(k+1)%14,b+j*14+14+(k+1)%14,b+j*14+14+k))
     o=malla('Rocio',V,C,ag,True); o.visible_shadow=False
-    cl=[]
-    for k in range(9):
-        t=k/8; a=math.radians(mezcla(-72,0,suave(t)*.75+t*.25)); r=mezcla(1.42,1.16,t); h=mezcla(.30,.215,t); cl.append((a,r,h))
     c=camara((0,-1.2,.2),(0,0,.135),52,foco=(0,0,.12),f=2.0); prev=None
     for f in range(1,n+1):   # orbita alrededor de la llama; llega a la simetria con «yo soy»
-        t=min(1,(f-1)/(n*.93)); e=.22*t+.78*suave(t); a=math.radians(mezcla(-74,0,e)); r=mezcla(1.42,1.14,e); l=Vector((-math.sin(a)*r,-math.cos(a)*r,mezcla(.30,.215,e))); m=Vector((0,0,mezcla(.125,.140,e))); q=(m-l).to_track_quat('-Z','Y')
+        t=min(1,(f-1)/(n*.93)); e=.5*t+.5*suave(t); a=math.radians(mezcla(-64,0,e)); r=mezcla(1.42,1.14,e); l=Vector((-math.sin(a)*r,-math.cos(a)*r,mezcla(.30,.215,e))); m=Vector((0,0,mezcla(.125,.140,e))); q=(m-l).to_track_quat('-Z','Y')
         if prev: q.make_compatible(prev)
         prev=q.copy(); c.location=l; c.rotation_quaternion=q; c.data.dof.focus_distance=(m-l).length; c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_quaternion',frame=f); c.data.dof.keyframe_insert('focus_distance',frame=f)
