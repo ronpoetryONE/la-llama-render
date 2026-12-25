@@ -141,7 +141,7 @@ def escena(s,n,energia=60,encendida=None,viento=None,alba=0.0,estrellas=1.0,onda
     if calor:
         M,k,out=vacio('Reflejo'); e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(1,.36,.08,1); k.pon(e.inputs[1],k.m('MULTIPLY',26.*calor,k.valor(encendida or 1.0))); k.pon(out.inputs[0],e.outputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.030); r=bpy.context.object; r.data.materials.append(M); r.parent=fl; r.location=(0,0,.014); r.scale=(.6,.6,1.3)
         for a in('camera','diffuse','transmission','volume_scatter','shadow'): setattr(r,'visible_'+a,False)
-        M,k,out=vacio('Nucleo'); e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(1,.40,.085,1); k.pon(e.inputs[1],k.m('MULTIPLY',14.*calor,k.valor(encendida or 1.0))); k.pon(out.inputs[0],e.outputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.0062); r=bpy.context.object; r.data.materials.append(M); r.parent=fl; r.location=(0,0,.0135); r.scale=(.75,.75,1.9)
+        M,k,out=vacio('Nucleo'); e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(1,.40,.085,1); k.pon(e.inputs[1],k.m('MULTIPLY',36.*calor,k.valor(encendida or 1.0))); k.pon(out.inputs[0],e.outputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.0062); r=bpy.context.object; r.data.materials.append(M); r.parent=fl; r.location=(0,0,.0135); r.scale=(.75,.75,1.9)
         for a in('diffuse','glossy','volume_scatter','shadow'): setattr(r,'visible_'+a,False)
         halo(.45,.5,.9)
     s.cycles.transparent_max_bounces=32; s.cycles.max_bounces=8
@@ -149,5 +149,5 @@ def escena(s,n,energia=60,encendida=None,viento=None,alba=0.0,estrellas=1.0,onda
     R=random.Random(5)
     for y,h,a in((150,17,.62),(105,11,.50),(70,7.5,.42),(46,5.2,.38),(31,3.4,.36),(21.5,2.4,.34),(16,1.7,.32),(12.6,1.25,.30)): carta_niebla(y,y*2.6+20,h,a*niebla_f,y*.37,vel=.10+R.random()*.10)
     lx=pos[0]+1.715*math.cos(rumbo); ly=pos[1]+1.715*math.sin(rumbo)
-    carta_niebla(ly+.10,9,1.75,.16*niebla_f,3.3,fl,.105*calor,.42,vel=.09,x=lx,rizo=1.5,brillo=encendida); carta_niebla(ly+.8,9,1.5,.16*niebla_f,7.9,fl,.05*calor,.6,vel=.12,x=lx,rizo=1.3,brillo=encendida); carta_niebla(ly-.6,9,.75,.13*niebla_f,1.9,fl,.025*calor,.8,vel=.14,x=lx,rizo=1.8,brillo=encendida)
+    carta_niebla(ly+.10,9,1.75,.16*niebla_f,3.3,fl,.150*calor,.42,vel=.09,x=lx,rizo=1.5,brillo=encendida); carta_niebla(ly+.8,9,1.5,.16*niebla_f,7.9,fl,.075*calor,.6,vel=.12,x=lx,rizo=1.3,brillo=encendida); carta_niebla(ly-.6,9,.75,.13*niebla_f,1.9,fl,.025*calor,.8,vel=.14,x=lx,rizo=1.8,brillo=encendida)
     return P,F,fl,l

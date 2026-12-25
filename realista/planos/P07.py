@@ -14,6 +14,7 @@ def construir(s,n):
     # Cuadro en que el viento alcanza cada punto: de sotavento (+X) al rostro (-X), con lenguas de ruido; la coronilla antes que el pecho.
     ru=np.array([noise.noise(Vector(p)*7)*.6+noise.noise(Vector(p)*19)*.30+noise.noise(Vector(p)*55)*.13 for p in co],np.float32)
     u=-(co[:,0]-co[:,0].min())/np.ptp(co[:,0])*1.0+.15*ru-.22*(co[:,2]-z0)/.5+.55*np.exp(-((co[:,2]-z0)/.11)**2); q=np.argsort(np.argsort(u))/nv; te=8+(n-8)*(q/.70)**(1/1.3)
+    te=np.where(co[:,0]>co[:,0].min()+.10,np.minimum(te,132-20*np.clip((co[:,0]-co[:,0].min()-.10)/.1,0,1)),te)   # sin islas sueltas al final
     h=.013; dentro=co-no*h
     # Una sola malla: piel y pared interior (caras invertidas).
     ca=np.array([p.vertices[:] if len(p.vertices)==4 else (*p.vertices,-1) for p in me.polygons]); caras=[tuple(x for x in f if x>=0) for f in ca]; o=malla('Busto',np.vstack([co,dentro]).tolist(),caras+[tuple(nv+x for x in reversed(f)) for f in caras],None,True)
@@ -50,7 +51,10 @@ def construir(s,n):
         A.terreno(lambda X,Y:-.6+h2*(.5+.9*A.perlin(X/(y*.42)+sm,Y*0+sm,sm))*np.clip((Y-y*.35)/(y*.65),0,1)**1.2,-y,y,y*.3,y,160,40,lej,'Lejos')
     # Noche con luna detras a la derecha: los granos se encienden a contraluz.
     w=s.world; W=w.node_tree; bg=W.nodes['Background']; tc=W.nodes.new('ShaderNodeTexCoord'); sx=W.nodes.new('ShaderNodeSeparateXYZ'); W.links.new(tc.outputs['Generated'],sx.inputs[0]); r=W.nodes.new('ShaderNodeValToRGB'); r.color_ramp.interpolation='EASE'; e=r.color_ramp.elements; e[0].position=0; e[0].color=(.030,.052,.092,1); e[1].position=.35; e[1].color=(.0025,.0055,.013,1); W.links.new(sx.outputs[2],r.inputs[0]); W.links.new(r.outputs[0],bg.inputs[0])
-    luz('AREA',(1.5,2.6,1.25),190,(.15,0,.25),.5,(.62,.78,1.0)); luz('AREA',(-1.7,1.5,.75),38,(0,0,.3),.35,(.55,.72,1.0)); luz('AREA',(-1.2,-2.2,1.2),2.2,(0,0,.25),1.2,(.45,.62,1.0))
+    # La duna recibe menos contraluz que el marmol y los granos: el desierto queda oscuro.
+    cg=bpy.data.collections.new('Iluminados'); [cg.objects.link(x) for x in(o,g.o,g1.o)]; ca=bpy.data.collections.new('Suelo'); [ca.objects.link(x) for x in s.collection.objects if x.name.startswith(('Duna','Lejos'))]
+    La=luz('AREA',(1.5,2.6,1.25),190,(.15,0,.25),.5,(.62,.78,1.0)); La.light_linking.receiver_collection=cg; Lb=luz('AREA',(2.1,3.4,1.1),46,(.15,0,.1),.5,(.55,.72,1.0)); Lb.light_linking.receiver_collection=ca
+    luz('AREA',(-1.7,1.5,.75),38,(0,0,.3),.35,(.55,.72,1.0)); luz('AREA',(-1.2,-2.2,1.2),2.2,(0,0,.25),1.2,(.45,.62,1.0))
     s.render.use_motion_blur=True; s.render.motion_blur_shutter=.5
     c=camara((.20,-2.55,.22),(.30,0,.175),72,foco=(0,0,.20),f=2.8)
     recorrido(c,[(1,(.12,-2.55,.20),(.27,0,.172)),(n,(.28,-2.25,.17),(.26,0,.185))],.003)

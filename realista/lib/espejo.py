@@ -134,4 +134,4 @@ def mesa_objetos(claro):
         if not o.name.startswith('dry_branches_medium_01_a'): bpy.data.objects.remove(o)
         else: o.data.transform(Matrix.Translation((.385,.50,-.1)))
     r.location=(-.62,-.17,1.16); r.rotation_euler=(math.radians(78),0,math.radians(20)); r.scale=(.62,)*3
-CAM=dict(a=(0,-3.25,1.50),am=(0,0,1.50),b=(0,-2.78,1.50),bm=(0,0,1.50))
+CAM=dict(a=(0,-3.25,1.50),am=(0,0,1.488),b=(0,-2.82,1.50),bm=(0,0,1.497))

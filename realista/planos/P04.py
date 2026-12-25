@@ -4,7 +4,7 @@ AJUSTES=dict(muestras=48,paso=3)
 def construir(s,n):
     # Una lente de laton cuelga de su cadena y pasa como un pendulo lento ante lo que hay en el mundo: piedra, flor, fruto, caracola. Refraccion real.
     s.cycles.transmission_bounces=12; s.cycles.max_bounces=12; s.cycles.adaptive_threshold=.03; s.cycles.blur_glossy=0
-    halo(.18,.5,1.2); cielo(None,.012,color=(.35,.55,1.0))
+    halo(.18,.5,1.2); cielo(None,.05,color=(.35,.55,1.0))
     me=pbr('slate_floor','2k',1.15,1.0,tinte=(.42,.46,.55),rug=1.0); plano(3,(0,.6,0),me)
     fo=plano(6,(0,2.6,1.4),pbr('plastered_stone_wall','1k',.35,1,tinte=(.20,.25,.34))); fo.rotation_euler=(math.pi/2,0,0)
     X=(-.345,-.115,.115,.345)
@@ -17,8 +17,9 @@ def construir(s,n):
     granos_sueltos([(X[2]-.062,-.045,0),(X[2]-.052,-.058,0),(X[2]+.040,-.056,0),(X[2]+.052,-.046,0),(X[2]+.028,-.066,0),(X[2]-.078,-.020,0)])
     modelo('lambis_shell','2k',(X[3],.008,.004),(math.radians(28),math.radians(-6),.35),1.12)
     # luz de una ventana alta a la izquierda y detras: rasante, fria
-    luz('AREA',(-1.25,.95,.85),15,(-.02,0,.03),.55,(.62,.78,1.0),tam_y=.9); luz('AREA',(1.3,.9,.5),1.6,(.1,0,.05),.4,(.40,.58,1.0)); luz('AREA',(-.5,-1.2,1.1),.55,(0,0,.04),.8,(.6,.75,1.0))
-    haz((-1.5,1.35,1.15),(.55,.10,-.10),.10,.42,(.45,.62,1.0),.030,.6)
+    luz('AREA',(-1.25,.95,.85),150,(-.02,0,.03),.55,(.62,.78,1.0),tam_y=.9); luz('AREA',(1.3,.9,.5),22,(.1,0,.05),.4,(.40,.58,1.0)); luz('AREA',(-.5,-1.2,1.1),9,(0,0,.04),.8,(.6,.75,1.0))
+    haz((-1.5,1.35,1.15),(.55,.10,-.10),.10,.42,(.45,.62,1.0),.16,.6)
+    luz('SPOT',(-1.4,1.2,2.2),220,(.35,2.6,.35),.2,(.42,.60,1.0),angulo=1.1,mezcla=1)   # la pared recibe un resto de la misma ventana
     # pendulo
     Lp=lupa(); 
     for i in range(1,n+1):

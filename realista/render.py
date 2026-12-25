@@ -7,6 +7,14 @@ import sys, os, argparse, time, importlib.util, fcntl, subprocess
 R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(R,'lib'))
 a=argparse.ArgumentParser(); a.add_argument('plano'); a.add_argument('--cuadros'); a.add_argument('--todo',action='store_true'); a.add_argument('--prueba',action='store_true'); a.add_argument('--escala',type=int); a.add_argument('--muestras',type=int); a.add_argument('--salida'); a.add_argument('--guardar'); a.add_argument('--paso',type=int); a.add_argument('--parte',default='0/1'); a.add_argument('--hilos',type=int,default=0)
 a=a.parse_args()
+if not a.todo and not a.guardar and not os.environ.get('GITHUB_ACTIONS') and not os.environ.get('LOCAL'):   # LOCAL=1 obliga a dibujar en esta maquina
+    sys.path.insert(0,os.path.join(R,'herramientas'))
+    try:
+        import remoto; v=sys.argv[1:]; sal=a.salida or f'/tmp/pruebas/{a.plano}'
+        if '--salida' in v: k=v.index('--salida'); del v[k:k+2]
+        c=remoto.pedir([x for x in v if not x.startswith('--salida=')],sal,a.plano)
+        if c is not None: sys.exit(c)
+    except Exception as e: print('prueba remota fallida, se dibuja aqui:',e)
 def turno():
     d='/tmp/turnos_render'; os.makedirs(d,exist_ok=True)
     while True:

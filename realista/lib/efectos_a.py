@@ -96,7 +96,7 @@ def _esf(sub=3,cache={}):
 def grano_mat():
     """Grano de granada: pulpa roja translucida y jugosa."""
     M=mat('Arilo',(.50,.004,.012),.09,trans=.72,ior=1.36,sss=.0,capa=.35); k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; g=k.n('ShaderNodeObjectInfo'); k.pon(b.inputs['Base Color'],k.mix(g.outputs['Random'],(.42,.002,.008),(.78,.022,.035))); return M
-def granada_abierta(R0=.046,semilla=4):
+def granada_abierta(R0=.046,semilla=4,esc=1.0):
     """Media granada: granos reales prensados unos contra otros (cada cara es el plano medio con su vecino), membranas, corteza. La cara cortada mira a +Z."""
     P=bpy.data.objects.new('Granada',None); bpy.context.scene.collection.objects.link(P); R=random.Random(semilla); arM=grano_mat(); seM=mat('Pepita',(.75,.55,.42),.5)
     cre=mat('Membrana',(.72,.52,.30),.55,sss=.5,radio=(1,.6,.3),sesc=.003); kk=_N(cre.node_tree); bb=cre.node_tree.nodes['Principled BSDF']; tc=kk.n('ShaderNodeTexCoord').outputs['Object']; nn=kk.ruido(tc,160,5); kk.pon(bb.inputs['Base Color'],kk.mix(kk.mr(nn,.35,.7),(.74,.55,.32),(.58,.25,.14))); bu=kk.n('ShaderNodeBump'); bu.inputs['Strength'].default_value=.6; bu.inputs['Distance'].default_value=.0008; kk.pon(bu.inputs['Height'],nn); kk.pon(bb.inputs['Normal'],bu.outputs[0])
