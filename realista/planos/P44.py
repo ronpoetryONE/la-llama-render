@@ -48,11 +48,11 @@ def media_granada(col,m_ar,semilla=1,esc=1.0,abre=.0):
         q=malla('Tabique',V,C,mem,True); be=q.modifiers.new('B','BEVEL'); be.width=.0003; be.segments=2; q.parent=P
     # granos: relleno por rechazo con relajacion, en tres capas
     ms=[arilo_malla(k,m_ar) for k in range(7)]
-    for capa,(z,rm,des) in enumerate(((.0008,.0053,0),(.0080,.0050,.5),(.0145,.0048,.2))):
+    for capa,(z,rm,des) in enumerate(((.0008,.0056,0),(.0078,.0052,.5),(.0143,.0050,.2))):
         P2=[]
-        for _ in range(9000):
+        for _ in range(16000):
             a=rnd.random()*math.tau; t=math.sqrt(rnd.random())*.90; p=Vector((c.x+math.cos(a)*radio(a)*t,c.y+math.sin(a)*radio(a)*t,0))
-            if t<.07 or any((p-x).length<rm*1.36 for x in P2): continue
+            if t<.07 or any((p-x).length<rm*1.27 for x in P2): continue
             if any((p-cen(b,i/22)).length<rm*.84 for b in ang for i in range(1,23)): continue
             P2.append(p)
         for p in P2:
@@ -72,7 +72,7 @@ def construir(s,n):
     LATON=mat('Laton',(.34,.23,.10),.42,1); s.cycles.max_bounces=26; s.cycles.glossy_bounces=26; s.cycles.transmission_bounces=8; s.cycles.blur_glossy=.2
     negro=pbr('dark_wood','2k',1.4,.8,tinte=(.5,.42,.38)); espejo_grande(.20,1,negro,math.radians(.55)); tr=espejo_grande(-.17,-1,negro,math.radians(-.35))
     for o in tr.children: o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False   # la camara mira a traves del espejo de atras: solo existe en los reflejos
-    mesa=pbr('wood_table_worn','2k',1.3,1.0,tinte=(.42,.34,.30),rug=.85); caja((1.6,1.5,.03),(0,-.40,-.015),mesa,.004)
+    mesa=pbr('wood_table_worn','2k',1.3,1.0,tinte=(.42,.34,.30),rug=.85); mesa.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.18; caja((1.6,1.5,.03),(0,-.40,-.015),mesa,.004)
     col=s.collection; ma=mat_arilo(); P,c,ms=media_granada(col,ma,1)
     # la mitad abierta: apoyada en su corteza, la cara mira a camara y un poco arriba
     rot=Euler((math.radians(-72),0,math.radians(17))).to_matrix().to_4x4(); base=rot@Matrix.Rotation(0,4,'Z')@Matrix.Translation(-c); bpy.context.view_layer.update(); P.rotation_mode='QUATERNION'
