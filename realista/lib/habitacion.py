@@ -196,7 +196,7 @@ def alfombra(loc,tam,rot=0):
 SILLA=(-.02,2.36,-.62)   # vuelta hacia la puerta y hacia nosotros, como quien ofrece el asiento
 def habitacion(encendida=None,energia=40,colgante=True,vela=None,energia_vela=14,silla=SILLA):
     R=arquitectura(); R['mesa']=mesa(); cama((2.62,3.86,0)); velador((1.50,4.58,0),vela,energia_vela); cuadro((-.66,YF-.012,1.80),1.12); alfombra((.62,3.35,.0),(1.15,1.9),.03)
-    if silla: R['chaqueta']=chaqueta('cuero',silla[:2]+(0,),silla[2],madera=pbr('dark_wood','2k',1.3,.6,tinte=(.8,.55,.42),rug=.8))
+    if silla: R['chaqueta']=chaqueta('cuero',silla[:2]+(0,),silla[2],madera=pbr('dark_wood','2k',1.3,.6,tinte=(1.5,1.05,.78),rug=.8))
     vis=tejido((.62,.60,.53),'rough_linen',3,.5,.05,.2,pasa=.5); vy,vw,v0,v1=VENT; cortina(vy+vw/2-.10,vy+vw/2+.34,.10,v1+.10,XI+.13,vis,6,.032,1); cortina(vy-vw/2-.34,vy-vw/2+.10,.10,v1+.10,XI+.13,vis,6,.032,2); la=laton(.35); tubo([(XI+.13,vy-vw/2-.45,v1+.125),(XI+.13,vy+vw/2+.45,v1+.125)],.010,la)
     for s in(-1,1): torno([(0,-.02),(.014,-.012),(.018,0),(.012,.014),(0,.02)],la,(XI+.13,vy+s*(vw/2+.46),v1+.125),24,None,1,(math.pi/2,0,0))
     if colgante: R['lampara']=quinque((MESA[0],MESA[1],1.735),encendida,energia,cuelga=ALTO-1.735-.485)

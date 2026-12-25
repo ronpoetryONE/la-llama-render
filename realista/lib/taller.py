@@ -214,7 +214,7 @@ def chaqueta(tipo='cuero',loc=(0,0,0),rotz=0,madera=None,silla=True):
     claro=(.34,.17,.085) if tipo=='cuero' else (.36,.47,.62); hilo=(.10,.05,.025) if tipo=='cuero' else (.62,.36,.12)
     m1=nodo(N,'ShaderNodeMix',data_type='RGBA'); N.links.new(mu.outputs[0],m1.inputs[0]); N.links.new(base,m1.inputs[6]); m1.inputs[7].default_value=(*claro,1); m2=nodo(N,'ShaderNodeMix',data_type='RGBA'); N.links.new(sp.outputs[1],m2.inputs[0]); N.links.new(m1.outputs[2],m2.inputs[6]); m2.inputs[7].default_value=(*hilo,1); N.links.new(m2.outputs[2],b.inputs['Base Color'])
     if tipo=='mezclilla': b.inputs['Sheen Weight'].default_value=.2
-    else: b.inputs['Coat Weight'].default_value=.12; b.inputs['Coat Roughness'].default_value=.35
+    else: b.inputs['Coat Weight'].default_value=.28; b.inputs['Coat Roughness'].default_value=.32
     # cuello: banda que sube y se dobla hacia fuera, cosida al borde real de la tela caida
     v=d['v']; cu=v[d['cuello']].astype(np.float64)
     for _ in range(6): cu[1:-1]=.25*cu[:-2]+.5*cu[1:-1]+.25*cu[2:]

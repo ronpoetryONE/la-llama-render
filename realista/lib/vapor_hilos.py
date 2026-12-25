@@ -18,14 +18,14 @@ def _conv(im,k,ax):
     r=len(k)//2; P=np.pad(im,[(r,r) if a==ax else (0,0) for a in(0,1)]); o=np.zeros_like(im)
     for i,w in enumerate(k): o+=w*(P[i:i+im.shape[0]] if ax==0 else P[:,i:i+im.shape[1]])
     return o
-def hilos(cuadro,fuentes,ancho,alto,W=360,vida=108,puntos=220,sube=.155,turb=.085,escala=.050,semilla=1,trenza=0,abre=1.0,_F={}):
+def hilos(cuadro,fuentes,ancho,alto,W=360,vida=108,puntos=170,sube=.155,turb=.085,escala=.050,semilla=1,trenza=0,abre=1.0,_F={}):
     """fuentes: [(x,y,radio)] relativas al centro inferior de la tarjeta. Devuelve densidad H x W (float) con z=0 abajo."""
-    F=_F.setdefault(semilla,_campo(semilla)); H=int(W*alto/ancho); S=3; dt=1/24; h=dt/S; P=np.zeros((0,3),np.float32); E=np.zeros(0,np.float32); Q=np.zeros(0,np.int32); K=np.zeros(0,np.float32); r=np.random.default_rng(semilla+50); base=[r.random(puntos)*2*np.pi for _ in fuentes]; peso=[.35+r.random(puntos)**2 for _ in fuentes]
+    F=_F.setdefault(semilla,_campo(semilla)); H=int(W*alto/ancho); S=4; dt=1/24; h=dt/S; P=np.zeros((0,3),np.float32); E=np.zeros(0,np.float32); Q=np.zeros(0,np.int32); K=np.zeros(0,np.float32); r=np.random.default_rng(semilla+50); base=[r.random(puntos)*2*np.pi for _ in fuentes]; peso=[.35+r.random(puntos)**2 for _ in fuentes]
     for t in range(cuadro-vida,cuadro+1):
         for sb in range(S):
             T=(t+sb/S)*dt
             for q,(x,y,ra) in enumerate(fuentes):
-                a=base[q]; rr=ra*(.30+.32*np.sin(a*2+T*1.1+q*2)+.30*np.sin(a*3-T*.7+q)); cx=x+ra*.25*math.sin(T*.9+q*2); pp=np.stack([cx+rr*np.cos(a+T*.35),y+rr*np.sin(a+T*.35),np.zeros_like(a)],-1).astype(np.float32); P=np.concatenate([P,pp]); E=np.concatenate([E,np.full(len(a),T,np.float32)]); Q=np.concatenate([Q,np.full(len(a),q,np.int32)]); K=np.concatenate([K,peso[q]*(.55+.45*math.sin(T*1.7+q*1.9)*math.sin(T*.63+q))])
+                a=base[q]; rr=ra*(.30+.32*np.sin(a*2+T*1.1+q*2)+.30*np.sin(a*3-T*.7+q)); cx=x+ra*.25*math.sin(T*.9+q*2); az=r.random(len(a))*sube*h; pp=np.stack([cx+rr*np.cos(a+T*.35),y+rr*np.sin(a+T*.35),az],-1).astype(np.float32); P=np.concatenate([P,pp]); E=np.concatenate([E,np.full(len(a),T,np.float32)]); Q=np.concatenate([Q,np.full(len(a),q,np.int32)]); K=np.concatenate([K,peso[q]*(.55+.45*math.sin(T*1.7+q*1.9)*math.sin(T*.63+q))])
         z=P[:,2]; s=np.clip(z/alto,0,1.2); v=_lee(F,P/escala*15+np.array([3+T*1.1,7+T*.7,11-T*2.2],np.float32)); v2=_lee(F,P/(escala*2.6)*15+np.array([13+T*.5,21,5-T*.8],np.float32)); am=turb*np.clip(z/.05,.05,1)*(.55+.75*s); d=(v*.55*np.clip(z/.09,.15,1)[:,None]+v2*.75)*am[:,None]*abre; d[:,2]=d[:,2]*.35+sube*(.75+.5*np.clip(z/.10,0,1))
         if trenza and len(fuentes)==2:
             def eje(q):   # linea central de cada hilo; se usa su pendiente para no comprimir el vapor

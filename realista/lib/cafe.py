@@ -30,7 +30,7 @@ def aro(loc,rot=0,inc=1.25):
     for x in g.children: x.location.z=.0016
     return g
 def mesa():
-    ma=pbr('rosewood_veneer1','2k',1.6,.35,tinte=(.86,.70,.68),rug=.55); N=ma.node_tree; b=N.nodes['Principled BSDF']; b.inputs['Coat Weight'].default_value=1; b.inputs['Coat IOR'].default_value=1.5
+    ma=pbr('rosewood_veneer_02','2k',.83,.5,tinte=(.62,.36,.27),rug=.55); N=ma.node_tree; b=N.nodes['Principled BSDF']; b.inputs['Coat Weight'].default_value=1; b.inputs['Coat IOR'].default_value=1.5
     # barniz con uso: aros de tazas, huellas y rayitas finas que solo se ven a contraluz
     g=nodo(N,'ShaderNodeNewGeometry'); n=nodo(N,'ShaderNodeTexNoise'); n.inputs['Scale'].default_value=9; n.inputs['Detail'].default_value=8; N.links.new(g.outputs['Position'],n.inputs['Vector']); mp=nodo(N,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(3,260,1); mp.inputs['Rotation'].default_value=(0,0,.25); N.links.new(g.outputs['Position'],mp.inputs[0]); n2=nodo(N,'ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=1.5; n2.inputs['Detail'].default_value=3; N.links.new(mp.outputs[0],n2.inputs['Vector'])
     r=nodo(N,'ShaderNodeMapRange'); r.inputs[1].default_value=.35; r.inputs[2].default_value=.72; r.inputs[3].default_value=.045; r.inputs[4].default_value=.20; N.links.new(n.outputs[0],r.inputs[0]); r2=nodo(N,'ShaderNodeMapRange'); r2.inputs[1].default_value=.60; r2.inputs[2].default_value=.72; r2.inputs[3].default_value=0; r2.inputs[4].default_value=.10; N.links.new(n2.outputs[0],r2.inputs[0]); s=nodo(N,'ShaderNodeMath',operation='ADD'); N.links.new(r.outputs[0],s.inputs[0]); N.links.new(r2.outputs[0],s.inputs[1]); N.links.new(s.outputs[0],b.inputs['Coat Roughness'])
@@ -43,7 +43,7 @@ def mesa():
 def arbol(semilla=4,n=2600,vaiven=1.0,centro=None,hueco=.10,ojos=(),dist=5.2,tam=(.075,.045),radio=1.55):
     """follaje frente a la ventana: hojas de verdad (instanciadas) en racimos que se mecen; dibujan la sombra viva sobre la mesa.
     Deja un claro alrededor de la linea mesa-sol para que el sol asome."""
-    r=random.Random(semilla); vh=mat('HojaArbol',(.05,.075,.012),.62); N=vh.node_tree; oi=nodo(N,'ShaderNodeObjectInfo'); cr=nodo(N,'ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].color=(.050,.075,.008,1); e[1].color=(.34,.20,.020,1); x=e.new(.55); x.color=(.15,.15,.014,1); N.links.new(oi.outputs['Random'],cr.inputs[0]); tr=nodo(N,'ShaderNodeBsdfTranslucent'); N.links.new(cr.outputs[0],tr.inputs[0]); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(N.nodes['Principled BSDF'].outputs[0],mx.inputs[1]); N.links.new(tr.outputs[0],mx.inputs[2]); N.links.new(mx.outputs[0],N.nodes['Material Output'].inputs['Surface'])
+    r=random.Random(semilla); vh=mat('HojaArbol',(.05,.075,.012),.62); N=vh.node_tree; oi=nodo(N,'ShaderNodeObjectInfo'); cr=nodo(N,'ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].color=(.070,.105,.008,1); e[1].color=(.55,.30,.025,1); x=e.new(.55); x.color=(.26,.24,.018,1); N.links.new(oi.outputs['Random'],cr.inputs[0]); tr=nodo(N,'ShaderNodeBsdfTranslucent'); N.links.new(cr.outputs[0],tr.inputs[0]); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(N.nodes['Principled BSDF'].outputs[0],mx.inputs[1]); N.links.new(tr.outputs[0],mx.inputs[2]); N.links.new(mx.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     # hoja ovalada con nervio doblado
     V=[];C=[];m=7
     for i in range(m+1): t=i/m; w=.30*math.sin(math.pi*t**.85)**.9*(1-.25*t); y=t; z=-.10*t*t; V+=[(-w,y,z+.10*w),(0,y,z),(w,y,z+.10*w)]
@@ -60,12 +60,12 @@ def arbol(semilla=4,n=2600,vaiven=1.0,centro=None,hueco=.10,ojos=(),dist=5.2,tam
         for f in range(1,F+1,4):
             f_=f*vaiven; g.rotation_euler=(.10*math.sin(f_*.041+ig)+.035*math.sin(f_*.13+ig*2),.09*math.sin(f_*.036+ig*1.7)+.03*math.sin(f_*.15+ig),.06*math.sin(f_*.03+ig*.6)); g.keyframe_insert('rotation_euler',frame=f)
     return G
-def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,dorado=.94,ang=.0105):
+def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,dorado=.96,ang=.0105,repisa=True):
     """muros umbra, zocalo de madera, ventanal con visillo de cafe, sol bajo. Devuelve la luz del sol"""
     bg=cielo(fondo,fuerza,giro=giro,color=(1,1,1)); N=C2.scene.world.node_tree; s0=bg.inputs[0].links[0].from_socket; bw=nodo(N,'ShaderNodeRGBToBW'); N.links.new(s0,bw.inputs[0]); r=nodo(N,'ShaderNodeValToRGB'); N.links.new(bw.outputs[0],r.inputs[0]); e=r.color_ramp.elements
     # hora dorada: el jardin de afuera se reduce a umbra, miel y crema
     e[0].position=0; e[0].color=(.010,.008,.003,1); e[1].position=1; e[1].color=(1.0,.72,.40,1)
-    for p_,c_ in((.12,(.090,.062,.014,1)),(.40,(.46,.27,.075,1))): x=e.new(p_); x.color=c_
+    for p_,c_ in((.12,(.115,.062,.015,1)),(.40,(.52,.27,.080,1))): x=e.new(p_); x.color=c_
     mz=nodo(N,'ShaderNodeMix',data_type='RGBA'); mz.inputs[0].default_value=dorado; N.links.new(s0,mz.inputs[6]); N.links.new(r.outputs[0],mz.inputs[7]); N.links.new(mz.outputs[2],bg.inputs[0]); osc=pbr('dark_wood','2k',.8,.7,tinte=(1.0,.68,.50),rug=.8); par=pbr('plastered_wall','2k',.6,.8,tinte=(.62,.44,.27)); pi=pbr('old_wooden_floor_02','1k',.5,1,tinte=(.8,.7,.6)); mr=pintura_oscura()
     X0,X1=-3.2,3.2; e=.22
     plano(8,(0,-.6,0),pi); caja((8,6,.1),(0,-.8,3.15),par,0)
@@ -81,13 +81,14 @@ def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,dorado=.94
     w=VX[1]-VX[0]; cx=(VX[0]+VX[1])/2; y=YV+.08
     for z in(VZ[0]+.03,VZ[1]-.03): caja((w,.07,.07),(cx,y,z),mr,.010)
     for q in(0,1/3,2/3,1): caja((.055,.07,VZ[1]-VZ[0]),(VX[0]+.03+(w-.06)*q,y,(VZ[0]+VZ[1])/2),mr,.010)
-    caja((w,.05,.040),(cx,y,2.16),mr,.008); caja((w+.24,.20,.035),(cx,YV-.05,VZ[0]-.004),mr,.010)
+    caja((w,.05,.040),(cx,y,2.16),mr,.008)
+    if repisa: caja((w+.24,.20,.035),(cx,YV-.05,VZ[0]-.004),mr,.010)
     for sx in(VX[0]-.05,VX[1]+.05): caja((.12,.035,VZ[1]-VZ[0]+.22),(sx,YV-.016,(VZ[0]+VZ[1])/2),mr,.010)
     caja((w+.30,.045,.13),(cx,YV-.02,VZ[1]+.06),mr,.012)
     g=plano(1,(cx,y,(VZ[0]+VZ[1])/2),vidrio_fino((.98,.97,.94),.7,.0),1); g.scale=(w-.06,VZ[1]-VZ[0]-.06,1); g.rotation_euler=(math.pi/2,0,0)
     if visillo:
         la=laton(.25); zv=1.36; tubo([(VX[0]-.02,YV-.045,zv),(VX[1]+.02,YV-.045,zv)],.007,la)
-        vi=tejido((.80,.74,.62),'rough_linen',4,.5,.05,.15,pasa=.62); import habitacion as HB
+        vi=tejido((.80,.74,.62),'rough_linen',4,.5,.05,.15,pasa=.45); import habitacion as HB
         for a,b,s in((VX[0]+.02,VX[0]+.98,1),(VX[1]-.98,VX[1]-.02,2)):
             c=HB.cortina(-b,-a,VZ[0]+.035,zv+.012,0,vi,9,.020,s,mueve=.010); c.rotation_euler=(0,0,-math.pi/2); c.location=(0,YV-.045,0)
             for i in range(10): xx=a+(b-a)*(i+.5)/10; tubo([(xx,YV-.045+.0105*math.cos(t),zv+.0105*math.sin(t)) for t in [2*math.pi*j/10 for j in range(10)]],.0016,la,ciclo=True,res=2)
