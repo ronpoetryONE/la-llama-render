@@ -86,7 +86,7 @@ def construir(s,n):
         for j in range(3): o=plano(.30,(.18+i*.34,3.13,.02+j*.40),VN,1,.36); o.rotation_euler=(math.radians(90),0,0)
     caja((1.12,.05,1.30),(.52,3.17,.42),mat('Marco',(.05,.045,.035),.5),.01)
     luz('AREA',(.52,3.0,.6),16,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
-    bt=bata(mat('TelaBata',(.72,.74,.72),.9),mat('Sombra',(.045,.05,.055),.9)); bt.location=(1.92,2.75,.70); bt.rotation_euler=(0,0,.25)
+    bt=bata(mat('TelaBata',(.72,.74,.72),.9),mat('Sombra',(.045,.05,.055),.9)); bt.location=(1.92,2.75,.70); bt.rotation_euler=(0,0,-.42)
     lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.92,2.86,-.37),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.92,2.86,.80),(1.92,2.80,.785),(1.92,2.75,.79),(1.92,2.74,.775),(1.92,2.75,.755),(1.92,2.75,.70)],.009,lat)
     luz('SPOT',(.75,2.05,1.35),210,(2.0,2.85,.40),.25,(.42,.62,1.0),angulo=math.radians(75),mezcla=.8)
     # contraluz de laton y relleno minimo
