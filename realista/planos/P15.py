@@ -33,7 +33,7 @@ def llano(la,lo,r=1.0): la,lo=math.radians(la),math.radians(lo); return Vector((
 def construir(s,n):
     # Una chispa da la vuelta al mundo y se pierde tras el borde de la noche.
     f={k:_bajar(u,f'{REC}/tierra/{k}.jpg') for k,u in MAPAS.items()}; f['nubes']=os.path.join(RAIZ,'lib','datos','nubes_tierra.jpg')
-    sol=llano(17,-52)                                # el amanecer entra por el Atlantico; Europa y Africa quedan de noche
+    sol=llano(19,-73)                                # el amanecer entra por el Atlantico; Europa y Africa quedan de noche
     M=bpy.data.materials.new('Tierra'); M.use_nodes=True; N,mt,rango=grafo(M); K=N.links.new; b=N.nodes['Principled BSDF']; uv=N.nodes.new('ShaderNodeTexCoord').outputs['UV']
     def tex(k,datos=False,des=(0,0,0),esc=(1,1,1)):
         t=N.nodes.new('ShaderNodeTexImage'); t.image=_img(f[k],datos); t.interpolation='Cubic'; mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value=des; mp.inputs['Scale'].default_value=esc; K(uv,mp.inputs[0]); K(mp.outputs[0],t.inputs[0]); return t.outputs[0]
@@ -64,7 +64,7 @@ def construir(s,n):
     em=N.nodes.new('ShaderNodeEmission'); K(cr.outputs[0],em.inputs[0]); K(mt('MULTIPLY',mt('MULTIPLY',esp,mt('ADD',luzd,.022)),3.4),em.inputs[1]); T=N.nodes.new('ShaderNodeBsdfTransparent'); tr=mt('SUBTRACT',1,mt('MULTIPLY',esp,.55),sat=True); cc=N.nodes.new('ShaderNodeCombineColor'); [K(tr,cc.inputs[j]) for j in range(3)]; K(cc.outputs[0],T.inputs[0]); A=N.nodes.new('ShaderNodeAddShader'); K(em.outputs[0],A.inputs[0]); K(T.outputs[0],A.inputs[1])
     back=N.nodes.new('ShaderNodeMixShader'); T2=N.nodes.new('ShaderNodeBsdfTransparent'); K(g.outputs['Backfacing'],back.inputs[0]); K(A.outputs[0],back.inputs[1]); K(T2.outputs[0],back.inputs[2]); K(back.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     o=esfera(R+H,M2,320); o.visible_shadow=o.visible_diffuse=o.visible_glossy=False
-    L=luz('SUN',tuple(sol*50),11,(0,0,0),.0093,(1,.965,.92))
+    L=luz('SUN',tuple(sol*50),8.5,(0,0,0),.0093,(1,.965,.92))
     # Estrellas de verdad dispersas, tenues, de tamanos y tonos distintos.
     r=random.Random(12); ms=[mat('Estrella',(0,0,0),1,emision=c,fuerza=fu) for c,fu in(((.75,.85,1),26),((1,.9,.75),16),((.85,.92,1),6))]; bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1); base=bpy.context.object.data; bpy.data.objects.remove(bpy.context.object)
     for k,m in enumerate(ms):
