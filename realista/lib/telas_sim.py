@@ -126,7 +126,7 @@ def chaqueta(n,flexion=6,tension=30,masa=.5,largo=.60,semilla=1,giro=0,cuadros=1
     # el respaldo se inclina: y del respaldo segun z
     def yres(z): return .285+(z-.955)*.155
     z0=1.135-H
-    B0=np.array([p for p,m in zip(esp,me)]); 
+    B0=np.array([p for p,m in zip(esp,me) if m]); 
     def pon(x,y,lado,db):
         z=z0+y; g=.052*min(1,(db/.085))**.5; 
         if abs(x)>.285 or (abs(x)>.24 and y<H-.05 and y>H-.24): g=.040*min(1,(db/.06))**.5
@@ -136,7 +136,7 @@ def chaqueta(n,flexion=6,tension=30,masa=.5,largo=.60,semilla=1,giro=0,cuadros=1
         for i,(x,y) in enumerate(P):
             cos=i<len(m) and m[i]; k=(round(x,5),round(y,5))
             if cos and k in clave: idx.append(clave[k]); continue
-            j=len(V); V.append(pon(x,y,lado,0 if cos else dbor(np.array((x,y)),B0))); UV.append((x,y)); cap.append(0 if lado>0 else 1)
+            j=len(V); V.append(pon(x,y,lado,0 if cos else float(np.hypot(*(B0-np.array((x,y))).T).min()))); UV.append((x,y)); cap.append(0 if lado>0 else 1)
             if cos: clave[k]=j
             idx.append(j)
         return idx,[tuple(idx[i] for i in t) for t in T]
@@ -160,6 +160,6 @@ def servilleta():
     tela(o,.2,12,.25,8,True,0,1,.003); v=correr(o,70); guardar('servilleta',v,o,uv)
 if __name__=='__main__':
     for a in sys.argv[1:]:
-        if a=='cuero': chaqueta('chaqueta_cuero',4.5,28,.45,.575,2,-.04,150,dx=-.004)
+        if a=='cuero': chaqueta('chaqueta_cuero',6,30,.45,.575,2,-.04,150,dx=-.004)
         elif a=='mezclilla': chaqueta('chaqueta_mezclilla',3.5,28,.45,.545,4,.05,150,dx=.006)
         else: globals()[a]()
