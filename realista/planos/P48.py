@@ -1,14 +1,14 @@
 from nucleo import *
 from bloqueg import *
-G_F,G_R=2.2,math.radians(-72)
+G_F,G_R=1.75,math.radians(-72)
 AJUSTES=dict(muestras=48,paso=6)
 def construir(s,n):
     # Friedrich de noche: el cielo entero esperando arriba y el instrumento mirando el barro.
     # --- cielo: Via Lactea fotografiada, girada para que el arco nazca detras del telescopio
     bg=cielo('rogland_clear_night',G_F,giro=G_R,res='4k',color=(.66,.84,1.12))
-    w=s.world.node_tree; so=bg.inputs[0].links[0].from_socket; ga=w.nodes.new('ShaderNodeGamma'); ga.inputs[1].default_value=2.0; w.links.new(so,ga.inputs[0]); w.links.new(ga.outputs[0],bg.inputs[0])
+    w=s.world.node_tree; so=bg.inputs[0].links[0].from_socket; ga=w.nodes.new('ShaderNodeGamma'); ga.inputs[1].default_value=1.75; w.links.new(so,ga.inputs[0]); w.links.new(ga.outputs[0],bg.inputs[0])
     # lo que el cielo ILUMINA es mas gris y tenue que lo que se ve (si no, el barro sale azul electrico)
-    hs=w.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.28; hs.inputs['Value'].default_value=.62; w.links.new(ga.outputs[0],hs.inputs['Color']); lp=w.nodes.new('ShaderNodeLightPath'); mc=w.nodes.new('ShaderNodeMix'); mc.data_type='RGBA'; w.links.new(lp.outputs['Is Camera Ray'],mc.inputs[0]); w.links.new(hs.outputs[0],mc.inputs[6]); w.links.new(ga.outputs[0],mc.inputs[7]); w.links.new(mc.outputs[2],bg.inputs[0])
+    hs=w.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.42; hs.inputs['Value'].default_value=.62; w.links.new(ga.outputs[0],hs.inputs['Color']); lp=w.nodes.new('ShaderNodeLightPath'); mc=w.nodes.new('ShaderNodeMix'); mc.data_type='RGBA'; w.links.new(lp.outputs['Is Camera Ray'],mc.inputs[0]); w.links.new(hs.outputs[0],mc.inputs[6]); w.links.new(ga.outputs[0],mc.inputs[7]); w.links.new(mc.outputs[2],bg.inputs[0])
     # --- loma embarrada con un charco
     def crudo(x,y):
         r=math.hypot(x,y); return -.020*r**1.55*(1 if y>0 else .55)+.30*noise.noise(Vector((x*.22,y*.22,3)))*min(1,r/4)+.05*noise.noise(Vector((x*.9,y*.9,7)))
@@ -22,7 +22,7 @@ def construir(s,n):
         for i in range(m+1): x,y=f(i),f(j)+1; V.append((x,y,alto(x,y)))
     for j in range(m):
         for i in range(m): a=j*(m+1)+i; C.append((a,a+1,a+m+2,a+m+1))
-    barro=pbr('brown_mud_03','2k',.55,1.4,tinte=(.42,.30,.20),rug=.55); N,K,mt,mz,ruido=nodos(barro); malla('Loma',V,C,barro,True)
+    barro=pbr('brown_mud_03','2k',.55,1.4,tinte=(.20,.135,.085),rug=.55); N,K,mt,mz,ruido=nodos(barro); malla('Loma',V,C,barro,True)
     ag=mat('Charco',(.003,.0035,.004),.008,ior=1.333); pt=[(CX+1.35*math.cos(a*math.pi/32),CY+.90*math.sin(a*math.pi/32),H0-.034) for a in range(64)]; malla('Charco',pt,[tuple(range(64))],ag)   # hasta en el barro esta el cielo
     # --- telescopio refractor de laton sobre tripode de madera
     lat=metal('LatonTel',(.80,.52,.22),(.14,.08,.035),rug=.20,edad=.5,escala=16,relieve=.0001); osc=metal('LatonOscuro',(.30,.20,.10),(.06,.04,.025),rug=.35,edad=.6,escala=22,relieve=.0001); mad=pbr('dark_wood','2k',2.2,1.0,tinte=(.55,.46,.38),rug=.7)

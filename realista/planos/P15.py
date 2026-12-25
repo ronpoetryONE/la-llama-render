@@ -1,9 +1,9 @@
 from nucleo import *
 from nucleo import _bajar, _img
 AJUSTES=dict(muestras=48,paso=3)
-# Mapas publicos: NASA GIBS (Blue Marble, luces nocturnas VIIRS) y nubes de Solar System Scope (CC BY 4.0, sobre datos de la NASA).
+# Mapas publicos: NASA GIBS (Blue Marble, luces nocturnas VIIRS) y nubes reales de Solar System Scope (CC BY 4.0, sobre datos de la NASA), recortadas en lib/datos/nubes_tierra.jpg.
 _G='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&FORMAT=image/jpeg&WIDTH=8192&HEIGHT=4096&BBOX=-180,-90,180,90&LAYERS='
-MAPAS=dict(dia=_G+'BlueMarble_ShadedRelief_Bathymetry',noche=_G+'VIIRS_CityLights_2012',nubes='https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg')
+MAPAS=dict(dia=_G+'BlueMarble_ShadedRelief_Bathymetry',noche=_G+'VIIRS_CityLights_2012')
 R=6.371   # 1 unidad = 1000 km
 def grafo(M):
     N=M.node_tree
@@ -32,22 +32,22 @@ def esfera(r,m,seg=256):
 def llano(la,lo,r=1.0): la,lo=math.radians(la),math.radians(lo); return Vector((math.cos(la)*math.cos(lo),math.cos(la)*math.sin(lo),math.sin(la)))*r
 def construir(s,n):
     # Una chispa da la vuelta al mundo y se pierde tras el borde de la noche.
-    f={k:_bajar(u,f'{REC}/tierra/{k}.jpg') for k,u in MAPAS.items()}
+    f={k:_bajar(u,f'{REC}/tierra/{k}.jpg') for k,u in MAPAS.items()}; f['nubes']=os.path.join(RAIZ,'lib','datos','nubes_tierra.jpg')
     sol=llano(-14,-50)                                # el amanecer entra por el Atlantico; Europa y Africa quedan de noche
     M=bpy.data.materials.new('Tierra'); M.use_nodes=True; N,mt,rango=grafo(M); K=N.links.new; b=N.nodes['Principled BSDF']; uv=N.nodes.new('ShaderNodeTexCoord').outputs['UV']
-    def tex(k,datos=False,des=(0,0,0),blur=0):
-        t=N.nodes.new('ShaderNodeTexImage'); t.image=_img(f[k],datos); t.interpolation='Cubic'; mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value=des; K(uv,mp.inputs[0]); K(mp.outputs[0],t.inputs[0]); return t.outputs[0]
+    def tex(k,datos=False,des=(0,0,0),esc=(1,1,1)):
+        t=N.nodes.new('ShaderNodeTexImage'); t.image=_img(f[k],datos); t.interpolation='Cubic'; mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value=des; mp.inputs['Scale'].default_value=esc; K(uv,mp.inputs[0]); K(mp.outputs[0],t.inputs[0]); return t.outputs[0]
     g=N.nodes.new('ShaderNodeNewGeometry'); nr=g.outputs['Normal']; dt=N.nodes.new('ShaderNodeVectorMath'); dt.operation='DOT_PRODUCT'; K(nr,dt.inputs[0]); dt.inputs[1].default_value=sol; cs=dt.outputs['Value']
     dia=tex('dia'); sc=N.nodes.new('ShaderNodeSeparateColor'); K(dia,sc.inputs[0]); mar=rango(mt('SUBTRACT',sc.outputs[2],mt('MULTIPLY',mt('ADD',sc.outputs[0],sc.outputs[1]),.62)),.0,.035,0,1)
     h=N.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=1.05; h.inputs['Value'].default_value=1.0; K(dia,h.inputs['Color']); hondo=N.nodes.new('ShaderNodeMix'); hondo.data_type='RGBA'; K(mt('MULTIPLY',mar,.72),hondo.inputs[0]); K(h.outputs[0],hondo.inputs[6]); hondo.inputs[7].default_value=(.004,.014,.035,1)
-    nub=tex('nubes',True,(.285,0,0)); som=tex('nubes',True,(.2836,.0004,0)); cob=rango(nub,.06,.66,0,1,'LINEAR'); cob=mt('POWER',cob,1.1)
+    nub=tex('nubes',True,(-0.63136,-0.68487,0),(1.89454,1.89542,1)); som=tex('nubes',True,(-0.63376,-0.68407,0),(1.89454,1.89542,1)); cob=rango(nub,.06,.66,0,1,'LINEAR'); cob=mt('POWER',cob,1.1)
     a=N.nodes.new('ShaderNodeMix'); a.data_type='RGBA'; a.blend_type='MULTIPLY'; K(mt('MULTIPLY',rango(som,.1,.9,0,1),.55),a.inputs[0]); K(hondo.outputs[2],a.inputs[6]); a.inputs[7].default_value=(.1,.12,.18,1)
     c=N.nodes.new('ShaderNodeMix'); c.data_type='RGBA'; K(cob,c.inputs[0]); K(a.outputs[2],c.inputs[6]); c.inputs[7].default_value=(.86,.88,.90,1); K(c.outputs[2],b.inputs['Base Color'])
     K(mt('SUBTRACT',.92,mt('MULTIPLY',mt('MULTIPLY',mar,mt('SUBTRACT',1,cob)),.60)),b.inputs['Roughness']); K(mt('MULTIPLY',mt('MULTIPLY',mar,mt('SUBTRACT',1,cob)),.5),b.inputs['Specular IOR Level'])
-    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.020; bu.inputs['Strength'].default_value=.55; K(nub,bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal'])
+    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.020; bu.inputs['Strength'].default_value=.16; K(nub,bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal'])
     # Ciudades: solo lo calido del mapa (se quita el azul de fondo), tapadas en parte por las nubes, encendidas donde no hay sol.
     lu=tex('noche'); sl=N.nodes.new('ShaderNodeSeparateColor'); K(lu,sl.inputs[0]); ci=mt('MAXIMUM',mt('SUBTRACT',sl.outputs[0],mt('ADD',mt('MULTIPLY',sl.outputs[2],.55),.012)),0); ci=mt('POWER',mt('MULTIPLY',ci,1.35),2.4); osc=rango(cs,-.12,.10,1,0); ci=mt('MULTIPLY',mt('MULTIPLY',ci,osc),mt('SUBTRACT',1,mt('MULTIPLY',cob,.8)))
-    b.inputs['Emission Color'].default_value=(1,.56,.22,1); K(mt('MULTIPLY',ci,3.6),b.inputs['Emission Strength'])
+    ce=N.nodes.new('ShaderNodeValToRGB'); ce.color_ramp.elements[0].color=(1,.42,.12,1); ce.color_ramp.elements[1].color=(1,.80,.52,1); ce.color_ramp.elements[1].position=.9; K(ci,ce.inputs[0]); K(ce.outputs[0],b.inputs['Emission Color']); K(mt('MULTIPLY',ci,2.6),b.inputs['Emission Strength'])
     # Claro de luna: la noche se adivina.
     E=N.nodes.new('ShaderNodeEmission'); K(c.outputs[2],E.inputs[0]); lm=N.nodes.new('ShaderNodeMix'); lm.data_type='RGBA'; lm.blend_type='MULTIPLY'; lm.inputs[0].default_value=1; K(c.outputs[2],lm.inputs[6]); lm.inputs[7].default_value=(.35,.55,1,1); K(lm.outputs[2],E.inputs[0]); E.inputs[1].default_value=.045
     A=N.nodes.new('ShaderNodeAddShader'); K(b.outputs[0],A.inputs[0]); K(E.outputs[0],A.inputs[1]); K(A.outputs[0],N.nodes['Material Output'].inputs['Surface'])
@@ -77,7 +77,7 @@ def construir(s,n):
     ch=mat('Chispa',LLAMA,1,emision=(1,.50,.18),fuerza=420); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=.0085); o=bpy.context.object; o.data.materials.append(ch); o.visible_diffuse=False; fin=118
     def orb(t): return llano(mezcla(13,40,max(-1,t)),mezcla(-2,104,t),R+.16)
     for q in range(1,n+1): o.location=orb(min(1.25,q/fin)); o.keyframe_insert('location',frame=q)
-    for largo,ra,fu in((.022,.0042,60),(.06,.0026,14),(.13,.0016,4),(.24,.0010,1.6)):
+    for largo,ra,fu in((.018,.0040,60),(.045,.0024,12),(.085,.0014,3.5),(.13,.0008,1.4)):
         cv=bpy.data.curves.new('Estela','CURVE'); cv.dimensions='3D'; cv.bevel_depth=ra; cv.bevel_resolution=2; cv.use_fill_caps=True; cv.materials.append(mat('Estela',(0,0,0),1,emision=(1,.36,.09),fuerza=fu)); sp=cv.splines.new('POLY'); sp.points.add(600)
         for i,u in enumerate(sp.points): u.co=(*orb(-.4+1.65*i/600),1)
         cv.bevel_factor_mapping_start=cv.bevel_factor_mapping_end='RESOLUTION'; e=bpy.data.objects.new('Estela',cv); s.collection.objects.link(e); e.visible_diffuse=False

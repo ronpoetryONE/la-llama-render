@@ -1,6 +1,6 @@
 from nucleo import *
 import arena as A, numpy as np
-AJUSTES=dict(muestras=56,paso=6)
+AJUSTES=dict(muestras=36,paso=6)
 AX,FY,HT=3.1,6.4,3.55      # semiancho, fondo y alto del salon (la puerta esta en y=0)
 VY=[(1.55,2.55),(3.75,4.75)]; VZ=(.95,2.95)      # ventanas del muro izquierdo
 def montes():
@@ -69,7 +69,7 @@ def construir(s,n):
     # Pasillo desde el que miramos, casi negro.
     muro(-1.75,-1.45,-5,-.24,-.3,HT,oscuro); muro(1.45,1.75,-5,-.24,-.3,HT,oscuro); muro(-1.8,1.8,-5,-.2,3.0,3.2,oscuro)
     # Cuarto del fondo: apenas una claridad.
-    muro(FX[0]-1.5,FX[1]+1.5,FY+2.6,FY+2.8,-.3,HT,alto); L=luz('AREA',(FX[0]-.9,FY+1.5,2.3),16,(FX[1],FY+2.4,1.2),.8,(.86,.93,1.0))
+    muro(FX[0]-1.5,FX[1]+1.5,FY+2.6,FY+2.8,-.3,HT,alto); L=luz('AREA',(FX[0]-.9,FY+1.5,2.3),9,(FX[1],FY+2.4,1.2),.8,(.86,.93,1.0))
     # Zocalos, cornisas, friso y marcos con perfil torneado.
     corn=[(0,-.22),(.02,-.22),(.03,-.19),(.03,-.15),(.07,-.12),(.11,-.06),(.12,-.03),(.15,-.03),(.15,0)]; zoc=[(.028,0),(.028,.20),(.022,.225),(.012,.24),(0,.245)]; fri=[(0,0),(.02,.01),(.028,.03),(.018,.05),(0,.055)]
     for p,q in(((-AX,FY,0),(-AX,0,0)),((AX,0,0),(AX,FY,0)),((AX,FY,0),(-AX,FY,0))):
@@ -107,8 +107,8 @@ def construir(s,n):
     for x in hijos(rl):
         if x.type=='MESH' and x.name.startswith('wdg'): x.hide_render=True
     empolva(rl,.45)
-    pon('ArmChair_01',1.55,3.35,.36,(math.radians(6),math.radians(-9),math.radians(-38)),polvoso=.75)
-    c=modelo('Chandelier_03','2k',(-.05,3.1,HT-.02),(math.radians(2.0),math.radians(-1.5),.4),1.25); empolva(c,.5)
+    pon('ArmChair_01',1.55,3.35,.47,(math.radians(6),math.radians(-9),math.radians(-38)),polvoso=.75)
+    c=modelo('Chandelier_03','2k',(-.25,3.5,HT-.02),(math.radians(2.0),math.radians(-1.5),.4),1.45); empolva(c,.5)
     for f in range(1,n+1,3): c.rotation_euler=(math.radians(2)+.010*math.sin(f*.05),math.radians(-1.5)+.012*math.sin(f*.043+1),.4); c.keyframe_insert('rotation_euler',frame=f)
     pon('fancy_picture_frame_02',.12,4.95,.17,(math.radians(-17),math.radians(11),math.radians(-9)),polvoso=.4,esc=1.5)
     q=modelo('fancy_picture_frame_01','2k',(AX-.03,2.35,1.95),(0,math.radians(0),math.radians(-90)),1.7); q.rotation_euler=(math.radians(-3),math.radians(7),math.radians(-90)); empolva(q,.35)
@@ -117,10 +117,12 @@ def construir(s,n):
         cc=sum((Vector(b) for b in o.bound_box),Vector())/8; o.data.transform(Matrix.Translation(-Vector((cc.x,cc.y,0)))); o.parent=None; o.location=(x,y,alt(x,y)-hu+(.045 if r[0]>1 else 0)); o.rotation_euler=r; o.name='Copa'
         class _: pass
     e=bpy.data.objects.new('Copas',None); s.collection.objects.link(e); [setattr(o,'parent',e) for o in gg]; empolva(e,.35)
-    pon('brass_candleholders',.72,2.3,.10,(math.radians(9),math.radians(13),1.0),polvoso=.4)
+    ca=pon('brass_candleholders',.62,2.75,.13,(math.radians(9),math.radians(13),1.0),polvoso=.4)
+    for x in mallas(ca):   # solo el grande: los otros quedaban cortados por el borde
+        if x.name.startswith(('brass_candleholder_01','brass_candleholder_02')): x.hide_render=True
     # Polvo en el aire e hilo de arena que todavia cae del alfeizar.
     polvo(1500,(-.4,2.8,1.5),(4.8,4.6,2.6),.0011,(.03,.012,-.012),(1,.92,.8))
     rg=np.random.default_rng(2); m=9000; yy=rg.normal(2.12,.035,m); P0=np.c_[-AX+.155+rg.normal(0,.004,m),yy,VZ[0]+.012+rg.random(m)*.01]; g=A.Granos(P0,rg.uniform(-60,n,m),A.mat_grano((.85,.72,.55),.4),(.0004,.0011),(.04,0,-1.5),.05,(.2,1),duna,3,vida=40,caida=2); A.al_cuadro(g.cuadro)
-    s.cycles.max_bounces=7; s.cycles.diffuse_bounces=4
-    cam=camara((.0,-2.7,1.45),(.05,4,1.15),26,foco=(0,3.1,1.1),f=4)
-    recorrido(cam,[(1,(.10,-2.55,1.42),(-.05,4,1.32)),(n,(-.02,-.35,1.30),(.10,4,1.36))],.004)
+    s.cycles.max_bounces=5; s.cycles.adaptive_threshold=.03; s.cycles.volume_step_rate=5; s.cycles.volume_max_steps=64
+    cam=camara((.0,-2.7,1.45),(.05,4,1.15),24,foco=(0,3.1,1.1),f=4)
+    recorrido(cam,[(1,(.10,-2.55,1.42),(-.05,4,1.42)),(n,(-.02,-.35,1.30),(.08,4,1.52))],.004)
