@@ -38,7 +38,7 @@ def construir(s,n):
     for f in range(1,n+1):
         t=min(1,(f+16)/(c1+16)); e=1-(1-t)**3.2; P.location=mezcla((.27,.60,0),(.012,.0,0),e); P.rotation_euler=(0,0,mezcla(-.62,-.085,e)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
     cafe=mat('Cafe',(.030,.012,.005),.04,ior=1.34); porc=None
-    for k,(x,y,g,na) in enumerate(((-.185,.12,2.5,'circular_03|small_01'),(.30,.33,.7,'circular_04|small_02'))):
+    for k,(x,y,g,na) in enumerate(((-.185,.12,2.5,'circular_03|small_01'),(.385,.335,.7,'circular_04|small_02'))):
         j=modelo('tea_set_01','2k')
         for o in list(mallas(j)):
             if not any(q in o.name for q in(na.split('|')[0] if 'saucer' in o.name else '@',na.split('|')[1] if 'cup_small' in o.name else '@')): bpy.data.objects.remove(o); continue
@@ -50,7 +50,7 @@ def construir(s,n):
         if k==0:
             pv=[v.co for v in cup.data.vertices if abs(v.co.z-.0585)<.004]; ra=sorted(math.hypot(v.x,v.y) for v in pv)[len(pv)//4]/.90-.0034; V=[(0,0,0)]+[(math.cos(a*math.tau/48)*ra*.90,math.sin(a*math.tau/48)*ra*.90,0) for a in range(48)]; q=malla('Liquido',V,[(0,1+a,1+(a+1)%48) for a in range(48)],cafe,True); q.location=(x,y,.066)
             vapor((x,y,.064),.19,.075,n,(0,-.62,.3),.32,(1,.86,.66),1)
-    g=modelo('round_spectacles','2k',(.10,.30,.024),(0,0,-.5)); poner_vidrio(g)
+    g=modelo('round_spectacles','2k',(-.065,.355,.024),(0,0,-.35)); poner_vidrio(g)
     d=Vector((.80,-.62,-.52)); so=luz('SUN',tuple(-d*5),6.2,(0,0,0),.010,(1,.69,.38))
     hojas(tuple(Vector((.05,.05,0))-d*1.6),tuple(d),n,170,(1.5,1.3),11,.075,.05)
     luz('AREA',(-1.4,1.3,.9),7,(0,.1,0),.9,(1,.78,.52)); luz('AREA',(1.2,-.7,1.1),1.1,(0,0,0),1.2,(.62,.74,1))

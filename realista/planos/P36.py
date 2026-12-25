@@ -35,7 +35,7 @@ def construir(s,n):
         for p,q in cs[1:-1]: k=e.new(p); k.color=(*q,1)
         return c.outputs[0]
     hondo=rampa(R.rango(z,-.85,.0,0,1,False),[(0,(.0005,.0020,.0046)),(.55,(.0024,.0115,.0200)),(1,(.0055,.0275,.0375))])
-    cie=rampa(R.rango(z,0,1,0,1,False),[(0,(.01,.03,.045)),(.55,(.012,.036,.042)),(.80,(.42,.17,.03)),(.93,(1.15,.56,.16)),(.982,(2.6,1.35,.42)),(1,(7,4.4,1.8))])
+    zs_=R.m('ADD',R.m('MULTIPLY',z,.905),R.m('MULTIPLY',sx.outputs[1],.425)); cie=rampa(R.rango(zs_,0,1,0,1,False),[(0,(.01,.03,.045)),(.55,(.012,.036,.042)),(.80,(.42,.17,.03)),(.93,(1.15,.56,.16)),(.982,(2.6,1.35,.42)),(1,(7,4.4,1.8))])
     su=R.valor([(1,.10),(80,.08),(140,1.2),(n,4.4)]); es=R.nodo('ShaderNodeVectorMath',operation='SCALE'); R.une(cie,es.inputs[0]); R.une(su,es.inputs['Scale']); lp=R.nodo('ShaderNodeLightPath'); arr=R.m('MULTIPLY',R.m('GREATER_THAN',z,0),R.m('GREATER_THAN',lp.outputs['Transmission Depth'],.5)); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(arr,mx.inputs[0]); R.une(hondo,mx.inputs[6]); R.une(es.outputs[0],mx.inputs[7]); R.une(mx.outputs[2],N.nodes['Background'].inputs[0]); N.nodes['Background'].inputs[1].default_value=1
     superficie(n)
     B=bpy.data.objects.new('Hundido',None); s.collection.objects.link(B); vida=[(1,.95),(46,.62),(88,.20),(104,.22),(150,.85),(n,1.0)]
@@ -44,7 +44,7 @@ def construir(s,n):
         if f<=92: t=f/92; return .9-1.7*(1-(1-t)**1.6)
         t=(f-92)/(n-92); return -.80+4.6*(suave(t)*.7+t**2.1*.3)
     for f in range(1,n+1):
-        k=1-suave((f-96)/70); B.location=(.07*math.sin(f*.040)*k,.03*math.sin(f*.031)*k,zb(f)); B.rotation_euler=((.30*math.sin(f*.028+.5)+.10)*k,(.42*math.sin(f*.036))*k,.35*math.sin(f*.012)+f*.004); B.keyframe_insert('location',frame=f); B.keyframe_insert('rotation_euler',frame=f)
+        k=1-suave((f-96)/70); B.location=(.07*math.sin(f*.040)*k,.03*math.sin(f*.031)*k,zb(f)); B.rotation_euler=((.30*math.sin(f*.028+.5)+.10)*k,(.42*math.sin(f*.036))*k,(.35*math.sin(f*.012)+f*.004)*k); B.keyframe_insert('location',frame=f); B.keyframe_insert('rotation_euler',frame=f)
     # el halo tibio en el agua, siempre frente a la camara
     H=bpy.data.materials.new('Halo'); H.use_nodes=True; NH=H.node_tree; NH.nodes.remove(NH.nodes['Principled BSDF']); Q=Red(NH); tc=Q.nodo('ShaderNodeTexCoord'); ln=Q.nodo('ShaderNodeVectorMath',operation='LENGTH'); Q.une(tc.outputs['Object'],ln.inputs[0]); hh=Q.m('POWER',Q.rango(ln.outputs['Value'],0,.62,1,0,False),4); fu=Q.valor([(1,.55),(46,.34),(88,.07),(104,.08),(150,.46),(n,.66)]); em=Q.nodo('ShaderNodeEmission'); em.inputs[0].default_value=(1,.30,.07,1); Q.une(Q.m('MULTIPLY',hh,fu),em.inputs[1]); tr=Q.nodo('ShaderNodeBsdfTransparent'); ad=Q.nodo('ShaderNodeAddShader'); Q.une(em.outputs[0],ad.inputs[0]); Q.une(tr.outputs[0],ad.inputs[1]); Q.une(ad.outputs[0],NH.nodes['Material Output'].inputs['Surface'])
     ha=plano(1.3,(0,0,0),H); ha.visible_shadow=False; ha.visible_diffuse=False; ha.visible_glossy=False; ha.visible_transmission=False
@@ -64,7 +64,7 @@ def construir(s,n):
     # camara: baja con el, se detiene en lo hondo y luego levanta la vista
     c=camara((0,-1.5,.5),(0,0,.5),45,foco=(0,0,.5),f=2.0); prev=None; zs=zb(1)-.02; xs=0
     for f in range(1,n+1):
-        s.frame_set(f); zs+=(zb(f)-zs)*.24; k=suave((f-104)/(n-112)); xs+=(B.location.x-xs)*.04; l=Vector((.10*math.sin(f*.01),-mezcla(1.25,1.36,k),mezcla(zs-.05,zs-.58,k))); m=Vector((xs*.7,0,mezcla(zs-.03,zb(f)+.31,k))); q=(m-l).to_track_quat('-Z','Y')
+        s.frame_set(f); zs+=(zb(f)-zs)*.24; k=suave((f-104)/(n-112)); xs+=(B.location.x-xs)*.04; l=Vector((.10*math.sin(f*.01),-mezcla(1.25,1.36,k),mezcla(zs-.05,zs-.68,k))); m=Vector((xs*.7,0,mezcla(zs-.03,zb(f)+.27,k))); q=(m-l).to_track_quat('-Z','Y')
         if prev: q.make_compatible(prev)
-        prev=q.copy(); c.location=l; c.rotation_quaternion=q; c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_quaternion',frame=f); bl=B.matrix_world@Vector((0,0,-.035)); c.data.dof.focus_distance=(bl-l).length; c.data.dof.keyframe_insert('focus_distance',frame=f); c.data.lens=mezcla(45,28,k); c.data.keyframe_insert('lens',frame=f)
+        prev=q.copy(); c.location=l; c.rotation_quaternion=q; c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_quaternion',frame=f); bl=B.matrix_world@Vector((0,0,-.035)); c.data.dof.focus_distance=(bl-l).length; c.data.dof.keyframe_insert('focus_distance',frame=f); c.data.lens=mezcla(45,27,k); c.data.keyframe_insert('lens',frame=f)
         ha.location=bl+(bl-l).normalized()*.12; ha.rotation_mode='QUATERNION'; ha.rotation_quaternion=(l-bl).to_track_quat('Z','Y'); ha.keyframe_insert('location',frame=f); ha.keyframe_insert('rotation_quaternion',frame=f)
