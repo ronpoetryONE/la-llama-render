@@ -4,7 +4,7 @@ AJUSTES=dict(muestras=48)
 def construir(s,n):
     # a oscuras solo hay formas; al encenderse la lampara se entiende que todo estaba preparado para alguien
     cielo(None,1.0,color=(.010,.022,.060))
-    habitacion([(1,0),(158,0),(170,.30),(200,.70),(320,1),(n,1)],155,vela=[(1,0),(226,0),(246,.8),(290,1),(n,1)],energia_vela=36)
+    habitacion([(1,0),(158,0),(170,.30),(200,.70),(320,1),(n,1)],185,vela=[(1,0),(226,0),(246,.8),(290,1),(n,1)],energia_vela=36)
     luz('SUN',(-9.5,4.4,5.2),1.7,(-1.1,2.6,.8),.02,LUNA)
     luz('AREA',(-3.75,3.05,1.9),34,(-.5,2.6,.8),1.3,(.34,.52,1),1.6)
     # rebote calido de la propia lampara en el muro de atras: da lectura al cuero y al piecero
