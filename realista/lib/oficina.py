@@ -153,7 +153,7 @@ def estanteria(q,loc,ancho=3.7,alto=2.5,niveles=6,semilla=1):
 
 # ---------- muebles y objetos ----------
 def escritorio(q,loc=ESC,l=1.62,p=.82,verde=(.012,.045,.028)):
-    o=[]; z=TAPA; N=q.nogal; o.append(caja((l,p,.034),(0,0,z-.017),N,.009)); o.append(caja((l-.03,p-.03,.022),(0,0,z-.044),N,.008)); cu=cuero(verde,.50,700,'CueroMesa',.25,.35,26); o.append(caja((l-.20,p-.20,.0016),(0,0,z+.0004),cu,.0006))
+    o=[]; z=TAPA; N=q.nogal; o.append(caja((l,p,.034),(0,0,z-.017),N,.009)); o.append(caja((l-.03,p-.03,.022),(0,0,z-.044),N,.008)); cu=cuero(verde,.64,700,'CueroMesa',.25,.35,26); o.append(caja((l-.20,p-.20,.0016),(0,0,z+.0004),cu,.0006))
     for d,e in((.112,.0014),(.120,.0006)):
         for s in(-1,1): o.append(caja((l-2*d,e*2,.0005),(0,s*(p/2-d),z+.0014),q.oro,0)); o.append(caja((e*2,p-2*d,.0005),(s*(l/2-d),0,z+.0014),q.oro,0))
     for s in(-1,1):
@@ -167,7 +167,7 @@ def lampara_banco(q,loc,rot=0,energia=16,encendida=None,alto=.36):
     """Lampara de banquero (Emeralite, patentada en 1909): laton y pantalla de vidrio verde de doble capa. Devuelve (padre, luz)."""
     L=q.laton; o=[torno([(0,0),(.092,0),(.094,.006),(.088,.013),(.080,.015),(.072,.022),(.040,.028),(.022,.036),(.013,.050),(.010,.070),(.013,.078),(.016,.084),(.013,.090),(.0075,.098),(.0075,alto-.06),(.012,alto-.055),(.012,alto-.045),(.006,alto-.04)],L)]
     for s in(-1,1): o.append(tubo([(0,0,alto-.05),(s*.05,0,alto-.055),(s*.120,0,alto-.045),(s*.142,0,alto-.012),(s*.142,0,alto+.016)],.0042,L)); o.append(torno([(0,-.008),(.009,-.006),(.011,0),(.009,.006),(0,.009)],L,24,(s*.146,0,alto+.018)))
-    M=mat('PantallaVerde',(.006,.11,.045),.10,capa=1); N=M.node_tree; b=N.nodes['Principled BSDF']; tl=nodo(N,'ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(.0012,.070,.018,1); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(b.outputs[0],mx.inputs[1]); N.links.new(tl.outputs[0],mx.inputs[2]); di=nodo(N,'ShaderNodeBsdfDiffuse'); di.inputs[0].default_value=(.86,.82,.70,1); ge=nodo(N,'ShaderNodeNewGeometry'); m2=nodo(N,'ShaderNodeMixShader'); N.links.new(ge.outputs['Backfacing'],m2.inputs[0]); N.links.new(mx.outputs[0],m2.inputs[1]); N.links.new(di.outputs[0],m2.inputs[2]); N.links.new(m2.outputs[0],N.nodes['Material Output'].inputs[0])
+    M=mat('PantallaVerde',(.006,.11,.045),.10,capa=1); N=M.node_tree; b=N.nodes['Principled BSDF']; tl=nodo(N,'ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(.0012,.070,.018,1); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.40; N.links.new(b.outputs[0],mx.inputs[1]); N.links.new(tl.outputs[0],mx.inputs[2]); di=nodo(N,'ShaderNodeBsdfDiffuse'); di.inputs[0].default_value=(.86,.82,.70,1); ge=nodo(N,'ShaderNodeNewGeometry'); m2=nodo(N,'ShaderNodeMixShader'); N.links.new(ge.outputs['Backfacing'],m2.inputs[0]); N.links.new(mx.outputs[0],m2.inputs[1]); N.links.new(di.outputs[0],m2.inputs[2]); N.links.new(m2.outputs[0],N.nodes['Material Output'].inputs[0])
     V=[];C=[];nu,nv=72,18; sg=lambda v,e: math.copysign(abs(v)**e,v)
     for j in range(nv+1):
         f=-.10+(math.pi/2+.10)*j/nv; ce=max(0,math.cos(f)); se=math.sin(f)
@@ -186,7 +186,7 @@ def sillon(loc=(0,2.45,0),rot=0,color=(.13,.040,.020),res='2k'):
     """Sillon tallado, retapizado en cuero viejo: donde la foto es tela clara va cuero; la madera queda."""
     p=modelo('ArmChair_01',res,loc,(0,0,rot)); M=mallas(p)[0].data.materials[0]; N=M.node_tree; b=next(n for n in N.nodes if n.type=='BSDF_PRINCIPLED'); lk=b.inputs['Base Color'].links[0].from_socket
     bw=nodo(N,'ShaderNodeRGBToBW'); N.links.new(lk,bw.inputs[0]); mr=nodo(N,'ShaderNodeMapRange'); mr.inputs[1].default_value=.16; mr.inputs[2].default_value=.28; N.links.new(bw.outputs[0],mr.inputs[0]); tc=nodo(N,'ShaderNodeTexCoord'); t=nodo(N,'ShaderNodeTexNoise'); t.inputs['Scale'].default_value=7; t.inputs['Detail'].default_value=8; N.links.new(tc.outputs['Object'],t.inputs['Vector']); cr=nodo(N,'ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.3; e[0].color=(*[c*.70 for c in color],1); e[1].position=.75; e[1].color=(*[c*1.45 for c in color],1); N.links.new(t.outputs[0],cr.inputs[0])
-    mx=nodo(N,'ShaderNodeMix',data_type='RGBA'); N.links.new(mr.outputs[0],mx.inputs[0]); N.links.new(lk,mx.inputs[6]); N.links.new(cr.outputs[0],mx.inputs[7]); N.links.new(mx.outputs[2],b.inputs['Base Color']); r=nodo(N,'ShaderNodeMapRange'); r.inputs[1].default_value=.3; r.inputs[2].default_value=.7; r.inputs[3].default_value=.24; r.inputs[4].default_value=.46; N.links.new(t.outputs[0],r.inputs[0]); mz=nodo(N,'ShaderNodeMix'); mz.inputs[2].default_value=.38; N.links.new(mr.outputs[0],mz.inputs[0]); N.links.new(r.outputs[0],mz.inputs[3]); N.links.new(mz.outputs[0],b.inputs['Roughness'])
+    mx=nodo(N,'ShaderNodeMix',data_type='RGBA'); N.links.new(mr.outputs[0],mx.inputs[0]); N.links.new(lk,mx.inputs[6]); N.links.new(cr.outputs[0],mx.inputs[7]); N.links.new(mx.outputs[2],b.inputs['Base Color']); r=nodo(N,'ShaderNodeMapRange'); r.inputs[1].default_value=.3; r.inputs[2].default_value=.7; r.inputs[3].default_value=.20; r.inputs[4].default_value=.40; N.links.new(t.outputs[0],r.inputs[0]); mz=nodo(N,'ShaderNodeMix'); mz.inputs[2].default_value=.38; N.links.new(mr.outputs[0],mz.inputs[0]); N.links.new(r.outputs[0],mz.inputs[3]); N.links.new(mz.outputs[0],b.inputs['Roughness'])
     v=nodo(N,'ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value=330; N.links.new(tc.outputs['Object'],v.inputs['Vector']); bu=nodo(N,'ShaderNodeBump'); bu.inputs['Distance'].default_value=.0006; N.links.new(mr.outputs[0],bu.inputs['Strength']); N.links.new(v.outputs['Distance'],bu.inputs['Height'])
     if b.inputs['Normal'].links: N.links.new(b.inputs['Normal'].links[0].from_socket,bu.inputs['Normal'])
     N.links.new(bu.outputs[0],b.inputs['Normal'])
@@ -224,7 +224,7 @@ def perchero(q,loc,rot=0,sombrero_=True,abrigo=True):
     return P
 def libro_cerrado(loc=(0,0,0),rot=(0,0,0),a=.165,l=.235,g=.062,color=(.050,.016,.010),q=None):
     """Tomo grueso encuadernado en cuero: nervios en el lomo, filetes de oro, cantos de hojas reales. Acostado; el lomo mira a -x."""
-    cu=cuero(color,.42,620,'Piel',.5,.45,26); o=[]; t=.0042; e=.004
+    cu=cuero(color,.52,620,'Piel',.5,.45,26); o=[]; t=.0042; e=.004
     for z in(t/2,g-t/2): o.append(caja((a,l,t),(0,0,z),cu,.0016))
     V=[];C=[];ns=20; ys=[-l/2+l*j/96 for j in range(97)]; ner=[-l*.33,-l*.14,l*.05,l*.24]
     for y in ys:
