@@ -292,5 +292,5 @@ def cristales(g,Rl=.16,refuerzo=2.2):
         for i in range(1,an+1):
             for j in range(sg): t=2*math.pi*j/sg; rr=r*i/an; V.append((c[0]+rr*math.cos(t),V[0][1]+Rl-math.sqrt(Rl*Rl-rr*rr),c[2]+rr*math.sin(t)))
         C=[(0,1+j,1+(j+1)%sg) for j in range(sg)]+[(1+(i-1)*sg+j,1+i*sg+j,1+i*sg+(j+1)%sg,1+(i-1)*sg+(j+1)%sg) for i in range(1,an) for j in range(sg)]
-        l=malla('CristalGafas',V,C,M,True); l.parent=o; l.visible_shadow=False; ls.append((c,r))
+        l=malla('CristalGafas',V,C,M,True); l.parent=o; l.visible_shadow=False; ls.append((c,r,l))
     return ls
