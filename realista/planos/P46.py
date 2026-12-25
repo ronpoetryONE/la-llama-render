@@ -73,8 +73,8 @@ def construir(s,n):
         for j in range(3): o=plano(.30,(.18+i*.34,3.13,.02+j*.40),VN,1,.36); o.rotation_euler=(math.radians(90),0,0)
     caja((1.12,.05,1.30),(.52,3.17,.42),mat('Marco',(.05,.045,.035),.5),.01)
     luz('AREA',(.52,3.0,.6),16,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
-    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(1.92,2.75,.80); bt.rotation_euler=(0,0,.25)
-    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.92,2.86,-.27),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.92,2.85,.84),(1.92,2.78,.81),(1.92,2.74,.83),(1.92,2.73,.88)],.009,lat)
+    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(1.92,2.75,.70); bt.rotation_euler=(0,0,.25)
+    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.92,2.86,-.37),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.92,2.85,.74),(1.92,2.78,.71),(1.92,2.74,.73),(1.92,2.73,.78)],.009,lat)
     luz('SPOT',(.75,2.05,1.35),210,(2.0,2.85,.40),.25,(.42,.62,1.0),angulo=math.radians(75),mezcla=.8)
     # contraluz de laton y relleno minimo
     luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)
