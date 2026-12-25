@@ -21,7 +21,11 @@ def correr(o,cuadros):
         for m in x.modifiers:
             if m.type=='CLOTH': m.point_cache.frame_end=cuadros
     t=time.time()
-    for f in range(1,cuadros+1): s.frame_set(f)
+    for f in range(1,cuadros+1):
+        s.frame_set(f)
+        if os.environ.get('DEPURA') and f in(1,2,4,8,15,30,60,90):
+            e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()); w=np.array([tuple(x.co) for x in e.data.vertices]); q=w[np.abs(w[:,0])<.12]; d=q[:,1]-(.285+(q[:,2]-.955)*.155)
+            for z in(.5,.6,.7,.8,.9): k=abs(q[:,2]-z)<.04; print('##',f,z,k.sum(),'fuera',(d[k]>.02).sum(),'dentro',(abs(d[k])<.018).sum(),'delante',(d[k]<-.02).sum(),flush=True)
     e=o.evaluated_get(bpy.context.evaluated_depsgraph_get()); me=e.to_mesh(); v=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',v); v=v.reshape(-1,3).copy(); e.to_mesh_clear(); print(o.name,len(v),'verts',round(time.time()-t,1),'s',v.min(0),v.max(0),flush=True); return v
 def guardar(n,v,o,uv,extra={}):
     c=[tuple(p.vertices) for p in o.data.polygons]; k=max(map(len,c)); c=np.array([x+(-1,)*(k-len(x)) for x in c],np.int32)
@@ -162,4 +166,5 @@ if __name__=='__main__':
     for a in sys.argv[1:]:
         if a=='cuero': chaqueta('chaqueta_cuero',2.0,24,.12,.575,2,0,90,dx=0)
         elif a=='mezclilla': chaqueta('chaqueta_mezclilla',.7,20,.12,.545,4,0,90,dx=.0)
+        elif a=='prueba': chaqueta('zz_prueba',2.0,24,.12,.575,2,0,40,h=.024)
         else: globals()[a]()
