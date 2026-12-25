@@ -1,7 +1,7 @@
 from bloquef import *
 # Zoom infinito real: el mecanismo es autosimilar. Cada rueda planetaria aloja en su cubo el mecanismo completo, reducido y girado.
 # La camara no se mueve: crece el mundo alrededor del punto fijo de la semejanza, asi la luz y la profundidad de campo son iguales en cada escala.
-AJUSTES=dict(muestras=28,paso=2)
+AJUSTES=dict(muestras=24,paso=2)
 ZS,ZP,ZR=28,36,100; MO=2/ZR; RP=ZP*MO/2; RS=ZS*MO/2; DC=RP+RS   # sol, planetas, corona; condicion de montaje (28+100)/4 entera
 S=.262; GIRO=math.radians(38); HUNDE=-.012; NIV=6; VUELTAS=3.15
 def tornillo(r,m,z=0):
@@ -52,7 +52,7 @@ def piezas():
         ad(torno('Chaton',[(.022,.092),(.024,.104),(.031,.107),(.038,.104),(.040,.098),(.040,.07)],laton2,56),(x,y,0)); ad(torno('Rubi',[(.0045,.088),(.006,.097),(.014,.102),(.022,.100),(.0245,.094),(.0245,.07)],rubi,48),(x,y,0)); ad(torno('Pivote',[(0,.097),(.003,.0965),(.0045,.094),(.0045,.05)],acero,20),(x,y,0))
     for q in(1,-1): ad(tornillo(.026,azul,.100),(q*.44,q*.905,0),.7*q+.3); ad(torno('Pilar',[(.03,.07),(.03,-.10)],laton2,32),(q*.44,q*.905,0)); ad(tornillo(.014,azul,.100),(q*.052,q*.30,0),1.1*q)
     # joyas y tornillos en la platina, entre ruedas
-    for a in(-.78,2.36): ad(tornillo(.032,azul,-.096),(.80*math.cos(a),.80*math.sin(a),0),a*2); ad(torno('Rubi2',[(.006,-.09),(.03,-.086),(.036,-.095)],rubi,40),(.68*math.cos(a+.13),.68*math.sin(a+.13),0))
+    for a in(-.78,2.36): ad(tornillo(.032,azul,-.096),(.80*math.cos(a),.80*math.sin(a),0),a*2); xy=(.70*math.cos(a+.15),.70*math.sin(a+.15),0); ad(torno('Rubi2',[(.0035,-.094),(.006,-.087),(.014,-.080),(.022,-.082),(.028,-.090),(.030,-.10)],rubi,48),xy); ad(torno('Chaton2',[(.028,-.092),(.030,-.084),(.038,-.083),(.042,-.090),(.042,-.10)],laton2,56),xy); ad(torno('Aceitera',[(0,-.0955),(.006,-.0955)],oscuro,16),xy)
     return P,pos
 def construir(s,n):
     P,pos=piezas(); col=[bpy.data.collections.new(f'Nivel{k}') for k in range(NIV)]; vel=math.radians(17)/24   # rad por cuadro del planeta
@@ -65,7 +65,7 @@ def construir(s,n):
             o=bpy.data.objects.new(me.name,me); c.objects.link(o); o.location=loc; o.rotation_euler.z=g
             if v: fase(o,g,v)
         for j in(0,2):
-            if k+1<NIV and (j==0 or k<3):
+            if k+1<NIV and (j==0 or k<4):
                 e=bpy.data.objects.new('Dentro',None); e.instance_type='COLLECTION'; e.instance_collection=col[k+1]; c.objects.link(e); e.location=(*pos[j],HUNDE); e.scale=(S,)*3; e.rotation_euler.z=GIRO+j*.9
     # punto fijo c = P0 + S R c
     M=Matrix.Rotation(GIRO,2)*S; I=Matrix.Identity(2); c2=(I-M).inverted()@Vector((pos[0][0],pos[0][1])); cz=HUNDE/(1-S)

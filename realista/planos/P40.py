@@ -4,13 +4,12 @@ AJUSTES=dict(muestras=48,paso=3)
 def hilo(alfa=1,paso=.00019,color=(.62,.60,.56)):
     """Cuerda entorchada; alfa<1 para las copias que forman el huso de la vibracion."""
     M=mat('Cuerda',color,.24,1); N=M.node_tree; b=N.nodes['Principled BSDF']; K=N.links.new; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(tc,sx.inputs[0])
-    w=N.nodes.new('ShaderNodeMath'); w.operation='SINE'; m=N.nodes.new('ShaderNodeMath'); m.operation='MULTIPLY_ADD'; m.inputs[1].default_value=6.283/paso; K(sx.outputs[1],m.inputs[0]); m2=N.nodes.new('ShaderNodeMath'); m2.operation='MULTIPLY'; m2.inputs[1].default_value=2600; K(sx.outputs[0],m2.inputs[0]); K(m2.outputs[0],m.inputs[2]); K(m.outputs[0],w.inputs[0])
-    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.6; bu.inputs['Distance'].default_value=.00005; K(w.outputs[0],bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal']); b.inputs['Alpha'].default_value=alfa; return M
+    w=N.nodes.new('ShaderNodeMath'); w.operation='SINE'; m=N.nodes.new('ShaderNodeMath'); m.operation='MULTIPLY_ADD'; m.inputs[1].default_value=6.283/paso; K(sx.outputs[1],m.inputs[0]); m2=N.nodes.new('ShaderNodeMath'); m2.operation='MULTIPLY'; m2.inputs[1].default_value=0; K(sx.outputs[0],m2.inputs[0]); K(m2.outputs[0],m.inputs[2]); K(m.outputs[0],w.inputs[0])
+    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.3; bu.inputs['Distance'].default_value=.00005; K(w.outputs[0],bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal']); b.inputs['Alpha'].default_value=alfa; return M
 def construir(s,n):
     s.cycles.transparent_max_bounces=40; T=Tapa(.4); T.malla(abeto(),arce((.55,.33,.15),(.40,.20,.08)))
     # aros y fondo (por la efe se intuye el interior)
-    a=arce((.50,.17,.045),(.24,.06,.015),1); L=[]
-    for x,y in T.sil: q=Vector((x,y-178,0)); q=q*(1-2.6/max(1,q.length)); L.append((q.x*MM,(q.y+178)*MM))
+    a=arce((.50,.17,.045),(.24,.06,.015),1); L=[]; L=[(x*MM,y*MM) for x,y in encoger(T.sil,2.8)]
     k=len(L); malla('Aros',[(x,y,-.032) for x,y in L]+[(x,y,-.0006) for x,y in L],[(i,(i+1)%k,k+(i+1)%k,k+i) for i in range(k)],a,True); plano(.30,(0,.178,-.032),arce((.40,.24,.11),(.25,.12,.05)),1,.40)
     b=puente(T,arce((.66,.41,.18),(.42,.22,.085))); zp=T.z(15,PUENTE); eb=ebano()
     # diapason de ebano (termina en y=253) y cordal
@@ -31,15 +30,15 @@ def construir(s,n):
         z=zp+ztop(x)+radio[i]; cuerda((x*.92,139,zp+21.5-(42-math.sqrt(42*42-x*x))-.6),(x,PUENTE,z),radio[i],mats[i]); fin=(x*.62,440,z-(440-PUENTE)*.066)
         if i not in(1,2): cuerda((x,PUENTE,z),fin,radio[i],mats[i],n=120); continue
         # la cuerda que vibra: 15 copias translucidas repartidas en el tiempo de una oscilacion = huso real de la cuerda
-        m=mats[i].copy(); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=1; NC=15; amp0={1:3.4,2:2.4}[i]; t0={1:150,2:186}[i]
+        m=mats[i].copy(); m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=1; NC=15; amp0={1:2.1,2:1.6}[i]; t0={1:150,2:186}[i]
         def alfa(o_,f,v): o_.default_value=v; o_.keyframe_insert('default_value',frame=f)
         A=m.node_tree.nodes['Principled BSDF'].inputs['Alpha']; quieta=[]
         for c in range(NC):
             de=math.cos(math.pi*(c+.5)/NC); o=cuerda((x,PUENTE,z),fin,radio[i],m,n=120); me=o.data; me_=bpy.data.meshes.new_from_object(o); bpy.data.objects.remove(o); me_.shade_smooth(); o=bpy.data.objects.new('Vibra',me_); s.collection.objects.link(o); o.shape_key_add(name='Basis'); k2=o.shape_key_add(name='V')
-            for v0,v1 in zip(me_.vertices,k2.data): t=(v0.co.y/MM-PUENTE)/328; v1.co=v0.co+Vector((.90,0,.44))*MM*de*math.sin(math.pi*t)
+            for v0,v1 in zip(me_.vertices,k2.data): t=(v0.co.y/MM-PUENTE)/328; v1.co=v0.co+Vector((.90,0,.44))*MM*de*math.sin(3*math.pi*t)
             k2.slider_max=10; k2.slider_min=0; quieta.append(k2)
         for f in range(1,n+1):
-            u=(f-t0)/24; am=0 if u<0 else amp0*min(1,u/.10)*math.exp(-max(0,u-.10)*.52)*1.0; 
+            u=(f-t0)/24; am=0 if u<0 else amp0*min(1,u/.10)*math.exp(-max(0,u-.10)*.33)*1.0; 
             for k2 in quieta: k2.value=am; k2.keyframe_insert('value',frame=f)
             sep=min(1,am/.55); alfa(A,f,1-(1-.115)*sep**.6)
     # resina en el aire: nace con la vibracion
@@ -51,7 +50,7 @@ def construir(s,n):
     # fondo: taller oscuro verde botella con dos lamparas lejanas en bokeh
     plano(6,(0,2.6,0),mat('Fondo',(.010,.030,.022),.9),1).rotation_euler=(math.radians(90),0,0)
     for x,y,z,r,f in((-.86,1.7,-.36,.030,2.6),(-.38,2.0,-.50,.024,2.0),(-1.25,1.9,-.52,.020,1.6),(.10,2.2,-.44,.018,1.4),(-.62,2.3,-.62,.014,1.8)):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=r,location=(x,y,z)); o=bpy.context.object; o.data.materials.append(mat('Bombilla',(0,0,0),1,emision=(1,.55,.20),fuerza=f)); o.visible_diffuse=o.visible_glossy=False
-    luz('AREA',(-.42,.66,.34),4.2,(.01,.19,.0),.34,(1,.70,.40),tam_y=.16); luz('AREA',(.55,.30,.42),1.1,(0,.19,0),.45,(.45,.85,.70)); luz('AREA',(.16,-.30,.36),.55,(0,.19,.01),.4,(1,.80,.6))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=r,location=(x,y,z)); o=bpy.context.object; o.data.materials.append(mat('Bombilla',(0,0,0),1,emision=(1,.42,.12),fuerza=f)); o.visible_diffuse=o.visible_glossy=False
+    luz('AREA',(-.42,.66,.34),2.9,(.01,.19,.0),.34,(1,.64,.33),tam_y=.16); luz('AREA',(.55,.30,.42),1.5,(0,.19,0),.45,(.45,.85,.70)); luz('AREA',(.16,-.30,.36),.35,(0,.19,.01),.4,(1,.80,.6))
     c=camara((.135,.085,.075),(.036,.196,.006),60,foco=(.036,.194,.0145),f=9)
-    recorrido(c,[(1,(.138,.094,.062),(.0375,.196,.008),60),(88,(.124,.074,.070),(.022,.194,.014),60),(176,(.070,.072,.080),(.000,.200,.030),60),(n,(.050,.082,.092),(-.003,.226,.037),60)],.0004)
+    recorrido(c,[(1,(.138,.094,.062),(.0375,.196,.008),60),(88,(.124,.074,.070),(.022,.194,.014),60),(176,(.070,.072,.080),(.000,.200,.030),60),(n,(.052,.112,.092),(-.004,.238,.036),60)],.0004)

@@ -59,10 +59,11 @@ def dientes(z,m,interno=False,presion=20,holgura=.06):
     out=[]; r0=max(rf,rb); rs=[r0+(ra-r0)*k/6 for k in range(7)]
     for i in range(z):
         c=2*math.pi*i/z; L=[]
-        if rf<rb: L.append((rf,c-fl(rb)-.12*math.pi/z)); L.append((rf+.25*m,c-fl(rb)))
-        L+= [(r,c-fl(r)) for r in rs]; w=fl(ra); L+= [(ra,c-w*q) for q in(.5,0,-.5)]; L+= [(r,c+fl(r)) for r in reversed(rs)]
-        if rf<rb: L.append((rf+.25*m,c+fl(rb))); L.append((rf,c+fl(rb)+.12*math.pi/z))
-        a0=c+fl(rs[0]); a1=2*math.pi*(i+1)/z-fl(rs[0]); L+= [(rf,a0+(a1-a0)*q) for q in(.25,.5,.75)]
+        w=fl(ra); bajo=rf<rb-1e-9; q0=.10*math.pi/z if bajo else 0
+        if bajo: L+= [(rf,c-fl(rb)-q0),(rf+(rb-rf)*.35,c-fl(rb)-q0*.15)]
+        L+= [(r,c-fl(r)) for r in rs]; L+= [(ra,c-w*q) for q in(.5,0,-.5)]; L+= [(r,c+fl(r)) for r in reversed(rs)]
+        if bajo: L+= [(rf+(rb-rf)*.35,c+fl(rb)+q0*.15),(rf,c+fl(rb)+q0)]
+        a0=c+fl(rs[0])+q0; a1=2*math.pi*(i+1)/z-fl(rs[0])-q0; L+= [(rf,a0+(a1-a0)*q) for q in(.25,.5,.75)]
         out+=L
     return [(r*math.cos(a),r*math.sin(a)) for r,a in out]
 def calados(r0,r1,n,ancho,radio,giro=0,curva=0):

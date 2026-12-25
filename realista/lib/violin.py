@@ -78,7 +78,7 @@ def abeto(tapa=True):
         m=N.nodes.new('ShaderNodeMapping'); m.inputs['Scale'].default_value=(x,y,z); K(tc,m.inputs[0]); return m.outputs[0]
     on=_ruido(N,mp(22,3),1,3); on2=_ruido(N,mp(160,9),1,3); fas=_op(N,'ADD',_op(N,'MULTIPLY',sx.outputs[0],820),_op(N,'ADD',_op(N,'MULTIPLY',on,5),_op(N,'MULTIPLY',on2,.7))); fr=_op(N,'FRACT',fas)
     ani=_op(N,'MULTIPLY',_op(N,'POWER',fr,4.5),_rango(N,fr,.93,1,1,0)); poro=_ruido(N,mp(2600,70,300),1,3,.7); seda=_ruido(N,mp(55,420,60),1,3); man=_ruido(N,mp(26,17,20),1,5,.6); gr=_ruido(N,mp(9,7),1,4)
-    c=_color(N,(.70,.30,.075),(.40,.105,.022),_rango(N,gr,.35,.65,0,1)); c=_color(N,c,(.80,.46,.17),_op(N,'MULTIPLY',_rango(N,man,.52,.70,0,1),.55)); c=_color(N,c,(.17,.040,.010),_op(N,'MULTIPLY',ani,.72)); c=_color(N,c,(.20,.06,.018),_op(N,'MULTIPLY',_rango(N,poro,.56,.75,0,1),.45)); c=_color(N,c,(1,.78,.5),_op(N,'MULTIPLY',_rango(N,seda,.55,.75,0,1),.10))
+    c=_color(N,(.60,.215,.045),(.34,.075,.015),_rango(N,gr,.35,.65,0,1)); c=_color(N,c,(.74,.36,.11),_op(N,'MULTIPLY',_rango(N,man,.52,.70,0,1),.5)); c=_color(N,c,(.17,.040,.010),_op(N,'MULTIPLY',ani,.72)); c=_color(N,c,(.20,.06,.018),_op(N,'MULTIPLY',_rango(N,poro,.56,.75,0,1),.45)); c=_color(N,c,(1,.78,.5),_op(N,'MULTIPLY',_rango(N,seda,.55,.75,0,1),.10))
     at=N.nodes.new('ShaderNodeAttribute'); at.attribute_name='borde'; d=at.outputs['Fac']
     def banda(a,b_,s=.10): return _op(N,'MULTIPLY',_rango(N,d,a-s,a+s,0,1),_rango(N,d,b_-s,b_+s,1,0))
     c=_color(N,c,(.10,.03,.01),_op(N,'MULTIPLY',_rango(N,d,0,14,.75,0),.8)); c=_color(N,c,(.010,.007,.005),banda(3.9,4.4)); c=_color(N,c,(.62,.40,.18),banda(4.4,4.9)); c=_color(N,c,(.010,.007,.005),banda(4.9,5.4))
@@ -112,6 +112,9 @@ def puente(T,m):
     for v in o.data.vertices:
         x,z,t=v.co.x/MM,v.co.y/MM,v.co.z/MM; t*=1-.66*max(0,min(1,z/33)); zz=z+z0+(T.z(x,PUENTE+t)-z0)*max(0,1-z/2.6); v.co=(x*MM,(PUENTE+t)*MM,zz*MM)
     o.data.update(); o.data.flip_normals(); return o
+def encoger(P,d):
+    """Desplaza el contorno cerrado hacia adentro una distancia d (por normales suavizadas)."""
+    P=np.array(P); T_=np.roll(P,-4,0)-np.roll(P,4,0); L=np.hypot(T_[:,0],T_[:,1])[:,None]+1e-9; N_=np.stack([-T_[:,1],T_[:,0]],1)/L; return P+N_*d
 def cuerda(p,q,r,m,nombre='Cuerda',n=60,forma=None):
     cv=bpy.data.curves.new(nombre,'CURVE'); cv.dimensions='3D'; cv.bevel_depth=r*MM; cv.bevel_resolution=5; cv.materials.append(m); sp=cv.splines.new('POLY'); sp.points.add(n)
     for i in range(n+1):
