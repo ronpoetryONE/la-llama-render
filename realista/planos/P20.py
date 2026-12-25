@@ -1,7 +1,7 @@
 """Las Escrituras. Libro antiguo abierto en Abraham 4: el foco cae sobre «organizaron y formaron los cielos y la tierra»."""
 from bloque_c import *
 from nucleo import *
-AJUSTES=dict(muestras=48)
+AJUSTES=dict(muestras=24)
 LAR,ALT=.130,.195
 def perfil(ang0,cae,largo,n,alza=0,curva=1.6):
     """Hoja que nace en el lomo casi vertical y se tiende: devuelve n+1 puntos (x,z) por longitud de arco."""
@@ -90,5 +90,5 @@ def construir(s,n):
     for q in(-.040,.046): o=caja((.016,.016,1.2),(-.80+.61*q,.70+.79*q,.45),mm,0); o.visible_camera=False
     luz('AREA',(-.9,.5,.9),4,(0,0,0),.6,(.50,.66,1.0)); cielo('lythwood_room',.035,visible=False)
     polvo(900,(0,.10,.16),(.7,.6,.32),.00022,(.006,.004,.004),(1,.9,.75))
-    bpy.context.view_layer.update(); foco=P.matrix_world@Vector((.0800,.0385,.0168)); c=camara((.105,-.37,.165),tuple(foco),68,foco=tuple(foco),f=4.0)
+    bpy.context.view_layer.update(); foco=P.matrix_world@Vector((.0800,.0290,.0168)); c=camara((.105,-.37,.165),tuple(foco),68,foco=tuple(foco),f=4.0)
     recorrido(c,[(1,(.150,-.375,.142),(foco.x-.018,foco.y+.026,foco.z+.006)),(n,(.095,-.300,.138),(foco.x-.012,foco.y+.013,foco.z+.002))],.0012)

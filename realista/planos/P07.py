@@ -1,6 +1,6 @@
 from nucleo import *
 import busto as B, arena as A, numpy as np, bmesh
-AJUSTES=dict(muestras=48,paso=2)
+AJUSTES=dict(muestras=40,paso=2)
 R0=-math.pi/2+.10; HUNDE=.098
 def suelo(x,y):
     """Cresta de duna: sube hacia el fondo y el busto queda enterrado hasta el pie."""
