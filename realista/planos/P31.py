@@ -24,8 +24,8 @@ def construir(s,n):
     N=110000; R=.128*r.random(N)**.62; a=r.random(N)*6.283; x=CX+R*np.cos(a)*(1+.12*np.sin(3*a)); y=CY+R*np.sin(a)*(1+.10*np.cos(2*a+1)); lej=r.random(N)<.05; x[lej]=CX+r.normal(0,.13,lej.sum()); y[lej]=CY+r.normal(0,.11,lej.sum())
     rad=np.clip(r.lognormal(np.log(.00040),.42,N),.00016,.0019); z=alto(x,y)+np.array([.0022*noise.noise(Vector((p*45,q*45,1))) for p,q in zip(x,y)])+rad*.4; z=np.maximum(z,rad); q0=np.column_stack((x,y,z)); o=nube('Suelto',rad,ma,lambda f:q0); tono(o,r.random(N))
     # la vasija de barro, volcada: de ella salio el polvo
-    v=modelo('planter_pot_clay','2k'); bpy.context.view_layer.update(); P0=[o.matrix_world@Vector(q) for o in mallas(v) for q in o.bound_box]; hz=max(q.z for q in P0); rx=max(q.x for q in P0); e=.150/hz
-    v.scale=(e,)*3; v.rotation_mode='XYZ'; v.rotation_euler=(0,math.radians(-101),math.radians(-16)); v.location=(CX+.235,CY+.035,rx*e*.80)
+    v=modelo('planter_pot_clay','2k'); bpy.context.view_layer.update(); P0=[o.matrix_world@Vector(q) for o in mallas(v) for q in o.bound_box]; hz=max(q.z for q in P0); rx=max(q.x for q in P0); e=.135/hz
+    v.scale=(e,)*3; v.rotation_mode='XYZ'; v.rotation_euler=(0,math.radians(-97),math.radians(34)); v.location=(CX+.128,CY+.185,rx*e*.86)
     # el polvo que despierta: del monton a una columna que gira con perfil de llama
     M=80000; H=.168; R=.105*r.random(M)**.6; a=r.random(M)*6.283; px=CX+R*np.cos(a); py=CY+R*np.sin(a); pz=alto(px,py)+.0004; ra=np.clip(r.lognormal(np.log(.00019),.40,M),.00010,.0009)
     h0=r.beta(1.10,1.75,M)*1.12; capa=np.where(r.random(M)<.80,r.normal(.92,.08,M),r.random(M)**.5); brazo=r.integers(0,3,M)*2.094+r.normal(0,.17,M)*(1+1.6*(r.random(M)<.18))+.16*np.sin(h0*19); giro=r.normal(1,.012,M)

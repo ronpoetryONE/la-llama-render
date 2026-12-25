@@ -37,7 +37,7 @@ def construir(s,n):
         x,z=seccion(u); x2,z2=seccion(min(1,u+.004)); d=Vector((x2-x,0,z2-z)); nn=Vector((d.z,0,-d.x)).normalized() if d.length>1e-6 else Vector((0,0,-1)); return (x,Y0-.1+(YF-Y0+.30)*v,z),nn
     rejilla(boveda,190,150,ro,'Boveda')
     rejilla(lambda u,v:((-1.8+3.6*u,Y0,-.1+2.3*v),(0,1,0)),60,40,ro,'Fondo',sem=4)
-    rejilla(lambda u,v:((-1.9+3.8*u,Y0-.2+(5.6)*v,0),(0,0,.35)),190,230,pi,'Piso',sem=2)
+    rejilla(lambda u,v:((-1.9+3.8*u,Y0-.2+(6.9)*v,0),(0,0,.35)),190,230,pi,'Piso',sem=2)
     def hueco(u,v): x,z=-2.0+4.0*u,-.15+2.75*v; return abs(x)<.52 and z<1.23
     rejilla(lambda u,v:((-2.0+4.0*u,YF,-.15+2.75*v),(0,-1,0)),190,130,ro,'Muro',hueco,sem=6)
     def tunel(u,v):
@@ -74,12 +74,12 @@ def construir(s,n):
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=r_,location=(x,y,r_*.45+.012)); o=bpy.context.object; o.scale=(1,rnd.uniform(.6,1),rnd.uniform(.45,.8)); o.rotation_euler=(rnd.random(),rnd.random(),rnd.random()*6); poner(o,ro)
         for v in o.data.vertices: v.co*=1+.45*noise.noise(v.co/r_*1.1+Vector((k,0,0)))
     # afuera: huerto en bruma y cerros
-    def suelo(u,v): x,y=-14+28*u,3.0+40*v**2; return (x,y,-.02+.05*v+.35*noise.noise(Vector((x*.25,y*.2,1)))*v),(0,0,1)
+    def suelo(u,v): x,y=-14+28*u,3.6+40*v**2; return (x,y,-.02+.05*v+.35*noise.noise(Vector((x*.25,y*.2,1)))*v),(0,0,1)
     rejilla(suelo,120,90,pbr('rock_ground_02','2k',.7,1.2,tinte=(.50,.40,.30)),'Huerto',sem=3)
     for i,(y,h,c_) in enumerate(((60,7,.10),(110,15,.20),(190,26,.34))):
         V=[];C=[]
         for k in range(121): x=(k/120-.5)*y*2.4; z=h*(.42+.5*noise.noise(Vector((k/120*4.5,i*7,0)))+.08*noise.noise(Vector((k/120*24,i*7,2)))); V+=[(x,y,-6),(x,y,z)]
-        C=[(2*k,2*k+2,2*k+3,2*k+1) for k in range(120)]; malla('Cerro',V,C,mat('Cerro',(0,0,0),1,emision=(1.0*c_*3.2,.60*c_*3.2,.36*c_*3.2),fuerza=1.0))
+        C=[(2*k,2*k+2,2*k+3,2*k+1) for k in range(120)]; malla('Cerro',V,C,mat('Cerro',(0,0,0),1,emision=(1.0*c_*2.6,.56*c_*2.6,.34*c_*2.6),fuerza=1.0))
     cielo('qwantani_sunrise_puresky',.6,giro=math.radians(0),color=(1,.80,.62))
     sol=luz('SUN',(0,0,5),22,(0,0,0),math.radians(.7),(1,.66,.34)); d=Vector((.50,-1,-.185)); sol.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
     a=luz('AREA',(-.05,2.75,.75),14,(.2,0,.5),.9,(1,.78,.56),tam_y=1.0); a.visible_camera=False; a.visible_glossy=False
@@ -87,4 +87,4 @@ def construir(s,n):
     N=niebla((2.9,5.2,1.9),(0,.55,.98),.045,.62,(1,.9,.78),variacion=.45); s.cycles.volume_step_rate=2; s.cycles.volume_max_steps=64
     polvo(420,(.2,.9,.8),(1.6,2.4,1.2),.0010,(.03,-.02,.02),(1,.93,.8))
     c=camara((-.5,-1.75,1.12),(0,2,.8),25,foco=(.65,.8,.6),f=4)
-    recorrido(c,[(1,(-.52,-1.78,1.16),(.20,2.0,.70)),(n,(-.24,-.62,1.02),(.10,2.2,.74))],.006)
+    recorrido(c,[(1,(-.56,-1.74,.84),(.24,2.0,.70)),(n,(-.26,-.55,.90),(.12,2.2,.76))],.006)
