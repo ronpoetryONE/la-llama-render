@@ -41,7 +41,7 @@ def une(g,nombre):
     except Exception: pass
     return ob
 def construir(s,n):
-    # Hammershoi: una sala llena de lectores que no estan. Detras del vidrio hay una luz; todos los libros le dan la espalda.
+    # Hammershoi: una sala llena de lectores que no estan. Detras del vidrio hay una luz; las sillas le dan la espalda y nadie se volvio a mirar.
     s.cycles.diffuse_bounces=4
     A,Hs,F=13.0,7.2,9.0                      # ancho, alto, y del vidrio
     # --- vidrio esmerilado con luz detras: el centro respira
@@ -50,7 +50,7 @@ def construir(s,n):
     for f in range(1,n+1,4): cx.outputs[0].default_value=.35*math.sin(f*.011); cz.outputs[0].default_value=3.05+.12*math.sin(f*.017+1); cx.outputs[0].keyframe_insert('default_value',frame=f); cz.outputs[0].keyframe_insert('default_value',frame=f)
     dx=mt('SUBTRACT',sx.outputs[0],cx.outputs[0]); dz=mt('SUBTRACT',sx.outputs[2],cz.outputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',dx,dx),mt('MULTIPLY',mt('MULTIPLY',dz,dz),1.15)))
     ne=ruido(g,.55,3,.5); gl=ruido(g,38,2); pi=mt('FLOOR',mt('DIVIDE',mt('ADD',sx.outputs[0],50),1.3),0); pj=mt('FLOOR',mt('DIVIDE',mt('ADD',sx.outputs[2],50),1.2),0); wn=N.nodes.new('ShaderNodeTexWhiteNoise'); cb=N.nodes.new('ShaderNodeCombineXYZ'); K(pi,cb.inputs[0]); K(pj,cb.inputs[1]); K(cb.outputs[0],wn.inputs[0])
-    halo=mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('POWER',r,2),-.75)),7.5),mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',r,-.62)),1.7),.035))
+    halo=mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('POWER',r,2),-.75)),11),mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',r,-.55)),3.0),.06))
     fz=mt('MULTIPLY',mt('MULTIPLY',halo,mt('ADD',.72,mt('MULTIPLY',ne,.55))),mt('MULTIPLY',mt('ADD',.86,mt('MULTIPLY',wn.outputs[0],.20)),mt('ADD',.90,mt('MULTIPLY',gl,.20))))
     co=N.nodes.new('ShaderNodeValToRGB'); K(mt('DIVIDE',r,6.5),co.inputs[0]); e=co.color_ramp.elements; e[0].color=(1.0,.80,.52,1); e[1].color=(.12,.26,.26,1); x=e.new(.22); x.color=(.95,.74,.46,1); x=e.new(.5); x.color=(.42,.55,.46,1)
     em=N.nodes.new('ShaderNodeEmission'); K(co.outputs[0],em.inputs[0]); K(fz,em.inputs[1]); gy=N.nodes.new('ShaderNodeBsdfGlossy'); gy.inputs[0].default_value=(.04,.045,.045,1); gy.inputs['Roughness'].default_value=.35; ad=N.nodes.new('ShaderNodeAddShader'); K(em.outputs[0],ad.inputs[0]); K(gy.outputs[0],ad.inputs[1]); K(ad.outputs[0],N.nodes['Material Output'].inputs[0])
@@ -59,7 +59,7 @@ def construir(s,n):
     for i in range(11): x=-6.5+i*1.3; o=caja((.055 if i%5 else .11,.09,Hs),(x,F,Hs/2),hi,.006)
     for j in range(7): z=j*1.2; o=caja((A,.075,.05 if j%3 else .10),(0,F-.004,z),hi,.006)
     # --- sala: muros en penumbra con pilastras, piso de piedra pulida
-    pared=pbr('grey_plaster_02','2k',.35,1.0,tinte=(.42,.46,.42)); piso=pbr('large_grey_tiles' if False else 'marble_tiles','2k',.42,.6,tinte=(.42,.44,.40),rug=.75)
+    pared=pbr('grey_plaster_02','2k',.35,1.0,tinte=(.42,.46,.42)); piso=pbr('herringbone_parquet','2k',.45,.8,tinte=(.50,.42,.34),rug=.62)
     plano(30,(0,-3,0),piso,1)
     for l in(-1,1):
         caja((.3,26,9),(l*(A/2+.15),-4,4.5),pared,.01)
@@ -88,12 +88,13 @@ def construir(s,n):
             if i==0: continue                 # pasillo central: por ahi va la mirada
             x=(abs(i)*.98-.12)*(1 if i>0 else -1); px,py,pr=x+rnd.gauss(0,.03),y+rnd.gauss(0,.035),rnd.gauss(0,.05)
             if j==2 and i==3: pr=.5; px+=.12  # una silla movida, como si alguien acabara de irse
-            o=bpy.data.objects.new('Silla',silla.data); col.link(o); o.location=(px,py,0); o.rotation_euler=(0,0,pr+math.pi)
+            o=bpy.data.objects.new('Silla',silla.data); col.link(o); o.location=(px,py,0); o.rotation_euler=(0,0,pr)
             l=bpy.data.objects.new('Libro',libros[rnd.randrange(5)].data); col.link(l); w=vacio((px,py,0),(0,0,pr)); l.parent=w; l.location=(rnd.gauss(0,.015),.02+rnd.gauss(0,.02),zs+.001); l.rotation_euler=(0,0,rnd.gauss(0,.10))
-            h=bpy.data.objects.new('Gafas',gaf.data); col.link(h); h.parent=w; h.location=(rnd.choice((-1,1))*.065,.02+rnd.gauss(0,.015),zs+.026); h.rotation_euler=(0,0,rnd.gauss(0,.35)+math.pi)
+            h=bpy.data.objects.new('Gafas',gaf.data); col.link(h); h.parent=w; h.location=(rnd.choice((-1,1))*.055,-.075+rnd.gauss(0,.015),zs+.046); h.rotation_euler=(-.13,0,rnd.gauss(0,.35))
     for o in [silla,gaf]+libros: o.hide_render=True; o.location.z=-20
     polvo(500,(0,3.0,2.4),(8,9,3.8),.0032,(.10,-.05,.05),(1,.9,.7),0,semilla=5)
     niebla((A,16,7),(0,1,3.5),.018,.72,(1,.95,.88))
-    luz('AREA',(0,-7,6.5),9,(0,0,.5),5,FRIO)
-    c=camara((0,-6.2,1.42),(0,8,2.0),35,foco=(0,-1.0,.6),f=2.8)
-    recorrido(c,[(1,(0,-6.6,1.50),(0,8.5,2.15)),(n,(0,-4.9,1.36),(0,8.5,2.25))],.004)
+    luz('AREA',(0,-7,6.0),26,(0,0,.5),5,FRIO)
+    y0=6.1-6*1.42                             # primera fila, la que se lee
+    c=camara((.62,y0-2.7,1.12),(.05,8,1.75),35,foco=(.86,y0,.50),f=2.0)
+    recorrido(c,[(1,(.30,y0-3.0,1.20),(.02,8.5,1.95)),(n,(.42,y0-2.05,1.02),(.10,8.5,1.72))],.004)

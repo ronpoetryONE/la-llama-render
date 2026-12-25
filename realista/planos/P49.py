@@ -6,9 +6,9 @@ def construir(s,n):
     s.cycles.glossy_bounces=6; s.cycles.transmission_bounces=10; s.cycles.transparent_max_bounces=16
     E=vacio()                                  # el objetivo mira a -Y (hacia la camara); su eje local es Z
     E.rotation_euler=(math.radians(90),0,0)
-    negro=metal('Anodizado',(.020,.020,.022),(.055,.045,.035),rug=.34,edad=.35,escala=140,cepillo=(1,1,1))
+    negro=metal('Anodizado',(.13,.13,.14),(.10,.075,.05),rug=.40,edad=.35,escala=140,cepillo=(1,1,1))
     lat=metal('LatonGastado',(.72,.47,.20),(.10,.055,.03),rug=.24,edad=.62,escala=110)
-    acero=metal('AceroLamina',(.50,.50,.53),(.20,.155,.19),rug=.36,edad=.55,escala=70,cepillo=(1,5,1),relieve=.00002)
+    acero=metal('AceroLamina',(.46,.49,.56),(.24,.17,.17),rug=.27,edad=.42,escala=70,cepillo=(1,5,1),relieve=.00002)
     # cuerpo: aro exterior de laton gastado, roscas interiores, tubo negro hacia el iris (r en metros)
     torno(redondea([(.0290,-.020),(.0290,.0105),(.0300,.0120),(.0330,.0120),(.0338,.0112),(.0338,.0060),(.0352,.0050),(.0352,-.004),(.0400,-.006),(.0400,-.03)],.0005),lat,200,padre=E)
     r=[(.0166,-.0004)]                          # roscas antirreflejo
@@ -42,13 +42,14 @@ def construir(s,n):
     b.inputs['Emission Color'].default_value=(.50,.62,.72,1); K(mt('MULTIPLY',mt('POWER',mt('MULTIPLY',mt('SUBTRACT',t.outputs[0],.38),3.2,sat=True),1.6),.30),b.inputs['Emission Strength']); poner(d,M)
     # vidrio frontal: menisco con capa azul violeta
     V2=bpy.data.materials.new('VidrioCapa'); V2.use_nodes=True; N,K,mt,mz,ruido=nodos(V2); N.nodes.remove(N.nodes['Principled BSDF']); lw=N.nodes.new('ShaderNodeFresnel'); lw.inputs[0].default_value=1.7; gl=N.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.004; gl.inputs[0].default_value=(.55,.66,1,1); tr=N.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.93,.95,.92,1); mx=N.nodes.new('ShaderNodeMixShader')
-    tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; K(mt('MULTIPLY',lw.outputs[0],.62,sat=True),mx.inputs[0]); K(tr.outputs[0],mx.inputs[1]); K(gl.outputs[0],mx.inputs[2]); K(mx.outputs[0],N.nodes['Material Output'].inputs[0])
+    tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; K(mt('MULTIPLY',lw.outputs[0]*.45,sat=True),mx.inputs[0]); K(tr.outputs[0],mx.inputs[1]); K(gl.outputs[0],mx.inputs[2]); K(mx.outputs[0],N.nodes['Material Output'].inputs[0])
     R=.040; ra=.0287; pf=[(max(1e-7,ra*i/48),.0092+math.sqrt(R*R-(ra*i/48)**2)-math.sqrt(R*R-ra*ra)) for i in range(49)]; v=torno(pf,V2,200,'Frontal',padre=E); v.visible_shadow=False
     polvo(260,(0,-.0165,0),(.05,.004,.05),.000045,(0,0,0),(.8,.85,.9),0,semilla=8)
     # formas grises sin sentido: ventanas veladas que derivan; son la unica luz y se reflejan en el vidrio y el acero
-    TJ=[((-.17,-.36,.13),.20,.26,7,(1.0,.82,.62),.8),((.21,-.36,-.07),.12,.28,4.5,(.60,.74,1.0),.75),((.05,-.40,-.22),.24,.10,2.6,(.66,.74,.86),.75),((.15,-.42,.22),.13,.10,3.2,(.72,.78,.86),.8),((-.34,-.12,-.16),.12,.26,3.5,(.62,.72,.90),.7),((-.05,-.55,-.02),.30,.16,1.5,(.80,.78,.74),.85)]
+    TJ=[((-.17,-.36,.13),.20,.24,13,(1.0,.82,.62),.8),((.21,-.36,-.07),.12,.28,7,(.60,.74,1.0),.75),((.05,-.40,-.22),.24,.10,2.6,(.66,.74,.86),.75),((.15,-.42,.22),.13,.10,3.2,(.72,.78,.86),.8),((-.34,-.12,-.16),.12,.26,3.5,(.62,.72,.90),.7),((-.05,-.55,-.02),.30,.16,1.5,(.80,.78,.74),.85)]
     for i,(q,w,h,fu,co,bo) in enumerate(TJ):
         o=tarjeta(q,(0,0,0),w,h,fu,co,bo,i+2,.5)
         for f in range(1,n+1,3): z=Vector(q)+Vector((.045*math.sin(f*.016+i),0,.040*math.cos(f*.013+i*2))); o.location=z; o.rotation_euler=(-z).to_track_quat('Z','Y').to_euler(); o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)
-    c=camara((.012,-.165,.012),(0,-.004,0),90,foco=(0,-.0,0),f=5.6)
-    recorrido(c,[(1,(.020,-.200,.014),(.004,-.004,.0)),(n,(.004,-.150,.004),(.0,-.004,.0))],.0002)
+    tarjeta((.0,-.22,.30),(0,0,0),.36,.10,9,(1.0,.84,.66),.8,9,.4)   # rasante: dibuja roscas y cantos
+    c=camara((.012,-.165,.012),(0,-.004,0),100,foco=(0,-.0,0),f=5.6)
+    recorrido(c,[(1,(.024,-.195,.016),(.004,-.004,.0)),(n,(.006,-.140,.005),(.0,-.004,.0))],.0002)
