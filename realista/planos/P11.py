@@ -1,5 +1,5 @@
 from nucleo import *
-AJUSTES=dict(muestras=48)
+AJUSTES=dict(muestras=32)
 ALTO=62; ANCHO=17; PASO=15; LUZY=118
 def curva(pts,r,m,ciclica=False,res=3):
     cv=bpy.data.curves.new('Moldura','CURVE'); cv.dimensions='3D'; cv.bevel_depth=r; cv.bevel_resolution=res; cv.materials.append(m); sp=cv.splines.new('POLY'); sp.points.add(len(pts)-1); sp.use_cyclic_u=ciclica
@@ -106,3 +106,4 @@ def construir(s,n):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=24,ring_count=16); o=bpy.context.object; o.scale=(1.9,)*3; o.data.materials.append(M); o.parent=F; o.location=(0,0,LLAMA_Z); o.visible_shadow=False; o.visible_diffuse=False
     cam=camara((0,-3,2.1),(0,60,13),24,foco=(0,40,1),f=2.8)
     recorrido(cam,[(1,(.0,-4,1.6),(0,60,12.6)),(n,(0,3,2.6),(0,66,12.2))],.01)
+    s.cycles.adaptive_threshold=.035; s.cycles.max_bounces=6; s.cycles.volume_step_rate=3; s.cycles.volume_max_steps=110

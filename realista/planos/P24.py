@@ -106,8 +106,8 @@ def construir(s,n):
         ex=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el))); ez=Vector((0,0,1)); ez=(ez-ex*ez.dot(ex)).normalized(); ey=ez.cross(ex); M_=Matrix((ex,ey,ez)).transposed().to_4x4(); P.rotation_mode='QUATERNION'; P.rotation_quaternion=M_.to_quaternion()
         P.location=Vector((x,y,.00052))+Vector((.3,.25,1)).normalized()*(.012*baja)+ex*(.13*sube**1.3)+Vector((.02,.01,0))*sube
     cada_cuadro(mover)
-    luz('SPOT',(-.62,.46,.30),34,(.008,-.002,0),.020,(1.0,.72,.42),angulo=math.radians(9.5),mezcla=1.0); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.35,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06); cielo('lythwood_room',.05,visible=False)
-    B=luz('AREA',(.05,.85,.40),1.5,(0,0,0),1.0,(1.0,.80,.52),tam_y=.12); B.visible_diffuse=False   # solo se ve reflejada en el oro y en la tinta humeda
+    luz('SPOT',(-.62,.46,.30),27,(.008,-.002,0),.020,(1.0,.72,.42),angulo=math.radians(9.5),mezcla=1.0); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.35,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06); cielo('lythwood_room',.05,visible=False)
+    B=luz('AREA',(.05,.85,.40),1.5,(0,0,0),1.0,(1.0,.80,.52),tam_y=.12); B.visible_diffuse=False; anima(B.data,'energy',[(1,.35),(168,.35),(206,3.6),(n,3.0)])   # solo se ve reflejada en el oro y en la tinta humeda
     # la camara persigue la punta con retraso de mano; al final sube y abarca la firma
     c=camara((0,-.17,.08),(0,0,0),85,foco=.18,f=5.6); sx=[tip(f) for f in range(1,n+40)]; k=np.hanning(75); k/=k.sum(); S=np.array([[np.convolve(np.pad([q[i] for q in sx],37,'edge'),k,'valid')[f] for f in range(n)] for i in(0,1)]).T; prev=None
     for f in range(1,n+1):

@@ -19,6 +19,11 @@ def hoja_():
     W=mat('Rocio',(1,1,1),.0,trans=1,ior=1.333); rnd=random.Random(21)   # rocio
     for k in range(30):
         ang=rnd.random()*6.28; d=.006+.030*rnd.random()**.7; r=.0005+.0019*rnd.random()**2.6; bpy.ops.mesh.primitive_uv_sphere_add(radius=r,segments=32,ring_count=16); g=bpy.context.object; g.data.shade_smooth(); q=d/.075; z=.0075*q**1.6+.0030*q*q*math.sin(3*ang+.6)+.0016*q*math.sin(4.5*ang); g.scale=(1+.1*rnd.random(),1,.62); g.location=(d*math.cos(ang),d*math.sin(ang),z+r*.30); poner(g,W); g.visible_shadow=False; O.append(g)
+    neg=mat('Sombra',(.02,.03,.01),.9)   # otra hoja detras: su sombra blanda se adivina a traves del limbo y se mece
+    for k,(x,y,rr,g0) in enumerate(((-.034,-.014,.022,.5),(.043,.012,.016,2.3))):
+        V=[(rr*(1.5*math.cos(t)),rr*.62*math.sin(t)*(1-.35*math.cos(t)),0) for t in [2*math.pi*j/48 for j in range(48)]]; h=malla('Otra',V,[tuple(range(48))],neg); h.location=(x,y,-.030)
+        for f in range(1,CORTES[0]+1): h.rotation_euler=(0,0,g0+.05*math.sin(f*.06+k)); h.location.x=x+.0015*math.sin(f*.05+k*2); h.keyframe_insert('rotation_euler',frame=f); h.keyframe_insert('location',frame=f)
+        O.append(h)
     L=[luz('SPOT',(.10,.16,-.42),13,(-.004,.003,0),.012,(1.0,.80,.50),angulo=math.radians(9),mezcla=1.0),luz('SPOT',(-.30,.30,-.50),7,(-.034,.018,0),.02,(1.0,.72,.36),angulo=math.radians(9),mezcla=1.0),luz('AREA',(-.14,.12,.13),.10,(0,0,0),.10,(.55,.72,1.0)),luz('AREA',(.05,.16,.03),.16,(0,0,0),.05,(1,.85,.6))]; return O+L
 def nautilo_():
     b=math.log(3.05)/(2*math.pi); RM=.082; T1=0; T0=-2*math.pi*3.35; ro=lambda t:RM*math.exp(b*t)
@@ -50,7 +55,7 @@ def tronco_():
     M,a=material('Tronco'); p=a.obj('Object'); x,y,_=a.xyz(p); r=a.vm('LENGTH',a.vec(x,y,0),sal=1); an=a.m('ARCTAN2',y,x); de=a.vm('NORMALIZE',a.vec(x,y,0))
     on=(a.ruido(a.vm('ADD',a.vm('SCALE',de,.75),a.vec(0,0,r*9)),1,3,.55)-.5)*.0085+(a.ruido(p,28,3)-.5)*.0024+(a.ruido(p,150,3)-.5)*.0009; rr=r*(1+(a.ruido(a.vm('SCALE',de,.8),1,2)-.5)*.22)+on*a.rango(r,0,.02)
     lento=a.ruido(a.vec(rr*70,0,0),1,4,.75); an_=(rr+(lento-.5)*.0085)*760; fa=a.m('FRACT',an_); an_i=a.m('FLOOR',an_); inten=E(a,a.nodo('ShaderNodeTexWhiteNoise',{'W':an_i},noise_dimensions='1D').outputs[0])
-    tar=a.m('POWER',a.rango(fa,.15,.93),2.0)*a.rango(fa,.94,1,1,0); tar=tar*(inten*.5+.5); ra=a.ruido(a.vec(an*95,r*26,0),1,3,.7); rad=a.rango(ra,.58,.74)
+    tar=a.m('POWER',a.rango(fa,.10,.93),1.35)*a.rango(fa,.94,1,1,0); tar=tar*(inten*.5+.5); ra=a.ruido(a.vec(an*95,r*26,0),1,3,.7); rad=a.rango(ra,.58,.74)
     gri=a.voro(a.vec(an*2.1,r*5,0),1,'DISTANCE_TO_EDGE',dim='2D'); fib=a.ruido(p,2600,4,.7); poro=a.rango(a.voro(p,1700,'F1',dim='2D'),.10,.26,1,0)*(1-tar)
     # grietas radiales de secado: cunas que se abren hacia afuera
     G=None
@@ -58,7 +63,7 @@ def tronco_():
         d=a.m('ABSOLUTE',a.m('SUBTRACT',a.m('WRAP',an-ang+(a.ruido(a.vec(r*70,ang,0),1,4)-.5)*.16,math.pi,-math.pi),0)); g=a.rango(d-a.rango(r,r0,r0+.055,0,w*1.0,'LINEAR'),-.004,.004,1,0)*a.rango(r,r0,r0+.004); G=g if G is None else a.m('MAXIMUM',G,g)
     alb=a.rango(r+on,.030,.050); cl=a.mix(alb,(.40,.18,.062),(.66,.40,.17)); os=a.mix(alb,(.035,.011,.004),(.105,.040,.012)); c=a.mix(tar,cl,os); c=a.mix(rad*.28,c,(.80,.55,.29)); c=a.mix(a.ruido(p,40,5,.65)*.35,c,(.20,.095,.04)); c=a.mix(a.rango(r,.0008,.0022,.85,0),c,(.09,.035,.014)); c=a.mix(poro*.45,c,(.12,.05,.02)); c=a.mix(G,c,(.008,.004,.002))
     sie=a.m('SINE',(x*.8+y*.6+(a.ruido(p,9,2)-.5)*.01)*2600); a.pon(Base_Color=c,Roughness=.62-tar*.18+fib*.12,Normal=a.bump(tar*.35+fib*.5-poro*.5-G*7+sie*.10+rad*.2,.00026,.9),Coat_Weight=.10,Coat_Roughness=.35)
-    o=disco(.13,40,200,lambda r,t:.0006*math.sin(t*2+1)*r,M); L=[luz('AREA',(-.24,.13,.036),3.4,(-.01,.01,0),.03,(1.0,.72,.42)),luz('AREA',(.24,-.05,.16),.28,(0,0,0),.12,(.48,.66,1.0))]; return [o]+L
+    o=disco(.13,40,200,lambda r,t:.0006*math.sin(t*2+1)*r,M); L=[luz('SPOT',(-.40,.22,.090),13,(-.004,.002,0),.014,(1.0,.72,.42),angulo=math.radians(13),mezcla=1.0),luz('AREA',(.24,-.05,.16),.28,(0,0,0),.12,(.48,.66,1.0))]; return [o]+L
 def construir(s,n):
     G=[hoja_(),nautilo_(),tronco_()]; cielo('lythwood_room',.05,visible=False); w=s.world
     def quien(f):
