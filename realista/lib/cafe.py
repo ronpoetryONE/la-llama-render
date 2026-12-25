@@ -43,7 +43,7 @@ def mesa():
 def arbol(semilla=4,n=2600,vaiven=1.0,centro=None,hueco=.10,ojos=(),dist=5.2,tam=(.075,.045),radio=1.55):
     """follaje frente a la ventana: hojas de verdad (instanciadas) en racimos que se mecen; dibujan la sombra viva sobre la mesa.
     Deja un claro alrededor de la linea mesa-sol para que el sol asome."""
-    r=random.Random(semilla); vh=mat('HojaArbol',(.07,.10,.018),.42); N=vh.node_tree; oi=nodo(N,'ShaderNodeObjectInfo'); cr=nodo(N,'ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].color=(.050,.075,.008,1); e[1].color=(.34,.20,.020,1); x=e.new(.55); x.color=(.15,.15,.014,1); N.links.new(oi.outputs['Random'],cr.inputs[0]); tr=nodo(N,'ShaderNodeBsdfTranslucent'); N.links.new(cr.outputs[0],tr.inputs[0]); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(N.nodes['Principled BSDF'].outputs[0],mx.inputs[1]); N.links.new(tr.outputs[0],mx.inputs[2]); N.links.new(mx.outputs[0],N.nodes['Material Output'].inputs['Surface'])
+    r=random.Random(semilla); vh=mat('HojaArbol',(.05,.075,.012),.62); N=vh.node_tree; oi=nodo(N,'ShaderNodeObjectInfo'); cr=nodo(N,'ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].color=(.050,.075,.008,1); e[1].color=(.34,.20,.020,1); x=e.new(.55); x.color=(.15,.15,.014,1); N.links.new(oi.outputs['Random'],cr.inputs[0]); tr=nodo(N,'ShaderNodeBsdfTranslucent'); N.links.new(cr.outputs[0],tr.inputs[0]); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(N.nodes['Principled BSDF'].outputs[0],mx.inputs[1]); N.links.new(tr.outputs[0],mx.inputs[2]); N.links.new(mx.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     # hoja ovalada con nervio doblado
     V=[];C=[];m=7
     for i in range(m+1): t=i/m; w=.30*math.sin(math.pi*t**.85)**.9*(1-.25*t); y=t; z=-.10*t*t; V+=[(-w,y,z+.10*w),(0,y,z),(w,y,z+.10*w)]
@@ -60,7 +60,7 @@ def arbol(semilla=4,n=2600,vaiven=1.0,centro=None,hueco=.10,ojos=(),dist=5.2,tam
         for f in range(1,F+1,4):
             f_=f*vaiven; g.rotation_euler=(.10*math.sin(f_*.041+ig)+.035*math.sin(f_*.13+ig*2),.09*math.sin(f_*.036+ig*1.7)+.03*math.sin(f_*.15+ig),.06*math.sin(f_*.03+ig*.6)); g.keyframe_insert('rotation_euler',frame=f)
     return G
-def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,dorado=.82,ang=.0105):
+def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,dorado=.94,ang=.0105):
     """muros umbra, zocalo de madera, ventanal con visillo de cafe, sol bajo. Devuelve la luz del sol"""
     bg=cielo(fondo,fuerza,giro=giro,color=(1,1,1)); N=C2.scene.world.node_tree; s0=bg.inputs[0].links[0].from_socket; bw=nodo(N,'ShaderNodeRGBToBW'); N.links.new(s0,bw.inputs[0]); r=nodo(N,'ShaderNodeValToRGB'); N.links.new(bw.outputs[0],r.inputs[0]); e=r.color_ramp.elements
     # hora dorada: el jardin de afuera se reduce a umbra, miel y crema
