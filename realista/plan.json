@@ -1,0 +1,488 @@
+{
+ "fps": 24,
+ "ancho": 1280,
+ "alto": 536,
+ "total": 11232,
+ "planos": [
+  {
+   "id": "P01",
+   "f0": 0,
+   "n": 96,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P02",
+   "f0": 96,
+   "n": 250,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P03",
+   "f0": 346,
+   "n": 141,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P04",
+   "f0": 487,
+   "n": 178,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P05",
+   "f0": 665,
+   "n": 132,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P06",
+   "f0": 797,
+   "n": 108,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P07",
+   "f0": 905,
+   "n": 144,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "B"
+  },
+  {
+   "id": "P08",
+   "f0": 1049,
+   "n": 170,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "H"
+  },
+  {
+   "id": "P09",
+   "f0": 1219,
+   "n": 55,
+   "paso": 1,
+   "personas": 0,
+   "bloque": "H"
+  },
+  {
+   "id": "P10",
+   "f0": 1274,
+   "n": 75,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "B"
+  },
+  {
+   "id": "P11",
+   "f0": 1349,
+   "n": 187,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "B"
+  },
+  {
+   "id": "P12",
+   "f0": 1536,
+   "n": 101,
+   "paso": 1,
+   "personas": 0,
+   "bloque": "H"
+  },
+  {
+   "id": "P13",
+   "f0": 1637,
+   "n": 225,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "B"
+  },
+  {
+   "id": "P14",
+   "f0": 1862,
+   "n": 118,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "H"
+  },
+  {
+   "id": "P15",
+   "f0": 1980,
+   "n": 137,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "B"
+  },
+  {
+   "id": "P16",
+   "f0": 2117,
+   "n": 158,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P17",
+   "f0": 2275,
+   "n": 168,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "A"
+  },
+  {
+   "id": "P18",
+   "f0": 2443,
+   "n": 154,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "C"
+  },
+  {
+   "id": "P19",
+   "f0": 2597,
+   "n": 137,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "C"
+  },
+  {
+   "id": "P20",
+   "f0": 2734,
+   "n": 124,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "C"
+  },
+  {
+   "id": "P21",
+   "f0": 2858,
+   "n": 63,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "C"
+  },
+  {
+   "id": "P22",
+   "f0": 2921,
+   "n": 127,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "C"
+  },
+  {
+   "id": "P23",
+   "f0": 3048,
+   "n": 132,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "C"
+  },
+  {
+   "id": "P24",
+   "f0": 3180,
+   "n": 230,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "C"
+  },
+  {
+   "id": "P25",
+   "f0": 3410,
+   "n": 209,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "D"
+  },
+  {
+   "id": "P26",
+   "f0": 3619,
+   "n": 180,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "D"
+  },
+  {
+   "id": "P27",
+   "f0": 3799,
+   "n": 187,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "D"
+  },
+  {
+   "id": "P28",
+   "f0": 3986,
+   "n": 260,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "E"
+  },
+  {
+   "id": "P29",
+   "f0": 4246,
+   "n": 235,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "E"
+  },
+  {
+   "id": "P30",
+   "f0": 4481,
+   "n": 206,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "E"
+  },
+  {
+   "id": "P31",
+   "f0": 4687,
+   "n": 243,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "E"
+  },
+  {
+   "id": "P32",
+   "f0": 4930,
+   "n": 139,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "E"
+  },
+  {
+   "id": "P33",
+   "f0": 5069,
+   "n": 242,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "E"
+  },
+  {
+   "id": "P34",
+   "f0": 5311,
+   "n": 72,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "H"
+  },
+  {
+   "id": "P35",
+   "f0": 5383,
+   "n": 168,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "D"
+  },
+  {
+   "id": "P36",
+   "f0": 5551,
+   "n": 250,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "D"
+  },
+  {
+   "id": "P37",
+   "f0": 5801,
+   "n": 182,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "B"
+  },
+  {
+   "id": "P38",
+   "f0": 5983,
+   "n": 255,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "F"
+  },
+  {
+   "id": "P39",
+   "f0": 6238,
+   "n": 237,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "F"
+  },
+  {
+   "id": "P40",
+   "f0": 6475,
+   "n": 283,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "F"
+  },
+  {
+   "id": "P41",
+   "f0": 6758,
+   "n": 212,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "F"
+  },
+  {
+   "id": "P42",
+   "f0": 6970,
+   "n": 206,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "F"
+  },
+  {
+   "id": "P43",
+   "f0": 7176,
+   "n": 240,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "G"
+  },
+  {
+   "id": "P44",
+   "f0": 7416,
+   "n": 192,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "D"
+  },
+  {
+   "id": "P45",
+   "f0": 7608,
+   "n": 329,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "G"
+  },
+  {
+   "id": "P46",
+   "f0": 7937,
+   "n": 170,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "G"
+  },
+  {
+   "id": "P47",
+   "f0": 8107,
+   "n": 125,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "G"
+  },
+  {
+   "id": "P48",
+   "f0": 8232,
+   "n": 216,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "G"
+  },
+  {
+   "id": "P49",
+   "f0": 8448,
+   "n": 182,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "G"
+  },
+  {
+   "id": "P50",
+   "f0": 8630,
+   "n": 408,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "I"
+  },
+  {
+   "id": "P51",
+   "f0": 9038,
+   "n": 209,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "I"
+  },
+  {
+   "id": "P52",
+   "f0": 9247,
+   "n": 310,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "I"
+  },
+  {
+   "id": "P53",
+   "f0": 9557,
+   "n": 235,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "I"
+  },
+  {
+   "id": "P54",
+   "f0": 9792,
+   "n": 218,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "I"
+  },
+  {
+   "id": "P55",
+   "f0": 10010,
+   "n": 125,
+   "paso": 2,
+   "personas": 0,
+   "bloque": "J"
+  },
+  {
+   "id": "P56",
+   "f0": 10135,
+   "n": 180,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "J"
+  },
+  {
+   "id": "P57",
+   "f0": 10315,
+   "n": 185,
+   "paso": 6,
+   "personas": 0,
+   "bloque": "J"
+  },
+  {
+   "id": "P58",
+   "f0": 10500,
+   "n": 264,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "J"
+  },
+  {
+   "id": "P59",
+   "f0": 10764,
+   "n": 132,
+   "paso": 4,
+   "personas": 0,
+   "bloque": "J"
+  },
+  {
+   "id": "P60",
+   "f0": 10896,
+   "n": 336,
+   "paso": 3,
+   "personas": 0,
+   "bloque": "J"
+  }
+ ]
+}

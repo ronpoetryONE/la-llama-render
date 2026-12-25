@@ -1,0 +1,48 @@
+name: La llama (Blender)
+# Se lanza al subir realista/orden.json. Cada máquina dibuja una lista de cuadros y los sube al Release «cuadros-la-llama».
+on:
+  push:
+    paths: ['realista/orden.json']
+permissions:
+  contents: write
+concurrency:
+  group: la-llama
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      lotes: ${{ steps.l.outputs.lotes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view cuadros-la-llama >/dev/null 2>&1 || gh release create cuadros-la-llama --prerelease --title "La llama: cuadros (no es un video para ver)" --notes "Cuadros dibujados por Actions." --target "$GITHUB_SHA"
+          echo "lotes=$(python3 -c "import json;print(json.dumps(json.load(open('realista/orden.json'))['lotes']))")" >> "$GITHUB_OUTPUT"
+  dibujar:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        lote: ${{ fromJson(needs.plan.outputs.lotes) }}
+    name: ${{ matrix.lote.nombre }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Preparar Blender
+        run: |
+          nproc; free -g | head -2; grep -m1 'model name' /proc/cpuinfo
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libice6 >/dev/null
+          pip install -q bpy==5.3.1 "numpy<3"
+      - name: Dibujar
+        env: { GH_TOKEN: '${{ github.token }}', TURNOS: '1' }
+        run: |
+          set -e
+          echo '${{ toJson(matrix.lote.tareas) }}' > tareas.json
+          python3 realista/herramientas/lote.py tareas.json

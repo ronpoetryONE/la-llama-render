@@ -1,0 +1,56 @@
+from nucleo import *
+import busto as B, arena as A, numpy as np, bmesh
+AJUSTES=dict(muestras=48,paso=2)
+R0=-math.pi/2+.10; HUNDE=.098
+def suelo(x,y):
+    """Cresta de duna: sube hacia el fondo y el busto queda enterrado hasta el pie."""
+    d=np.hypot(x,y); z=.10*np.exp(-((x-.05)/.75)**2-((y+.05)/.6)**2)-.10+.055*A.perlin(x*.55+3,y*.55,4)+.02*A.perlin(x*1.7,y*1.7,8)
+    z=z-.035*np.maximum(0,-y-.5)**1.4+.03*np.exp(-((d-.15)/.05)**2)*.55
+    return z+A.rizos(x,y,.075,.0065,.12)*(1-np.exp(-(d/.13)**4)*.5)
+def construir(s,n):
+    # El busto mira al viento; la nuca se deshace primero y lo ultimo que queda es el perfil: una mascara vacia.
+    z0=float(suelo(np.array([0.]),np.array([0.]))[0])-HUNDE; rot=Matrix.Rotation(R0,4,'Z'); T=Matrix.Translation((0,0,z0))@rot
+    b=B._fina(2); b.transform(T); b.normal_update(); me=bpy.data.meshes.new('Piel'); b.to_mesh(me); nv=len(me.vertices); co=np.empty(nv*3,np.float32); me.vertices.foreach_get('co',co); co=co.reshape(-1,3); no=np.empty(nv*3,np.float32); me.vertices.foreach_get('normal',no); no=no.reshape(-1,3)
+    # Cuadro en que el viento alcanza cada punto: de sotavento (+X) al rostro (-X), con lenguas de ruido; la coronilla antes que el pecho.
+    ru=np.array([noise.noise(Vector(p)*7)*.6+noise.noise(Vector(p)*19)*.30+noise.noise(Vector(p)*55)*.13 for p in co],np.float32)
+    u=-(co[:,0]-co[:,0].min())/np.ptp(co[:,0])*1.0+.15*ru-.22*(co[:,2]-z0)/.5+.55*np.exp(-((co[:,2]-z0)/.11)**2); q=np.argsort(np.argsort(u))/nv; te=8+(n-8)*(q/.70)**(1/1.3)
+    h=.013; dentro=co-no*h
+    # Una sola malla: piel y pared interior (caras invertidas).
+    ca=np.array([p.vertices[:] if len(p.vertices)==4 else (*p.vertices,-1) for p in me.polygons]); caras=[tuple(x for x in f if x>=0) for f in ca]; o=malla('Busto',np.vstack([co,dentro]).tolist(),caras+[tuple(nv+x for x in reversed(f)) for f in caras],None,True)
+    uv0=np.empty(len(me.loops)*2,np.float32); me.uv_layers[0].data.foreach_get('uv',uv0); uv0=uv0.reshape(-1,2); ls=[list(p.loop_indices) for p in me.polygons]; ord2=np.array([i for l in ls for i in l]+[i for l in ls for i in l[::-1]]); uv=o.data.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv',uv0[ord2].ravel())
+    at=o.data.attributes.new('te','FLOAT','POINT'); at.data.foreach_set('value',np.concatenate([te,te]).astype(np.float32)); ad=o.data.attributes.new('dentro','FLOAT','POINT'); ad.data.foreach_set('value',np.concatenate([np.zeros(nv),np.ones(nv)]).astype(np.float32))
+    M=B.marmol().copy(); N=M.node_tree; p=N.nodes['Principled BSDF']; K=N.links.new; o.data.materials.append(M)
+    def mt(op,x,y=None,sat=False):
+        m=N.nodes.new('ShaderNodeMath'); m.operation=op; m.use_clamp=sat
+        for j,v in enumerate((x,y)):
+            if v is None: continue
+            if isinstance(v,(int,float)): m.inputs[j].default_value=v
+            else: K(v,m.inputs[j])
+        return m.outputs[0]
+    def atr(nm): a=N.nodes.new('ShaderNodeAttribute'); a.attribute_name=nm; return a.outputs['Fac']
+    tc=N.nodes.new('ShaderNodeTexCoord'); nz=N.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=210; nz.inputs['Detail'].default_value=5; nz.inputs['Roughness'].default_value=.75; K(tc.outputs['Object'],nz.inputs['Vector'])
+    cu=N.nodes.new('ShaderNodeValue'); cu.name='cuadro'; falta=mt('ADD',mt('SUBTRACT',atr('te'),cu.outputs[0]),mt('MULTIPLY',mt('SUBTRACT',nz.outputs[0],.5),16)); K(mt('GREATER_THAN',falta,0),p.inputs['Alpha'])
+    cerca=mt('SUBTRACT',1,mt('DIVIDE',falta,13),True); seco=mt('MAXIMUM',mt('POWER',cerca,.8),mt('MULTIPLY',atr('dentro'),.85))
+    vo=N.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=620; K(tc.outputs['Object'],vo.inputs['Vector']); sc=N.nodes.new('ShaderNodeSeparateColor'); K(vo.outputs['Color'],sc.inputs[0]); cr=N.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color=(.26,.23,.19,1); cr.color_ramp.elements[1].color=(.80,.75,.67,1); K(sc.outputs[0],cr.inputs[0])
+    l=p.inputs['Base Color'].links[0].from_socket; mx=N.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; K(seco,mx.inputs[0]); K(l,mx.inputs[6]); K(cr.outputs[0],mx.inputs[7]); K(mx.outputs[2],p.inputs['Base Color'])
+    l=p.inputs['Roughness'].links[0].from_socket; K(mt('MAXIMUM',l,mt('MULTIPLY',seco,.9)),p.inputs['Roughness']); K(mt('MULTIPLY',mt('SUBTRACT',1,seco,True),.12),p.inputs['Coat Weight'])
+    l=p.inputs['Normal'].links[0].from_socket; bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0022; K(seco,bu.inputs['Strength']); K(mt('SUBTRACT',nz.outputs[0],mt('MULTIPLY',vo.outputs['Distance'],.6)),bu.inputs['Height']); K(l,bu.inputs['Normal']); K(bu.outputs[0],p.inputs['Normal'])
+    # Granos: nacen donde y cuando la piel desaparece.
+    rg=np.random.default_rng(3); me.calc_loop_triangles(); tr=np.empty(len(me.loop_triangles)*3,np.int32); me.loop_triangles.foreach_get('vertices',tr); tr=tr.reshape(-1,3); a,b_,c_=co[tr[:,0]],co[tr[:,1]],co[tr[:,2]]; ar=np.linalg.norm(np.cross(b_-a,c_-a),axis=1); NG=620000; t=rg.choice(len(tr),NG,p=ar/ar.sum()); w=rg.random((NG,2)); f=w.sum(1)>1; w[f]=1-w[f]; w=np.c_[1-w.sum(1),w]
+    P0=np.einsum('ij,ijk->ik',w,co[tr[t]]); T0=(w*te[tr[t]]).sum(1); NN=np.einsum('ij,ijk->ik',w,no[tr[t]]); P0=P0-NN*rg.random((NG,1))*h*.9+NN*.0006
+    nace=T0+rg.exponential(4,NG)-6+rg.normal(0,1.5,NG); nace=nace+2.6*np.sin(nace*.62+P0[:,2]*26)+1.6*np.sin(nace*1.35-P0[:,2]*61+P0[:,1]*30); k=nace<n; g=A.Granos(P0[k],nace[k],A.mat_grano((.86,.82,.75),.5),(.00016,.00075),(.55,.05,.035),.42,(.09,.8),suelo,5,v0=NN[k]*.10)
+    # Arena que corre a ras de la duna.
+    m=26000; P1=np.c_[rg.uniform(-1.6,1.0,m),rg.uniform(-1.2,1.0,m),np.zeros(m)]; P1[:,2]=suelo(P1[:,0],P1[:,1])+rg.exponential(.006,m); g1=A.Granos(P1,rg.uniform(-55,n,m),A.mat_grano((.70,.64,.55),.4),(.0002,.0006),(.8,.04,.012),.16,(.12,.9),suelo,9,vida=70)
+    def cuadro(f):
+        cu.outputs[0].default_value=f; x=np.clip((te-f)/15,0,1); x=1-x*x*(3-2*x); fu=co-no*(h*.96*x)[:,None]; o.data.vertices.foreach_set('co',np.vstack([fu,dentro]).astype(np.float32).ravel()); o.data.update(); g.cuadro(f); g1.cuadro(f)
+    A.al_cuadro(cuadro); bpy.data.meshes.remove(me)
+    A.terreno(suelo,-1.9,2.3,-1.9,2.2,840,760,A.mat_arena((.17,.142,.112)),'Duna',None)
+    lej=A.mat_arena((.13,.12,.11),3,rizo=.01,largo=.2); b=lej.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value=(.35,.58,1,1); b.inputs['Emission Strength'].default_value=.007
+    for y,h2,sm in((9,.35,1),(26,1.7,5),(70,6.5,9)):   # crestas lejanas
+        A.terreno(lambda X,Y:-.6+h2*(.5+.9*A.perlin(X/(y*.42)+sm,Y*0+sm,sm))*np.clip((Y-y*.35)/(y*.65),0,1)**1.2,-y,y,y*.3,y,160,40,lej,'Lejos')
+    # Noche con luna detras a la derecha: los granos se encienden a contraluz.
+    w=s.world; W=w.node_tree; bg=W.nodes['Background']; tc=W.nodes.new('ShaderNodeTexCoord'); sx=W.nodes.new('ShaderNodeSeparateXYZ'); W.links.new(tc.outputs['Generated'],sx.inputs[0]); r=W.nodes.new('ShaderNodeValToRGB'); r.color_ramp.interpolation='EASE'; e=r.color_ramp.elements; e[0].position=0; e[0].color=(.030,.052,.092,1); e[1].position=.35; e[1].color=(.0025,.0055,.013,1); W.links.new(sx.outputs[2],r.inputs[0]); W.links.new(r.outputs[0],bg.inputs[0])
+    luz('AREA',(1.5,2.6,1.25),190,(.15,0,.25),.5,(.62,.78,1.0)); luz('AREA',(-1.7,1.5,.75),38,(0,0,.3),.35,(.55,.72,1.0)); luz('AREA',(-1.2,-2.2,1.2),2.2,(0,0,.25),1.2,(.45,.62,1.0))
+    s.render.use_motion_blur=True; s.render.motion_blur_shutter=.5
+    c=camara((.20,-2.55,.22),(.30,0,.175),72,foco=(0,0,.20),f=2.8)
+    recorrido(c,[(1,(.12,-2.55,.20),(.27,0,.172)),(n,(.28,-2.25,.17),(.26,0,.185))],.003)
