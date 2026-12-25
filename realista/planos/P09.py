@@ -1,9 +1,9 @@
 from bodegon import *
 # «Cambio cada dia y envejezco»: time-lapse. El sol cruza la mesa dos veces y se va; la fruta se arruga y se oscurece. Una sola toma, camara casi quieta.
-AJUSTES=dict(muestras=40,paso=1)
+AJUSTES=dict(muestras=30,paso=1)
 def construir(s,n):
     mesa=pbr('wood_table_worn','2k',1.2,1.3,tinte=(.50,.46,.42),rug=.9); plano(1,(.1,.15,0),mesa,1).scale=(2.6,1.15,1)
-    pared=pbr('grey_plaster_03','2k',.6,1.0,tinte=(.52,.56,.60)); w=plano(4,(0,.72,.6),pared,1); w.rotation_euler=(math.radians(90),0,0)
+    pared=pbr('grey_plaster_03','2k',.6,1.0,tinte=(.52,.56,.60)); w=plano(5,(.62,.72,.75),pared,1); w.rotation_euler=(math.radians(90),0,0)
     bowl=modelo('wooden_bowl_01','2k',(0,.06,0),(0,0,.6),1.08)
     G,A,P='food_pomegranate_01','food_apple_01','food_pears_asian_01'
     F=[(G,(-.074,.075,.026),(.35,.25,.3),1.0,1),(A,(.012,.000,.024),(-.25,.15,1.2),1.0,2),(G,(.080,.070,.028),(-.3,-.35,2.0),.94,3),(A,(-.005,.135,.028),(.3,0,2.6),.98,4),(G,(.010,.062,.096),(.12,-.28,4.0),.92,5)]

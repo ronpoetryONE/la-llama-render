@@ -11,6 +11,8 @@ def construir(s,n):
         def g(o,i): return d(o,i)*6.0
         B.explotar(z,f,d,g)
     J=B.juntas(radio=.0015,material=or_,padre=P,**G)
+    largo=lambda o:sum((o.data.splines[0].points[i+1].co-o.data.splines[0].points[i].co).length for i in range(len(o.data.splines[0].points)-1)); print('P42 juntas',[(round(largo(o),3),*[round(q,2) for q in o.data.splines[0].points[len(o.data.splines[0].points)//2].co[:3]]) for o in J if largo(o)<.05])
+    for o in [q for q in J if largo(q)<.03]: J.remove(o); bpy.data.objects.remove(o)
     for o in J:   # el oro sube desde el pie hasta la frente
         h=sum(p.co.z for p in o.data.splines[0].points)/len(o.data.splines[0].points); a=78+h*150; b=a+34; cv=o.data; cv.bevel_factor_mapping_end='SPLINE'
         for f,v in((1,0),(int(a),0),(int(b),1)): cv.bevel_factor_end=v; cv.keyframe_insert('bevel_factor_end',frame=f); o.hide_render=False
@@ -21,9 +23,10 @@ def construir(s,n):
     pared=pbr('grey_plaster_03','2k',.6,1.0,tinte=(.12,.18,.15)); w=plano(6,(0,2.3,1),pared,1); w.rotation_euler=(math.pi/2,0,0)
     ma=B.roca((.60,.585,.56)); migas(ma,(-.02,-.10,0),120,4,.20)
     # haz de taller, calido, alto y atras a la izquierda: crece cuando aparece el Autor
-    K1=luz('AREA',(-1.05,.55,1.15),30,(0,0,.33),.30,(1,.80,.58)); anima(K1.data,'energy',[(1,34),(120,46),(190,88),(n,88)])
+    K1=luz('AREA',(-1.05,.55,1.15),30,(0,0,.33),.30,(1,.80,.58)); anima(K1.data,'energy',[(1,40),(120,44),(190,52),(n,52)])
     H=luz('SPOT',(-.75,1.55,1.75),160,(.02,0,.30),.05,(1,.68,.36),angulo=math.radians(24),mezcla=.6); anima(H.data,'energy',[(1,60),(120,110),(190,330),(n,330)])
-    luz('AREA',(.62,.50,.62),7,(0,0,.34),.28,(.42,.80,.68)); luz('AREA',(-.9,-1.6,.7),1.6,(0,0,.3),.8,(1,.86,.70))
+    luz('AREA',(.62,.50,.62),6,(0,0,.34),.28,(.42,.80,.68)).visible_camera=False; luz('AREA',(-.9,-1.6,.7),1.6,(0,0,.3),.8,(1,.86,.70))
     B0=luz('SPOT',(-1.6,-.2,1.9),0,(.95,2.3,.55),.35,(1,.66,.34),angulo=math.radians(26),mezcla=1.0); anima(B0.data,'energy',[(1,0),(118,4),(196,170),(n,170)])
-    niebla((4,3.4,2.2),(0,.4,1.1),.016,.45,(1,.95,.86)); polvo(420,(.05,.05,.38),(1.5,.9,.8),.0008,(.015,.0,.035),(1,.62,.22),2.0)
+    A=luz('SPOT',(1.15,-.75,1.25),0,(.0,-.03,.34),.06,(1,.70,.40),angulo=math.radians(26),mezcla=.7); anima(A.data,'energy',[(1,0),(112,3),(188,72),(n,76)])   # la luz del Autor llega de donde mira el rostro
+    niebla((4,3.4,2.2),(0,.4,1.1),.016,.45,(1,.95,.86)); polvo(150,(.12,.0,.38),(.9,.6,.6),.0006,(.015,.0,.035),(1,.62,.22),2.0)
     c=camara((0,-2.3,.34),(.17,0,.285),62,foco=(0,-.10,.35),f=2.8); recorrido(c,[(1,(-.04,-2.34,.34),(.17,0,.300)),(n,(.02,-1.72,.37),(.115,0,.330))],.002)

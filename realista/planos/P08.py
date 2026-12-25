@@ -1,6 +1,6 @@
 from bodegon import *
 # «Dependo del aire, del alimento y de quienes me cuidaron»: vanitas nocturna. El foco viaja de la llama (aire) al pan (alimento) y a las cartas atadas y los lentes (quienes me cuidaron).
-AJUSTES=dict(muestras=48,paso=3)
+AJUSTES=dict(muestras=26,paso=3)
 def construir(s,n):
     mesa=pbr('wood_table_worn','2k',1.3,1.3,tinte=(.46,.45,.44),rug=.8); plano(1,(0,.12,0),mesa,1,.95).scale=(2.4,1,1)
     pared=pbr('grey_plaster_03','2k',.7,.8,tinte=(.30,.36,.42)); w=plano(5,(0,1.55,.8),pared,1); w.rotation_euler=(math.radians(90),0,0)
