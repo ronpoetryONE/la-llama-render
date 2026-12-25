@@ -79,13 +79,13 @@ def construir(s,n):
     for o in L: o.parent=P
     P.rotation_euler=(0,0,math.radians(-7))
     # escritorio y naturaleza muerta que se hunde en la sombra
-    plano(2.4,(0,.3,0),pbr('wood_table_worn','2k',1.1,1.0,tinte=(.62,.48,.38),rug=.8))
-    modelo('book_encyclopedia_set_01','1k',(-.10,.62,0),(0,0,.10)); modelo('brass_candleholders','1k',(.27,.42,0),(0,0,.5)); modelo('round_spectacles','1k',(-.085,.03,.0215),(0,.05,2.6),1.0)
+    plano(2.4,(0,.3,0),pbr('wood_table_worn','2k',1.1,1.0,tinte=(.34,.25,.20),rug=.75))
+    modelo('book_encyclopedia_set_01','1k',(-.10,.62,0),(0,0,.10)); modelo('brass_candleholders','1k',(.02,.275,0),(0,0,.5)); modelo('round_spectacles','1k',(.215,.175,.004),(0,0,2.2),1.0)
     caja((3,.05,2),(0,1.15,1),mat('Pared',(.10,.075,.055),.9),0)
     # luz de ventana: sol bajo que cruza un cuarteron, rasante sobre el papel
     so=luz('SPOT',(-1.25,1.05,.74),420,(.04,.02,0),.022,(1.0,.72,.42),angulo=math.radians(34),mezcla=.2); mm=mat('Marco',(.02,.02,.02),.9)
-    for q in(-.17,.155): o=caja((.018,.018,1.2),(0,0,0),mm,0); o.location=Vector((-.80,.70,.45))+Vector((-.54,-.62,0)).normalized().cross(Vector((0,0,1)))*q; o.visible_camera=False
+    for q in(-.040,.046): o=caja((.016,.016,1.2),(-.80+.61*q,.70+.79*q,.45),mm,0); o.visible_camera=False
     luz('AREA',(-.9,.5,.9),4,(0,0,0),.6,(.50,.66,1.0)); cielo('lythwood_room',.035,visible=False)
     polvo(900,(0,.10,.16),(.7,.6,.32),.00022,(.006,.004,.004),(1,.9,.75))
-    bpy.context.view_layer.update(); foco=P.matrix_world@Vector((.0800,.0385,.0168)); c=camara((.105,-.37,.165),tuple(foco),85,foco=tuple(foco),f=4.5)
-    recorrido(c,[(1,(.135,-.400,.158),(foco.x-.016,foco.y+.024,foco.z+.004)),(n,(.085,-.335,.160),(foco.x-.010,foco.y+.012,foco.z))],.0012)
+    bpy.context.view_layer.update(); foco=P.matrix_world@Vector((.0800,.0385,.0168)); c=camara((.105,-.37,.165),tuple(foco),68,foco=tuple(foco),f=4.0)
+    recorrido(c,[(1,(.150,-.375,.142),(foco.x-.018,foco.y+.026,foco.z+.006)),(n,(.095,-.300,.138),(foco.x-.012,foco.y+.013,foco.z+.002))],.0012)

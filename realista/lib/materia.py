@@ -83,10 +83,10 @@ def construir_materia(s,n,desfase=0):
     # --- luz: contraluz frio muy bajo (caos) y un unico haz calido que entra por la izquierda y ordena
     g1=lambda k:k-desfase
     A=luz('AREA',(.75,.95,.30),22,(0,.1,0),.7,(.42,.58,1.0)); A.visible_volume_scatter=False
-    H=luz('SPOT',(-1.35,.95,.95),0,(0,0,0),.012,(1.0,.70,.38),angulo=math.radians(11),mezcla=.35)
+    H=luz('SPOT',(-1.35,.95,.95),0,(0,0,0),.012,(1.0,.70,.38),angulo=math.radians(6.5),mezcla=.35)
     def haz(f):   # entra estrecho, cruza la nube, y al ordenar se abre hasta abrazar todo el disco
-        q=f+desfase; L=lambda a,b:float(liso(np.array((q-a)/(b-a)))); H.data.energy=(900*L(50,112))*(1-.42*L(168,250)); H.data.spot_size=math.radians(11+21*L(160,235)); H.data.spot_blend=.35+.4*L(160,235)
-        m=mezcla((-.62,.10,-.05),(.02,.02,.0),L(56,150)); H.rotation_euler=(Vector(m)-H.location).to_track_quat('-Z','Y').to_euler(); D.outputs[0].default_value=.10-.085*L(165,240)
+        q=f+desfase; L=lambda a,b:float(liso(np.array((q-a)/(b-a)))); H.data.energy=(900*L(50,112))*(1-.42*L(168,250)); H.data.spot_size=math.radians(6.5+25.5*L(160,235)); H.data.spot_blend=.35+.4*L(160,235)
+        m=mezcla((-.62,.10,-.05),(.02,.02,.0),L(56,150)); H.rotation_euler=(Vector(m)-H.location).to_track_quat('-Z','Y').to_euler(); D.outputs[0].default_value=.085-.075*L(165,240)
     V=niebla((2.6,2.2,1.3),(0,.1,.1),.055,.45,(1,.93,.84)); V.visible_shadow=False; D=V.active_material.node_tree.nodes.new('ShaderNodeValue'); V.active_material.node_tree.links.new(D.outputs[0],next(x for x in V.active_material.node_tree.nodes if x.type=='VOLUME_SCATTER').inputs['Density'])
     s.cycles.volume_max_steps=16; cada_cuadro(haz)
     cam=camara((.05,-.62,.14),(0,0,.02),46,foco=(0,0,0),f=4.0)

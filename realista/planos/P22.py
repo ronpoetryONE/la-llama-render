@@ -30,10 +30,10 @@ def helice(nbp,sem=0,fino=.00045):
     ba=malla('Bases',V,F,None,True); x=ba.data.attributes.new('az','FLOAT','POINT'); x.data.foreach_set('value',np.asarray(az,np.float32)); m=ba.modifiers.new('S','SUBSURF'); m.levels=m.render_levels=1; return co,ba
 def construir(s,n):
     M,a=material('Columna'); p=a.obj('Object'); r1=a.ruido(p,420,5,.6); r2=a.ruido(p,95,4,.6); fr=E(a,a.nodo('ShaderNodeLayerWeight',{0:.42}).outputs['Facing']); den=a.rango(r2,.32,.68)
-    a.pon(Base_Color=a.mix(den,(.98,.62,.36),(.80,.30,.14)),Roughness=a.rango(r1,.3,.7,.16,.38),IOR=1.36,Transmission_Weight=.42,Subsurface_Weight=.85,Subsurface_Radius=(1.0,.36,.14),Subsurface_Scale=.0045,Coat_Weight=.35,Coat_Roughness=.08,Normal=a.bump(r1+r2*1.5,.00035,.55),
-        Emission_Color=a.mix(fr,(1,.42,.12),(1,.20,.05)),Emission_Strength=a.m('POWER',1-fr,2.2)*a.rango(r2,.3,.7,.30,.05))
+    a.pon(Base_Color=a.mix(den,(1,.74,.50),(.95,.42,.20)),Roughness=a.rango(r1,.3,.7,.07,.26),IOR=1.22,Transmission_Weight=.88,Subsurface_Weight=1.0,Subsurface_Radius=(1.0,.36,.14),Subsurface_Scale=.0045,Coat_Weight=.35,Coat_Roughness=.08,Normal=a.bump(r1+r2*1.5,.00035,.55),
+        Emission_Color=a.mix(fr,(1,.42,.12),(1,.20,.05)),Emission_Strength=a.m('POWER',1-fr,2.2)*a.rango(r2,.3,.7,.050,.008))
     B,a=material('Bases'); p=a.obj('Object'); z=a.xyz(p)[2]; u=a.atrib('az'); r=a.ruido(p,380,4); rad=a.vm('LENGTH',a.vm('MULTIPLY',p,(1,1,0)),sal=1); late=a.valor(1)
-    a.pon(Base_Color=a.mix(u,(1,.60,.25),(1,.42,.14)),Roughness=.35,Subsurface_Weight=.6,Subsurface_Radius=(1,.4,.15),Subsurface_Scale=.002,Emission_Color=a.mix(a.rango(rad,.0,.0075),(1,.66,.32),(1,.30,.07)),Emission_Strength=a.rango(rad,.0005,.0085,5.2,.5)*(u*.7+.5)*(r*.8+.5),Normal=a.bump(r,.0002,.5))
+    a.pon(Base_Color=a.mix(u,(1,.60,.25),(1,.42,.14)),Roughness=.35,Subsurface_Weight=.6,Subsurface_Radius=(1,.4,.15),Subsurface_Scale=.002,Emission_Color=a.mix(a.rango(rad,.0,.0075),(1,.66,.32),(1,.30,.07)),Emission_Strength=a.rango(rad,.0005,.0085,2.3,.10)*(u*.9+.35)*(r*.8+.5),Normal=a.bump(r,.0002,.5))
     c1,b1=helice(76,1); c2,b2=helice(44,5,.0008); 
     for o in(c1,c2): poner(o,M)
     for o in(b1,b2): poner(o,B)
@@ -41,10 +41,10 @@ def construir(s,n):
         e=bpy.data.objects.new('Eje',None); s.collection.objects.link(e); e.location=loc; e.rotation_euler=rot; g=bpy.data.objects.new('Giro',None); s.collection.objects.link(g); g.parent=e
         for x in o: x.parent=g
         for f in range(1,n+1): g.rotation_euler=(0,0,f0+v*f); g.location=(0,0,-.00005*f); g.keyframe_insert('rotation_euler',frame=f); g.keyframe_insert('location',frame=f)
-    grupo((c1,b1),(.004,0,0),(math.radians(6),math.radians(72),math.radians(14)),.0062,.4); grupo((c2,b2),(-.055,.115,.030),(math.radians(20),math.radians(48),math.radians(-30)),-.005,2)
+    grupo((c1,b1),(.004,0,0),(math.radians(4),math.radians(70),math.radians(34)),.0062,.4); grupo((c2,b2),(.02,.20,-.035),(math.radians(10),math.radians(62),math.radians(-38)),-.005,2)
     # medio liquido: fondo profundo con una claridad tenue detras, para que el borde encienda
-    G,a=material('Fondo'); p=a.obj('Object'); x,y,_=a.xyz(p); d=a.vm('LENGTH',a.vec((x-.03)*.62,y+.01,0),sal=1); nu=a.ruido(p,7,4,.6); em=a.nodo('ShaderNodeEmission',{0:a.rampa(d+(nu-.5)*.12,((0,(.040,.070,.105)),(.16,(.012,.026,.045)),(.34,(.002,.004,.009)))),1:1.0}); a.sale(em)
+    G,a=material('Fondo'); p=a.obj('Object'); x,y,_=a.xyz(p); d=a.vm('LENGTH',a.vec((x-.03)*.62,y+.01,0),sal=1); nu=a.ruido(p,7,4,.6); em=a.nodo('ShaderNodeEmission',{0:a.rampa(d+(nu-.5)*.12,((0,(.012,.022,.034)),(.16,(.0045,.010,.018)),(.34,(.0008,.0016,.0035)))),1:1.0}); a.sale(em)
     o=plano(1.6,(0,.5,0),G); o.rotation_euler=(math.radians(90),0,0); o.visible_diffuse=False
-    luz('AREA',(-.06,.13,.12),2.6,(0,0,0),.07,(.55,.74,1.0)); luz('AREA',(.12,.10,-.07),1.0,(0,0,0),.06,(.40,.62,1.0)); luz('AREA',(-.10,-.12,.12),.16,(0,0,0),.10,(1,.78,.55)); cielo('photo_studio_loft_hall',.05,color=(.6,.75,1),visible=False)
+    luz('AREA',(-.06,.13,.12),1.5,(0,0,0),.05,(.55,.74,1.0)); luz('AREA',(.12,.10,-.07),.5,(0,0,0),.05,(.40,.62,1.0)); luz('AREA',(-.10,-.12,.12),.04,(0,0,0),.10,(1,.78,.55)); cielo('photo_studio_loft_hall',.05,color=(.6,.75,1),visible=False)
     polvo(700,(0,.05,0),(.34,.30,.16),.00016,(.0016,.0008,.0022),(1,.72,.45),.5,5); polvo(60,(0,-.075,0),(.14,.05,.08),.00042,(.0012,.0006,.0016),(1,.62,.32),.5,8)
     c=camara((0,-.19,.012),(0,0,0),85,foco=(0,-.009,0),f=5.0); recorrido(c,[(1,(.014,-.205,.020),(.006,0,.001)),(n,(-.006,-.168,.008),(-.002,0,0))],.0006)
