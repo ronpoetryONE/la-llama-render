@@ -40,23 +40,23 @@ def construir(s,n):
     viejo=bs.inputs['Base Color'].links[0].from_socket; hum=mt('SUBTRACT',1,mt('DIVIDE',sx.outputs[2],.55),sat=True); mus=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],.9,5,.6),.50),5,sat=True)
     x=mz(viejo,(.030,.055,.022),mt('MULTIPLY',mus,.55)); x=mz(x,(.008,.010,.012),mt('MULTIPLY',hum,.8)); K(x,bs.inputs['Base Color'])
     # --- agua y bote
-    P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=3.4,energia=170,mece=0,semilla=3)
+    P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=4.4,energia=1500,mece=0,semilla=3)
     agua(120,(0,0,0),(.004,.009,.012),onda=.020,escala=.9,vel=.35,rug=.02,estela=P)
     A0,A1=-1.05,2.45
     for f in range(1,n+1):
         t=(f-1)/(n-1); a=A0+(A1-A0)*t; P.location=(RB*math.cos(a),RB*math.sin(a),.012*math.sin(f*.05)); P.rotation_euler=(.018*math.sin(f*.06),.010*math.sin(f*.045),a+math.pi/2+.05+.03*math.sin(f*.03)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
     # --- la luz del centro: brota del agua, dora por dentro el muro y el aire
     ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=26); fu=torno([(1e-6,.03),(.34,.03),(.42,.0)],ag,48); fu.visible_glossy=True
-    lc=luz('POINT',(0,0,.8),900,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,900,.05,.12,5); lc.visible_glossy=False
+    lc=luz('POINT',(0,0,.8),1700,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,1700,.05,.12,5); lc.visible_glossy=False
     # niebla baja: el paso repetido del bote la ha abierto en un anillo limpio (ha dado muchas vueltas)
     nb=niebla((170,84,3.8),(0,0,1.5),.034,.25,(.80,.90,1.0),variacion=.9,altura=3.3); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
     tn=next(x for x in N.nodes if x.type=='TEX_NOISE'); tn.inputs['Scale'].default_value=.10; tn.inputs['Detail'].default_value=4; tn.inputs['Distortion'].default_value=.8; tn.noise_dimensions='4D'
     for f in(1,n): tn.inputs['W'].default_value=f*.0012; tn.inputs['W'].keyframe_insert('default_value',frame=f)
     g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); q=mt('DIVIDE',mt('SUBTRACT',r,RB),1.25)
-    K(mt('MULTIPLY',de,mt('SUBTRACT',1,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),.88))),vs.inputs['Density'])
+    K(mt('MULTIPLY',de,mt('SUBTRACT',1,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),.55))),vs.inputs['Density'])
     # noche: luna fria y rasante, casi nada
-    cielo(None,.13,color=(.22,.42,1.0)); luz('SUN',(-20,14,13),6.5,(0,0,0),.03,LUNA)
+    cielo(None,.13,color=(.22,.42,1.0)); luz('SUN',(-20,14,27),4.2,(0,0,0),.03,LUNA)
     c=camara((0,0,44),(0,.01,0),42); c.data.sensor_width=36
     # baja despacio y gira apenas: comprender es ver el dibujo entero
     for f in range(1,n+1):
-        t=(f-1)/(n-1); q=.35*t+.65*suave(t); h=mezcla(127,80,q); c.location=(1.2*(1-q),.4*(1-q),h); c.rotation_mode='XYZ'; c.rotation_euler=(0,0,.10-.24*q); c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_euler',frame=f)
+        t=(f-1)/(n-1); q=.35*t+.65*suave(t); h=mezcla(118,64,q); c.location=(1.2*(1-q),.4*(1-q),h); c.rotation_mode='XYZ'; c.rotation_euler=(0,0,.10-.24*q); c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_euler',frame=f)

@@ -50,29 +50,33 @@ def construir(s,n):
     s.cycles.transmission_bounces=8
     mic=modelo('vintage_microscope','2k',(0,0,0),(0,0,math.radians(62))); R=Matrix.Rotation(math.radians(62),3,'Z')
     ST=R@Vector((0,-.031,.1335))              # centro de la platina
+    bpy.context.view_layer.update(); zt=[]
+    for o in mallas(mic):
+        iv=o.matrix_world.inverted(); a=iv@(ST+Vector((.024,.004,.034))); d=(iv.to_3x3()@Vector((0,0,-1))).normalized(); ok,q,_,_=o.ray_cast(a,d)
+        if ok: zt.append((o.matrix_world@q).z)
+    ST.z=max(zt); print('platina',ST.z)
     mesa=pbr('dark_wood','2k',1.3,1.0,tinte=(.50,.40,.34),rug=.75); caja((1.7,.95,.04),(.1,.18,-.02),mesa,.006)
     # la cinta entra por la izquierda, cruza la platina bajo el objetivo y cae en rizos
-    z=ST.z+.0016; x0,y0=ST.x,ST.y
+    z=ST.z+.0012; x0,y0=ST.x,ST.y
     cinta(n,[(-.62,y0+.03,.035),(-.42,y0+.02,.050),(-.24,y0+.006,.090),(-.12,y0,z-.004),(-.05,y0,z),(x0,y0,z),(x0+.05,y0,z),(x0+.11,y0,z-.004),(x0+.19,y0-.004,.092),(x0+.25,y0-.01,.040),(x0+.31,y0-.012,.004),(x0+.40,y0-.010,.006),(x0+.46,y0+.004,.040),(x0+.42,y0+.014,.074),(x0+.355,y0+.020,.060),(x0+.36,y0+.026,.018),(x0+.44,y0+.03,.004),(x0+.56,y0+.04,.012),(x0+.72,y0+.05,.003)],.0125,.030)
     # la luz nace bajo la platina: atraviesa la cinta y enciende el objetivo
-    lu=luz('SPOT',tuple(ST-Vector((0,0,.020))),1.1,tuple(ST),.006,(1.0,.80,.50),angulo=math.radians(120),mezcla=.6); parpadeo(lu,1.1,.04,.2,2)
-    p=luz('POINT',tuple(ST+Vector((0,0,.004))),.10,tam=.003,color=(1.0,.80,.50)); p.visible_glossy=False
+    lu=luz('SPOT',tuple(ST-Vector((0,0,.003))),3.2,tuple(ST),.006,(1.0,.80,.50),angulo=math.radians(120),mezcla=.6); parpadeo(lu,3.2,.04,.2,2)
+    p=luz('POINT',tuple(ST+Vector((0,0,.004))),.22,tam=.003,color=(1.0,.80,.50)); p.visible_glossy=False
     # vidrieria y libros a media distancia
     q=modelo('chemistry_set','1k'); b=[o.matrix_world@Vector(c) for o in mallas(q) for c in o.bound_box]; bpy.context.view_layer.update(); print('quimica',[(round(min(v[i] for v in b),2),round(max(v[i] for v in b),2)) for i in range(3)])
     q.location=(.42,.46,0); q.rotation_euler=(0,0,.25)
     # fondo: muro verde botella, ventana con luna y la bata en su perchero
     muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((6,.1,3.4),(0,3.2,.9),muro,0)
-    vm=mat('NocheVidrio',(0,0,0),.2,emision=(.16,.30,.62),fuerza=1.1); marco=mat('Marco',(.05,.045,.035),.5)
     for i in range(3):
-        for j in range(3): o=caja((.30,.02,.36),(.62+i*.34,3.14,.42+j*.40),vm,.01)
-    caja((1.12,.05,1.30),(.96,3.17,.82),marco,.01)
+        for j in range(3): tarjeta((.62+i*.34,3.12,.42+j*.40),(.62+i*.34,-3,.42+j*.40),.31,.37,.16+.13*j+.05*i,(.20,.38,.85),.18,i+j*3,.12,camara=True)
+    caja((1.12,.05,1.30),(.96,3.17,.82),mat('Marco',(.05,.045,.035),.5),.01)
     luz('AREA',(.96,3.0,.9),14,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
     bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(-.62,2.35,1.02); bt.rotation_euler=(0,0,.25)
     lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(-.62,2.46,.05),mat('Palo',(.05,.028,.016),.4),.012); curva([(-.62,2.45,1.06),(-.62,2.38,1.03),(-.62,2.34,1.05),(-.62,2.33,1.10)],.009,lat)
-    luz('SPOT',(1.0,1.6,1.7),30,(-.62,2.35,.5),.25,(.45,.65,1.0),angulo=math.radians(34),mezcla=.8)
+    luz('SPOT',(1.0,1.3,1.7),190,(-.62,2.35,.5),.25,(.45,.65,1.0),angulo=math.radians(34),mezcla=.8)
     # contraluz de laton y relleno minimo
-    luz('AREA',(-.55,.60,.55),7,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(.35,-.75,.45),.55,(0,0,.16),.5,FRIO)
+    luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)
     polvo(160,(0,0,.22),(.5,.3,.3),.00022,(.01,.004,.012),(1,.9,.7),0,semilla=4)
-    c=camara((-.1,-.62,.2),tuple(ST),62,foco=tuple(ST),f=3.2)
-    recorrido(c,[(1,(-.17,-.66,.225),(x0+.045,y0,.190)),(n,(-.09,-.44,.185),(x0+.030,y0,.158))],.0008)
+    c=camara((-.1,-.62,.2),tuple(ST),60,foco=tuple(ST),f=3.5)
+    recorrido(c,[(1,(x0-.20,y0-.50,z+.215),(x0+.030,y0,z+.016)),(n,(x0-.13,y0-.34,z+.135),(x0+.022,y0,z+.008))],.0008)
 import sys

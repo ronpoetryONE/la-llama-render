@@ -17,7 +17,7 @@ def construir(s,n):
     for k in range(3):                          # tornillos del anillo
         a=k*2*math.pi/3+.5; t=torno(redondea([(0,.0002),(.0009,.0002),(.0011,0),(.0011,-.001)],.0001),acero,32,padre=E); t.location=(.0317*math.cos(a),.0317*math.sin(a),.01205); rn=caja((.0019,.00024,.0002),(0,0,.0002),mat('Ranura',(.004,)*3,.8),0); rn.parent=t; t.rotation_euler=(0,0,a*3)
     # iris: 14 laminas curvas que giran sobre su pivote, cada una montada sobre la siguiente
-    NL=14; RP=.0205; ancho=.0098; V=[];C=[]; m=30; arc=math.radians(176); RA=RP*.985
+    NL=14; RP=.0205; ancho=.0098; V=[];C=[]; m=72; arc=math.radians(176); RA=RP*.985
     for i in range(m+1):                        # lamina en arco: del pivote (angulo 0) avanza por la corona
         t=i/m; a=arc*t-.10; w=ancho*(1-.10*t)*min(1,(math.sin(math.pi*min(1,(t*.96+.02)*12)/2)))*min(1,math.sin(math.pi*min(1,(1.0-t*.98)*12)/2))
         for q in(0,.25,.5,.75,1): rr=RA+ancho*.18-w*q*1.0; V.append((rr*math.cos(a)-RP,rr*math.sin(a),0))
@@ -25,7 +25,7 @@ def construir(s,n):
         for q in range(4): x=i*5+q; C.append((x,x+1,x+6,x+5))
     L=[]
     for k in range(NL):
-        a=k*2*math.pi/NL; g=vacio((0,0,0),(0,0,a),E); p=vacio((RP,0,-.0016),(0,0,0),g); o=malla('Lamina',V,C,acero,True); so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.00011; so.offset=0; be=o.modifiers.new('B','BEVEL'); be.width=.00004; be.segments=2; o.parent=p
+        a=k*2*math.pi/NL; g=vacio((0,0,0),(0,0,a),E); p=vacio((RP,0,-.0016),(0,0,0),g); o=malla('Lamina',V,C,acero,False); so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.00011; so.offset=0; be=o.modifiers.new('B','BEVEL'); be.width=.00004; be.segments=2; o.parent=p
         o.rotation_mode='XYZ'; L.append(o)
     # apertura como una pupila: respira, se dilata buscando y se cierra casi del todo
     CL=[(1,.62),(44,.18),(80,.80),(112,.42),(140,.62),(n,.06)]

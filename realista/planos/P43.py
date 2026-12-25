@@ -93,7 +93,7 @@ def construir(s,n):
             h=bpy.data.objects.new('Gafas',gaf.data); col.link(h); h.parent=w; h.location=(rnd.choice((-1,1))*.055,-.075+rnd.gauss(0,.015),zs+.046); h.rotation_euler=(-.13,0,rnd.gauss(0,.35))
     for o in [silla,gaf]+libros: o.hide_render=True; o.location.z=-20
     polvo(500,(0,3.0,2.4),(8,9,3.8),.0032,(.10,-.05,.05),(1,.9,.7),0,semilla=5)
-    niebla((A,16,7),(0,1,3.5),.018,.72,(1,.95,.88))
+    niebla((A,16,7),(0,1,3.5),.013,.72,(1,.95,.88))
     luz('AREA',(0,-7,6.0),26,(0,0,.5),5,FRIO)
     y0=6.1-6*1.42                             # primera fila, la que se lee
     luz('AREA',(0,6.4,5.6),620,(0,y0-.3,.4),3.2,(1.0,.72,.42))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
