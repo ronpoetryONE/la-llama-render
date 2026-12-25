@@ -3,7 +3,7 @@ from cafe import *
 AJUSTES=dict(muestras=48,paso=1)
 def construir(s,n):
     # el sol cruza la mesa y enciende las tazas una tras otra; dos hilos de vapor se trenzan
-    A,B=(-.086,.0),(.086,.012); local(sol=16,fuerza=2.6,color=(1,.72,.42)); servicio(A,B,cosas=False); arbol(hueco=.16)
+    A,B=(-.086,.0),(.086,.012); local(sol=24,fuerza=3.4); servicio(A,B,cosas=False); arbol(hueco=.16)
     luz('AREA',(-1.2,-1.4,1.6),4,(0,0,.8),1.2,(1,.66,.40))
     # una nube baja (panel opaco fuera de cuadro) se retira y deja pasar el sol de izquierda a derecha
     g=plano(3.2,tuple(Vector((0,0,ZM))+SOL_DIR*3.4),mat('Nube',(0,0,0),1)); g.rotation_euler=SOL_DIR.to_track_quat('Z','Y').to_euler(); g.visible_camera=False; g.visible_glossy=False; g.visible_diffuse=False; g.visible_transmission=False
