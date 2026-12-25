@@ -2,10 +2,12 @@
 Ejes: la ventana esta en el muro y=3.2 (interior hacia -y). El escritorio en y=1.5, el sillon entre los dos. Piso z=0."""
 import numpy as np
 from nucleo import *
+from nucleo import _img
 DAT=os.path.join(RAIZ,'lib','datos'); YV=3.2; ESC=(0.10,1.5,0); TAPA=.775      # muro de la ventana, centro del escritorio, altura de la tapa
-def cargar(nombre,m,loc=(0,0,0),rot=(0,0,0),grosor=.003,sub=1,esc=1):
+def cargar(nombre,m,loc=(0,0,0),rot=(0,0,0),grosor=.003,sub=1,esc=1,suave_=0):
     """Tela ya simulada (lib/datos/*.npz, hecha con herramientas/telas.py)."""
     d=np.load(f'{DAT}/{nombre}.npz'); o=malla(nombre,d['v'].tolist(),[tuple(c) for c in d['c'].tolist()],m,True); u=o.data.uv_layers.new(name='UV'); li=np.empty(len(o.data.loops),'i'); o.data.loops.foreach_get('vertex_index',li); u.data.foreach_set('uv',d['uv'][li].ravel())
+    if suave_: q=o.modifiers.new('Alisa','SMOOTH'); q.factor=.5; q.iterations=suave_
     if grosor: q=o.modifiers.new('G','SOLIDIFY'); q.thickness=grosor; q.offset=0
     if sub: q=o.modifiers.new('S','SUBSURF'); q.levels=q.render_levels=sub
     o.location=loc; o.rotation_euler=rot; o.scale=(esc,)*3; return o
@@ -165,7 +167,7 @@ def lampara_banco(q,loc,rot=0,energia=16,encendida=None,alto=.36):
     """Lampara de banquero (Emeralite, patentada en 1909): laton y pantalla de vidrio verde de doble capa. Devuelve (padre, luz)."""
     L=q.laton; o=[torno([(0,0),(.092,0),(.094,.006),(.088,.013),(.080,.015),(.072,.022),(.040,.028),(.022,.036),(.013,.050),(.010,.070),(.013,.078),(.016,.084),(.013,.090),(.0075,.098),(.0075,alto-.06),(.012,alto-.055),(.012,alto-.045),(.006,alto-.04)],L)]
     for s in(-1,1): o.append(tubo([(0,0,alto-.05),(s*.05,0,alto-.055),(s*.120,0,alto-.045),(s*.142,0,alto-.012),(s*.142,0,alto+.016)],.0042,L)); o.append(torno([(0,-.008),(.009,-.006),(.011,0),(.009,.006),(0,.009)],L,24,(s*.146,0,alto+.018)))
-    M=mat('PantallaVerde',(.006,.11,.045),.10,capa=1); N=M.node_tree; b=N.nodes['Principled BSDF']; tl=nodo(N,'ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(.004,.20,.060,1); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(b.outputs[0],mx.inputs[1]); N.links.new(tl.outputs[0],mx.inputs[2]); di=nodo(N,'ShaderNodeBsdfDiffuse'); di.inputs[0].default_value=(.86,.82,.70,1); ge=nodo(N,'ShaderNodeNewGeometry'); m2=nodo(N,'ShaderNodeMixShader'); N.links.new(ge.outputs['Backfacing'],m2.inputs[0]); N.links.new(mx.outputs[0],m2.inputs[1]); N.links.new(di.outputs[0],m2.inputs[2]); N.links.new(m2.outputs[0],N.nodes['Material Output'].inputs[0])
+    M=mat('PantallaVerde',(.006,.11,.045),.10,capa=1); N=M.node_tree; b=N.nodes['Principled BSDF']; tl=nodo(N,'ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(.0012,.070,.018,1); mx=nodo(N,'ShaderNodeMixShader'); mx.inputs[0].default_value=.55; N.links.new(b.outputs[0],mx.inputs[1]); N.links.new(tl.outputs[0],mx.inputs[2]); di=nodo(N,'ShaderNodeBsdfDiffuse'); di.inputs[0].default_value=(.86,.82,.70,1); ge=nodo(N,'ShaderNodeNewGeometry'); m2=nodo(N,'ShaderNodeMixShader'); N.links.new(ge.outputs['Backfacing'],m2.inputs[0]); N.links.new(mx.outputs[0],m2.inputs[1]); N.links.new(di.outputs[0],m2.inputs[2]); N.links.new(m2.outputs[0],N.nodes['Material Output'].inputs[0])
     V=[];C=[];nu,nv=72,18; sg=lambda v,e: math.copysign(abs(v)**e,v)
     for j in range(nv+1):
         f=-.10+(math.pi/2+.10)*j/nv; ce=max(0,math.cos(f)); se=math.sin(f)
@@ -183,7 +185,7 @@ def lampara_banco(q,loc,rot=0,energia=16,encendida=None,alto=.36):
 def sillon(loc=(0,2.45,0),rot=0,color=(.13,.040,.020),res='2k'):
     """Sillon tallado, retapizado en cuero viejo: donde la foto es tela clara va cuero; la madera queda."""
     p=modelo('ArmChair_01',res,loc,(0,0,rot)); M=mallas(p)[0].data.materials[0]; N=M.node_tree; b=next(n for n in N.nodes if n.type=='BSDF_PRINCIPLED'); lk=b.inputs['Base Color'].links[0].from_socket
-    bw=nodo(N,'ShaderNodeRGBToBW'); N.links.new(lk,bw.inputs[0]); mr=nodo(N,'ShaderNodeMapRange'); mr.inputs[1].default_value=.16; mr.inputs[2].default_value=.28; N.links.new(bw.outputs[0],mr.inputs[0]); tc=nodo(N,'ShaderNodeTexCoord'); t=nodo(N,'ShaderNodeTexNoise'); t.inputs['Scale'].default_value=7; t.inputs['Detail'].default_value=8; N.links.new(tc.outputs['Object'],t.inputs['Vector']); cr=nodo(N,'ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.3; e[0].color=(*[c*.45 for c in color],1); e[1].position=.75; e[1].color=(*[c*2.0 for c in color],1); N.links.new(t.outputs[0],cr.inputs[0])
+    bw=nodo(N,'ShaderNodeRGBToBW'); N.links.new(lk,bw.inputs[0]); mr=nodo(N,'ShaderNodeMapRange'); mr.inputs[1].default_value=.16; mr.inputs[2].default_value=.28; N.links.new(bw.outputs[0],mr.inputs[0]); tc=nodo(N,'ShaderNodeTexCoord'); t=nodo(N,'ShaderNodeTexNoise'); t.inputs['Scale'].default_value=7; t.inputs['Detail'].default_value=8; N.links.new(tc.outputs['Object'],t.inputs['Vector']); cr=nodo(N,'ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.3; e[0].color=(*[c*.70 for c in color],1); e[1].position=.75; e[1].color=(*[c*1.45 for c in color],1); N.links.new(t.outputs[0],cr.inputs[0])
     mx=nodo(N,'ShaderNodeMix',data_type='RGBA'); N.links.new(mr.outputs[0],mx.inputs[0]); N.links.new(lk,mx.inputs[6]); N.links.new(cr.outputs[0],mx.inputs[7]); N.links.new(mx.outputs[2],b.inputs['Base Color']); r=nodo(N,'ShaderNodeMapRange'); r.inputs[1].default_value=.3; r.inputs[2].default_value=.7; r.inputs[3].default_value=.24; r.inputs[4].default_value=.46; N.links.new(t.outputs[0],r.inputs[0]); mz=nodo(N,'ShaderNodeMix'); mz.inputs[2].default_value=.38; N.links.new(mr.outputs[0],mz.inputs[0]); N.links.new(r.outputs[0],mz.inputs[3]); N.links.new(mz.outputs[0],b.inputs['Roughness'])
     v=nodo(N,'ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value=330; N.links.new(tc.outputs['Object'],v.inputs['Vector']); bu=nodo(N,'ShaderNodeBump'); bu.inputs['Distance'].default_value=.0006; N.links.new(mr.outputs[0],bu.inputs['Strength']); N.links.new(v.outputs['Distance'],bu.inputs['Height'])
     if b.inputs['Normal'].links: N.links.new(b.inputs['Normal'].links[0].from_socket,bu.inputs['Normal'])
@@ -216,13 +218,13 @@ def perchero(q,loc,rot=0,sombrero_=True,abrigo=True):
     for k in range(4):
         a=k*math.pi/2+.4; c,s=math.cos(a),math.sin(a); o.append(tubo([(.02*c,.02*s,.42),(.10*c,.10*s,.40),(.17*c,.17*s,.24),(.24*c,.24*s,.10),(.30*c,.30*s,.016)],.013,W))
         a=k*math.pi/2; c,s=math.cos(a),math.sin(a); o.append(tubo([(.014*c,.014*s,1.58),(.05*c,.05*s,1.60),(.11*c,.11*s,1.66),(.13*c,.13*s,1.74),(.10*c,.10*s,1.80),(.115*c,.115*s,1.845)],.0085,W)); o.append(tubo([(.014*c,.014*s,1.50),(.04*c,.04*s,1.475),(.085*c,.085*s,1.50),(.090*c,.090*s,1.555)],.0075,W))
-    if abrigo: o.append(cargar('abrigo',pano((.040,.034,.030),'Lana',1500,.35),(0,-.105,1.60),(0,0,0),.0045,1)); 
+    if abrigo: o.append(cargar('abrigo',pano((.040,.034,.030),'Lana',1500,.35),(0,-.105,1.60),(0,0,0),.0045,1,suave_=7)); 
     P=grupo('Perchero',o,loc,(0,0,rot))
     if sombrero_: h=sombrero((0,-.02,1.86),(.20,.10,.6)); h.parent=P
     return P
 def libro_cerrado(loc=(0,0,0),rot=(0,0,0),a=.165,l=.235,g=.062,color=(.050,.016,.010),q=None):
     """Tomo grueso encuadernado en cuero: nervios en el lomo, filetes de oro, cantos de hojas reales. Acostado; el lomo mira a -x."""
-    cu=cuero(color,.42,620,'Piel',.5); o=[]; t=.0042; e=.004
+    cu=cuero(color,.42,620,'Piel',.5,.45,26); o=[]; t=.0042; e=.004
     for z in(t/2,g-t/2): o.append(caja((a,l,t),(0,0,z),cu,.0016))
     V=[];C=[];ns=20; ys=[-l/2+l*j/96 for j in range(97)]; ner=[-l*.33,-l*.14,l*.05,l*.24]
     for y in ys:
@@ -261,6 +263,9 @@ def papeles(q,loc,rot=0,n=7,a=.21,l=.275,semilla=2):
             for i in range(m+1): x,y=(i/m-.5)*a,(j/m-.5)*l; z=.0002+k*.00034+cu*(max(0,(i/m-.6)/.4)**2+max(0,(.35-j/m)/.35)**2); V.append((x*math.cos(rz)-y*math.sin(rz)+dx,x*math.sin(rz)+y*math.cos(rz)+dy,z))
         for j in range(m): C+=[(j*(m+1)+i,j*(m+1)+i+1,(j+1)*(m+1)+i+1,(j+1)*(m+1)+i) for i in range(m)]
         o.append(malla('Hoja',V,C,q.papel,True))
+        u=o[-1].data.uv_layers.new(name='UV'); li=[l.vertex_index for l in o[-1].data.loops]
+        for i,v in enumerate(li): u.data[i].uv=((v%(m+1))/m,(v//(m+1))/m)
+    T=mat('Carta',(.8,.74,.62),.75); N=T.node_tree; im=nodo(N,'ShaderNodeTexImage'); im.image=_img(f'{DAT}/carta.png',True); mx=nodo(N,'ShaderNodeMix',data_type='RGBA'); mx.inputs[6].default_value=(.030,.028,.050,1); mx.inputs[7].default_value=(.80,.74,.62,1); N.links.new(im.outputs[0],mx.inputs[0]); N.links.new(mx.outputs[2],N.nodes['Principled BSDF'].inputs['Base Color']); poner(o[-1],T)
     return grupo('Papeles',o,loc,(0,0,rot))
 def gafas(loc,rot=(0,0,0),res='2k',lente=True):
     """Gafas redondas de montura metalica (Poly Haven). Miran a -y; las patillas van hacia +y; el aro apoya en z=-.0225."""

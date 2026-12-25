@@ -5,7 +5,7 @@ mal=0
 for t in json.load(open(sys.argv[1])):
     d=f"/tmp/c/{t['plano']}"; n=f"{t['plano']}-{t['parte'].replace('/','de')}-{t['version']}.tar"
     print('::group::'+n,flush=True)
-    r=subprocess.run([sys.executable,'-u',f'{R}/render.py',t['plano'],*(['--cuadros',t['cuadros']] if t.get('cuadros') else ['--todo','--parte',t['parte']]),*(['--paso',str(t['paso'])] if t.get('paso') else []),*(['--muestras',str(t['muestras'])] if t.get('muestras') else []),'--salida',d])
+    r=subprocess.run([sys.executable,'-u',f'{R}/render.py',t['plano'],*(['--cuadros',t['cuadros']] if t.get('cuadros') else ['--todo','--parte',t['parte']]),*(['--paso',str(t['paso'])] if t.get('paso') else []),*(['--muestras',str(t['muestras'])] if t.get('muestras') else []),*(['--escala',str(t['escala'])] if t.get('escala') else []),'--salida',d])
     if r.returncode: mal=1; print('FALLO',n,flush=True); continue
     subprocess.run(['tar','-cf',f'/tmp/{n}','-C','/tmp/c',t['plano']],check=True)
     for i in range(3):

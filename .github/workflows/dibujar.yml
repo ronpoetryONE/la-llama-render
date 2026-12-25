@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: la-llama
+  group: la-llama-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -35,13 +35,14 @@ jobs:
         with: { lfs: false }
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-5.3.1-v1' }
       - name: Preparar Blender
         run: |
-          nproc; free -g | head -2; grep -m1 'model name' /proc/cpuinfo
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libice6 >/dev/null
-          pip install -q bpy==5.3.1 "numpy<3"
+          [ -d ~/blender/bpy ] || pip install -q --target ~/blender bpy==5.3.1 "numpy<3"
       - name: Dibujar
-        env: { GH_TOKEN: '${{ github.token }}', TURNOS: '1' }
+        env: { GH_TOKEN: '${{ github.token }}', TURNOS: '1', PYTHONPATH: /home/runner/blender }
         run: |
           set -e
           echo '${{ toJson(matrix.lote.tareas) }}' > tareas.json
