@@ -8,7 +8,7 @@ def construir(s,n):
     E.rotation_euler=(math.radians(90),0,0)
     negro=metal('Anodizado',(.13,.13,.14),(.10,.075,.05),rug=.40,edad=.35,escala=140,cepillo=(1,1,1))
     lat=metal('LatonGastado',(.72,.47,.20),(.10,.055,.03),rug=.24,edad=.62,escala=110)
-    acero=metal('AceroLamina',(.44,.48,.57),(.26,.22,.25),rug=.22,edad=.0,escala=260,cepillo=(1,7,1),relieve=.0000022)
+    acero=metal('AceroLamina',(.56,.61,.72),(.26,.22,.25),rug=.22,edad=.0,escala=260,cepillo=(1,7,1),relieve=.0000022)
     # cuerpo: aro exterior de laton gastado, roscas interiores, tubo negro hacia el iris (r en metros)
     torno(redondea([(.0290,-.020),(.0290,.0105),(.0300,.0120),(.0330,.0120),(.0338,.0112),(.0338,.0060),(.0352,.0050),(.0352,-.004),(.0400,-.006),(.0400,-.03)],.0005),lat,200,padre=E)
     r=[(.0166,-.0004)]                          # roscas antirreflejo
@@ -46,7 +46,7 @@ def construir(s,n):
     R=.040; ra=.0287; pf=[(max(1e-7,ra*i/48),.0092+math.sqrt(R*R-(ra*i/48)**2)-math.sqrt(R*R-ra*ra)) for i in range(49)]; v=torno(pf,V2,200,'Frontal',padre=E); v.visible_shadow=False
     polvo(260,(0,-.0165,0),(.05,.004,.05),.000045,(0,0,0),(.8,.85,.9),0,semilla=8)
     # formas grises sin sentido: ventanas veladas que derivan; son la unica luz y se reflejan en el vidrio y el acero
-    TJ=[((-.26,-.27,.20),.17,.26,26,(1.0,.82,.62),.8),((.21,-.36,-.07),.12,.28,7,(.60,.74,1.0),.75),((.05,-.40,-.22),.24,.10,2.6,(.66,.74,.86),.75),((.15,-.42,.22),.13,.10,3.2,(.72,.78,.86),.8),((-.34,-.12,-.16),.12,.26,3.5,(.62,.72,.90),.7),((-.05,-.55,-.02),.30,.16,.5,(.80,.78,.74),.85)]
+    TJ=[((-.26,-.27,.20),.19,.28,34,(1.0,.82,.62),.8),((.21,-.36,-.07),.14,.30,14,(.60,.74,1.0),.75),((.05,-.40,-.22),.26,.12,6,(.66,.74,.86),.75),((.15,-.42,.22),.13,.10,7,(.72,.78,.86),.8),((-.34,-.12,-.16),.12,.26,3.5,(.62,.72,.90),.7),((-.05,-.55,-.02),.34,.20,.9,(.80,.78,.74),.85)]
     for i,(q,w,h,fu,co,bo) in enumerate(TJ):
         o=tarjeta(q,(0,0,0),w,h,fu,co,bo,i+2,.5)
         for f in range(1,n+1,3): z=Vector(q)+Vector((.045*math.sin(f*.016+i),0,.040*math.cos(f*.013+i*2))); o.location=z; o.rotation_euler=(-z).to_track_quat('Z','Y').to_euler(); o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)

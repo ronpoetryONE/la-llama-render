@@ -67,13 +67,15 @@ def construir(s,n):
     q.location=(.50,.52,0); q.rotation_euler=(0,0,.25)
     # fondo: muro verde botella, ventana con luna y la bata en su perchero
     muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((6,.1,3.4),(0,3.2,.9),muro,0)
+    VN=bpy.data.materials.new('Noche'); VN.use_nodes=True; N,K,mt,mz,ruido=nodos(VN); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(0,0,0,1); b.inputs['Roughness'].default_value=.15
+    d=N.nodes.new('ShaderNodeVectorMath'); d.operation='DISTANCE'; K(g,d.inputs[0]); d.inputs[1].default_value=(.42,3.12,.80); b.inputs['Emission Color'].default_value=(.24,.42,.85,1); K(mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d.outputs['Value'],-3.2)),1.5),mt('MULTIPLY',ruido(g,2.5,3),.22)),b.inputs['Emission Strength'])
     for i in range(3):
-        for j in range(3): tarjeta((.18+i*.34,3.12,.02+j*.40),(.18+i*.34,-3,.02+j*.40),.31,.37,.16+.13*j+.05*i,(.20,.38,.85),.18,i+j*3,.12,camara=True)
+        for j in range(3): o=plano(.30,(.18+i*.34,3.13,.02+j*.40),VN,1,.36); o.rotation_euler=(math.radians(90),0,0)
     caja((1.12,.05,1.30),(.52,3.17,.42),mat('Marco',(.05,.045,.035),.5),.01)
     luz('AREA',(.52,3.0,.6),16,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
-    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(1.78,2.75,.92); bt.rotation_euler=(0,0,.25)
-    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.78,2.86,-.15),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.78,2.85,.96),(1.78,2.78,.93),(1.78,2.74,.95),(1.78,2.73,1.0)],.009,lat)
-    luz('SPOT',(.70,2.2,1.5),70,(1.78,2.75,.45),.25,(.45,.65,1.0),angulo=math.radians(34),mezcla=.8)
+    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(1.92,2.75,.80); bt.rotation_euler=(0,0,.25)
+    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.92,2.86,-.27),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.92,2.85,.84),(1.92,2.78,.81),(1.92,2.74,.83),(1.92,2.73,.88)],.009,lat)
+    luz('SPOT',(.75,2.05,1.35),210,(2.0,2.85,.40),.25,(.42,.62,1.0),angulo=math.radians(75),mezcla=.8)
     # contraluz de laton y relleno minimo
     luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)
     polvo(160,(0,0,.22),(.5,.3,.3),.00022,(.01,.004,.012),(1,.9,.7),0,semilla=4)

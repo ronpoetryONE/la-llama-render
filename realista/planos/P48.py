@@ -1,6 +1,6 @@
 from nucleo import *
 from bloqueg import *
-G_F,G_R=.34,math.radians(-90)
+G_F,G_R=.62,math.radians(-72)
 AJUSTES=dict(muestras=48,paso=6)
 def construir(s,n):
     # Friedrich de noche: el cielo entero esperando arriba y el instrumento mirando el barro.
@@ -56,5 +56,5 @@ def construir(s,n):
     except Exception as e: print('pasto',e)
     # luna baja detras: canto frio sobre el laton y brillo en el barro mojado
     luz('AREA',(-3.2,3.6,2.8),150,(0,0,1.0),.9,(.55,.70,1.0)); luz('AREA',(3.5,2.2,1.0),26,(0,0,.9),.8,(1.0,.66,.36))
-    c=camara((.2,-3.6,1.0),(.3,0,.9),24,foco=(0,0,1.1),f=2.8)
-    recorrido(c,[(1,(.55,-3.35,1.02),(.42,0,.80)),(n,(.42,-3.0,.86),(.36,0,1.30))],.006)
+    c=camara((.2,-4.2,1.3),(.3,0,.9),21,foco=(0,0,1.1),f=2.8)
+    recorrido(c,[(1,(.62,-4.15,1.42),(.50,0,.80)),(n,(.45,-3.55,.98),(.36,0,1.42))],.006)
