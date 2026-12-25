@@ -136,11 +136,12 @@ def cama(loc,rotz=0):
     g=vacio('Cama',loc,(0,0,rotz)); ma=pbr('dark_wood','2k',1.1,.6,tinte=(.75,.52,.42),rug=.75)
     def c(t,l,b=.008): o=caja(t,l,ma,b); o.parent=g; return o
     for sx in(-1,1):
-        for y,h in((1.05,1.28),(-1.05,.78)): 
+        for y,h in((1.05,1.28),(-1.05,.60)): 
             torno([(0,0),(.022,0),(.030,.03),(.034,.10),(.034,.24),(.036,.26),(.036,h-.12),(.042,h-.10),(.042,h-.085),(.022,h-.07),(.020,h-.055),(.036,h-.030),(.034,h-.008),(.014,h+.012),(0,h+.014)],ma,(sx*.755,y,0),36,g)
         c((.030,2.06,.17),(sx*.755,0,.33))
-    for y,h in((1.05,1.14),(-1.05,.64)):
+    for y,h in((1.05,1.14),(-1.05,.46)):
         c((1.47,.034,.10),(0,y,h-.05)); c((1.47,.034,.10),(0,y,.33)); c((1.47,.05,.026),(0,y,h+.012),.010)
+        if h<1: continue
         for i in range(9): x=-.62+i*.155; torno([(.009,.36),(.009,.38),(.015,.42),(.011,.36+(h-.46)*.5),(.015,h-.16),(.009,h-.12),(.009,h-.09)],ma,(x,y,0),20,g)
     lino=tejido((.74,.70,.61),'rough_linen',3,.45,.07,.2); col=caja((1.42,2.02,.30),(0,0,.40),lino,.07); col.parent=g; col.modifiers['Bisel'].segments=6
     ed=tejido((.60,.57,.49),'waffle_pique_cotton',5,.8,.08,.25); o=tela('edredon',ed,grosor=.016,padre=g); tela('doblez',lino,grosor=.004,padre=g,loc=(0,0,.004)); ml=tejido((.26,.030,.032),'poly_wool_herringbone',3.4,1.1,.18,.5); tela('manta',ml,grosor=.007,padre=g,loc=(0,0,.004))

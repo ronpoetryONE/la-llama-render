@@ -115,7 +115,7 @@ def patron_chaqueta(largo=.60,h=.0125):
     return esp,m_e,fd,m_f,dict(ns=ns,cb=len(cu_b),cf=len(cu_f),cen=len(ce_f))
 def chaqueta(n,flexion=6,tension=30,masa=.5,largo=.60,semilla=1,giro=0,cuadros=150,h=.0125,dx=0):
     nueva(1); a=math.atan(.155)
-    r=caja((.372,.034,.50),(0,.285-.2475*.155,.957-.2475),None,.012); r.rotation_euler=(-a,0,0); choca(r,.004,40); choca(caja((.434,.470,.022),(0,-.004,.440),None,.008),.004,30)
+    r=caja((.372,.040,.50),(0,.285-.2475*.155,.957-.2475),None,.016); r.rotation_euler=(-a,0,0); choca(r,.009,40); choca(caja((.434,.470,.022),(0,-.004,.440),None,.008),.004,30)
     for sx in(-1,1): choca(caja((.034,.034,.43),(sx*.182,.205,.215),None,.004),.004,30)
     choca(plano(4),.004)
     esp,me,fd,mf,inf=patron_chaqueta(largo,h); H=largo
@@ -150,7 +150,9 @@ def chaqueta(n,flexion=6,tension=30,masa=.5,largo=.60,semilla=1,giro=0,cuadros=1
     if giro: 
         c0=Vector((0,.26,0)); R=Matrix.Rotation(giro,3,'Z')
         for v in o.data.vertices: v.co=c0+R@(v.co-c0)
-    tela(o,masa,tension,flexion,7,True,0,1.5,.005,0,8); v=correr(o,cuadros); 
+    m=tela(o,masa,tension,flexion,8,True,0,2,.005,0,8); w=m.settings.effector_weights
+    for f,g in((1,.06),(45,.06),(70,1)): w.gravity=g; w.keyframe_insert('gravity',frame=f)
+    v=correr(o,cuadros); 
     guardar(n,v,o,UV,dict(capa=np.array(cap,np.int8),cuello=np.array(cuello,np.int32),largo=np.float32(H)))
 def servilleta():
     nueva(1); choca(plano(2),.002,20); choca(caja((.13,.05,.012),(0,0,.006),None,.004),.002,20); o,uv=rejilla(70,46,.40,.27,.03,0,0,.004,4)
