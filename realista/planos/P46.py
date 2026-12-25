@@ -25,25 +25,38 @@ def cinta(n,puntos,ancho,vel):
     o=malla('Cinta',V,C,M,True); l=o.data.uv_layers.new(name='UV')
     for q in o.data.loops: l.data[q.index].uv=U[q.vertex_index]
     return o
-def bata(m):
-    """Bata blanca colgada de un gancho por el cuello: pano que cae en pliegues, mangas sueltas. Vista siempre desenfocada."""
-    g=vacio(); V=[];C=[]; nu,nv=90,60
+def bata(m,som):
+    """Bata blanca en su percha: hombros caidos, solapas abiertas sobre un interior oscuro, botones y bolsillos. Siempre desenfocada."""
+    g=vacio(); V=[];C=[]; nu,nv=120,80
     for j in range(nv+1):
-        v=j/nv; an=.035+.19*suave(v/.22)+.035*v; pr=.035+.05*suave(v/.3)
+        v=j/nv; h=min(1,v/.115); an=.050+.150*h**.9+.045*suave((v-.35)/.65); pr=.030+.045*suave(v/.18)+.03*v
         for i in range(nu+1):
-            a=2*math.pi*i/nu; pl=(.10+.22*v)*noise.noise(Vector((math.cos(a)*2.4,math.sin(a)*2.4,v*.7)))+.10*v*math.sin(a*9+3*noise.noise(Vector((v*2,1,1))))
-            V.append((an*(1+pl)*math.cos(a)+.018*math.sin(v*5),pr*(1+pl*1.6)*math.sin(a),-v*1.02-.05*abs(math.cos(a))**2*suave(v/.2)+.012*math.sin(a*3)*v))
+            a=2*math.pi*i/nu; k=suave((v-.10)/.5); pl=k*(.13*noise.noise(Vector((math.cos(a)*2.2,math.sin(a)*2.2,v*.5)))+.07*math.sin(a*11+2.5*noise.noise(Vector((v*1.6,1,1)))))
+            sn=math.sin(a); V.append((an*(1+pl*.5)*math.copysign(abs(math.cos(a))**.85,math.cos(a)),pr*(1+pl*2.0)*math.copysign(abs(sn)**.8,sn),-v*.98+.010*math.sin(a*3+1)*v))
     for j in range(nv):
         for i in range(nu): a=j*(nu+1)+i; C.append((a,a+1,a+nu+2,a+nu+1))
-    malla('Bata',V,C,m,True).parent=g
-    for l in(-1,1):
-        V=[];C=[]
-        for j in range(41):
-            v=j/40; x=l*(.175+.055*suave(v/.35)+.012*math.sin(v*4+l)); z=-.125-.62*v; y=-.045+.02*math.sin(v*3)
-            for i in range(25): a=2*math.pi*i/24; r=(.058-.012*v)*(1+.28*noise.noise(Vector((math.cos(a)*1.5,math.sin(a)*1.5,v*3+l*5)))); V.append((x+r*math.cos(a),y+r*.8*math.sin(a),z))
-        for j in range(40):
-            for i in range(24): a=j*25+i; C.append((a,a+1,a+26,a+25))
+    B=malla('Bata',V,C,m,True); B.parent=g
+    for l in(-1,1):   # mangas: nacen del hombro y cuelgan pegadas al cuerpo
+        V=[];C=[]; nn=28
+        for j in range(51):
+            v=j/50; x=l*(.172+.058*suave(v/.16)-.014*v); z=-.085-.60*v; y=-.006-.03*math.sin(v*2.4); r0=(.056-.010*v)*min(1,math.sqrt(max(0,v)/.07))
+            for i in range(nn+1): a=2*math.pi*i/nn; r=r0*(1+.22*noise.noise(Vector((math.cos(a)*1.6,math.sin(a)*1.6,v*4+l*5)))); V.append((x+r*.80*math.cos(a),y+r*math.sin(a),z))
+        for j in range(50):
+            for i in range(nn): a=j*(nn+1)+i; C.append((a,a+1,a+nn+2,a+nn+1))
         malla('Manga',V,C,m,True).parent=g
+    bpy.context.view_layer.update()
+    def pega(poli,mm,sale,nombre):   # recorte apoyado sobre el frente de la bata
+        A,Bb,Cc,D=[Vector(p) for p in poli]; V=[];C=[]; k=14
+        for i in range(k+1):
+            for j in range(k+1):
+                p=(A.lerp(Bb,i/k)).lerp(D.lerp(Cc,i/k),j/k); ok,q,_,_=B.ray_cast(Vector((p.x,-1,p.y)),Vector((0,1,0))); V.append((p.x,(q.y if ok else -.04)-sale,p.y))
+        for i in range(k):
+            for j in range(k): a=i*(k+1)+j; C.append((a,a+1,a+k+2,a+k+1))
+        o=malla(nombre,V,C,mm,True); o.parent=g; so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.003; return o
+    pega([(-.040,-.012),(.040,-.012),(.006,-.40),(-.006,-.40)],som,.002,'Interior')
+    for l in(-1,1): pega([(l*.034,-.004),(l*.092,-.060),(l*.060,-.215),(l*.004,-.40)],m,.012,'Solapa'); pega([(l*.075,-.60),(l*.175,-.60),(l*.175,-.76),(l*.075,-.76)],m,.009,'Bolsillo'); pega([(l*.075,-.60),(l*.175,-.60),(l*.175,-.606),(l*.075,-.606)],som,.013,'Boca')
+    pega([(-.002,-.40),(.003,-.40),(.006,-.97),(.001,-.97)],som,.004,'Cierre'); pega([(.080,-.235),(.150,-.235),(.150,-.32),(.080,-.32)],m,.008,'BolsilloAlto')
+    for z in(-.43,-.54,-.65,-.76): b=torno([(1e-6,.004),(.0095,.003),(.010,0)],som,20,'Boton',padre=g); ok,q,_,_=B.ray_cast(Vector((.02,-1,z)),Vector((0,1,0))); b.location=(.02,q.y-.006,z); b.rotation_euler=(math.radians(90),0,0)
     return g
 def construir(s,n):
     # La maquina de leer: lee cada letra, sin fin, y no hay nadie que pregunte quien escribe.
@@ -66,15 +79,15 @@ def construir(s,n):
     q=modelo('chemistry_set','1k'); b=[o.matrix_world@Vector(c) for o in mallas(q) for c in o.bound_box]; bpy.context.view_layer.update(); print('quimica',[(round(min(v[i] for v in b),2),round(max(v[i] for v in b),2)) for i in range(3)])
     q.location=(.50,.52,0); q.rotation_euler=(0,0,.25)
     # fondo: muro verde botella, ventana con luna y la bata en su perchero
-    muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((6,.1,3.4),(0,3.2,.9),muro,0)
+    muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((12,.1,3.4),(2,3.2,.9),muro,0)
     VN=bpy.data.materials.new('Noche'); VN.use_nodes=True; N,K,mt,mz,ruido=nodos(VN); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(0,0,0,1); b.inputs['Roughness'].default_value=.15
     d=N.nodes.new('ShaderNodeVectorMath'); d.operation='DISTANCE'; K(g,d.inputs[0]); d.inputs[1].default_value=(.42,3.12,.80); b.inputs['Emission Color'].default_value=(.24,.42,.85,1); K(mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d.outputs['Value'],-3.2)),1.5),mt('MULTIPLY',ruido(g,2.5,3),.22)),b.inputs['Emission Strength'])
     for i in range(3):
         for j in range(3): o=plano(.30,(.18+i*.34,3.13,.02+j*.40),VN,1,.36); o.rotation_euler=(math.radians(90),0,0)
     caja((1.12,.05,1.30),(.52,3.17,.42),mat('Marco',(.05,.045,.035),.5),.01)
     luz('AREA',(.52,3.0,.6),16,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
-    bt=bata(mat('TelaBata',(.72,.74,.72),.9)); bt.location=(1.92,2.75,.70); bt.rotation_euler=(0,0,.25)
-    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.92,2.86,-.37),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.92,2.85,.74),(1.92,2.78,.71),(1.92,2.74,.73),(1.92,2.73,.78)],.009,lat)
+    bt=bata(mat('TelaBata',(.72,.74,.72),.9),mat('Sombra',(.045,.05,.055),.9)); bt.location=(1.92,2.75,.70); bt.rotation_euler=(0,0,.25)
+    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.92,2.86,-.37),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.92,2.86,.80),(1.92,2.80,.785),(1.92,2.75,.79),(1.92,2.74,.775),(1.92,2.75,.755),(1.92,2.75,.70)],.009,lat)
     luz('SPOT',(.75,2.05,1.35),210,(2.0,2.85,.40),.25,(.42,.62,1.0),angulo=math.radians(75),mezcla=.8)
     # contraluz de laton y relleno minimo
     luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)

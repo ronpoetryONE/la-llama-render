@@ -46,6 +46,14 @@ def construir(s,n):
     A0,A1=-1.05,2.45
     for f in range(1,n+1):
         t=(f-1)/(n-1); a=A0+(A1-A0)*t; P.location=(RB*math.cos(a),RB*math.sin(a),.012*math.sin(f*.05)); P.rotation_euler=(.018*math.sin(f*.06),.010*math.sin(f*.045),a+math.pi/2+.05+.03*math.sin(f*.03)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
+    # estela: dos lineas de espuma que se abren tras el bote, y el rastro tenue de las vueltas anteriores
+    E=bpy.data.materials.new('Estela'); E.use_nodes=True; N,K,mt,mz,ruido=nodos(E); g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); va=N.nodes.new('ShaderNodeValue')
+    for f in range(1,n+1): va.outputs[0].default_value=A0+(A1-A0)*(f-1)/(n-1)+20*math.pi+.5*4.4/RB*.8; va.outputs[0].keyframe_insert('default_value',frame=f)
+    r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); an=mt('ARCTAN2',sx.outputs[1],sx.outputs[0]); de=mt('FLOORED_MODULO',mt('SUBTRACT',va.outputs[0],an),2*math.pi)
+    ru=ruido(g.outputs['Position'],1.6,4,.6); w=mt('ADD',mt('MULTIPLY',mt('SUBTRACT',1,mt('EXPONENT',mt('MULTIPLY',de,-3.4))),1.45),mt('MULTIPLY',mt('SUBTRACT',ru,.5),.5)); q=mt('DIVIDE',mt('SUBTRACT',mt('ABSOLUTE',mt('SUBTRACT',r,RB)),w),mt('ADD',.07,mt('MULTIPLY',de,.13)))
+    li=mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),mt('ADD',mt('EXPONENT',mt('MULTIPLY',de,-1.5)),.10)); al=mt('MULTIPLY',li,mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],4.5,4,.65),.36),2.4,sat=True),sat=True)
+    b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.62,.72,.80,1); b.inputs['Roughness'].default_value=.9; K(mt('MULTIPLY',al,.85),b.inputs['Alpha'])
+    V2=[(rr*math.cos(k*math.pi/64),rr*math.sin(k*math.pi/64),.006) for k in range(128) for rr in(RB-1.72,RB+1.72)]; malla('Estela',V2,[(2*k,2*k+1,(2*k+3)%256,(2*k+2)%256) for k in range(128)],E)
     # --- la luz del centro: brota del agua, dora por dentro el muro y el aire
     ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=26); fu=torno([(1e-6,.03),(.34,.03),(.42,.0)],ag,48); fu.visible_glossy=True
     lc=luz('POINT',(0,0,.8),1700,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,1700,.05,.12,5); lc.data.shadow_soft_size=.3
