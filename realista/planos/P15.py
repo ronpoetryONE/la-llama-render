@@ -75,7 +75,7 @@ def construir(s,n):
     recorrido(c,[(1,tuple(llano(10,27,R+3.9)),tuple(llano(32,49,R*.95))),(n,tuple(llano(11,35,R+3.6)),tuple(llano(33,58,R*.95)))],0)
     # La luz: chispa de llama en orbita baja, con estela que se enfria.
     ch=mat('Chispa',LLAMA,1,emision=(1,.50,.18),fuerza=420); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=.0085); o=bpy.context.object; o.data.materials.append(ch); fin=112
-    def orb(t): return llano(mezcla(6,39,t**1.05),mezcla(6,118,t),R+.20)
+    def orb(t): return llano(mezcla(6,39,max(-1,t)),mezcla(6,118,t),R+.20)
     for q in range(1,n+1): o.location=orb(min(1.25,q/fin)); o.keyframe_insert('location',frame=q)
     for largo,ra,fu in((.035,.0050,60),(.09,.0036,16),(.20,.0024,5),(.36,.0016,2)):
         cv=bpy.data.curves.new('Estela','CURVE'); cv.dimensions='3D'; cv.bevel_depth=ra; cv.bevel_resolution=2; cv.use_fill_caps=True; cv.materials.append(mat('Estela',(0,0,0),1,emision=(1,.36,.09),fuerza=fu)); sp=cv.splines.new('POLY'); sp.points.add(600)
