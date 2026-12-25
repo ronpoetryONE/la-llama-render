@@ -160,6 +160,6 @@ def servilleta():
     tela(o,.2,12,.25,8,True,0,1,.003); v=correr(o,70); guardar('servilleta',v,o,uv)
 if __name__=='__main__':
     for a in sys.argv[1:]:
-        if a=='cuero': chaqueta('chaqueta_cuero',9,34,.55,.60,1,0,150)
-        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',6,34,.55,.545,4,0,150)
+        if a=='cuero': chaqueta('chaqueta_cuero',4.5,28,.45,.575,2,-.04,150,dx=-.004)
+        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',3.5,28,.45,.545,4,.05,150,dx=.006)
         else: globals()[a]()
