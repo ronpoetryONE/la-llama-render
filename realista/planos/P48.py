@@ -25,7 +25,7 @@ def construir(s,n):
     barro=pbr('brown_mud_03','2k',.55,1.4,tinte=(.20,.135,.085),rug=.55); N,K,mt,mz,ruido=nodos(barro); malla('Loma',V,C,barro,True)
     ag=mat('Charco',(.003,.0035,.004),.008,ior=1.333); pt=[(CX+1.35*math.cos(a*math.pi/32),CY+.90*math.sin(a*math.pi/32),H0-.034) for a in range(64)]; malla('Charco',pt,[tuple(range(64))],ag)   # hasta en el barro esta el cielo
     # --- telescopio refractor de laton sobre tripode de madera
-    lat=metal('LatonTel',(.80,.52,.22),(.14,.08,.035),rug=.20,edad=.5,escala=16,relieve=.0001); osc=metal('LatonOscuro',(.30,.20,.10),(.06,.04,.025),rug=.35,edad=.6,escala=22,relieve=.0001); mad=pbr('dark_wood','2k',2.2,1.0,tinte=(.55,.46,.38),rug=.7)
+    lat=metal('LatonTel',(.80,.52,.22),(.14,.08,.035),rug=.20,edad=.5,escala=16,relieve=.00004); osc=metal('LatonOscuro',(.30,.20,.10),(.06,.04,.025),rug=.35,edad=.6,escala=22,relieve=.00004); mad=pbr('dark_wood','2k',2.2,1.0,tinte=(.55,.46,.38),rug=.7)
     PV=Vector((0,0,1.18)); pv=vacio(tuple(PV)); tu=vacio((0,0,0),(0,math.radians(90),0),pv)       # el eje del tubo es Z local -> +X del pivote
     rz=lambda p,r=.003: redondea(p,r)
     torno(rz([(0,.66),(.050,.66),(.050,.665),(.0505,.70),(.062,.705),(.062,.86),(.066,.862),(.066,.874),(.058,.876),(.056,.872),(.056,.80),(0,.80)]),lat,96,padre=tu)     # parasol y objetivo
@@ -50,7 +50,7 @@ def construir(s,n):
         d=(ca-pie).normalized(); u=torno(rz([(0,0),(.004,.01),(.016,.07),(.018,.13),(0,.13)],.002),osc,24); u.location=pie; u.rotation_mode='QUATERNION'; u.rotation_quaternion=d.to_track_quat('Z','Y'); M=(ca+pie)/2; o=caja((.012,.075,.03),tuple(M),osc,.002); o.rotation_euler=(0,0,a)
     # inclinacion: +39 grados hacia el barro; al final empieza a levantarse
     for f in range(1,n+1):
-        g=39+.25*math.sin(f*.05)-(39+8)*suave((f-150)/(n-150+38)); pv.rotation_euler=(0,math.radians(g),0); pv.keyframe_insert('rotation_euler',frame=f)
+        g=39+.25*math.sin(f*.05)-64*suave((f-150)/(n-150+38)); pv.rotation_euler=(0,math.radians(g),0); pv.keyframe_insert('rotation_euler',frame=f)
     # pasto seco alrededor
     try:
         q=modelo('grass_medium_01','1k'); src=[o for o in mallas(q) if 'LOD0' in o.name]; rnd=random.Random(4); co=s.collection.objects
