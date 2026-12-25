@@ -7,7 +7,7 @@ from mathutils.geometry import delaunay_2d_cdt
 SAL=os.path.join(os.path.dirname(os.path.abspath(__file__)),'telas')
 def choca(o,grosor=.004,friccion=30):
     for x in ([o] if o.type=='MESH' else mallas(o)):
-        x.modifiers.new('C','COLLISION'); x.collision.thickness_outer=grosor; x.collision.cloth_friction=friccion; x.collision.damping=.9
+        x.modifiers.new('C','COLLISION'); x.collision.thickness_outer=grosor; x.collision.cloth_friction=friccion; x.collision.damping=.9; x.collision.use_culling=False   # con el descarte por normales la tela atraviesa el respaldo
     return o
 def tela(o,masa=.3,tension=15,flexion=.5,calidad=8,propia=True,presion=0,aire=1,dist=.004,encoge=0,amort=5):
     m=o.modifiers.new('Tela','CLOTH'); t=m.settings; t.quality=calidad; t.mass=masa; t.tension_stiffness=t.compression_stiffness=t.shear_stiffness=tension; t.bending_stiffness=flexion; t.air_damping=aire
@@ -164,7 +164,7 @@ def servilleta():
     tela(o,.2,12,.25,8,True,0,1,.003); v=correr(o,70); guardar('servilleta',v,o,uv)
 if __name__=='__main__':
     for a in sys.argv[1:]:
-        if a=='cuero': chaqueta('chaqueta_cuero',2.0,24,.12,.575,2,0,90,dx=0)
-        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',.7,20,.12,.545,4,0,90,dx=.0)
+        if a=='cuero': chaqueta('chaqueta_cuero',2.0,24,.12,.585,2,0,100,h=.0115)
+        elif a=='mezclilla': chaqueta('chaqueta_mezclilla',.7,20,.12,.545,4,0,100,h=.0115)
         elif a=='prueba': chaqueta('zz_prueba',2.0,24,.12,.575,2,0,40,h=.024)
         else: globals()[a]()

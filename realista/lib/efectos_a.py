@@ -64,13 +64,13 @@ def lupa(radio=.050,curva=.135,ior=1.52):
 def flor(R0=.055,m=None,semilla=2):
     """Flor blanca (anemona/magnolia): petalos finos y translucidos en tres vueltas, estambres. Mira a +Z."""
     P=bpy.data.objects.new('Flor',None); bpy.context.scene.collection.objects.link(P); R=random.Random(semilla)
-    M=mat('Petalo',(.80,.80,.78),.42,sss=.55,radio=(1,.75,.6),sesc=.004); k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; uv=k.n('ShaderNodeAttribute',attribute_name='uvp'); sx=k.n('ShaderNodeSeparateXYZ'); k.pon(sx.inputs[0],uv.outputs['Vector'])
+    M=mat('Petalo',(.62,.62,.61),.42,sss=.55,radio=(1,.75,.6),sesc=.004); k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; uv=k.n('ShaderNodeAttribute',attribute_name='uvp'); sx=k.n('ShaderNodeSeparateXYZ'); k.pon(sx.inputs[0],uv.outputs['Vector'])
     ve=k.m('SINE',k.m('MULTIPLY',k.m('DIVIDE',sx.outputs[0],k.m('ADD',.35,sx.outputs[1])),34.)); ru=k.ruido(k.mapa(uv.outputs['Vector'],(14,3,1)).outputs[0],2,5); al=k.m('ADD',k.m('MULTIPLY',ve,.35),ru)
-    k.pon(b.inputs['Base Color'],k.mix(k.mr(sx.outputs[1],0,.42),(.42,.46,.22),k.mix(k.mr(al,.2,1.1),(.70,.68,.66),(.88,.88,.87)))); bu=k.n('ShaderNodeBump'); bu.inputs['Strength'].default_value=.5; bu.inputs['Distance'].default_value=.0006; k.pon(bu.inputs['Height'],al); k.pon(b.inputs['Normal'],bu.outputs[0])
+    k.pon(b.inputs['Base Color'],k.mix(k.mr(sx.outputs[1],0,.42),(.42,.46,.22),k.mix(k.mr(al,.2,1.1),(.50,.49,.48),(.68,.68,.67)))); bu=k.n('ShaderNodeBump'); bu.inputs['Strength'].default_value=.5; bu.inputs['Distance'].default_value=.0006; k.pon(bu.inputs['Height'],al); k.pon(b.inputs['Normal'],bu.outputs[0])
     nu,nv=22,26
     for vu,(np_,el,la) in enumerate(((7,.22,1.0),(6,.52,.93),(5,.86,.74))):
         for i in range(np_):
-            az=2*math.pi*(i+R.uniform(-.16,.16)+vu*.5)/np_; L=R0*la*R.uniform(.92,1.08); W=L*R.uniform(.40,.47); e0=el+R.uniform(-.13,.13); cu=R.uniform(.25,.75)-vu*.55; se=R.random()*99; V=[];U=[];C=[]
+            az=2*math.pi*(i+R.uniform(-.16,.16)+vu*.5)/np_; L=R0*la*R.uniform(.92,1.08); W=L*R.uniform(.40,.47); e0=el+R.uniform(-.13,.13); cu=R.uniform(.25,.75)-vu*.22; se=R.random()*99; V=[];U=[];C=[]
             for j in range(nv):
                 t=j/(nv-1); w=W*(math.sin(math.pi*min(1,t*.80+.10))**.75)*(1-.0*t)*(math.sqrt(max(0,1-((t-.72)/.28)**2)) if t>.72 else 1)+.0008; 
                 an=e0-cu*t*t; 

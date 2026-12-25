@@ -54,8 +54,8 @@ def construir(s,n):
     for i in(1,2): caja((.46,.46,1.0),(D*i,.02,.5),zoc,.012).rotation_euler=(0,0,.10*(-1)**i); caja((.54,.54,.06),(D*i,.02,.90),zoc,.010).rotation_euler=(0,0,.10*(-1)**i)
     Z=1.0
     # 1. la piedra
-    G=bpy.data.objects.new('Pendulo',None); s.collection.objects.link(G); G.location=(0,0,3.4); p=modelo('namaqualand_boulder_04','2k',(0,0,0),(.25,.35,.8),.145); r=solo_lod(p,0); bpy.context.view_layer.update(); bb=[r.matrix_world@Vector(c) for c in r.bound_box]; ce=sum(bb,Vector())/8; p.location=Vector((0,0,1.02))-ce; bpy.context.view_layer.update()
-    dg=bpy.context.evaluated_depsgraph_get(); C0=Vector((0,0,1.02)); MW=r.matrix_world.copy(); IM=MW.inverted()
+    G=bpy.data.objects.new('Pendulo',None); s.collection.objects.link(G); G.location=(0,0,3.4); p=modelo('namaqualand_boulder_04','2k',(0,0,0),(.25,.35,.8),.145); r=solo_lod(p,0); bpy.context.view_layer.update(); bb=[r.matrix_world@Vector(c) for c in r.bound_box]; ce=sum(bb,Vector())/8; p.location=Vector((0,0,1.07))-ce; bpy.context.view_layer.update()
+    dg=bpy.context.evaluated_depsgraph_get(); C0=Vector((0,0,1.07)); MW=r.matrix_world.copy(); IM=MW.inverted()
     nudo=1.02+.03
     top=max((MW@v.co).z for v in r.data.vertices if (MW@v.co).xy.length<.05)
     hem=mat('CanamoLazo',(.33,.23,.12),.88); kk=_N(hem.node_tree); bb_=hem.node_tree.nodes['Principled BSDF']; uv=kk.n('ShaderNodeTexCoord').outputs['UV']; wv=kk.n('ShaderNodeTexWave'); wv.bands_direction='DIAGONAL'; wv.inputs['Scale'].default_value=1; mm=kk.mapa(uv,(190,1.0,1)); kk.pon(wv.inputs[0],mm.outputs[0]); wv.inputs['Distortion'].default_value=.6; bu=kk.n('ShaderNodeBump'); bu.inputs['Distance'].default_value=.004; kk.pon(bu.inputs['Height'],wv.outputs[1]); kk.pon(bb_.inputs['Normal'],bu.outputs[0]); kk.pon(bb_.inputs['Base Color'],kk.mix(wv.outputs[1],(.13,.085,.04),(.50,.36,.20)))
@@ -84,8 +84,8 @@ def construir(s,n):
             (k2 if K else me.shape_keys.key_blocks[0]).data[i].co=e
     me.shade_smooth(); anima(k2,'value',[(1,0),(n,1)])
     hi=mat('Hielo',(.93,.97,1),.02,trans=1,ior=1.31); k=_N(hi.node_tree); b=hi.node_tree.nodes['Principled BSDF']; tc=k.n('ShaderNodeTexCoord').outputs['Object']; r1=k.ruido(k.mapa(tc,(22,22,5)).outputs[0],1,5,w=k.tiempo(.25)); r2=k.ruido(tc,90,3); k.pon(b.inputs['Roughness'],k.mr(k.ruido(tc,14,4),.5,.72,.015,.20)); bu=k.n('ShaderNodeBump'); bu.inputs['Strength'].default_value=.35; bu.inputs['Distance'].default_value=.004; k.pon(bu.inputs['Height'],k.m('ADD',r1,k.m('MULTIPLY',r2,.12))); k.pon(b.inputs['Normal'],bu.outputs[0]); poner(h,hi)
-    R=random.Random(9); gr=mat('Grieta',(.85,.93,1),.25,trans=.0); kg=_N(gr.node_tree); bg=gr.node_tree.nodes['Principled BSDF']; kg.pon(bg.inputs['Alpha'],kg.m('MULTIPLY',kg.mr(kg.ruido(kg.n('ShaderNodeTexCoord').outputs['Object'],46,6,rug=.66),.50,.66),.55))
-    for i in range(7):   # grietas internas
+    R=random.Random(9); gr=mat('Grieta',(.85,.93,1),.25,trans=.0); kg=_N(gr.node_tree); bg=gr.node_tree.nodes['Principled BSDF']; kg.pon(bg.inputs['Alpha'],kg.m('MULTIPLY',kg.mr(kg.ruido(kg.n('ShaderNodeTexCoord').outputs['Object'],46,6,rug=.66),.47,.62),.92))
+    for i in range(15):   # grietas internas
         V=[];C=[];m=16; sz=R.uniform(.03,.065)
         for a in range(m+1):
             for c in range(m+1): u,v=(a/m*2-1),(c/m*2-1); rr=math.hypot(u,v); f=1/max(1,rr*1.02); u*=f;v*=f; V.append((u*sz,v*sz,.012*noise.noise(Vector((u*1.5+i*3,v*1.5,i)))))
@@ -113,12 +113,12 @@ def construir(s,n):
     granos_sueltos([(x+.055,-.10,Z),(x+.085,-.125,Z),(x+.02,-.155,Z),(x+.115,-.09,Z),(x-.12,-.15,Z),(x+.14,-.13,Z),(x+.07,-.16,Z),(x-.03,-.165,Z)],5,1.5)
     # luz: tres haces de una misma claraboya
     for i,(z,e) in enumerate(((1.05,95),(1.12,120),(1.10,95))):
-        x=D*i; luz('SPOT',(x-.55,1.25,3.9),e*17,(x,0,z),.10,FR,angulo=math.radians(20),mezcla=.55); luz('AREA',(x+.62,.75,1.42),17,(x,0,z+.02),.35,(.42,.62,1.0)); haz((x-.72,1.62,4.8),(x+.03,-.08,.75),.16,.44,(.50,.68,1.0),.55,.6); luz('AREA',(x-.35,-1.3,1.75),9,(x,0,z),.6,(.55,.72,1.0))
-    for i in range(3): luz('SPOT',(D*i+.5,1.6,4.6),420,(D*i+.10,4.6,1.35),.3,(.40,.60,1.0),angulo=math.radians(46),mezcla=1)   # la piedra del fondo recibe el mismo haz: separa cada figura
-    luz('SPOT',(D,-.5,5.8),900,(D,4.6,2.0),.6,(.36,.55,1.0),angulo=1.6,mezcla=1)
+        x=D*i; luz('SPOT',(x-.55,1.25,3.9),e*20,(x,0,z),.10,FR,angulo=math.radians(20),mezcla=.55); luz('AREA',(x+.62,.75,1.42),17,(x,0,z+.02),.35,(.42,.62,1.0)); haz((x-.72,1.62,4.8),(x+.03,-.08,.75),.16,.44,(.50,.68,1.0),1.25,.65,exp=2.8); luz('AREA',(x-.35,-1.3,1.75),9,(x,0,z),.6,(.55,.72,1.0))
+    for i in range(3): luz('SPOT',(D*i+.5,1.6,4.6),120,(D*i+.10,4.6,1.35),.3,(.40,.60,1.0),angulo=math.radians(46),mezcla=1)   # la piedra del fondo recibe el mismo haz: separa cada figura
+    luz('SPOT',(D,-.5,5.8),170,(D,4.6,2.0),.6,(.36,.55,1.0),angulo=1.6,mezcla=1)
     polvo(500,(D,.2,1.35),(5,1.2,1.2),.0006,(.01,.0,-.02),(.7,.82,1.0))
     cl=[]
     for f in range(1,n+1):
-        u=(f-22)/36 if f<94 else 2+10/36*(1-math.exp(-(f-94)/10)); xx=D*(u-.72*math.sin(2*math.pi*u)/(2*math.pi)); cl.append((f,(xx-.03,mezcla(-1.95,-1.02,suave((f-62)/46)),mezcla(1.24,1.20,suave((f-62)/46))),(xx,0,mezcla(1.165,1.075,suave((f-62)/46)))))
+        u=(f-22)/36 if f<94 else 2+4.5/36*(1-math.exp(-(f-94)/4.5)); xx=D*(u-.72*math.sin(2*math.pi*u)/(2*math.pi)); cl.append((f,(xx-.03,mezcla(-1.95,-1.02,suave((f-62)/46)),mezcla(1.24,1.20,suave((f-62)/46))),(xx,0,mezcla(1.165,1.075,suave((f-62)/46)))))
     c=camara(cl[0][1],cl[0][2],50,foco=(cl[0][2][0],-.03,1.13),f=2.4); recorrido(c,cl,0,foco=False)
     for f,l,_ in cl: c.data.dof.focus_distance=abs(l[1])-mezcla(.04,.09,suave((f-62)/46)); c.data.dof.keyframe_insert('focus_distance',frame=f)

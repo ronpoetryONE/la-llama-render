@@ -1,7 +1,7 @@
 from nucleo import *
 from lago import *
 from halo import halo
-AJUSTES=dict(muestras=36,paso=3)
+AJUSTES=dict(muestras=44,paso=3)
 def construir(s,n):
     # La red de Indra: cada gota de rocio guarda, invertido, el lago entero y la misma llama pequena.
     cielo_noche(2.4,0,1.0,); cerros(); agua(5000,loc=(0,0,-.9),onda=.010,escala=.7)
@@ -43,7 +43,7 @@ def construir(s,n):
     pad=bpy.data.objects.new('Red',None); s.collection.objects.link(pad); ob.parent=pad; red.parent=pad
     for f in range(1,n+1,2): pad.rotation_euler=(.012*math.sin(f*.045),.004*math.sin(f*.031+1),.014*math.sin(f*.037+2)); pad.keyframe_insert('rotation_euler',frame=f)
     # la llama detras, a un metro: fuera de foco en el cuadro, nitida dentro de cada gota
-    M,k,o=vacio('LlamaDensa'); em=k.n('ShaderNodeEmission'); em.inputs[0].default_value=(1,.30,.045,1); lp=k.n('ShaderNodeLightPath'); k.pon(em.inputs[1],k.mr(lp.outputs['Transmission Depth'],0,1,5.5,150,'LINEAR')); k.pon(o.inputs[0],em.outputs[0])
+    M,k,o=vacio('LlamaDensa'); em=k.n('ShaderNodeEmission'); em.inputs[0].default_value=(1,.35,.055,1); lp=k.n('ShaderNodeLightPath'); k.pon(em.inputs[1],k.mr(lp.outputs['Transmission Depth'],0,1,7,150,'LINEAR')); k.pon(o.inputs[0],em.outputs[0])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,radius=.0062); b=bpy.context.object; b.data.materials.append(M); b.scale=(.8,.8,1.9); b.location=(.06,1.05,-.05+.101); b.visible_shadow=False
     H=carta_niebla(1.12,2.6,2.0,.10,2.2,b,.020,.5,x=.06); H.location.z=-.9
     luz('AREA',(-.35,.45,.42),3.4,(0,0,0),.4,(.55,.74,1.0)); luz('AREA',(.5,.3,-.1),.35,(0,0,0),.25,(1,.5,.2))

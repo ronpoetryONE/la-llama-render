@@ -36,7 +36,7 @@ def construir(s,n):
     ba=b.inputs['Base Color'].links[0].from_socket; k.pon(b.inputs['Base Color'],k.mix(h,ba,k.mix(1.,ba,(.30,.33,.38),'MULTIPLY'))); plano(120,(0,40,0),F)
     for i in range(6): caja((13-i*.9,1.1*(6-i)*2,.34),(0,ys,.17+i*.34),pie,.05)   # gradas vacias bajo la esfera
     R=2.35; C0=(0,ys,9.2)
-    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,.8),(1.,.36,.07),(1.,.66,.26))); q.pon(e.inputs[1],q.m('ADD',.85,q.m('MULTIPLY',q.m('POWER',f,1.7),2.6))); q.pon(out.inputs[0],e.outputs[0])
+    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,.8),(1.,.27,.035),(1.,.55,.16))); q.pon(e.inputs[1],q.m('ADD',.75,q.m('MULTIPLY',q.m('POWER',f,1.7),1.9))); q.pon(out.inputs[0],e.outputs[0])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=128,ring_count=64,radius=R,location=C0); e=bpy.context.object; e.data.materials.append(M); e.data.shade_smooth(); e.visible_diffuse=False; e.visible_shadow=False
     l=luz('POINT',C0,30000,tam=R,color=(1,.60,.27)); l.visible_glossy=False; l.visible_camera=False
     # aire: la esfera enciende la bruma en capas (1/distancia)
@@ -46,5 +46,5 @@ def construir(s,n):
         o=plano(18,(0,y,14),M,1,28); o.rotation_euler=(math.pi/2,0,0); o.visible_shadow=False; o.visible_diffuse=False
     # resto de noche azul por la entrada, detras de camara
     luz('AREA',(0,-7,16),1500,(0,22,4),14,(.32,.52,1.0))
-    polvo(260,(0,14,5),(14,24,9),.010,(.10,-.05,.12),(1,.8,.5))
+    polvo(420,(0,18,6),(13,24,9),.0045,(.10,-.05,.12),(1,.8,.5))
     c=camara((0,-3,1.55),(0,ys,8.4),24,foco=None); recorrido(c,[(1,(0,-3.4,1.55),(0,ys,8.6)),(n,(0,1.0,1.9),(0,ys,8.9))])
