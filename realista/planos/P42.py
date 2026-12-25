@@ -10,7 +10,7 @@ def construir(s,n):
             h=o['casa'][2]; ll=66+h*92; t=max(0,min(1,(f-1)/(ll-1))); a=1-suave(t)*1.0; return .060*a*ex[i]*(0 if h<.09 else 1)
         def g(o,i): return d(o,i)*6.0
         B.explotar(z,f,d,g)
-    J=B.juntas(radio=.00115,material=or_,padre=P,**G)
+    J=B.juntas(radio=.0015,material=or_,padre=P,**G)
     for o in J:   # el oro sube desde el pie hasta la frente
         h=sum(p.co.z for p in o.data.splines[0].points)/len(o.data.splines[0].points); a=78+h*150; b=a+34; cv=o.data; cv.bevel_factor_mapping_end='SPLINE'
         for f,v in((1,0),(int(a),0),(int(b),1)): cv.bevel_factor_end=v; cv.keyframe_insert('bevel_factor_end',frame=f); o.hide_render=False
@@ -18,11 +18,12 @@ def construir(s,n):
     # el oro brilla un instante, recien vertido
     e=or_.node_tree.nodes['Principled BSDF']; e.inputs['Emission Color'].default_value=(1,.52,.14,1); anima(e.inputs['Emission Strength'],'default_value',[(1,0),(84,0),(140,.55),(n,.22)])
     mesa=pbr('wood_table_worn','2k',1.3,1.4,tinte=(.42,.38,.34),rug=.9); plano(3.4,(0,.4,0),mesa,1,2.0)
-    pared=pbr('grey_plaster_03','2k',.6,1.0,tinte=(.16,.24,.20)); w=plano(6,(0,2.3,1),pared,1); w.rotation_euler=(math.pi/2,0,0)
+    pared=pbr('grey_plaster_03','2k',.6,1.0,tinte=(.12,.18,.15)); w=plano(6,(0,2.3,1),pared,1); w.rotation_euler=(math.pi/2,0,0)
     ma=B.roca((.60,.585,.56)); migas(ma,(-.02,-.10,0),120,4,.20)
     # haz de taller, calido, alto y atras a la izquierda: crece cuando aparece el Autor
-    K1=luz('AREA',(-1.05,.55,1.15),30,(0,0,.33),.30,(1,.74,.46)); anima(K1.data,'energy',[(1,22),(120,30),(190,62),(n,62)])
+    K1=luz('AREA',(-1.05,.55,1.15),30,(0,0,.33),.30,(1,.80,.58)); anima(K1.data,'energy',[(1,34),(120,46),(190,88),(n,88)])
     H=luz('SPOT',(-.75,1.55,1.75),160,(.02,0,.30),.05,(1,.68,.36),angulo=math.radians(24),mezcla=.6); anima(H.data,'energy',[(1,60),(120,110),(190,330),(n,330)])
-    luz('AREA',(1.1,.7,.8),7,(0,0,.32),.5,(.40,.78,.64)); luz('AREA',(-.2,-2.0,.7),2.6,(0,0,.3),.9,(1,.86,.70))
-    niebla((4,3.4,2.2),(0,.4,1.1),.055,.45,(1,.95,.86)); polvo(420,(.05,.05,.38),(1.5,.9,.8),.00055,(.015,.0,.035),(1,.70,.30),.35)
-    c=camara((0,-2.3,.34),(.17,0,.285),62,foco=(0,-.10,.35),f=2.8); recorrido(c,[(1,(-.04,-2.34,.34),(.17,0,.300)),(n,(.02,-1.98,.36),(.13,0,.318))],.002)
+    luz('AREA',(.62,.50,.62),7,(0,0,.34),.28,(.42,.80,.68)); luz('AREA',(-.9,-1.6,.7),1.6,(0,0,.3),.8,(1,.86,.70))
+    B0=luz('SPOT',(-1.6,-.2,1.9),0,(.95,2.3,.55),.35,(1,.66,.34),angulo=math.radians(26),mezcla=1.0); anima(B0.data,'energy',[(1,0),(118,4),(196,170),(n,170)])
+    niebla((4,3.4,2.2),(0,.4,1.1),.016,.45,(1,.95,.86)); polvo(420,(.05,.05,.38),(1.5,.9,.8),.0008,(.015,.0,.035),(1,.62,.22),2.0)
+    c=camara((0,-2.3,.34),(.17,0,.285),62,foco=(0,-.10,.35),f=2.8); recorrido(c,[(1,(-.04,-2.34,.34),(.17,0,.300)),(n,(.02,-1.72,.37),(.115,0,.330))],.002)

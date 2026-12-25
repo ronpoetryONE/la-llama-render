@@ -73,7 +73,7 @@ def cordel(pts,r=.0009,color=(.42,.28,.14)):
     cv=bpy.data.curves.new('Cordel','CURVE'); cv.dimensions='3D'; cv.bevel_depth=r; cv.bevel_resolution=3; cv.materials.append(m); sp=cv.splines.new('NURBS'); sp.points.add(len(pts)-1); sp.use_endpoint_u=True; sp.order_u=4
     for p,q in zip(sp.points,pts): p.co=(*q,1)
     o=bpy.data.objects.new('Cordel',cv); bpy.context.scene.collection.objects.link(o); return o
-def fruta(nombre,loc,rot,esc,n,sem=0,encoge=.16,t0=1,t1=None,corteza=.004,oscuro=(.095,.034,.014),cae=.0,baja=.0):
+def fruta(nombre,loc,rot,esc,n,sem=0,encoge=.16,t0=1,t1=None,corteza=.0034,oscuro=(.095,.034,.014),cae=.0,baja=.0):
     """Fruta escaneada que envejece: se encoge, se arruga con pliegues reales y se oscurece por manchas. Devuelve el objeto (apoyado en loc)."""
     P=modelo(nombre,'2k'); bpy.context.view_layer.update(); x=mallas(P)[0]; me=x.data; M=me.materials[0].copy(); ob=bpy.data.objects.new(nombre,me.copy()); ob.data.transform(x.matrix_world); bpy.context.scene.collection.objects.link(ob)
     for y in [P]+hijos(P): bpy.data.objects.remove(y)
@@ -84,7 +84,7 @@ def fruta(nombre,loc,rot,esc,n,sem=0,encoge=.16,t0=1,t1=None,corteza=.004,oscuro
     gr=np.array((Euler(rot).to_matrix().transposed()@Vector((0,0,-1)))[:]); e0=(co@gr).max(); d+=gr*(e0-(d@gr).max()+baja/esc)   # al encogerse sigue apoyada
     o.shape_key_add(name='Basis'); kb=o.shape_key_add(name='Vieja'); kb.data.foreach_set('co',d.ravel()); t1=t1 or n
     N=M.node_tree; bs=N.nodes['Principled BSDF'] if 'Principled BSDF' in N.nodes else next(q for q in N.nodes if q.type=='BSDF_PRINCIPLED'); v=N.nodes.new('ShaderNodeValue'); tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; r=_ruido(N,tc,38,6,.62); r2=_ruido(N,tc,170,4,.7); at=m2.attributes.new('pliegue','FLOAT','POINT'); at.data.foreach_set('value',(.6*pl+.4*hun*2).clip(0,1).astype('f')); qa=N.nodes.new('ShaderNodeAttribute'); qa.attribute_name='pliegue'
-    um=_op(N,'ADD',_op(N,'ADD',r,_op(N,'MULTIPLY',qa.outputs['Fac'],.16)),_op(N,'MULTIPLY',_op(N,'SUBTRACT',v.outputs[0],1),.62)); mk=_rango(N,um,.36,.52,0,1); s0=bs.inputs['Base Color'].links[0].from_socket; tono=_color(N,s0,(.46,.30,.22),_op(N,'MULTIPLY',v.outputs[0],.75),'MULTIPLY'); vi=_color(N,oscuro,tuple(q*2.6 for q in oscuro),_rango(N,r2,.4,.65,0,1)); N.links.new(_color(N,tono,vi,_op(N,'MULTIPLY',mk,.74)),bs.inputs['Base Color'])
+    um=_op(N,'ADD',_op(N,'ADD',r,_op(N,'MULTIPLY',qa.outputs['Fac'],.16)),_op(N,'MULTIPLY',_op(N,'SUBTRACT',v.outputs[0],1),.62)); mk=_rango(N,um,.36,.52,0,1); s0=bs.inputs['Base Color'].links[0].from_socket; tono=_color(N,s0,(.40,.27,.19),_op(N,'MULTIPLY',v.outputs[0],.9),'MULTIPLY'); vi=_color(N,oscuro,tuple(q*2.6 for q in oscuro),_rango(N,r2,.4,.65,0,1)); N.links.new(_color(N,tono,vi,_op(N,'MULTIPLY',mk,.74)),bs.inputs['Base Color'])
     ro=bs.inputs['Roughness']; s1=ro.links[0].from_socket if ro.links else None
     if s1: N.links.new(_op(N,'ADD',s1,_op(N,'MULTIPLY',v.outputs[0],.28)),ro)
     for f in range(1,n+1):

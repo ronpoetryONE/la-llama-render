@@ -17,7 +17,7 @@ def construir(s,n):
     for o in H: o.visible_camera=False
     S=luz('SUN',(0,0,3),3,(0,0,0),math.radians(.9),(1,.86,.68)); bg=cielo(None,.05,color=(.40,.60,1.0)); L=luz('AREA',(X+.06,0,.86),6,(0,.05,.05),1.2,(.55,.72,1.0),tam_y=1.2)
     for f in range(1,n+1):
-        u=.20+1.44*(f-1)/(n-1); h=u%1; e=math.sin(math.pi*h); az=mezcla(-1.02,.98,h); el=math.radians(10+27*e); d=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),-math.sin(el)))
+        u=.27+1.36*(f-1)/(n-1); h=u%1; e=math.sin(math.pi*h); az=mezcla(-1.02,.98,h); el=math.radians(10+27*e); d=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),-math.sin(el)))
         S.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); S.keyframe_insert('rotation_euler',frame=f); q=suave(min(1,min(h,1-h)/.13)); S.data.energy=8.0*q; S.data.keyframe_insert('energy',frame=f); S.data.color=mezcla((1,.60,.36),(1,.90,.76),e); S.data.keyframe_insert('color',frame=f)
         bg.inputs[1].default_value=.26-.17*q; bg.inputs[1].keyframe_insert('default_value',frame=f); L.data.energy=20-9*q; L.data.keyframe_insert('energy',frame=f)
     c=camara((.0,-1.05,.30),(0,.04,.085),63,foco=(0,.0,.09),f=4); recorrido(c,[(1,(.05,-1.12,.31),(.0,.04,.088)),(n,(.03,-1.02,.29),(.0,.04,.082))])

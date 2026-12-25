@@ -13,12 +13,12 @@ def construir(s,n):
     mesa=pbr('wood_table_worn','2k',1.3,1.4,tinte=(.42,.40,.38),rug=.95); N=mesa.node_tree; bs=N.nodes['Principled BSDF']; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; r=_ruido(N,tc,9,6,.68); r2=_ruido(N,tc,240,3,.75)
     pol=_op(N,'MULTIPLY',_rango(N,r,.44,.66,0,1),_rango(N,r2,.36,.62,.25,1)); N.links.new(_color(N,bs.inputs['Base Color'].links[0].from_socket,(.62,.60,.56),_op(N,'MULTIPLY',pol,.55)),bs.inputs['Base Color'])   # polvo de marmol
     plano(3.2,(0,.25,0),mesa,1,1.5)
-    # la fila que el haz nombra: oreja (22), mandibula (16), cabeza (4)
-    for k,x,y,inc,gi,ex in((20,-.60,.03,58,12,-10),(10,-.415,.07,50,-20,14),(13,-.255,-.015,62,35,20),(22,-.045,.0,38,4,-6),(16,.145,.005,34,-8,8),(4,.345,.015,40,10,-8)): acostar(F[k],x,y,inc,gi,0,ex)
+    # la fila que el haz nombra: oreja (22), mandibula (15), cabeza (4)
+    for k,x,y,inc,gi,ex in((19,-.60,.03,58,12,-10),(10,-.415,.07,50,-20,14),(13,-.255,-.015,62,35,20),(22,-.045,.0,38,4,-6),(15,.145,.005,34,-8,8),(4,.345,.015,40,10,-8)): acostar(F[k],x,y,inc,gi,0,ex)
     # segunda fila y fondo, casi en sombra
-    for k,x,y,inc,gi,ex in((19,-.33,.26,35,0,30),(3,-.12,.25,40,80,-20),(0,.07,.30,30,-15,10),(14,.255,.24,45,20,-25),(6,.45,.23,40,0,15),(1,-.50,.24,30,10,0),(18,.02,.155,60,30,40),(12,-.165,.12,50,-30,10),(23,.245,.125,55,20,-15),(8,.055,-.115,70,50,30),(15,-.31,-.125,70,10,20)): acostar(F[k],x,y,inc,gi,0,ex)
+    for k,x,y,inc,gi,ex in((18,-.33,.26,35,0,30),(3,-.12,.25,40,80,-20),(0,.07,.30,30,-15,10),(14,.255,.24,45,20,-25),(6,.45,.23,40,0,15),(1,-.50,.24,30,10,0),(17,.02,.155,60,30,40),(12,-.165,.12,50,-30,10),(21,.245,.135,55,20,-15),(8,.055,-.115,70,50,30)): acostar(F[k],x,y,inc,gi,0,ex)
     F[7].rotation_mode='XYZ'; acostar(F[7],-.22,.52,0,0,0,25); acostar(F[9],.30,.56,0,0,0,-30)
-    for k in(2,5,11,17,21): bpy.data.objects.remove(F[k])
+    for k in(2,5,11,16,20): bpy.data.objects.remove(F[k])
     ma=B.roca((.60,.585,.56)); migas(ma,(-.1,-.03,0),150,4,.38); migas(ma,(.20,.02,0),110,9,.24)
     modelo('wooden_hammer_01','2k',(-.72,.20,.03),(0,0,.5)); modelo('flathead_screwdriver','2k',(.17,-.16,.012),(0,0,1.9))
     # un solo haz calido, con polvo, desde atras; el resto es noche verde
