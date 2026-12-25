@@ -26,7 +26,7 @@ def roca(color=(.50,.485,.46),relieve=1.0):
     """Marmol recien partido: grano de azucar, mate, con vetas grises."""
     M=bpy.data.materials.new('MarmolPartido'); M.use_nodes=True; N=M.node_tree; b=N.nodes['Principled BSDF']; K=N.links.new
     g=_nodo_ruido(N,38,8,.7); r=N.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.32; r.color_ramp.elements[0].color=(*[c*.55 for c in color],1); r.color_ramp.elements[1].position=.62; r.color_ramp.elements[1].color=(*color,1); K(g.outputs[0],r.inputs[0]); K(r.outputs[0],b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value=.82; b.inputs['Subsurface Weight'].default_value=.15; b.inputs['Subsurface Scale'].default_value=.004
+    b.inputs['Roughness'].default_value=.82; b.inputs['Subsurface Weight'].default_value=.15; b.inputs['Subsurface Scale'].default_value=.004; b.inputs['Subsurface Radius'].default_value=(.8,.75,.7)
     a=_nodo_ruido(N,95,5,.75); c=_nodo_ruido(N,900,2,.6); m=N.nodes.new('ShaderNodeMath'); m.operation='MULTIPLY_ADD'; m.inputs[1].default_value=.22; K(c.outputs[0],m.inputs[0]); K(a.outputs[0],m.inputs[2])
     u=N.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.9*relieve; u.inputs['Distance'].default_value=.004; K(m.outputs[0],u.inputs['Height']); K(u.outputs[0],b.inputs['Normal']); return M
 def oro():

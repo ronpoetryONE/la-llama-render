@@ -42,7 +42,7 @@ def construir(s,n):
     b.inputs['Emission Color'].default_value=(.50,.62,.72,1); K(mt('MULTIPLY',mt('POWER',mt('MULTIPLY',mt('SUBTRACT',t.outputs[0],.38),3.2,sat=True),1.6),.30),b.inputs['Emission Strength']); poner(d,M)
     # vidrio frontal: menisco con capa azul violeta
     V2=bpy.data.materials.new('VidrioCapa'); V2.use_nodes=True; N,K,mt,mz,ruido=nodos(V2); N.nodes.remove(N.nodes['Principled BSDF']); lw=N.nodes.new('ShaderNodeFresnel'); lw.inputs[0].default_value=1.7; gl=N.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.004; gl.inputs[0].default_value=(.55,.66,1,1); tr=N.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.93,.95,.92,1); mx=N.nodes.new('ShaderNodeMixShader')
-    tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; K(mt('MULTIPLY',lw.outputs[0]*.45,sat=True),mx.inputs[0]); K(tr.outputs[0],mx.inputs[1]); K(gl.outputs[0],mx.inputs[2]); K(mx.outputs[0],N.nodes['Material Output'].inputs[0])
+    tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; K(mt('MULTIPLY',lw.outputs[0],.42,sat=True),mx.inputs[0]); K(tr.outputs[0],mx.inputs[1]); K(gl.outputs[0],mx.inputs[2]); K(mx.outputs[0],N.nodes['Material Output'].inputs[0])
     R=.040; ra=.0287; pf=[(max(1e-7,ra*i/48),.0092+math.sqrt(R*R-(ra*i/48)**2)-math.sqrt(R*R-ra*ra)) for i in range(49)]; v=torno(pf,V2,200,'Frontal',padre=E); v.visible_shadow=False
     polvo(260,(0,-.0165,0),(.05,.004,.05),.000045,(0,0,0),(.8,.85,.9),0,semilla=8)
     # formas grises sin sentido: ventanas veladas que derivan; son la unica luz y se reflejan en el vidrio y el acero

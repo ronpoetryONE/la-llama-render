@@ -1,0 +1,58 @@
+from nucleo import *
+from bloqueg import *
+AJUSTES=dict(muestras=40,paso=4)
+def construir(s,n):
+    # Cenital: el bote da vueltas junto a la luz del centro. Nosotros vemos la luz; desde el agua, el muro la tapa.
+    rnd=random.Random(5); ALT=2.0
+    # --- muros: anillos de sillares, cada uno con su giro y su altura
+    piedra=pbr('rock_wall_08' if False else 'mossy_rock','2k',.55,1.0,tinte=(.62,.68,.72)); V=[];C=[]
+    def sillar(r0,r1,a0,a1,z0,z1,jz,inc):
+        """bloque curvo con cantos rotos: 8 esquinas movidas al azar (el bisel lo pone el modificador)"""
+        b=len(V); m=2
+        for i in range(m+1):
+            a=a0+(a1-a0)*i/m
+            for r in(r0,r1):
+                for z in(z0,z1+jz): rr=r+rnd.gauss(0,.018); q=a+rnd.gauss(0,.012)/max(r,1); V.append((rr*math.cos(q),rr*math.sin(q),z+(rnd.gauss(0,.014)+inc*(r-r0)) if z>z0 else z))
+        for i in range(m):
+            x=b+i*4; y=x+4; C.extend([(x+1,x+3,y+3,y+1),(x,x+1,y+1,y),(x+3,x+2,y+2,y+3),(x+2,x,y,y+2)])
+        x=b; C.append((x,x+2,x+3,x+1)); x=b+m*4; C.append((x,x+1,x+3,x+2))
+    def anillo(r,esp,huecos,alt=ALT):
+        a=0
+        while a<2*math.pi-1e-3:
+            d=rnd.uniform(.85,1.7)/r; e=min(a+d,2*math.pi)
+            if 2*math.pi-e<.4/r: e=2*math.pi
+            c=(a+e)/2; libre=any(abs((c-h+math.pi)%(2*math.pi)-math.pi)<w/2/r for h,w in huecos)
+            if not libre:
+                g=.022/r; sillar(r-esp/2+.05,r+esp/2-.05,a+g*.6,e-g*.6,-1.2,alt-.30,0,0); sillar(r-esp/2-.035,r+esp/2+.035,a+g*.5,e-g*.5,alt-.29,alt,rnd.gauss(0,.022),rnd.gauss(0,.02))
+            a=e
+    def radial(a,r0,r1,esp=.8,alt=ALT):
+        r=r0+.02
+        while r<r1-.05:
+            e=min(r+rnd.uniform(.9,1.5),r1); w=esp/2/((r+e)/2)
+            sillar(r+.01,e-.012,a-w,a+w,-1.2,alt-.30,0,0); sillar(r+.008,e-.01,a-w*1.08,a+w*1.08,alt-.29,alt,rnd.gauss(0,.022),0); r=e
+    PASO=4.3; r0=3.4; RB=r0+PASO*1.5       # RB: canal por donde va el bote
+    anillo(r0,.85,[(2.25,1.0)],ALT+.25)          # el muro del centro: su unica puerta mira hacia otro lado
+    anillo(r0+PASO,.85,[(5.35,2.6)]); anillo(r0+PASO*2,.85,[(1.15,2.6),(3.9,2.4)]); anillo(r0+PASO*3,.85,[(2.9,2.6),(.2,2.6)]); anillo(r0+PASO*4,.85,[(4.55,2.8)]); anillo(r0+PASO*5,.85,[(.9,2.8)])
+    for a,k in((3.0,0),(6.0,2),(2.2,2),(4.6,3),(1.7,3),(.65,3),(3.4,4),(5.6,4),(1.9,4)): radial(a,r0+PASO*k+.43,r0+PASO*(k+1)-.43)
+    M=malla('Muros',V,C,piedra); b=M.modifiers.new('B','BEVEL'); b.width=.035; b.segments=2
+    # la barca corre por el segundo canal: es un anillo cerrado, sin salida
+    N,K,mt,mz,ruido=nodos(piedra); bs=N.nodes['Principled BSDF']; g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0])
+    viejo=bs.inputs['Base Color'].links[0].from_socket; hum=mt('SUBTRACT',1,mt('DIVIDE',sx.outputs[2],.55),sat=True); mus=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],.9,5,.6),.50),5,sat=True)
+    x=mz(viejo,(.030,.055,.022),mt('MULTIPLY',mus,.55)); x=mz(x,(.008,.010,.012),mt('MULTIPLY',hum,.8)); K(x,bs.inputs['Base Color'])
+    # --- agua y bote
+    P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=3.4,energia=95,mece=0,semilla=3)
+    agua(120,(0,0,0),(.004,.009,.012),onda=.020,escala=.9,vel=.35,rug=.02,estela=P)
+    A0,A1=-1.05,2.45
+    for f in range(1,n+1):
+        t=(f-1)/(n-1); a=A0+(A1-A0)*t; P.location=(RB*math.cos(a),RB*math.sin(a),.012*math.sin(f*.05)); P.rotation_euler=(.018*math.sin(f*.06),.010*math.sin(f*.045),a+math.pi/2+.05+.03*math.sin(f*.03)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
+    # --- la luz del centro: brota del agua, dora por dentro el muro y el aire
+    ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=26); fu=torno([(1e-6,.03),(.34,.03),(.42,.0)],ag,48); fu.visible_glossy=True
+    lc=luz('POINT',(0,0,.8),900,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,900,.05,.12,5); lc.visible_glossy=False
+    # niebla baja que solo se ve donde hay luz
+    nb=niebla((58,58,3.4),(0,0,1.7),.030,.25,(.80,.90,1.0),variacion=.75,altura=3.4)
+    # noche: luna fria y rasante, casi nada
+    cielo(None,.020,color=(.22,.42,1.0)); luz('SUN',(-20,14,16),.32,(0,0,0),.03,LUNA)
+    c=camara((0,0,44),(0,.01,0),42); c.data.sensor_width=36
+    # baja despacio y gira apenas: comprender es ver el dibujo entero
+    for f in range(1,n+1):
+        t=(f-1)/(n-1); q=.35*t+.65*suave(t); h=mezcla(47,37,q); c.location=(1.2*(1-q),.4*(1-q),h); c.rotation_mode='XYZ'; c.rotation_euler=(0,0,.10-.24*q); c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_euler',frame=f)

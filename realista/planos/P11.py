@@ -98,6 +98,11 @@ def construir(s,n):
         for l in(-1,1): o=luz('AREA',(l*(ANCHO-6),k*PASO*2-8,52),2600 if l<0 else 1500,(l*(ANCHO+5),k*PASO*2+4,8),9,(.36,.56,1.0),tam_y=3); o.visible_camera=False; o.visible_glossy=False
     cielo(None,1,color=(.0010,.0018,.0036))
     for k,(y,fu) in enumerate(((172,.040),(142,.040),(112,.034),(97,.026),(82,.018),(67,.013),(52,.009),(37,.005))): velo(y,fu,26,k)
-    polvo(900,(0,LUZY-1,14),(9,9,30),.035,(.15,.05,-.35),c1,.9)
+    r=random.Random(4)   # motas que caen dentro del haz, mas juntas hacia el eje
+    for k in range(3): polvo(130,(0,LUZY-1.5,17),(1.4+k*1.6,1.6,33),.016+.004*k,(.05,.02,-.35),c1,.8-.2*k,k)
+    # La llama, vista de lejos, se lee por su halo: brasa y aire tibio alrededor del farol.
+    e=mat('Brasa',LLAMA,1,emision=(1,.36,.08),fuerza=95); bpy.ops.mesh.primitive_uv_sphere_add(radius=.032,segments=16,ring_count=10); o=bpy.context.object; o.scale=(1,1,1.9); o.data.materials.append(e); o.parent=F; o.location=(0,0,LLAMA_Z+.012); o.visible_shadow=False; o.visible_diffuse=False
+    M=bpy.data.materials.new('Aire'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); tc=N.nodes.new('ShaderNodeTexCoord'); ln=N.nodes.new('ShaderNodeVectorMath'); ln.operation='LENGTH'; N.links.new(tc.outputs['Object'],ln.inputs[0]); mr=N.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=0; mr.inputs[2].default_value=1; mr.inputs[3].default_value=1; mr.inputs[4].default_value=0; N.links.new(ln.outputs['Value'],mr.inputs[0]); pw=N.nodes.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=5; N.links.new(mr.outputs[0],pw.inputs[0]); mu=N.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=.55; N.links.new(pw.outputs[0],mu.inputs[0]); em=N.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(1,.33,.08,1); N.links.new(mu.outputs[0],em.inputs[1]); N.links.new(em.outputs[0],N.nodes['Material Output'].inputs['Volume'])
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=24,ring_count=16); o=bpy.context.object; o.scale=(1.9,)*3; o.data.materials.append(M); o.parent=F; o.location=(0,0,LLAMA_Z); o.visible_shadow=False; o.visible_diffuse=False
     cam=camara((0,-3,2.1),(0,60,13),24,foco=(0,40,1),f=2.8)
-    recorrido(cam,[(1,(.0,-4,1.6),(0,60,13.5)),(n,(0,5,2.5),(0,66,14.5))],.01)
+    recorrido(cam,[(1,(.0,-4,1.6),(0,60,12.6)),(n,(0,3,2.6),(0,66,12.2))],.01)

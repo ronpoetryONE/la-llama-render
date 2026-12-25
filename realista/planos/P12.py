@@ -42,7 +42,7 @@ def frente(f):
 def construir(s,n):
     # Vanitas: lo perfecto que no dura. El palacio dorado existe solo en el reflejo.
     s.cycles.transparent_max_bounces=24; s.cycles.glossy_bounces=3
-    w=s.world; N=w.node_tree; bg=N.nodes['Background']; cielo('old_hall',1.0,giro=.6,res='2k',color=(1.0,.66,.30)); K=N.links.new
+    w=s.world; N=w.node_tree; bg=N.nodes['Background']; cielo('old_hall',1.35,giro=.6,res='2k',color=(1.0,.66,.30)); K=N.links.new
     # la camara ve un fondo azul de noche; el palacio solo lo ven los reflejos
     lp=N.nodes.new('ShaderNodeLightPath'); b2=N.nodes.new('ShaderNodeBackground'); mx=N.nodes.new('ShaderNodeMixShader'); tc=N.nodes.new('ShaderNodeTexCoord'); gr=N.nodes.new('ShaderNodeValToRGB')
     dp=N.nodes.new('ShaderNodeVectorMath'); dp.operation='DISTANCE'; K(tc.outputs['Window'],dp.inputs[0]); dp.inputs[1].default_value=(.60,.42,0); K(dp.outputs['Value'],gr.inputs[0]); e=gr.color_ramp.elements; gr.color_ramp.interpolation='EASE'; e[0].color=(.020,.040,.085,1); e[1].position=.85; e[1].color=(.0012,.0025,.006,1)
@@ -76,4 +76,4 @@ def construir(s,n):
     # un contraluz frio dibuja el contorno y enciende las gotas
     luz('AREA',(-1.2,1.6,2.6),16,tuple(C0),.5,FRIO); luz('AREA',(1.3,1.2,1.0),10,tuple(C0),.35,(1,.7,.4))
     c=camara((0,-2.6,1.46),(0,0,1.5),85,foco=(0,-.22,1.5),f=2.0)
-    recorrido(c,[(1,(-.05,-3.75,1.47),(.0,0,1.505)),(n,(.03,-3.45,1.47),(.0,0,1.500))],.003)
+    recorrido(c,[(1,(-.05,-3.98,1.47),(.0,0,1.505)),(n,(.03,-3.75,1.47),(.0,0,1.500))],.003)

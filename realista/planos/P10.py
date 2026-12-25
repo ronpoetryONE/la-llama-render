@@ -39,6 +39,6 @@ def construir(s,n):
     fondo=mat('Fondo',(0,0,0),1); N=fondo.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); e=N.nodes.new('ShaderNodeEmission'); tc=N.nodes.new('ShaderNodeTexCoord'); mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value=(.35,-.02,0); mp.inputs['Scale'].default_value=(.42,.75,1); gr=N.nodes.new('ShaderNodeTexGradient'); gr.gradient_type='SPHERICAL'; cr=N.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.interpolation='EASE'; cr.color_ramp.elements[0].color=(.0012,.002,.004,1); cr.color_ramp.elements[1].color=(.012,.022,.042,1)
     K=N.links.new; K(tc.outputs['Object'],mp.inputs[0]); K(mp.outputs[0],gr.inputs[0]); K(gr.outputs[0],cr.inputs[0]); K(cr.outputs[0],e.inputs[0]); K(e.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     o=plano(9,(0,3.2,.33),fondo); o.rotation_euler=(math.pi/2,0,0)
-    polvo(500,(0,0,.33),(1.3,1.0,.8),.0006,(.01,.0,.012),(.8,.88,1))
+    polvo(170,(0,-.1,.33),(1.2,1.0,.8),.0007,(.01,.0,.012),(.8,.88,1))
     c=camara((0,-2.3,.34),(0.17,0,.285),62,foco=(0,-.10,.35),f=2.8)
-    recorrido(c,[(1,(.12,-2.40,.40),(.17,0,.292)),(n,(-.04,-2.28,.34),(.17,0,.305))],.002)
+    recorrido(c,[(1,(.12,-2.40,.40),(.17,0,.292)),(n,(-.04,-2.34,.34),(.17,0,.312))],.002)

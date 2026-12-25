@@ -39,7 +39,7 @@ def mat_papel(tono=(.80,.72,.58),trasluz=.12,tinta=(.012,.016,.040)):
     fib=tex('fibra.jpg',mp.outputs[0],rep='REPEAT').outputs[0]; tin=tex('tinta.png').outputs[0]; dor=tex('dorso.png').outputs[0]
     # papel: crema con manchas de edad, fibra visible, bordes un poco mas oscuros por el roce
     edad=ruido(14,4); c=mz(tono,tuple(x*y for x,y in zip(tono,(.80,.70,.52))),mt('MULTIPLY',mt('SUBTRACT',edad,.42),1.6,sat=True))
-    c=mz(c,(.42,.33,.22),mt('MULTIPLY',mt('POWER',fib,2.2),.38))
+    c=mz(c,(.42,.33,.22),mt('MULTIPLY',mt('POWER',fib,2.2),.26))
     sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(uv.outputs['UV'],sx.inputs[0]); ex=mt('MINIMUM',sx.outputs[0],mt('SUBTRACT',1,sx.outputs[0])); ey=mt('MULTIPLY',mt('MINIMUM',sx.outputs[1],mt('SUBTRACT',1,sx.outputs[1])),1.42)
     bo=mt('SUBTRACT',1,mt('DIVIDE',mt('MINIMUM',ex,ey),.05),sat=True); c=mz(c,(.40,.27,.14),mt('MULTIPLY',mt('POWER',bo,2),mt('MULTIPLY',edad,.75)))
     for y0 in(1/3,2/3):   # suciedad del pliegue
@@ -49,7 +49,7 @@ def mat_papel(tono=(.80,.72,.58),trasluz=.12,tinta=(.012,.016,.040)):
     dens=mt('MULTIPLY',tin,mt('ADD',.82,mt('MULTIPLY',fib,.30)),sat=True)
     ct=mz((.085,.050,.040),tinta,mt('MULTIPLY',dens,1.7,sat=True)); c=mz(c,ct,mt('MULTIPLY',mt('POWER',dens,.50),1.08,sat=True)); K(c,b.inputs['Base Color'])
     K(mt('SUBTRACT',.86,mt('MULTIPLY',mt('POWER',dens,2),.40)),b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.35
-    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.75; bu.inputs['Distance'].default_value=.00010
+    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.42; bu.inputs['Distance'].default_value=.00010
     K(mt('ADD',mt('ADD',fib,mt('MULTIPLY',ruido(900,3),.5)),mt('MULTIPLY',tin,-.55)),bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal'])
     if trasluz:
         t=N.nodes.new('ShaderNodeBsdfTranslucent'); K(mz(c,(1,.80,.50),1.0,'MULTIPLY'),t.inputs[0]); K(bu.outputs[0],t.inputs['Normal']); m=N.nodes.new('ShaderNodeMixShader'); m.inputs[0].default_value=trasluz; K(b.outputs[0],m.inputs[1]); K(t.outputs[0],m.inputs[2]); K(m.outputs[0],out.inputs[0])
