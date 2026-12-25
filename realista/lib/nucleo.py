@@ -2,6 +2,9 @@
 Convenciones: metros reales, Z arriba, 24 cuadros por segundo, el plano va del cuadro 1 al n."""
 import bpy, os, json, math, random, hashlib, urllib.request
 from mathutils import Vector, Matrix, Euler, noise
+# noise.noise_vector se siembra con el reloj: cambia en cada proceso y haria saltar camara y grietas entre maquinas. Esta version es fija.
+def _nv(p,**k): p=Vector(p); return Vector((noise.noise(p),noise.noise(p+Vector((31.416,-47.853,12.793))),noise.noise(p+Vector((-77.13,19.77,63.31)))))
+noise.noise_vector=_nv
 RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REC=os.path.join(RAIZ,'recursos'); PLAN=json.load(open(os.path.join(RAIZ,'plan.json')))
 UA={'User-Agent':'Mozilla/5.0 animacion'}
