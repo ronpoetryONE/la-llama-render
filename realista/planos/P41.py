@@ -46,7 +46,8 @@ def construir(s,n):
     for j in range(q):
         for i in range(q): a=j*(q+1)+i; C.append((a,a+1,a+q+2,a+q+1))
     malla('Suelo',V,C,tie,True)
-    T=[(-2.5,4.6,.62,50),(3.0,6.8,.80,56),(-5.2,8.2,.70,52),(1.15,12.5,.85,58),(6.6,10.6,.72,54),(-2.4,15.5,.92,60),(4.4,17.5,.85,56),(6.9,2.2,.7,50),(-6.4,1.2,.7,50)]
+    T=[(-3.5,5.4,.62,50),(4.1,7.2,.74,56),(-6.6,9.6,.70,52),(-1.7,13.5,.80,58),(8.6,11.0,.70,54),(-4.6,16.5,.85,60),(.9,21,.9,60),(6.2,2.0,.6,50),(-5.9,.8,.6,50)]
+    haz=lambda x,y,m: 11<y<40 and abs(x-y*SOL_DIR.x/SOL_DIR.y)<m   # claro por donde entra el sol hasta la camara
     ram=limpio('fir_sapling'); hel=limpio('fern_02'); tr=limpio('shrub_sorrel_01')
     def copa(x,y,r,h,inc,z0,destino,nb=64,desde=.34):
         for i in range(nb):   # ramas de conifera caidas, mas largas abajo
@@ -60,7 +61,7 @@ def construir(s,n):
     TI=[]
     for k in range(4):
         cl=bpy.data.collections.new(f'Arbol{k}'); z=suelo_z(k*200,900); o,inc=tronco(k*200,900,.75,52+k*3,cor,50+k); s.collection.objects.unlink(o); cl.objects.link(o); copa(k*200,900,.75,52+k*3,inc,z,cl,56,.30); cl.instance_offset=(k*200,900,z); TI.append(cl)
-    puestos=[t[:2] for t in T]; claro=lambda x,y: abs(x-.25-.10*y)<1.0+.02*y and y<60
+    puestos=[t[:2] for t in T]; claro=lambda x,y: (abs(x-.25-.10*y)<1.0+.02*y and y<60) or haz(x,y,3.6)
     for i in range(1500):
         if len(puestos)>150: break
         y=13+95*rnd.random()**1.3; x=rnd.uniform(-1,1)*(12+y*.62)
@@ -77,7 +78,8 @@ def construir(s,n):
     # helecho en primer termino, fuera de foco
     for x,y,e,g in((-.62,.95,1.0,.4),(.95,1.15,1.1,2.2)): instancia(hel[0],(x,y,suelo_z(x,y)-.03),(0,0,g),e)
     # luz: un sol. La niebla es homogenea (barata). El disco solar se ve entre las copas; los claros de la copa dejan pasar haces paralelos.
-    cielo(None,.16,color=(.42,.80,.62)); luz('SUN',(0,0,50),9,tuple(Vector((0,0,50))-SOL_DIR),math.radians(1.0),(1,.78,.48))
+    bg=cielo(None,1.0,color=(.42,.80,.62)); W=s.world.node_tree; lp=W.nodes.new('ShaderNodeLightPath'); mx=W.nodes.new('ShaderNodeMix'); mx.data_type='FLOAT'; mx.inputs[2].default_value=.95; mx.inputs[3].default_value=.42; W.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]); W.links.new(mx.outputs[0],bg.inputs[1])
+    luz('SUN',(0,0,50),11,tuple(Vector((0,0,50))-SOL_DIR),math.radians(1.0),(1,.78,.48))
     bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=3.4,location=SOL_DIR*300); d=bpy.context.object; d.data.materials.append(mat('Sol',(0,0,0),1,emision=(1,.80,.50),fuerza=160)); d.visible_diffuse=d.visible_glossy=d.visible_shadow=d.visible_volume_scatter=False
     for i,(x,y,w,e) in enumerate(((.9,5.2,.85,1.0),(-1.0,8.0,1.0,1.1),(3.6,10.2,1.2,1.3),(-3.6,11.5,1.0,1.2),(.6,19,1.6,2.2),(-6,18,1.4,1.8),(8.5,17,1.5,1.8),(2.6,29,2.2,3.2),(-3.4,33,2.4,3.4))):
         p=Vector((x,y,suelo_z(x,y))); q=p+SOL_DIR*26; o=luz('SPOT',q,30000*e,p,.12,(1,.76,.44),angulo=2*math.atan(w/26),mezcla=.35); o.visible_camera=False
