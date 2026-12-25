@@ -69,7 +69,7 @@ def construir(s,n):
     # Pasillo desde el que miramos, casi negro.
     muro(-1.75,-1.45,-5,-.24,-.3,HT,oscuro); muro(1.45,1.75,-5,-.24,-.3,HT,oscuro); muro(-1.8,1.8,-5,-.2,3.0,3.2,oscuro)
     # Cuarto del fondo: apenas una claridad.
-    muro(FX[0]-1.5,FX[1]+1.5,FY+2.6,FY+2.8,-.3,HT,alto); L=luz('AREA',(FX[0]-.9,FY+1.5,2.3),70,(FX[1],FY+2.4,1.2),.8,(.86,.93,1.0))
+    muro(FX[0]-1.5,FX[1]+1.5,FY+2.6,FY+2.8,-.3,HT,alto); L=luz('AREA',(FX[0]-.9,FY+1.5,2.3),16,(FX[1],FY+2.4,1.2),.8,(.86,.93,1.0))
     # Zocalos, cornisas, friso y marcos con perfil torneado.
     corn=[(0,-.22),(.02,-.22),(.03,-.19),(.03,-.15),(.07,-.12),(.11,-.06),(.12,-.03),(.15,-.03),(.15,0)]; zoc=[(.028,0),(.028,.20),(.022,.225),(.012,.24),(0,.245)]; fri=[(0,0),(.02,.01),(.028,.03),(.018,.05),(0,.055)]
     for p,q in(((-AX,FY,0),(-AX,0,0)),((AX,0,0),(AX,FY,0)),((AX,FY,0),(-AX,FY,0))):
@@ -95,7 +95,7 @@ def construir(s,n):
         for z0,z1 in((VZ[0],cz[0]),(cz[1],cz[2]),(cz[3],cz[4]),(cz[5],VZ[1])): caja((.045,b-a,z1-z0),(xf,(a+b)/2,(z0+z1)/2),mad,.006)
         for i in range(2):
             for j in range(3):
-                y0,y1,z0,z1=cy[2*i],cy[2*i+1],cz[2*j],cz[2*j+1]; haz([(xf,y0,z0),(xf,y1,z0),(xf,y1,z1),(xf,y0,z1)],ds,8.5,.020,(1.0,.90,.76))
+                y0,y1,z0,z1=cy[2*i],cy[2*i+1],cz[2*j],cz[2*j+1]; haz([(xf,y0,z0),(xf,y1,z0),(xf,y1,z1),(xf,y0,z1)],ds,8.5,.050,(1.0,.90,.76))
     # Fuera: resplandor frio del desierto antes de que caliente.
     cielo(None,1,color=(.16,.24,.36)); luz('SUN',tuple(-ds*30),15,(0,0,0),.012,(1.0,.87,.70))
     for a,b in VY: o=luz('AREA',(-AX-.45,(a+b)/2,1.95),52,(0,(a+b)/2,1.2),b-a,(.62,.80,1.0),tam_y=2); o.visible_camera=False
@@ -123,4 +123,4 @@ def construir(s,n):
     rg=np.random.default_rng(2); m=9000; yy=rg.normal(2.12,.035,m); P0=np.c_[-AX+.155+rg.normal(0,.004,m),yy,VZ[0]+.012+rg.random(m)*.01]; g=A.Granos(P0,rg.uniform(-60,n,m),A.mat_grano((.85,.72,.55),.4),(.0004,.0011),(.04,0,-1.5),.05,(.2,1),duna,3,vida=40,caida=2); A.al_cuadro(g.cuadro)
     s.cycles.max_bounces=7; s.cycles.diffuse_bounces=4
     cam=camara((.0,-2.7,1.45),(.05,4,1.15),26,foco=(0,3.1,1.1),f=4)
-    recorrido(cam,[(1,(.10,-2.55,1.42),(-.05,4,1.32)),(n,(-.02,-.10,1.36),(.10,4,1.22))],.004)
+    recorrido(cam,[(1,(.10,-2.55,1.42),(-.05,4,1.32)),(n,(-.02,-.35,1.30),(.10,4,1.36))],.004)
