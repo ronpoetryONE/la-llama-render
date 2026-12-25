@@ -29,14 +29,14 @@ def construir(s,n):
     for i in range(m): C.append((2*i,2*i+1,2*i+3,2*i+2))
     malla('Boveda',V,C,mur,True)
     for l in(-1,1): w=plano(L+20,(l*(W+7),L/2-6,14),mur,1,40); w.rotation_euler=(math.pi/2,0,math.pi/2)
-    w=plano(60,(0,L-6,20),mur,1,50); w.rotation_euler=(math.pi/2,0,0)
+    w=plano(60,(0,L-6,20),pie,1,50); w.rotation_euler=(math.pi/2,0,0)
     # suelo de losas con una pelicula de agua: el mundo repite la esfera, ella no necesita apoyo
     F=pbr('stone_tiles_02','2k',.16,.7,tinte=(.55,.60,.70)); k=_N(F.node_tree); b=F.node_tree.nodes['Principled BSDF']; g=k.n('ShaderNodeNewGeometry').outputs['Position']; h=k.mr(k.ruido(k.mapa(g,(.10,.055,.1)).outputs[0],1,4),.40,.56)
     rl=b.inputs['Roughness'].links[0].from_socket; k.pon(b.inputs['Roughness'],k.m('ADD',k.m('MULTIPLY',rl,k.m('SUBTRACT',1.,h)),k.m('MULTIPLY',h,.03))); nl=b.inputs['Normal'].links[0].from_node; k.pon(nl.inputs[0],k.m('SUBTRACT',.85,k.m('MULTIPLY',h,.82)))
     ba=b.inputs['Base Color'].links[0].from_socket; k.pon(b.inputs['Base Color'],k.mix(h,ba,k.mix(1.,ba,(.30,.33,.38),'MULTIPLY'))); plano(120,(0,40,0),F)
     for i in range(6): caja((13-i*.9,1.1*(6-i)*2,.34),(0,ys,.17+i*.34),pie,.05)   # gradas vacias bajo la esfera
     R=2.35; C0=(0,ys,9.2)
-    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,.8),(1.,.40,.10),(1.,.70,.34))); q.pon(e.inputs[1],q.m('ADD',1.5,q.m('MULTIPLY',q.m('POWER',f,1.5),6.5))); q.pon(out.inputs[0],e.outputs[0])
+    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,.8),(1.,.36,.07),(1.,.66,.26))); q.pon(e.inputs[1],q.m('ADD',.85,q.m('MULTIPLY',q.m('POWER',f,1.7),2.6))); q.pon(out.inputs[0],e.outputs[0])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=128,ring_count=64,radius=R,location=C0); e=bpy.context.object; e.data.materials.append(M); e.data.shade_smooth(); e.visible_diffuse=False; e.visible_shadow=False
     l=luz('POINT',C0,30000,tam=R,color=(1,.60,.27)); l.visible_glossy=False; l.visible_camera=False
     # aire: la esfera enciende la bruma en capas (1/distancia)

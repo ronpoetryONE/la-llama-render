@@ -57,7 +57,7 @@ def cielo_noche(fuerza=1.0,alba=0.0,estrellas=1.0,az=0.02):
     a=k.valor(alba) if not isinstance(alba,(int,float)) or alba else None
     if a is not None:
         dx=k.m('SUBTRACT',x,az); g=k.m('EXPONENT',k.m('MULTIPLY',k.m('MULTIPLY',dx,dx),-5.)); nb2=k.mr(nb,0,1,1,.45)
-        for col,alt,f in(((.42,.20,.17),-9.,.30),((1.,.44,.13),-26.,.95),((1.,.62,.25),-75.,1.5)):
+        for col,alt,f in(((.42,.20,.17),-9.,.30),((1.,.42,.11),-26.,1.35),((1.,.60,.22),-75.,2.6)):
             e=k.m('MULTIPLY',k.m('MULTIPLY',k.m('MULTIPLY',k.m('EXPONENT',k.m('MULTIPLY',z,alt)),g),k.m('MULTIPLY',a,f)),nb2); q=k.n('ShaderNodeVectorMath',operation='SCALE'); q.inputs[0].default_value=col; k.pon(q.inputs['Scale'],e); c=k.mix(1.,c,q.outputs[0],'ADD')
     if estrellas:
         vo=k.n('ShaderNodeTexVoronoi'); k.pon(vo.inputs['Vector'],tc); vo.inputs['Scale'].default_value=62; se=k.n('ShaderNodeSeparateColor'); k.pon(se.inputs[0],vo.outputs['Color'])
@@ -99,12 +99,12 @@ def cerros(alba=None):
     _capa('Abetos',V,C,(.0032,.0080,.019),(.0165,.036,.073),13,alba,.02)
     V,C=cresta(235,-190,190,4.6,8.7,40,300,lambda x:min(1,abs(x+18)/70)); _capa('Orilla',V,C,(.0034,.0085,.020),(.0155,.034,.069),7)
 
-def carta_niebla(y,ancho,alto,alfa,sem,llama_obj=None,calor=0,radio=1.2,color=BRUMA,vel=.12,x=0,rizo=1.0,k0=(.40,.68),brillo=None):
+def carta_niebla(y,ancho,alto,alfa,sem,llama_obj=None,calor=0,radio=1.2,color=BRUMA,vel=.12,x=0,rizo=1.0,k0=(.40,.68),brillo=None,pie=0):
     """Sabana vertical de niebla que deriva. Si pasa por la lampara, la llama la tine (dispersion ~1/distancia)."""
     M,k,out=vacio('Bruma'); g=k.n('ShaderNodeNewGeometry').outputs['Position']; sx=k.n('ShaderNodeSeparateXYZ'); k.pon(sx.inputs[0],g); s=max(1.,y/12.)
     t=k.tiempo(vel); co=k.n('ShaderNodeCombineXYZ'); k.pon(co.inputs[0],k.m('ADD',sx.outputs[0],t)); co.inputs[1].default_value=sem*13.7; k.pon(co.inputs[2],sx.outputs[2])
     n=k.ruido(k.mapa(co.outputs[0],(.42/s*rizo,1,1.25/s*rizo)).outputs[0],1,5,w=k.tiempo(.045),rug=.56); d=k.mr(n,*k0)
-    z=k.m('DIVIDE',sx.outputs[2],alto); d=k.m('MULTIPLY',d,k.m('POWER',k.m('SUBTRACT',1.,z,sat=True),1.7)); d=k.m('MULTIPLY',d,k.mr(sx.outputs[2],-.02,alto*.10,.35,1))
+    z=k.m('DIVIDE',sx.outputs[2],alto); d=k.m('MULTIPLY',d,k.m('POWER',k.m('SUBTRACT',1.,z,sat=True),1.7)); d=k.m('MULTIPLY',d,k.mr(sx.outputs[2],-.02,pie or alto*.10,0 if pie else .35,1))
     tr=k.n('ShaderNodeBsdfTransparent'); e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],(*color,1)); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],k.m('MULTIPLY',d,alfa)); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); sal=ms.outputs[0]
     if calor:
         tc=k.n('ShaderNodeTexCoord',object=llama_obj); l=k.n('ShaderNodeVectorMath',operation='LENGTH'); k.pon(l.inputs[0],tc.outputs['Object']); r=l.outputs['Value']

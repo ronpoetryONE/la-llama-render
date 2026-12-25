@@ -113,8 +113,9 @@ def construir(s,n):
     granos_sueltos([(x+.055,-.10,Z),(x+.085,-.125,Z),(x+.02,-.155,Z),(x+.115,-.09,Z),(x-.12,-.15,Z),(x+.14,-.13,Z),(x+.07,-.16,Z),(x-.03,-.165,Z)],5,1.5)
     # luz: tres haces de una misma claraboya
     for i,(z,e) in enumerate(((1.05,95),(1.12,120),(1.10,95))):
-        x=D*i; luz('SPOT',(x-.55,1.25,3.9),e*3.2,(x,0,z),.10,FR,angulo=math.radians(20),mezcla=.55); luz('AREA',(x+.62,.75,1.42),3.2,(x,0,z+.02),.35,(.42,.62,1.0)); haz((x-.72,1.62,4.8),(x+.03,-.08,.75),.16,.44,(.50,.68,1.0),.13,.6); luz('AREA',(x-.35,-1.3,1.75),1.6,(x,0,z),.6,(.55,.72,1.0))
-    luz('SPOT',(D,-.5,5.8),260,(D,4.6,2.0),.6,(.36,.55,1.0),angulo=1.6,mezcla=1)
+        x=D*i; luz('SPOT',(x-.55,1.25,3.9),e*17,(x,0,z),.10,FR,angulo=math.radians(20),mezcla=.55); luz('AREA',(x+.62,.75,1.42),17,(x,0,z+.02),.35,(.42,.62,1.0)); haz((x-.72,1.62,4.8),(x+.03,-.08,.75),.16,.44,(.50,.68,1.0),.55,.6); luz('AREA',(x-.35,-1.3,1.75),9,(x,0,z),.6,(.55,.72,1.0))
+    for i in range(3): luz('SPOT',(D*i+.5,1.6,4.6),420,(D*i+.10,4.6,1.35),.3,(.40,.60,1.0),angulo=math.radians(46),mezcla=1)   # la piedra del fondo recibe el mismo haz: separa cada figura
+    luz('SPOT',(D,-.5,5.8),900,(D,4.6,2.0),.6,(.36,.55,1.0),angulo=1.6,mezcla=1)
     polvo(500,(D,.2,1.35),(5,1.2,1.2),.0006,(.01,.0,-.02),(.7,.82,1.0))
     cl=[]
     for f in range(1,n+1):
