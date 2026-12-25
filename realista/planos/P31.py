@@ -4,7 +4,7 @@ from oficina import torno
 AJUSTES=dict(muestras=40,paso=1)
 # Inteligencia que actua (la llama) y elemento que recibe la accion (polvo y arcilla).
 # La llama se inclina hacia el polvo; el polvo despierta, se levanta, gira... y toma la forma de la llama.
-CX,CY=.150,-.02                                   # centro del monton
+CX,CY=.088,-.02                                   # centro del monton
 def alto(x,y):
     r=np.hypot(x-CX,(y-CY)*1.12); return np.maximum(0,.050-.40*np.sqrt(r*r+.0009)+.006)+.004*np.exp(-(r/.16)**2)
 def construir(s,n):
@@ -25,14 +25,14 @@ def construir(s,n):
     rad=np.clip(r.lognormal(np.log(.00040),.42,N),.00016,.0019); z=alto(x,y)+np.array([.0022*noise.noise(Vector((p*45,q*45,1))) for p,q in zip(x,y)])+rad*.4; z=np.maximum(z,rad); q0=np.column_stack((x,y,z)); o=nube('Suelto',rad,ma,lambda f:q0); tono(o,r.random(N))
     # la vasija de barro, volcada: de ella salio el polvo
     v=modelo('planter_pot_clay','2k'); bpy.context.view_layer.update(); P0=[o.matrix_world@Vector(q) for o in mallas(v) for q in o.bound_box]; hz=max(q.z for q in P0); rx=max(q.x for q in P0); e=.135/hz
-    v.scale=(e,)*3; v.rotation_mode='XYZ'; v.rotation_euler=(0,math.radians(-97),math.radians(34)); v.location=(CX+.128,CY+.185,rx*e*.86)
+    v.scale=(e,)*3; v.rotation_mode='XYZ'; v.rotation_euler=(0,math.radians(-97),math.radians(34)); v.location=(.283,.165,rx*e*.86)
     # el polvo que despierta: del monton a una columna que gira con perfil de llama
-    M=80000; H=.168; R=.105*r.random(M)**.6; a=r.random(M)*6.283; px=CX+R*np.cos(a); py=CY+R*np.sin(a); pz=alto(px,py)+.0004; ra=np.clip(r.lognormal(np.log(.00019),.40,M),.00010,.0009)
+    M=80000; H=.150; R=.105*r.random(M)**.6; a=r.random(M)*6.283; px=CX+R*np.cos(a); py=CY+R*np.sin(a); pz=alto(px,py)+.0004; ra=np.clip(r.lognormal(np.log(.00019),.40,M),.00010,.0009)
     h0=r.beta(1.10,1.75,M)*1.12; capa=np.where(r.random(M)<.80,r.normal(.92,.08,M),r.random(M)**.5); brazo=r.integers(0,3,M)*2.094+r.normal(0,.17,M)*(1+1.6*(r.random(M)<.18))+.16*np.sin(h0*19); giro=r.normal(1,.012,M)
     ini=126+46*np.clip((px-CX)/.115*.5+.5,0,1)*.8+r.gamma(2,8,M); dur=r.uniform(38,70,M); fz=r.random((M,3))*6.28
-    perfil=lambda u: np.interp(u,[0,.08,.20,.34,.52,.72,.88,1.0],[.26,.50,.82,1.0,.88,.58,.32,.10])*.046
+    perfil=lambda u: np.interp(u,[0,.08,.20,.34,.52,.72,.90,1.05,1.25],[.26,.50,.82,1.0,.88,.58,.34,.17,.05])*.046
     def pos(f):
-        t=np.clip((f-ini)/dur,0,1); e=t*t*(3-2*t); u=np.clip(h0*(.55+.45*e)+.05*np.sin(f*.035+fz[:,0]),0,1.12); w=max(0,f-120)/24*np.ones(M)
+        t=np.clip((f-ini)/dur,0,1); e=t*t*(3-2*t); u=np.clip(h0*(.55+.45*e)+.05*np.sin(f*.035+fz[:,0]),0,1.30); w=max(0,f-120)/24*np.ones(M)
         an=brazo+u*5.2+w*giro*(2.5-1.0*u); rr=perfil(u)*capa*(1+.35*(1-e)); osc=.024*np.sin(f*.055+u*3.4)*u**1.6; oy=.014*np.sin(f*.047+u*2.8+1)*u**1.6
         cx=CX+rr*np.cos(an)+osc; cy=CY+rr*np.sin(an)+oy; cz=.030+u*H
         sub=np.clip(e*1.35,0,1); lat=e**1.6; X=px+(cx-px)*lat; Y=py+(cy-py)*lat; Z=pz+(cz-pz)*sub**1.3

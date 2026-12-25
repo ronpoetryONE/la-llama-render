@@ -1,14 +1,14 @@
 from nucleo import *
 from oficina import cargar, pano, nodo
 import numpy as np
-AJUSTES=dict(muestras=48,paso=4)
+AJUSTES=dict(muestras=32,paso=6)
 # La tumba vacia: sepulcro excavado en la roca, visto desde dentro. Lienzos en su sitio, el sudario doblado aparte (Juan 20:7),
 # la piedra corrida y el sol naciente que entra hasta el banco. La camara camina hacia la luz.
 YF=2.2                                            # cara interior del muro de la puerta
 def rug(p,sem=0):
     """Relieve de roca picada a mano: bultos, vetas inclinadas y golpes de cincel."""
     v=Vector(p); a=noise.noise(v*.9+Vector((sem,0,0)))*.085+noise.noise(v*2.6+Vector((0,sem,3)))*.036+noise.noise(v*7)*.012
-    c=(v.z*1.0+v.x*.45+v.y*.35)*21+noise.noise(v*2.2)*3; return a+.007*abs(math.sin(c))*(.5+noise.noise(v*4+Vector((7,1,0))))
+    c=(v.z*1.0+v.x*.45+v.y*.35)*21+noise.noise(v*2.2)*3; return a+.016*abs(math.sin(c))**.7*(.5+noise.noise(v*4+Vector((7,1,0))))
 def rejilla(f,nu,nv,m,nombre,falta=None,sem=0):
     """f(u,v)->(punto,normal hacia adentro)."""
     V=[];C=[]
@@ -30,6 +30,8 @@ def puerta(t,g=0):
     return x,z+.03*math.cos(x/a*1.4)*(z/h)**4
 def construir(s,n):
     ro=pbr('worn_rock_natural_01','2k',.62,1.3,tinte=(.90,.84,.76)); pi=pbr('rock_ground_02','2k',.7,1.2,tinte=(.85,.72,.58))
+    for M in(ro,):      # golpes de cincel finos, por debajo de la malla
+        K=M.node_tree; b=K.nodes['Principled BSDF']; tc=nodo(K,'ShaderNodeTexCoord'); mp=nodo(K,'ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(.5,.7,.6); mp.inputs['Scale'].default_value=(5,34,9); t=nodo(K,'ShaderNodeTexNoise'); t.inputs['Scale'].default_value=1; t.inputs['Detail'].default_value=5; t.inputs['Distortion'].default_value=.6; K.links.new(tc.outputs['Object'],mp.inputs[0]); K.links.new(mp.outputs[0],t.inputs['Vector']); bu=nodo(K,'ShaderNodeBump'); bu.inputs['Strength'].default_value=.75; bu.inputs['Distance'].default_value=.022; K.links.new(t.outputs[0],bu.inputs['Height']); K.links.new(b.inputs['Normal'].links[0].from_socket,bu.inputs['Normal']); K.links.new(bu.outputs[0],b.inputs['Normal'])
     W,H,Y0=1.55,1.98,-2.1; e=.30
     def seccion(u):     # boveda rebajada: de piso izquierdo a piso derecho
         t=-1.0+2.0*u; x=W*math.copysign(min(1,abs(t)*1.55),t); z=H*min(1,(1-max(0,(abs(t)-.62)/.38))) if abs(t)>.62 else H; z=min(z,H+.07-.10*(x/W)**2); return x,z
@@ -80,10 +82,15 @@ def construir(s,n):
         V=[];C=[]
         for k in range(121): x=(k/120-.5)*y*2.4; z=h*(.42+.5*noise.noise(Vector((k/120*4.5,i*7,0)))+.08*noise.noise(Vector((k/120*24,i*7,2)))); V+=[(x,y,-6),(x,y,z)]
         C=[(2*k,2*k+2,2*k+3,2*k+1) for k in range(120)]; malla('Cerro',V,C,mat('Cerro',(0,0,0),1,emision=(1.0*c_*2.6,.56*c_*2.6,.34*c_*2.6),fuerza=1.0))
+    ol=modelo('island_tree_02','1k',(.35,16,-.05),(0,0,1.1),.74)          # un olivo viejo del huerto
+    for o in list(ol.children_recursive):
+        if o.name!='island_tree_02_LOD1': bpy.data.objects.remove(o)
+        else: ar=o
+    for q_ in((-5.2,31,.4,.9),(6.5,38,2.4,1.0),(1.9,47,4.0,.95)): c2=bpy.data.objects.new('Olivo',ar.data); s.collection.objects.link(c2); c2.location=(q_[0],q_[1],-.1); c2.rotation_euler=(0,0,q_[2]); c2.scale=(q_[3],)*3
     cielo('qwantani_sunrise_puresky',.6,giro=math.radians(0),color=(1,.80,.62))
     sol=luz('SUN',(0,0,5),22,(0,0,0),math.radians(.7),(1,.66,.34)); d=Vector((.50,-1,-.185)); sol.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
     a=luz('AREA',(-.05,2.75,.75),14,(.2,0,.5),.9,(1,.78,.56),tam_y=1.0); a.visible_camera=False; a.visible_glossy=False
-    luz('AREA',(-.6,-1.6,1.5),1.6,(.5,1,.4),.8,(.42,.56,.95))
+    luz('AREA',(-.6,-1.6,1.5),5.5,(.3,1,.5),.8,(.40,.56,1.0))
     N=niebla((2.9,5.2,1.9),(0,.55,.98),.045,.62,(1,.9,.78),variacion=.45); s.cycles.volume_step_rate=2; s.cycles.volume_max_steps=64
     polvo(420,(.2,.9,.8),(1.6,2.4,1.2),.0010,(.03,-.02,.02),(1,.93,.8))
     c=camara((-.5,-1.75,1.12),(0,2,.8),25,foco=(.65,.8,.6),f=4)
