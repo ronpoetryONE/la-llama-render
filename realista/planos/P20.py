@@ -80,7 +80,10 @@ def construir(s,n):
     P.rotation_euler=(0,0,math.radians(-7))
     # escritorio y naturaleza muerta que se hunde en la sombra
     plano(2.4,(0,.3,0),pbr('wood_table_worn','2k',1.1,1.0,tinte=(.34,.25,.20),rug=.75))
-    modelo('book_encyclopedia_set_01','1k',(-.10,.62,0),(0,0,.10)); modelo('brass_candleholders','1k',(.02,.275,0),(0,0,.5)); modelo('round_spectacles','1k',(.215,.175,.004),(0,0,2.2),1.0)
+    modelo('book_encyclopedia_set_01','1k',(-.10,.62,0),(0,0,.10)); modelo('brass_candleholders','1k',(.02,.275,0),(0,0,.5)); 
+    for k,(x,y,z,l,a,h,r,t) in enumerate(((.235,.265,0,.21,.145,.034,.22,(.20,.075,.045)),(.225,.262,.034,.19,.130,.026,.05,(.16,.15,.10)),(.24,.27,.060,.165,.115,.022,.38,(.24,.12,.055)))):   # pila de libros viejos, fuera de foco
+        cc=pbr('fabric_leather_02','1k',6+k,1,tinte=t); g=bpy.data.objects.new('Pila',None); s.collection.objects.link(g); g.location=(x,y,z); g.rotation_euler=(0,0,r)
+        for o in(caja((l,a,.003),(0,0,.0015),cc,.0012),caja((l,a,.003),(0,0,h-.0015),cc,.0012),caja((l,.006,h),(0,a/2,h/2),cc,.0025),caja((l-.008,a-.006,h-.006),(0,.002,h/2),mc,.0008)): o.parent=g
     caja((3,.05,2),(0,1.15,1),mat('Pared',(.10,.075,.055),.9),0)
     # luz de ventana: sol bajo que cruza un cuarteron, rasante sobre el papel
     so=luz('SPOT',(-1.25,1.05,.74),420,(.04,.02,0),.022,(1.0,.72,.42),angulo=math.radians(34),mezcla=.2); mm=mat('Marco',(.02,.02,.02),.9)

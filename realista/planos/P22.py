@@ -14,7 +14,7 @@ def helice(nbp,sem=0,fino=.00045):
             for r,da,dz,ra in((9.4,0,0,2.05),(10.6,.10*sg,.7*sg,1.25),(9.9,-.13*sg,1.1*sg,1.15),(8.1,.17*sg,1.4*sg,1.75),(7.0,.30*sg,2.0*sg,1.75),(8.4,.30*sg,2.7*sg,1.35),(5.9,.20*sg,1.0*sg,1.45)): esf.append((pos(i+j(.05),r+j(.22),a0+da+j(.025),dz+j(.2)),(ra+j(.12))*A))
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); b=bpy.context.object; bv=np.array([v.co[:] for v in b.data.vertices]); bf=np.array([p.vertices[:] for p in b.data.polygons]); bpy.data.objects.remove(b)
     V=np.concatenate([bv*r+np.array(c) for c,r in esf]); F=np.concatenate([bf+k*len(bv) for k in range(len(esf))]); co=malla('Columna',V.tolist(),F.tolist())
-    m=co.modifiers.new('Funde','REMESH'); m.mode='VOXEL'; m.voxel_size=fino; m.use_smooth_shade=True; m=co.modifiers.new('Alisa','SMOOTH'); m.factor=.5; m.iterations=5
+    m=co.modifiers.new('Funde','REMESH'); m.mode='VOXEL'; m.voxel_size=fino; m.use_smooth_shade=True; m=co.modifiers.new('Alisa','SMOOTH'); m.factor=.5; m.iterations=9
     # bases: dos laminas enfrentadas por peldano, giradas como helices de avion, unidas al azucar
     V=[];F=[]; az=[]
     for i in range(nbp):
@@ -23,7 +23,7 @@ def helice(nbp,sem=0,fino=.00045):
             lar=(6.6 if (pur^bool(lado)) else 5.2); P0=pos(i,6.6,a0+(.2 if lado==0 else -.2)); t=i/nbp; ce=eje(t)*A; mid=(pos(i,6.6,.2)+pos(i,6.6,men-.2))/2; d=(mid-P0).normalized(); z=Vector((0,0,1)); w=z.cross(d).normalized(); z=(z+w*(gir if lado else -gir)).normalized(); w=z.cross(d).normalized(); b=len(V); nu,nv=9,14; c=.5+.5*rnd.random()
             for iu in range(nu+1):
                 u=iu/nu; an=(1.15+1.55*math.sin(math.pi*min(1,.12+u*.86))**.6)*(1+.10*math.sin(u*9+i)); an=an if 0<iu<nu else an*.55
-                for iv in range(nv): q=2*math.pi*iv/nv; V.append(tuple(P0+d*(u*lar*A)+w*(math.copysign(abs(math.cos(q))**.7,math.cos(q))*an*A)+z*(math.sin(q)*.62*A))); az.append(c)
+                for iv in range(nv): q=2*math.pi*iv/nv; V.append(tuple(P0+d*(u*lar*A)+w*(math.copysign(abs(math.cos(q))**.7,math.cos(q))*an*A)+z*(math.sin(q)*.46*A))); az.append(c)
             for iu in range(nu):
                 for iv in range(nv): F.append((b+iu*nv+iv,b+iu*nv+(iv+1)%nv,b+(iu+1)*nv+(iv+1)%nv,b+(iu+1)*nv+iv))
             F+=[tuple(b+nv-1-k for k in range(nv)),tuple(b+nu*nv+k for k in range(nv))]
@@ -33,15 +33,15 @@ def construir(s,n):
     a.pon(Base_Color=a.mix(den,(1,.74,.50),(.95,.42,.20)),Roughness=a.rango(r1,.3,.7,.07,.26),IOR=1.22,Transmission_Weight=.88,Subsurface_Weight=1.0,Subsurface_Radius=(1.0,.36,.14),Subsurface_Scale=.0045,Coat_Weight=.35,Coat_Roughness=.08,Normal=a.bump(r1+r2*1.5,.00035,.55),
         Emission_Color=a.mix(fr,(1,.42,.12),(1,.20,.05)),Emission_Strength=a.m('POWER',1-fr,2.2)*a.rango(r2,.3,.7,.050,.008))
     B,a=material('Bases'); p=a.obj('Object'); z=a.xyz(p)[2]; u=a.atrib('az'); r=a.ruido(p,380,4); rad=a.vm('LENGTH',a.vm('MULTIPLY',p,(1,1,0)),sal=1); late=a.valor(1)
-    a.pon(Base_Color=a.mix(u,(1,.60,.25),(1,.42,.14)),Roughness=.35,Subsurface_Weight=.6,Subsurface_Radius=(1,.4,.15),Subsurface_Scale=.002,Emission_Color=a.mix(a.rango(rad,.0,.0075),(1,.66,.32),(1,.30,.07)),Emission_Strength=a.rango(rad,.0005,.0085,2.3,.10)*(u*.9+.35)*(r*.8+.5),Normal=a.bump(r,.0002,.5))
+    a.pon(Base_Color=a.mix(u,(1,.60,.25),(1,.42,.14)),Roughness=.35,Subsurface_Weight=.6,Subsurface_Radius=(1,.4,.15),Subsurface_Scale=.002,Emission_Color=a.mix(a.rango(rad,.0,.0075),(1,.50,.17),(1,.22,.04)),Emission_Strength=a.rango(rad,.0005,.0085,1.05,.05)*(u*.9+.35)*(r*.8+.5),Normal=a.bump(r,.0002,.5))
     c1,b1=helice(76,1); c2,b2=helice(44,5,.0008); 
     for o in(c1,c2): poner(o,M)
-    for o in(b1,b2): poner(o,B)
+    poner(b1,B); B2=B.copy(); B2.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.12; q=B2.node_tree; q.links.remove(q.nodes['Principled BSDF'].inputs['Emission Strength'].links[0]); poner(b2,B2)
     def grupo(o,loc,rot,v,f0):
         e=bpy.data.objects.new('Eje',None); s.collection.objects.link(e); e.location=loc; e.rotation_euler=rot; g=bpy.data.objects.new('Giro',None); s.collection.objects.link(g); g.parent=e
         for x in o: x.parent=g
         for f in range(1,n+1): g.rotation_euler=(0,0,f0+v*f); g.location=(0,0,-.00005*f); g.keyframe_insert('rotation_euler',frame=f); g.keyframe_insert('location',frame=f)
-    grupo((c1,b1),(.004,0,0),(math.radians(4),math.radians(70),math.radians(34)),.0062,.4); grupo((c2,b2),(.02,.20,-.035),(math.radians(10),math.radians(62),math.radians(-38)),-.005,2)
+    grupo((c1,b1),(.004,0,0),(math.radians(4),math.radians(70),math.radians(34)),.0062,.4); grupo((c2,b2),(.03,.26,-.045),(math.radians(10),math.radians(62),math.radians(-38)),-.005,2)
     # medio liquido: fondo profundo con una claridad tenue detras, para que el borde encienda
     G,a=material('Fondo'); p=a.obj('Object'); x,y,_=a.xyz(p); d=a.vm('LENGTH',a.vec((x-.03)*.62,y+.01,0),sal=1); nu=a.ruido(p,7,4,.6); em=a.nodo('ShaderNodeEmission',{0:a.rampa(d+(nu-.5)*.12,((0,(.012,.022,.034)),(.16,(.0045,.010,.018)),(.34,(.0008,.0016,.0035)))),1:1.0}); a.sale(em)
     o=plano(1.6,(0,.5,0),G); o.rotation_euler=(math.radians(90),0,0); o.visible_diffuse=False
