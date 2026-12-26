@@ -804,13 +804,11 @@ def mat_hebra(color=(0.86, 0.55, 0.2), luz_=0.1, paso=0.0045, largo=1.0, cabos=3
     b.inputs['Sheen Roughness'].default_value = 0.35
     return M
 
-def ovillo(R=0.045, hebra=0.0011, vueltas=210, color=(0.86, 0.55, 0.2), luz_=0.1, semilla=2, loc=(0, 0, 0)):
+def ovillo(R=0.045, hebra=0.0011, vueltas=210, color=(0.86, 0.55, 0.2), luz_=0.1, semilla=2, loc=(0, 0, 0), N=44, capas=9):
     rnd = random.Random(semilla)
     P = []
-    N = 44
     eje = Vector((0, 0, 1))
     u = Vector((1, 0, 0))
-    capas = 9
     for i in range(vueltas):
         if i % (vueltas // capas) == 0:
             eje = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized()
@@ -838,9 +836,9 @@ def ovillo(R=0.045, hebra=0.0011, vueltas=210, color=(0.86, 0.55, 0.2), luz_=0.1
     cu.materials.append(mat_hebra(color, luz_, hebra * 5.5, len(P) * math.tau * R / N))
     o = bpy.data.objects.new('Ovillo', cu)
     bpy.context.scene.collection.objects.link(o)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=R * 0.925, segments=48, ring_count=24)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=R * 0.925, segments=96, ring_count=48)
     n = bpy.context.object
-    n.data.materials.append(mat('Nucleo', (0.2, 0.1, 0.03), 0.9))
+    n.data.materials.append(mat('Nucleo', tuple((c * 0.45 for c in color)), 0.95))
     bpy.ops.object.shade_smooth()
     q = bpy.data.objects.new('OvilloEje', None)
     bpy.context.scene.collection.objects.link(q)
