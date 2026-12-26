@@ -1,6 +1,6 @@
 from nucleo import *
 from espejo import *
-AJUSTES=dict(muestras=28,paso=4)
+AJUSTES=dict(muestras=20,paso=4)
 SONIDOS=[]   # el vaho se retira en silencio; el jardin va en los ambientes
 def construir(s,n):
     # El mismo espejo, el mismo encuadre. «Conozco a Dios, por lo tanto puedo conocer quien soy»: entra el sol, el vaho se abre y la llama aparece.
