@@ -53,10 +53,10 @@ def construir(s,n):
     C=[tuple(f) for f in C]; M=malla('Muros',V,C,piedra); b=M.modifiers.new('B','BEVEL'); b.width=.035; b.segments=2
     # la barca corre por el segundo canal: es un anillo cerrado, sin salida
     N,K,mt,mz,ruido=nodos(piedra); bs=N.nodes['Principled BSDF']; g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0])
-    viejo=bs.inputs['Base Color'].links[0].from_socket; hum=mt('SUBTRACT',1,mt('DIVIDE',sx.outputs[2],.55),sat=True); mus=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],.9,5,.6),.50),5,sat=True)
+    viejo=bs.inputs['Base Color'].links[0].from_socket; hum=mt('SUBTRACT',1,mt('DIVIDE',sx.outputs[2],.55),sat=True); mus=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],.33,4,.6),.43),6,sat=True)
     m2=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],5.5,4,.6),.36),5,sat=True); x=mz(viejo,(.034,.062,.016),mt('MULTIPLY',mt('MULTIPLY',mus,m2),.88)); x=mz(x,(.008,.010,.012),mt('MULTIPLY',hum,.8)); K(x,bs.inputs['Base Color'])
     # --- agua y bote
-    P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=4.4,energia=1500,mece=0,semilla=3)
+    P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=4.4,energia=2600,mece=0,semilla=3)
     # agua inmovil: refleja el cielo entero. El dibujo de piedra flota sobre las estrellas, y el que rema no las mira
     A=bpy.data.materials.new('Espejo'); A.use_nodes=True; N,K,mt,mz,ruido=nodos(A); b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.0015,.004,.006,1); b.inputs['Roughness'].default_value=.0; b.inputs['IOR'].default_value=1.333; b.inputs['Specular IOR Level'].default_value=1.0
     g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; tn=N.nodes.new('ShaderNodeTexNoise'); tn.noise_dimensions='4D'; tn.inputs['Scale'].default_value=.55; tn.inputs['Detail'].default_value=2; K(g,tn.inputs['Vector'])
@@ -70,7 +70,7 @@ def construir(s,n):
     for ac in(N.animation_data.action,):
         for fc in ac.layers[0].strips[0].channelbags[0].fcurves:
             for p_ in fc.keyframe_points: p_.interpolation='LINEAR'
-    br=luz('POINT',(0,0,0),260,tam=.10,color=LLAMA); br.parent=F; br.location=(0,0,.35); br.visible_camera=False      # destellos de la lampara en el agua
+    br=luz('POINT',(0,0,0),700,tam=.10,color=LLAMA); br.parent=F; br.location=(0,0,.35); br.visible_camera=False      # destellos de la lampara en el agua
     A0,A1=-1.05,2.45
     for f in range(1,n+1):
         t=(f-1)/(n-1); a=A0+(A1-A0)*t; P.location=(RB*math.cos(a),RB*math.sin(a),.012*math.sin(f*.05)); P.rotation_euler=(.018*math.sin(f*.06),.010*math.sin(f*.045),a+math.pi/2+.05+.03*math.sin(f*.03)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
@@ -85,12 +85,12 @@ def construir(s,n):
     # --- la luz del centro: brota del agua, dora por dentro el muro y el aire
     ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=22); fu=torno([(1e-6,.06),(.10,.05),(.19,.02),(.21,.0)],ag,48); fu.visible_glossy=True
     lc=luz('POINT',(0,0,.8),3000,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,3000,.05,.12,5); lc.data.shadow_soft_size=.3
-    # niebla baja: el paso repetido del bote la ha abierto en un anillo limpio (ha dado muchas vueltas)
+    # niebla baja: el anillo por donde da vueltas el bote guarda mas, y ahi se ve hasta donde alcanza su luz
     nb=niebla((150,80,3.8),(0,0,1.5),FOG*.034,.25,(.80,.90,1.0),variacion=.9,altura=3.3); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
     tn=next(x for x in N.nodes if x.type=='TEX_NOISE'); tn.inputs['Scale'].default_value=.10; tn.inputs['Detail'].default_value=4; tn.inputs['Distortion'].default_value=.8; tn.noise_dimensions='4D'
     for f in(1,n): tn.inputs['W'].default_value=f*.0012; tn.inputs['W'].keyframe_insert('default_value',frame=f)
     g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); q=mt('DIVIDE',mt('SUBTRACT',r,RB),1.25)
-    K(mt('MULTIPLY',de,mt('SUBTRACT',1,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),.55))),vs.inputs['Density'])
+    K(mt('MULTIPLY',de,mt('ADD',.75,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),1.1))),vs.inputs['Density'])
     # noche: luna fria y rasante; en el agua, la Via Lactea del cenit
     q=(Matrix.Rotation(CIELO[0],3,'Z')@Matrix.Rotation(math.radians(90-CIELO[1]),3,'Y')@Matrix.Rotation(CIELO[2],3,'Z')).to_euler()
     via_lactea(CIELO[3],tuple(q),luz_=.16,sat=.6,suelo=0,contraste=1.25); luz('SUN',(-20,14,15),9.0,(0,0,0),.02,LUNA)

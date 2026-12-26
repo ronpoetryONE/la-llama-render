@@ -3,12 +3,12 @@ from bloqueg import *
 from cielo_g import via_lactea
 G_R=math.radians(-67)
 SUBE=134        # cuadro en que el tubo empieza a levantarse (la voz: «esta apuntando»)
-AJUSTES=dict(muestras=40,paso=4)
+AJUSTES=dict(muestras=48,paso=4)
 SONIDOS=[(SUBE+6,'v2_perilla_sube',.09,'largo')]
 def construir(s,n):
     # Friedrich de noche: el cielo entero esperando arriba y el instrumento mirando el barro.
     # --- cielo: la Via Lactea nace en el horizonte, sube y se curva hacia donde el tubo acabara apuntando
-    via_lactea(1.05,(0,0,G_R),luz_=.42,sat=.45,suelo=.085,contraste=1.12)
+    via_lactea(1.05,(0,0,G_R),luz_=.42,sat=.45,suelo=.085,lomas=2.6,contraste=1.12)
     # --- loma embarrada con un charco
     def crudo(x,y):
         r=math.hypot(x,y); return -.020*r**1.55*(1 if y>0 else .55)+.30*noise.noise(Vector((x*.22,y*.22,3)))*min(1,r/4)+.05*noise.noise(Vector((x*.9,y*.9,7)))
