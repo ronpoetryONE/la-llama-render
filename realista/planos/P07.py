@@ -2,7 +2,7 @@ from nucleo import *
 import busto as B, arena as A, numpy as np, bmesh
 AJUSTES=dict(muestras=24,paso=1)     # la arena no se puede interpolar: cada cuadro se dibuja
 SUELTA=8     # primer grano que se lleva el viento
-SONIDOS=[(SUELTA,'v2_arena',.14,'largo'),(97,'sand',.08,'largo')]     # la arena que corre; y otra rafaga con «se disuelve»
+SONIDOS=[(SUELTA,'v2_arena',.14,'largo'),(SUELTA+54,'v2_arena',.10,'largo')]     # la arena corre de principio a fin: dos tomas encadenadas
 R0=-math.pi/2+.10; HUNDE=.098
 def suelo(x,y):
     """Cresta de duna: sube hacia el fondo y el busto queda enterrado hasta el pie."""

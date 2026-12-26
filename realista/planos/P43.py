@@ -66,7 +66,7 @@ def construir(s,n):
     for j in range(7): z=j*1.2; o=caja((A,.075,.05 if j%3 else .10),(0,F-.004,z),hi,.006)
     # --- sala: muros en penumbra con pilastras, piso de piedra pulida
     pared=pbr('grey_plaster_02','2k',.35,1.0,tinte=(.42,.46,.42)); piso=pbr('herringbone_parquet','2k',.62,.8,tinte=(.44,.40,.36),rug=.60)
-    N,K,mt,mz,ruido=nodos(piso); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; K(mt('ADD',.20,mt('MULTIPLY',ruido(g,.9,6,.62),.34)),N.nodes['Principled BSDF'].inputs['Roughness'])      # cera gastada por los pasos, sin cortes de textura
+    N,K,mt,mz,ruido=nodos(piso); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; K(mt('ADD',.12,mt('MULTIPLY',ruido(g,.9,6,.62),.32)),N.nodes['Principled BSDF'].inputs['Roughness'])      # cera gastada por los pasos, sin cortes de textura
     plano(30,(0,-3,0),piso,1)
     for l in(-1,1):
         caja((.3,26,9),(l*(A/2+.15),-4,4.5),pared,.01)
@@ -110,7 +110,7 @@ def construir(s,n):
     l=bpy.data.objects.new('Libro',libros[2].data); col.link(l); l.location=(-.52,-.28,.001); l.rotation_euler=(0,0,.75)
     for o in [silla,silla2,gaf]+libros: o.hide_render=True; o.location.z=-20
     polvo(500,(0,3.0,2.4),(8,9,3.8),.0032,(.10,-.05,.05),(1,.9,.7),0,semilla=5)
-    niebla((A,16,7),(0,1,3.5),.0062,.72,(.90,.96,1.0))
+    niebla((A+.1,16,8),(0,1,3.0),.0062,.72,(.90,.96,1.0))
     s.cycles.volume_max_steps=16; s.cycles.adaptive_threshold=.04
     luz('AREA',(0,-7,6.0),44,(0,0,.5),5,FRIO)
     y0=6.1-6*1.42                             # primera fila, la que se lee
