@@ -1,7 +1,7 @@
 from nucleo import *
 from granos import *
 NOTA1,NOTA2=9,68                                  # cuadros en que la placa empieza a sonar; el estallido llega 3 antes de la segunda
-AJUSTES=dict(muestras=32,paso=1)
+AJUSTES=dict(muestras=28,paso=1)
 SONIDOS=[(NOTA1,'v2_arena',.12,'largo'),(NOTA2-3,'v2_figura_arena',.12),(NOTA2,'v2_arena',.10,'largo')]
 # Figuras de Chladni en una placa cuadrada de bordes libres, sujeta por el centro:
 #   w(x,y)=cos(m pi x)cos(n pi y)+cos(n pi x)cos(m pi y),  x,y en [0,1].  Los granos saltan donde |w| es grande y descansan donde w=0.
@@ -55,4 +55,4 @@ def construir(s,n):
     lampara((-.245,.17,-.098),energia=7,rot=1.33,semilla=3)
     a=luz('AREA',(-.46,.03,.15),15,(.05,0,0),.05,(1,.60,.30)); b=luz('AREA',(.40,.80,.42),1.8,(0,0,0),.30,FRIO); a.visible_glossy=False
     c=camara((.02,-.42,.13),(0,0,0),50,foco=(0,-.02,0),f=4)
-    recorrido(c,[(1,(.07,-.33,.075),(-.040,.03,.006),50),(n,(.0,-.66,.585),(-.030,.030,0),46)],.0008)
+    recorrido(c,[(1,(.07,-.33,.075),(-.040,.03,.006),50),(n,(.0,-.66,.585),(-.055,.030,0),46)],.0008)

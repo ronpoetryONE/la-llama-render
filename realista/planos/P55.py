@@ -20,24 +20,30 @@ def construir(s,n):
     arboleda(760,-560,560,17,5,alto=24,**aire_)
     arboleda(330,-260,-10,11,9,forma=lambda x:min(1,max(0,(-10-x)/75))**.8,alto=26,cerca=(.012,.010,.013),lejos=(.055,.034,.026),oro=(.16,.06,.012),az=AZ,abre=.2)
     # ---- el enjambre
-    def radio_b(q): return 13.6*np.interp(q,[0,.05,.16,.30,.45,.60,.75,.88,1],[.10,.40,.84,1.0,.88,.62,.36,.16,.03])
-    r=np.random.default_rng(12); D=155.; X=lambda q:q*D; C=en_az(AZ,D)      # plano del enjambre, a 155 m
-    qq=np.linspace(0,1,2000); w=radio_b(qq)**1.45+1.2; S=np.interp((np.arange(N)+.5)/N,np.cumsum(w)/w.sum(),qq); ro=r.random(N)**.64*.98; ro=np.where(r.random(N)<.07,ro*r.uniform(1.0,1.9,N),ro); ph=r.uniform(0,6.283,N); wo=r.uniform(.75,1.25,N)*(1-.35*ro); fase=r.uniform(0,6.283,N); ale=r.uniform(5.2,7.4,N); plan=r.random(N)
-    A=[(-92,10,17),(-66,0,33),(-44,-14,22),(-20,4,15),(4,14,30),(26,0,43),(50,-16,34),(74,6,24)]        # cinta suelta que cruza el cielo
-    M=[(-40,0,12),(-22,-8,16),(-4,2,12),(8,10,20),(5,4,30),(-12,-6,36),(-12,0,46),(6,4,50)]             # se enrosca
-    B=[(1.5,0,4.5),(1,0,10),(-.5,0,17),(0,0,24),(2.2,0,31),(1.6,0,38),(-1.6,0,45),(1.2,0,53)]          # la llama
+    def radio_b(q): return 12.6*np.interp(q,[0,.05,.13,.25,.38,.52,.66,.80,.91,1],[.10,.46,.82,1.0,.90,.64,.40,.23,.12,.03])
+    r=np.random.default_rng(12); D=155.; C=en_az(AZ,D)      # plano del enjambre, a 155 m
+    qq=np.linspace(0,1,2000); w=radio_b(qq)**1.55+1.6; S=np.interp((np.arange(N)+.5)/N,np.cumsum(w)/w.sum(),qq); ro=r.random(N)**np.interp(S,[0,.55,1],[.42,.46,.62])*.98; ro=np.where(r.random(N)<.07,ro*r.uniform(1.0,1.7,N),ro)      # mas aves en el borde que en el centro: la llama tiene corazon
+    ph=r.uniform(0,6.283,N); wo=r.uniform(.75,1.25,N)*(1-.35*np.minimum(ro,1)); fase=r.uniform(0,6.283,N); ale=r.uniform(5.2,7.4,N); plan=r.random(N)
+    chis=np.where((S>.60)&(r.random(N)<.045),r.random(N),-1.); vch=r.uniform(4.5,9.,N); dch=r.normal(size=(N,2))      # las que se sueltan hacia arriba, como chispas
+    A=[(-62,8,21),(-47,0,33),(-31,-11,30),(-14,-2,20),(3,12,21),(19,4,31),(34,-10,33),(50,4,26)]        # cinta suelta que cruza el cielo
+    M=[(-31,0,13),(-17,-7,11),(-3,0,12),(8,8,18),(8,5,27),(-1,-5,34),(-9,-2,41),(-3,3,47)]              # se enrosca
+    B=[(.6,0,4.2),(.4,0,9.5),(-.2,0,16),(-.7,0,22.5),(-.5,0,29),(.6,0,35.5),(2.2,0,42),(5.4,0,48.5)]     # la llama, con la punta vencida por el aire
     gr=np.array([noise.noise(Vector((q*7,3.3,1))) for q in np.linspace(0,1,200)]); q2=np.linspace(0,1,200)
     F1=Flujo(3,62,10,.42); F2=Flujo(8,21,14,.9); F3=Flujo(21,7,14,1.6)
-    e=lambda a,b,x:(lambda t:t*t*t*(t*(6*t-15)+10))(np.clip((x-a)/(b-a),0,1))
+    e=lambda a,b,x:(lambda t:.25*t+.75*t*t*t*(t*(6*t-15)+10))(np.clip((x-a)/(b-a),0,1))      # nunca se detiene ni da un tiron
+    def eje(q,S_,f):
+        """Centro del enjambre: cinta -> rosca -> llama. La cabeza va antes que la cola."""
+        t=f/24; m1=e(-44,62,f-14*(1-S_)); m2=e(30,FORMA,f-10*S_); c=(spline(A,q)*(1-m1)[:,None]+spline(M,q)*m1[:,None]); b=spline(B,q); b[:,0]+=(1.5*q**1.6*np.sin(2*np.pi*(.42*t-.75*q)))      # la llama ondula
+        return c*(1-m2)[:,None]+b*m2[:,None],m1,m2
     def pos(f):
         t=f/24; q=S+.013*np.sin(2*np.pi*(2.6*S-.55*t))+.0045*np.sin(2*np.pi*(6.3*S+.8*t+1)); q=np.clip(q,0,1)      # ondas de densidad que recorren la bandada
-        m1=e(-22,66,f-14*(1-S)); m2=e(34,FORMA,f-10*S)
-        c=(spline(A,q)*(1-m1)[:,None]+spline(M,q)*m1[:,None]); c=c*(1-m2)[:,None]+spline(B,q)*m2[:,None]
-        ra=(7.6+5.5*np.interp(q,q2,gr))*np.sin(np.pi*np.clip(q,.02,.98))**.5; rm=(8.2+4*np.interp(q,q2,gr))*np.sin(np.pi*np.clip(q,.02,.98))**.45
-        R=(ra*(1-m1)+rm*m1)*(1-m2)+radio_b(q)*m2; a=ph+wo*t*1.05; vert=1-.9*m2     # eje del giro: el de la cinta, y vertical en la llama
-        x=R*ro*np.cos(a); y=R*ro*np.sin(a)*1.05; p=c+np.stack([x*(.35+.65*m2),y,x*.72*vert],1)
-        k=(1-.80*m2)[:,None]; p=p+F1(p,t)*8.5*k+F2(p,t)*(3.6*k+.0)+F2(p*1.0+9,t)*1.0*m2[:,None]*np.interp(q,[0,.4,1],[.3,1.,2.0])[:,None]+F3(p,t)*.55
-        p[:,2]=np.maximum(p[:,2],2.2+plan*2); return p*np.array([1,1,1.])+np.array(C)
+        c,m1,m2=eje(q,S,f); h=.03; T=eje(np.clip(q+h,0,1),np.clip(S+h,0,1),f)[0]-eje(np.clip(q-h,0,1),np.clip(S-h,0,1),f)[0]; l=np.sqrt(T[:,0]**2+T[:,2]**2+9.); nx,nz=T[:,2]/l,-T[:,0]/l      # la seccion siempre cruza la cinta: donde sube no se estrangula
+        pt=np.sin(np.pi*np.clip(q,.03,.97)); ra=np.maximum(6.4+4.2*np.interp(q,q2,gr),5.0)*pt**.5; rm=np.maximum(7.4+3.4*np.interp(q,q2,gr),6.0)*pt**.45
+        R=(ra*(1-m1)+rm*m1)*(1-m2)+radio_b(q)*m2; a=ph+wo*t*1.05
+        x=R*ro*np.cos(a); y=R*ro*np.sin(a)*1.05; p=c+np.stack([x*nx,y,x*nz*(1-.75*m2)],1)
+        k=(1-.84*m2)[:,None]; p=p+F1(p,t)*7.0*k+F2(p,t)*3.4*k+F2(p+9,t)*.9*m2[:,None]*np.interp(q,[0,.4,1],[.4,1.,1.5])[:,None]+F3(p,t)*.55
+        dt=np.maximum(0,t-(FORMA-6+chis*26)/24)*(chis>=0); p[:,2]+=vch*dt*dt/(dt+.5); p[:,0]+=(dch[:,0]*1.5+1.8)*dt*dt/(dt+.6)+.6*np.sin(5*dt+fase)*np.minimum(dt,1); p[:,1]+=dch[:,1]*1.2*dt
+        p[:,2]=np.maximum(p[:,2],2.2+plan*2); return p+np.array(C)
     # ave: cuerpo ahusado, cola corta y alas triangulares de dos tramos (envergadura 40 cm)
     E=1.12; cu=np.array([(.105,0,0),(.02,.024,0),(.02,-.024,0),(.02,0,.022),(.02,0,-.022),(-.075,.012,0),(-.075,-.012,0),(-.115,.022,0),(-.115,-.022,0)])*E
     ala=np.array([(.050,.018,0),(-.030,.018,0),(.045,.095,0),(-.022,.090,0),(-.012,.205,0)])*E
@@ -59,4 +65,4 @@ def construir(s,n):
     ne=mat('JuncoNoche',(.010,.008,.008),.8); juncos((-1.75,3.6,0),46,.50,(.7,1.75),3,ne); juncos((-2.6,4.6,0),40,.6,(.7,1.6),8,ne); juncos((2.55,4.4,0),24,.42,(.5,1.15),5,ne)
     halo(.16,.55,1.0)
     c=camara((0,-1,1.25),(0,100,16),33,foco=60.,f=2.2)
-    recorrido(c,[(1,(-.35,-1,1.25),(3,100,14.2)),(n,(.10,.25,1.32),(4.5,100,16.6))],.004,foco=False)
+    recorrido(c,[(1,(-.35,-1,1.25),(3,100,15.0)),(n,(.10,.25,1.32),(4.5,100,14.5))],.004,foco=False)      # baja un poco: abajo tambien arde la llama
