@@ -1,11 +1,13 @@
 from bodegon import *
 # «Dependo del aire, del alimento y de quienes me cuidaron»: vanitas nocturna. El foco viaja de la llama (aire) al pan (alimento) y a las cartas atadas y los lentes (quienes me cuidaron).
-AJUSTES=dict(muestras=26,paso=3)
+AJUSTES=dict(muestras=24,paso=3)
+SOPLO=84     # la corriente de aire que casi apaga la llama
+SONIDOS=[(SOPLO,'whooshSoft',.10,'largo')]
 def construir(s,n):
-    mesa=pbr('wood_table_worn','2k',1.3,1.3,tinte=(.46,.45,.44),rug=.8); plano(1,(0,.12,0),mesa,1,.95).scale=(2.4,1,1)
+    mesa=pbr('wood_table_worn','2k',1.3,1.3,tinte=(.40,.34,.29),rug=1.25); plano(1,(0,.12,0),mesa,1,.95).scale=(2.4,1,1)
     pared=pbr('grey_plaster_03','2k',.7,.8,tinte=(.30,.36,.42)); w=plano(5,(0,1.55,.8),pared,1); w.rotation_euler=(math.radians(90),0,0)
-    viento=[(1,0),(84,0),(98,1.0),(108,.35),(118,.85),(134,-.25),(150,0),(n,0)]; enc=[(1,1),(86,1),(100,.50),(109,.85),(119,.55),(136,1.05),(150,1),(n,1)]
-    F=lampara((-.228,.055,0),energia=6.5,rot=.5,semilla=3,encendida=enc,viento=viento)
+    viento=[(1,0),(SOPLO,0),(98,1.0),(108,.35),(118,.85),(134,-.25),(150,0),(n,0)]; enc=[(1,1),(SOPLO+2,1),(100,.45),(109,.85),(119,.55),(136,1.05),(150,1),(n,1)]
+    F=lampara((-.228,.055,0),energia=8.5,rot=.5,semilla=3,encendida=enc,viento=viento)
     # el asa, recostada hacia atras (la malla del farol trae el asa en alto)
     import bmesh
     fa=max(mallas(F[0]),key=lambda o:o.dimensions.z); fa.data=fa.data.copy(); b=bmesh.new(); b.from_mesh(fa.data); vis=set()
@@ -38,7 +40,7 @@ def construir(s,n):
     cordel([pt(-.012,.002,z+.0036),pt(.006,.018,z+.012),pt(.022,.012,z+.008),pt(.010,.001,z+.004),pt(-.012,.002,z+.0045),pt(-.030,-.010,z+.011),pt(-.040,-.024,z+.006),pt(-.024,-.014,z+.0035),pt(-.012,.002,z+.005),pt(.004,-.022,z+.003),pt(.012,-.040,z+.001)],.0008)
     modelo('round_spectacles','2k',(.262,-.085,.001),(0,0,-.35))
     # la luna por una ventana alta, a la derecha y atras: borde azul; relleno minimo
-    luz('AREA',(1.25,1.0,1.05),26,(.10,.05,.05),.55,LUNA,tam_y=.8); luz('AREA',(-1.3,-.9,1.0),1.6,(.1,.1,.1),.9,FRIO)
+    luz('AREA',(1.35,.75,.95),17,(.16,.03,.05),.42,LUNA,tam_y=.6); luz('AREA',(-1.3,-.9,1.0),1.6,(.1,.1,.1),.9,FRIO)
     # huella azul de una ventana en la pared del fondo
     g=luz('SPOT',(2.3,-.9,1.45),190,(.42,1.55,.10),.012,LUNA,angulo=math.radians(22),mezcla=.2); hu=mat('Marco',(.02,.02,.02),.9); q=g.matrix_basis; D=(Vector((.42,1.55,.10))-Vector((2.3,-.9,1.45))).normalized(); C0=Vector((2.3,-.9,1.45))+D*.62; ro=g.rotation_euler.copy()
     for tam,off in(((.012,.6,.004),(0,0)),((.6,.010,.004),(0,.036)),((.6,.010,.004),(0,-.036)),((.6,.3,.004),(0,.225)),((.6,.3,.004),(0,-.225)),((.3,.6,.004),(.205,0)),((.3,.6,.004),(-.205,0))):

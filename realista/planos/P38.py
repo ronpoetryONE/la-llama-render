@@ -53,7 +53,7 @@ def fluido(cam,K_,s_=13):
         an=q.copy(); cam.location=l; cam.rotation_quaternion=q; cam.data.lens=Z[f-1][6]; cam.data.dof.focus_distance=(m-l).length-.01
         cam.keyframe_insert('location',frame=f); cam.keyframe_insert('rotation_quaternion',frame=f); cam.data.keyframe_insert('lens',frame=f); cam.data.dof.keyframe_insert('focus_distance',frame=f)
 # cuadro en que el haz llega a cada pieza, segun la voz: «mis piezas» (124), «ADN» (179), «oreja» (205), «mandibula» (228), «cabeza» (248)
-HAZ=[(1,(-.60,.07,.17)),(56,(-.60,.07,.17)),(112,(-.375,.0,.075)),(130,(-.36,.0,.075)),(170,(-.205,.005,.110)),(184,(-.195,.005,.110)),(205,(-.040,.0,.095)),(228,(.150,.0,.092)),(248,(.350,.0,.092)),(255,(.355,.0,.092))]
+HAZ=[(1,(-.60,.07,.17)),(56,(-.60,.07,.17)),(106,(-.375,-.01,.07)),(134,(-.34,-.01,.07)),(170,(-.205,.005,.110)),(184,(-.195,.005,.110)),(205,(-.040,.0,.095)),(228,(.150,.0,.092)),(248,(.350,.0,.092)),(255,(.355,.0,.092))]
 def construir(s,n):
     P,F=B.fragmentos(24,4,.013); bpy.data.objects.remove(P); mate(B.marmol())
     mesa=pbr('wood_table_worn','2k',1.3,1.4,tinte=(.42,.40,.38),rug=1.1); N=mesa.node_tree; bs=N.nodes['Principled BSDF']; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; r=_ruido(N,tc,9,6,.68); r2=_ruido(N,tc,240,3,.75)
@@ -80,10 +80,10 @@ def construir(s,n):
         a,b=HAZ[k],HAZ[k+1]; return Vector(mezcla(a[1],b[1],suave((f-a[0])/(b[0]-a[0]))))
     xs=[en(f) for f in range(1,n+1)]; xs=[sum(xs[max(0,i-5):i+6],Vector())/len(xs[max(0,i-5):i+6]) for i in range(n)]
     for f in range(1,n+1):
-        x=xs[f-1]; w=suave((x.x+.56)/.16); a=x+Vector((mezcla(-.80,-.655,w),mezcla(-.24,.095,w),mezcla(.62,.43,w))); L.location=a; L.rotation_euler=(x-a).to_track_quat('-Z','Y').to_euler(); L.keyframe_insert('location',frame=f); L.keyframe_insert('rotation_euler',frame=f)
+        x=xs[f-1]; w=suave((x.x+.56)/.16); a=x+Vector((mezcla(-.80,-.655,w),mezcla(-.24,.095,w),mezcla(.62,.43,w))); a=a.lerp(x+Vector((-.24,-.50,.62)),math.exp(-((x.x+.36)/.085)**2)); L.location=a; L.rotation_euler=(x-a).to_track_quat('-Z','Y').to_euler(); L.keyframe_insert('location',frame=f); L.keyframe_insert('rotation_euler',frame=f)
         L.data.spot_size=math.radians(mezcla(25,20,w)); L.data.keyframe_insert('spot_size',frame=f); L.data.energy=mezcla(105,58,w)*(.45+.55*suave((f+8)/34)); L.data.keyframe_insert('energy',frame=f)
     # contraluz verde de la noche: dibuja el borde de todas las piezas, para que ninguna sea un bulto negro
     luz('AREA',(.5,1.25,.75),6.5,(-.15,.0,.08),1.3,(.34,.72,.60),tam_y=.5); luz('AREA',(-.3,-1.5,.9),1.5,(-.1,.0,.05),.9,(.60,.85,.80))
     niebla((3.2,2.2,1.4),(0,.2,.70),.07,.35,(1,.97,.9)); polvo(300,(-.2,.12,.24),(1.6,.8,.48),.0005,(.02,-.01,.008),(1,.92,.8))
     c=camara((-.30,-1.5,.36),(-.40,.0,.12),72,foco=(-.45,.02,.12),f=2.8)
-    fluido(c,[(1,(-.31,-1.62,.40),(-.400,.02,.118),66),(60,(-.33,-1.42,.35),(-.400,.02,.110),67),(120,(-.29,-1.06,.27),(-.310,.0,.086),69),(176,(-.17,-.82,.225),(-.150,.0,.090),71),(206,(-.09,-.72,.205),(-.012,.0,.090),72),(230,(.06,-.67,.190),(.150,.0,.093),72),(n,(.20,-.63,.175),(.310,.0,.096),72)])
+    fluido(c,[(1,(-.31,-1.62,.40),(-.400,.02,.118),66),(60,(-.33,-1.46,.36),(-.410,.02,.112),67),(122,(-.31,-1.20,.30),(-.355,.0,.088),69),(176,(-.17,-.82,.225),(-.150,.0,.090),71),(206,(-.09,-.72,.205),(-.012,.0,.090),72),(230,(.06,-.67,.190),(.150,.0,.093),72),(n,(.20,-.63,.175),(.310,.0,.096),72)])

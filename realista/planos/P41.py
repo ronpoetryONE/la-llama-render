@@ -10,7 +10,7 @@ def _aire_color(N,dir_,claro):
     """Color del aire en una direccion. claro=True anade el cielo abierto y el disco del sol."""
     K=N.links.new; d=N.nodes.new('ShaderNodeVectorMath'); d.operation='DOT_PRODUCT'; K(dir_,d.inputs[0]); d.inputs[1].default_value=SOL_DIR; d=_op(N,'MAXIMUM',d.outputs['Value'],0)
     z=N.nodes.new('ShaderNodeSeparateXYZ'); K(dir_,z.inputs[0]); c=_color(N,(.030,.055,.040),(.085,.125,.105),_rango(N,z.outputs[2],-.05,.9,0,1))
-    if claro: c=_color(N,c,(.42,.55,.52),_rango(N,z.outputs[2],.12,.75,0,1))
+    if claro: c=_color(N,c,(.34,.47,.46),_rango(N,z.outputs[2],.12,.75,0,1))
     for ex,co in((5,(.10,.075,.035)),(26,(.42,.27,.115)),(190,(1.1,.72,.34)))+(((1500,(5,3.6,2.0)),(9000,(30,24,16))) if claro else ()):
         c=_suma(N,c,co,_op(N,'POWER',d,ex))
     return c
@@ -29,7 +29,7 @@ def rayos(lista,n):
     M=bpy.data.materials.new('Haz'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); K=N.links.new; g=N.nodes.new('ShaderNodeNewGeometry')
     def dot(a,b):
         d=N.nodes.new('ShaderNodeVectorMath'); d.operation='DOT_PRODUCT'; K(a,d.inputs[0]); (K(b,d.inputs[1]) if not isinstance(b,Vector) else setattr(d.inputs[1],'default_value',b)); return d.outputs['Value']
-    ca=dot(g.outputs['Incoming'],SOL_DIR); sn=_op(N,'SQRT',_op(N,'MAXIMUM',_op(N,'SUBTRACT',1,_op(N,'MULTIPLY',ca,ca)),.0004)); cf=_op(N,'DIVIDE',_op(N,'MAXIMUM',dot(g.outputs['Incoming'],g.outputs['Normal']),0),sn); cf=_op(N,'POWER',_op(N,'MINIMUM',cf,1),2.4)
+    ca=dot(g.outputs['Incoming'],SOL_DIR); sn=_op(N,'SQRT',_op(N,'MAXIMUM',_op(N,'SUBTRACT',1,_op(N,'MULTIPLY',ca,ca)),.0004)); cf=_op(N,'DIVIDE',_op(N,'MAXIMUM',dot(g.outputs['Incoming'],g.outputs['Normal']),0),sn); cf=_op(N,'POWER',_op(N,'MINIMUM',cf,1),3.4)
     tc=N.nodes.new('ShaderNodeTexCoord'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(tc.outputs['Object'],sx.inputs[0]); z=sx.outputs[2]; pie=_rango(N,z,0,3.0,.25,1); alto=_rango(N,z,17,34,1,0); ru_=_rango(N,_ruido(N,tc.outputs['Object'],.35,3,.6),.32,.68,.45,1.25)
     hacia=_op(N,'POWER',_op(N,'MAXIMUM',_op(N,'MULTIPLY',ca,-1),0),7); fs=_op(N,'ADD',1,_op(N,'MULTIPLY',hacia,1.2)); oi=N.nodes.new('ShaderNodeObjectInfo'); fu=N.nodes.new('ShaderNodeSeparateColor'); K(oi.outputs['Color'],fu.inputs[0])
     t=_op(N,'DIVIDE',cf,_op(N,'MAXIMUM',sn,.20))
@@ -115,6 +115,11 @@ def construir(s,n):
         y=13+95*rnd.random()**1.3; x=rnd.uniform(-1,1)*(12+y*.62)
         if claro(x,y) or any((x-p[0])**2+(y-p[1])**2<(2.6+.02*y)**2 for p in puestos): continue
         puestos.append((x,y)); e=bpy.data.objects.new('Arbol',None); e.instance_type='COLLECTION'; e.instance_collection=TI[rnd.randrange(4)]; s.collection.objects.link(e); e.location=(x,y,suelo_z(x,y)); e.rotation_euler=(0,0,rnd.random()*6.28); q=rnd.uniform(.7,1.25); e.scale=(q,q,rnd.uniform(.9,1.1))
+    for i in range(900):   # y alrededor: al mirar arriba las copas cierran el cielo por todos lados
+        if len(puestos)>222: break
+        a=rnd.random()*6.28; d=9+24*rnd.random()**1.2; x,y=d*math.cos(a),d*math.sin(a)
+        if y>12 or (abs(x)<6 and y>0) or any((x-p[0])**2+(y-p[1])**2<3.0**2 for p in puestos): continue
+        puestos.append((x,y)); e=bpy.data.objects.new('Arbol',None); e.instance_type='COLLECTION'; e.instance_collection=TI[rnd.randrange(4)]; s.collection.objects.link(e); e.location=(x,y,suelo_z(x,y)); e.rotation_euler=(0,0,rnd.random()*6.28); q=rnd.uniform(.8,1.3); e.scale=(q,q,rnd.uniform(.85,1.1))
     libre=lambda x,y: all((x-t[0])**2+(y-t[1])**2>(t[2]*1.45)**2 for t in T)
     for i in range(520):
         y=.9+34*rnd.random()**1.8; x=rnd.uniform(-1,1)*(2.2+y*.75)
@@ -134,8 +139,13 @@ def construir(s,n):
     for (x,y,r,h),e in zip(T[:12],(1,1,.8,.8,.6,.6,.8,1.1,1.1,1,1,1)):
         d=Vector((.3-x,2.2-y,0)); d.normalize(); q=Vector((x,y,0))+d*3.4+Vector((0,0,27)); luz('SPOT',q,30000*e,(x,y,9),.25,(1,.66,.34),angulo=math.radians(17),mezcla=1.0).visible_camera=False
     luz('AREA',(4,-6,6),700,(0,6,5),4,(.55,.95,.80))
-    haces=[(-1.5,7.6,.30,.060,1),(1.7,8.6,.42,.050,2),(-.2,11.5,.55,.045,3),(3.2,11.8,.36,.050,4),(-3.6,10.4,.45,.040,5),(5.6,15,.8,.035,6),(-2.2,18,.9,.035,7),(1.9,4.6,.13,.075,8),(-1.7,3.7,.16,.065,9),(2.7,2.6,.22,.055,10),(-2.6,1.2,.24,.050,11),(1.5,-1.4,.15,.060,12),(-1.2,-1.8,.20,.050,13),(-4.4,6.9,.28,.045,14),(4.9,4.2,.30,.045,15),(0.5,15.0,.34,.05,16)]
-    rayos(haces,n); polvo(420,(.2,2.6,1.9),(5,5,3.6),.0021,(.05,.02,.03),(1,.78,.45),1.6)
+    haces=[]; Rz=random.Random(4)     # solo los que bajan libres entre los troncos: un haz que atraviesa madera se delata
+    lib=lambda x,y,r: all(math.hypot(x+SOL_DIR.x/SOL_DIR.z*h-q[0],y+SOL_DIR.y/SOL_DIR.z*h-q[1])>r+q[2]*(1.9 if h<1.5 else 1.25 if h<8 else 1.0)+.12 for q in T for h in range(0,31))
+    for i in range(6000):
+        if len(haces)>=19: break
+        a=Rz.random()*6.28; d=1.5+11*Rz.random()**1.3; x=.25+d*math.cos(a); y=.4+d*math.sin(a)+(1.5 if math.sin(a)>0 else 0); r=Rz.uniform(.09,.17)+.028*d*Rz.random()
+        if lib(x,y,r) and all(math.hypot(x-q[0],y-q[1])>.9+r+q[2] for q in haces): haces.append((x,y,r,Rz.uniform(.026,.050),i))
+    rayos(haces,n); polvo(420,(.2,2.6,1.9),(5,5,3.6),.0013,(.05,.02,.03),(1,.78,.45),1.6)
     for M in list(bpy.data.materials):
         if M.users and M.use_nodes and M.name.split('.')[0] not in('Haz','Mota'): aire(M)
     for d in AIRES: anima(d.outputs[0],'default_value',[(1,1/24),(70,1/27),(170,1/62),(n,1/66)])   # la niebla se abre
