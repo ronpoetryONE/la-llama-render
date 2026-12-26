@@ -1,17 +1,17 @@
 {
- "numero": 1798273809,
+ "numero": 1798273894,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S15"
+  "S03"
  ],
  "lotes": [
   {
-   "nombre": "final S15 0de7",
+   "nombre": "final S03 0de6",
    "tareas": [
     {
-     "plano": "S15",
-     "parte": "0/7",
+     "plano": "S03",
+     "parte": "0/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -20,11 +20,11 @@
    ]
   },
   {
-   "nombre": "final S15 1de7",
+   "nombre": "final S03 1de6",
    "tareas": [
     {
-     "plano": "S15",
-     "parte": "1/7",
+     "plano": "S03",
+     "parte": "1/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -33,11 +33,11 @@
    ]
   },
   {
-   "nombre": "final S15 2de7",
+   "nombre": "final S03 2de6",
    "tareas": [
     {
-     "plano": "S15",
-     "parte": "2/7",
+     "plano": "S03",
+     "parte": "2/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -46,11 +46,11 @@
    ]
   },
   {
-   "nombre": "final S15 3de7",
+   "nombre": "final S03 3de6",
    "tareas": [
     {
-     "plano": "S15",
-     "parte": "3/7",
+     "plano": "S03",
+     "parte": "3/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -59,11 +59,11 @@
    ]
   },
   {
-   "nombre": "final S15 4de7",
+   "nombre": "final S03 4de6",
    "tareas": [
     {
-     "plano": "S15",
-     "parte": "4/7",
+     "plano": "S03",
+     "parte": "4/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -72,24 +72,11 @@
    ]
   },
   {
-   "nombre": "final S15 5de7",
+   "nombre": "final S03 5de6",
    "tareas": [
     {
-     "plano": "S15",
-     "parte": "5/7",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S15 6de7",
-   "tareas": [
-    {
-     "plano": "S15",
-     "parte": "6/7",
+     "plano": "S03",
+     "parte": "5/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
