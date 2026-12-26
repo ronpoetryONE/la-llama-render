@@ -1,0 +1,54 @@
+name: Terminar escenas
+on:
+  push:
+    paths: ['realista/terminar.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      t: ${{ steps.l.outputs.t }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: python3 -c "import json;print('t='+json.dumps(json.load(open('realista/terminar.json'))))" >> "$GITHUB_OUTPUT"
+  terminar:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        t: ${{ fromJson(needs.plan.outputs.t) }}
+    name: terminar ${{ matrix.t.plano }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-5.3.1-v1' }
+      - uses: actions/cache@v4
+        with: { path: realista/recursos/rife, key: 'rife49-v1' }
+      - name: Preparar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libice6 >/dev/null
+          [ -d ~/blender/bpy ] || pip install -q --target ~/blender bpy==5.3.1 "numpy<3"
+          python3 -m venv ~/ac && ~/ac/bin/pip install -q onnxruntime opencv-python-headless numpy
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'sim ${{ matrix.t.plano }}', path: realista/salida/sim, merge-multiple: true, run-id: '${{ matrix.t.base }}', github-token: '${{ github.token }}' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'cuadros-final ${{ matrix.t.plano }} *', path: c, merge-multiple: true, run-id: '${{ matrix.t.base }}', github-token: '${{ github.token }}' }
+      - name: Cuadros de corte
+        env: { TURNOS: '1', PYTHONPATH: /home/runner/blender, SIN_PISO: '${{ matrix.t.sin_piso }}' }
+        run: |
+          python3 -u realista/render.py ${{ matrix.t.plano }} --todo --lista ${{ matrix.t.lista }} --escala 75 --muestras 14 --salida /tmp/p
+          test $(ls /tmp/p/*.png | wc -l) -eq $(echo ${{ matrix.t.lista }} | tr ',' '\n' | wc -l)
+          cp /tmp/p/*.png c/${{ matrix.t.plano }}/
+          test $(ls c/${{ matrix.t.plano }}/[0-9]*.png | wc -l) -eq ${{ matrix.t.n }}
+      - name: Acabado
+        run: ~/ac/bin/python realista/acabado.py ${{ matrix.t.plano }} --cuadros c/${{ matrix.t.plano }} --salida s/${{ matrix.t.plano }}.mov
+      - uses: actions/upload-artifact@v4
+        with: { name: 'listo ${{ matrix.t.plano }} ${{ matrix.t.base }}', path: s, retention-days: 14, compression-level: 0 }
