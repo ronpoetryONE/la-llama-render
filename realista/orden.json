@@ -1,16 +1,16 @@
 {
- "numero": 1798273894,
+ "numero": 1798273950,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S03"
+  "S11"
  ],
  "lotes": [
   {
-   "nombre": "final S03 0de6",
+   "nombre": "final S11 0de6",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S11",
      "parte": "0/6",
      "version": "final",
      "paso": 1,
@@ -20,10 +20,10 @@
    ]
   },
   {
-   "nombre": "final S03 1de6",
+   "nombre": "final S11 1de6",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S11",
      "parte": "1/6",
      "version": "final",
      "paso": 1,
@@ -33,10 +33,10 @@
    ]
   },
   {
-   "nombre": "final S03 2de6",
+   "nombre": "final S11 2de6",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S11",
      "parte": "2/6",
      "version": "final",
      "paso": 1,
@@ -46,10 +46,10 @@
    ]
   },
   {
-   "nombre": "final S03 3de6",
+   "nombre": "final S11 3de6",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S11",
      "parte": "3/6",
      "version": "final",
      "paso": 1,
@@ -59,10 +59,10 @@
    ]
   },
   {
-   "nombre": "final S03 4de6",
+   "nombre": "final S11 4de6",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S11",
      "parte": "4/6",
      "version": "final",
      "paso": 1,
@@ -72,10 +72,10 @@
    ]
   },
   {
-   "nombre": "final S03 5de6",
+   "nombre": "final S11 5de6",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S11",
      "parte": "5/6",
      "version": "final",
      "paso": 1,
