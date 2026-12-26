@@ -1,6 +1,7 @@
 from nucleo import *
 from nucleo import _bajar, _img
-AJUSTES=dict(muestras=48,paso=3)
+AJUSTES=dict(muestras=14,paso=1)     # la chispa corre: interpolada se parte en dos, asi que se dibuja cada cuadro (casi todo es emision, pocas muestras bastan)
+SONIDOS=[]     # en el vacio nada suena
 # Mapas publicos: NASA GIBS (Blue Marble, luces nocturnas VIIRS) y nubes reales de Solar System Scope (CC BY 4.0, sobre datos de la NASA), recortadas en lib/datos/nubes_tierra.jpg.
 _G='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&FORMAT=image/jpeg&WIDTH=8192&HEIGHT=4096&BBOX=-180,-90,180,90&LAYERS='
 MAPAS=dict(dia=_G+'BlueMarble_ShadedRelief_Bathymetry',noche=_G+'VIIRS_CityLights_2012')
@@ -69,18 +70,19 @@ def construir(s,n):
     r=random.Random(12); ms=[mat('Estrella',(0,0,0),1,emision=c,fuerza=fu) for c,fu in(((.75,.85,1),26),((1,.9,.75),16),((.85,.92,1),6))]; bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1); base=bpy.context.object.data; bpy.data.objects.remove(bpy.context.object)
     for k,m in enumerate(ms):
         me=base.copy(); me.materials.append(m)
-        for i in range((60,120,700)[k]): v=Vector((r.gauss(0,1),r.gauss(0,1),r.gauss(0,1))).normalized()*900; o=bpy.data.objects.new('E',me); s.collection.objects.link(o); o.location=v; o.scale=(r.uniform(.18,.42)*(1.25-.25*k),)*3
+        for i in range((60,140,1700)[k]): v=Vector((r.gauss(0,1),r.gauss(0,1),r.gauss(0,1))).normalized()*900; o=bpy.data.objects.new('E',me); s.collection.objects.link(o); o.location=v; o.scale=(r.uniform(.16,.34)*(1.15-.2*k),)*3
     # Camara sobre el Nilo al anochecer: a la izquierda el dia que termina, a la derecha la noche encendida.
     c=camara(tuple(llano(8,30,R+3.6)),tuple(llano(30,60,R*.93)),30)
     recorrido(c,[(1,tuple(llano(9,25,R+4.1)),tuple(llano(35,46,R*.97))),(n,tuple(llano(10,33,R+3.8)),tuple(llano(36,55,R*.97)))],0)
     # La luz: chispa de llama en orbita baja, con estela que se enfria.
-    ch=mat('Chispa',LLAMA,1,emision=(1,.50,.18),fuerza=420); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=.0085); o=bpy.context.object; o.data.materials.append(ch); o.visible_diffuse=False; fin=118
+    ch=mat('Chispa',LLAMA,1,emision=(1,.50,.18),fuerza=420); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=.0085); o=bpy.context.object; o.data.materials.append(ch); o.visible_diffuse=False
+    hora=lambda q:.183+.00536*q     # entra con «dar la vuelta» (20) y toca el borde de la noche con «volviendo» y «a una especie» (81 a 104)
     def orb(t): return llano(mezcla(13,40,max(-1,t)),mezcla(-2,104,t),R+.16)
-    for q in range(1,n+1): o.location=orb(min(1.25,q/fin)); o.keyframe_insert('location',frame=q)
+    for q in range(1,n+1): o.location=orb(hora(q)); o.keyframe_insert('location',frame=q)
     for largo,ra,fu in((.010,.0036,50),(.024,.0022,10),(.045,.0012,3),(.075,.0007,1.2)):
         cv=bpy.data.curves.new('Estela','CURVE'); cv.dimensions='3D'; cv.bevel_depth=ra; cv.bevel_resolution=2; cv.use_fill_caps=True; cv.materials.append(mat('Estela',(0,0,0),1,emision=(1,.36,.09),fuerza=fu)); sp=cv.splines.new('POLY'); sp.points.add(600)
         for i,u in enumerate(sp.points): u.co=(*orb(-.4+1.65*i/600),1)
         cv.bevel_factor_mapping_start=cv.bevel_factor_mapping_end='RESOLUTION'; e=bpy.data.objects.new('Estela',cv); s.collection.objects.link(e); e.visible_diffuse=False
         for q in range(1,n+1):
-            u=(min(1.25,q/fin)+.4)/1.65; cv.bevel_factor_end=min(1,u); cv.bevel_factor_start=max(0,u-largo/1.65); cv.keyframe_insert('bevel_factor_end',frame=q); cv.keyframe_insert('bevel_factor_start',frame=q)
+            u=(hora(q)+.4)/1.65; cv.bevel_factor_end=min(1,u); cv.bevel_factor_start=max(0,u-largo/1.65); cv.keyframe_insert('bevel_factor_end',frame=q); cv.keyframe_insert('bevel_factor_start',frame=q)
     import halo; halo.halo(.35,.4,1.2)

@@ -22,7 +22,7 @@ def material_pompa(origen):
     cost=mt('SQRT',mt('SUBTRACT',1,mt('MULTIPLY',mt('SUBTRACT',1,mt('MULTIPLY',cos,cos)),.5653)))
     can=[]
     for lam in(640,540,455): 
-        f=mt('SINE',mt('DIVIDE',mt('MULTIPLY',mt('MULTIPLY',esp,cost),2*math.pi*1.33),lam)); can.append(mt('ADD',mt('MULTIPLY',mt('MULTIPLY',f,f),.80),.14))
+        f=mt('SINE',mt('DIVIDE',mt('MULTIPLY',mt('MULTIPLY',esp,cost),2*math.pi*1.33),lam)); can.append(mt('ADD',mt('MULTIPLY',mt('MULTIPLY',f,f),.60),.30))
     cb=N.nodes.new('ShaderNodeCombineColor'); [K(c,cb.inputs[i]) for i,c in enumerate(can)]
     fr=mt('ADD',.045,mt('MULTIPLY',mt('POWER',mt('SUBTRACT',1,cos,sat=True),3.6),.95)); refl=mt('MULTIPLY',fr,4.6)
     col=N.nodes.new('ShaderNodeVectorMath'); col.operation='SCALE'; K(cb.outputs[0],col.inputs[0]); K(refl,col.inputs['Scale'])
@@ -43,10 +43,10 @@ def frente(f):
 def construir(s,n):
     # Vanitas: lo perfecto que no dura. El palacio dorado existe solo en el reflejo.
     s.cycles.transparent_max_bounces=24; s.cycles.glossy_bounces=3
-    w=s.world; N=w.node_tree; bg=N.nodes['Background']; cielo('old_hall',1.35,giro=.6,res='2k',color=(1.0,.66,.30)); K=N.links.new
+    w=s.world; N=w.node_tree; bg=N.nodes['Background']; cielo('old_hall',1.35,giro=.6,res='2k',color=(1.0,.60,.23)); K=N.links.new
     # la camara ve un fondo azul de noche; el palacio solo lo ven los reflejos
     lp=N.nodes.new('ShaderNodeLightPath'); b2=N.nodes.new('ShaderNodeBackground'); mx=N.nodes.new('ShaderNodeMixShader'); tc=N.nodes.new('ShaderNodeTexCoord'); gr=N.nodes.new('ShaderNodeValToRGB')
-    dp=N.nodes.new('ShaderNodeVectorMath'); dp.operation='DISTANCE'; K(tc.outputs['Window'],dp.inputs[0]); dp.inputs[1].default_value=(.60,.42,0); K(dp.outputs['Value'],gr.inputs[0]); e=gr.color_ramp.elements; gr.color_ramp.interpolation='EASE'; e[0].color=(.020,.040,.085,1); e[1].position=.85; e[1].color=(.0012,.0025,.006,1)
+    dp=N.nodes.new('ShaderNodeVectorMath'); dp.operation='DISTANCE'; K(tc.outputs['Window'],dp.inputs[0]); dp.inputs[1].default_value=(.60,.42,0); K(dp.outputs['Value'],gr.inputs[0]); e=gr.color_ramp.elements; gr.color_ramp.interpolation='EASE'; e[0].color=(.011,.021,.044,1); e[1].position=.80; e[1].color=(.0008,.0016,.004,1)
     K(gr.outputs[0],b2.inputs[0]); b2.inputs[1].default_value=1.0; K(lp.outputs['Is Camera Ray'],mx.inputs[0]); K(bg.outputs[0],mx.inputs[1]); K(b2.outputs[0],mx.inputs[2]); K(mx.outputs[0],N.nodes['World Output'].inputs[0])
     R=.30; C0=Vector((0,0,1.5)); O=Vector((.52,-.62,.58)).normalized(); MP=material_pompa(tuple(O))
     def esfera(r,m,loc,sub=96):
