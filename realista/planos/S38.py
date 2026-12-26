@@ -82,11 +82,14 @@ def construir(s, n):
     from cosas import subida
     hilo(e, subida(e, (0.12, -0.16, 0.002)), 0.0012, brillo=1.1)
     lp = next((m for m in bpy.data.materials if m.name.startswith('LuzPuerta'))).node_tree.nodes['Principled BSDF'].inputs
-    puerta_abre(e, [(452.0, 0), (452.2, 104), (468, 104)], [(452.9, 10), (453.72, 13), (454.6, 10), (457.2, 10), (458.4, 15), (468, 15)], sol=26)
+    _A, _S = puerta_abre(e, [(452.0, 0), (452.2, 104), (468, 104)], [(452.9, 10), (453.72, 13), (454.6, 10), (457.2, 10), (458.4, 15), (468, 15)], sol=26)
+    _S.visible_glossy = False
     e.valor(lp['Emission Strength'], 'default_value', [(452.9, 1.5), (454.4, 1.0), (457.2, 1.0), (458.6, 1.35), (468, 1.5)])
     e.valor(e.luz_puerta.data, 'energy', [(452.9, 10), (468, 10)])
     resplandor(e, (PX - 0.08, 1.42), 0.8)
     luz_viva(e, (PX - 0.08, 1.42))
+    next((o for o in e.s.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('LuzPuerta'))).visible_glossy = False
+    _A.visible_glossy = False
     a = luz('AREA', (0.08, 3.25, 1.75), 2.2, (0.45, 4.0, 1.1), 0.35, (0.52, 0.68, 1))
     b = luz('AREA', (0.84, 3.35, 1.55), 1.6, (0.45, 4.0, 1.1), 0.22, (1, 0.74, 0.46))
     a.visible_camera = b.visible_camera = False
