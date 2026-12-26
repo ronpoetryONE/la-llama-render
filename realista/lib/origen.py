@@ -58,3 +58,30 @@ class Flujo:
 def al_cuadro(fn):
     def h(esc,dep=None): fn(esc.frame_current)
     bpy.app.handlers.frame_change_pre.append(h); fn(bpy.context.scene.frame_current)
+def sol(k,c,alt,az=0.0,radio=.0080,fuerza=40.,color=(1.,.50,.14),aura=1.0,rug=None):
+    """Disco del sol en el cielo, con su aureola. alt: funcion f->altura (rad). radio en rad (.0047 es el real; con bruma se ve mayor). Se puede llamar tras cielo_oro."""
+    w=bpy.context.scene.world; bg=w.node_tree.nodes['Background']; F=bpy.context.scene.frame_end; tc=k.n('ShaderNodeTexCoord').outputs['Generated']; v=k.n('ShaderNodeCombineXYZ')
+    for f in range(1,F+1):
+        a=alt(f)
+        for i,x in enumerate((math.sin(az)*math.cos(a),math.cos(az)*math.cos(a),math.sin(a))): v.inputs[i].default_value=x; v.inputs[i].keyframe_insert('default_value',frame=f)
+    d=k.n('ShaderNodeVectorMath',operation='DISTANCE'); k.pon(d.inputs[0],tc); k.pon(d.inputs[1],v.outputs[0]); r=d.outputs['Value']
+    e=k.m('MULTIPLY',k.mr(r,radio*.94,radio*1.05,1,0),fuerza)
+    for am,es in((.55,.018),(.16,.060),(.045,.22)): e=k.m('ADD',e,k.m('MULTIPLY',k.m('EXPONENT',k.m('MULTIPLY',r,-1/es)),am*aura))
+    q=k.n('ShaderNodeVectorMath',operation='SCALE'); q.inputs[0].default_value=color; k.pon(q.inputs['Scale'],e); c=k.mix(1.,c,q.outputs[0],'ADD'); k.pon(bg.inputs[0],c); return c
+def camina(cam,fn):
+    """Camara libre: fn(f)->(posicion, punto que mira, lente, distancia de foco). La suavidad es de quien la escribe."""
+    prev=None
+    for f in range(1,bpy.context.scene.frame_end+1):
+        l,m,le,fo=fn(f); l,m=Vector(l),Vector(m); q=(m-l).to_track_quat('-Z','Y')
+        if prev is not None: q.make_compatible(prev)
+        prev=q.copy(); cam.location=l; cam.rotation_quaternion=q; cam.data.lens=le; cam.data.dof.focus_distance=fo
+        cam.keyframe_insert('location',frame=f); cam.keyframe_insert('rotation_quaternion',frame=f); cam.data.keyframe_insert('lens',frame=f); cam.data.dof.keyframe_insert('focus_distance',frame=f)
+def bruma_oro(y,ancho,alto,alfa,sem,color=(.55,.30,.13),az=0.,vel=.12,x=0,rizo=1.0,k0=(.38,.70),caida=1.6,sombra=(.12,.09,.10),pie=.02):
+    """Sabana de niebla baja a contraluz: dorada hacia el sol, fria lejos de el."""
+    M,k,out=vacio('BrumaOro'); g=k.n('ShaderNodeNewGeometry').outputs['Position']; sx=k.n('ShaderNodeSeparateXYZ'); k.pon(sx.inputs[0],g); s=max(1.,y/12.)
+    co=k.n('ShaderNodeCombineXYZ'); k.pon(co.inputs[0],k.m('ADD',sx.outputs[0],k.tiempo(vel))); co.inputs[1].default_value=sem*13.7; k.pon(co.inputs[2],sx.outputs[2])
+    d=k.mr(k.ruido(k.mapa(co.outputs[0],(.42/s*rizo,1,1.3/s*rizo)).outputs[0],1,5,w=k.tiempo(.05),rug=.56),*k0); z=k.m('DIVIDE',sx.outputs[2],alto)
+    d=k.m('MULTIPLY',k.m('MULTIPLY',d,k.m('POWER',k.m('SUBTRACT',1.,z,sat=True),caida)),k.mr(sx.outputs[2],-.01,alto*pie,.0,1))
+    a=k.m('SUBTRACT',k.m('ARCTAN2',sx.outputs[0],sx.outputs[1]),az); w=k.m('EXPONENT',k.m('MULTIPLY',k.m('MULTIPLY',a,a),-1/.30**2))
+    e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(w,sombra,color)); tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],k.m('MULTIPLY',d,alfa)); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
+    o=malla('BrumaOro',[(x-ancho/2,y,0),(x+ancho/2,y,0),(x+ancho/2,y,alto),(x-ancho/2,y,alto)],[(0,1,2,3)],M); o.visible_shadow=False; o.visible_diffuse=False; return o

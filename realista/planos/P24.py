@@ -6,14 +6,14 @@ MM=.001
 def trazo():
     """Puntos (mm) de la rubrica: espiral aurea que se abre, tres lazos que decrecen, y la rubrica que vuelve por debajo."""
     # una sola formula de principio a fin: el centro esta quieto (espiral) y luego avanza (lazos que se serenan)
-    P=[]; cx=-34.; fin=-math.pi/2+2*math.pi*6.0
+    P=[]; cx=-34.; fin=-math.pi/2+2*math.pi*5.0
     for i in range(121):
         u=i/120; th=-math.pi/2+(fin+math.pi/2)*u; v=th/(2*math.pi)+.25   # vueltas
         if v<2.5: r=.95*math.exp(v*1.01); cx=-34; sx=1; av=0
-        else: q=(v-2.5)/3.5; r=(9.2*(1-q)**.85+2.7); av=1
-        k=0 if v<2.5 else min(1,(v-2.5)/.5); r=min(r,11.9); cx=-34+(0 if v<2.5 else 46*((v-2.5)/3.5)**.88); y0=2.2 if v<2.5 else 2.2-5.2*k*(1-(v-2.5)/3.5)-1.2*k
+        else: q=(v-2.5)/2.5; r=(8.4*(1-q)**.85+3.7); av=1
+        k=0 if v<2.5 else min(1,(v-2.5)/.5); r=min(r,11.9); cx=-34+(0 if v<2.5 else 37*((v-2.5)/2.5)**.88); y0=2.2 if v<2.5 else 2.2-5.2*k*(1-(v-2.5)/2.5)-1.2*k
         P.append((cx+r*math.cos(th)*(1-.38*k)+.30*k*r*math.sin(th),y0+r*math.sin(th)*(1+.18*k)))
-    P+=[(19,-4.2),(28,-1.2),(38,6.0),(45,11.2),(50.5,11.4),(50,6.8),(42,-2.0),(29,-10.2),(8,-15.2),(-14,-17.0),(-33,-15.6),(-43,-13.4),(-41,-11.6),(-30,-12.4),(-8,-14.6),(16,-17.0),(40,-16.4),(56,-12.4)]
+    P+=[(12,-4.0),(20,-3.4),(29,-.4),(38,6.0),(45,11.2),(50.5,11.4),(50,6.8),(42,-2.0),(29,-10.2),(8,-15.2),(-14,-17.0),(-33,-15.6),(-43,-13.4),(-41,-11.6),(-30,-12.4),(-8,-14.6),(16,-17.0),(40,-16.4),(56,-12.4)]
     P=[Vector((*p,0)) for p in P]; R=[]
     for k in range(len(P)-1):   # Catmull-Rom centripeta
         a,b,c,d=P[max(0,k-1)],P[k],P[k+1],P[min(len(P)-1,k+2)]
@@ -33,7 +33,7 @@ def tinta(A,T,ang):
     n=np.stack([-np.sin(ang),np.cos(ang)],1); Q=np.linspace(-1,1,9); V=[];C=[]; at=[];bo=[]
     for k in range(N):
         for q in Q:
-            p=A[k]+n[k]*w[k]*q*(1+.05*g.normal()*(abs(q)>.9)); V.append((p[0],p[1],.00002+(1-q*q)**.6*w[k]*.17+i[k]/N*.00006)); at.append(T[k]); bo.append(abs(q))
+            p=A[k]+n[k]*w[k]*q*(1+.05*g.normal()*(abs(q)>.9)); V.append((p[0],p[1],.00002+(1-q*q)**.6*w[k]*.115+i[k]/N*.00006)); at.append(T[k]); bo.append(abs(q))
     m=len(Q)
     for k in range(N-1):
         for j in range(m-1): a=k*m+j; C.append((a,a+m,a+m+1,a+1))
@@ -87,8 +87,8 @@ def construir(s,n):
     for c in ahora.a.N.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
         for k in c.keyframe_points: k.interpolation='LINEAR'
     # papel de algodon: fibras, nubes y borde barbado
-    M,a=material('Algodon',Roughness=.88); p=a.obj('Object'); fib=a.ruido(p,1500,5,.62,.8); gr=a.ruido(p,260,5,.6); hil=a.voro(a.vm('ADD',a.vm('MULTIPLY',p,(1,.35,1)),a.vm('SCALE',a.ruido(p,120,2,color=True),.012)),420,'DISTANCE_TO_EDGE')
-    a.pon(Base_Color=a.mix(a.ruido(p,14,4),(.80,.71,.56),(.73,.62,.46)),Normal=a.bump(fib*.6+gr*1.1+a.rango(hil,0,.06,1,0)*.18,.00030,.9))
+    M,a=material('Algodon',Roughness=.88); p=a.obj('Object'); fib=a.ruido(p,1900,5,.62,.6); gr=a.ruido(p,420,5,.62); hil=a.voro(a.vm('ADD',a.vm('MULTIPLY',p,(1,.35,1)),a.vm('SCALE',a.ruido(p,120,2,color=True),.012)),420,'DISTANCE_TO_EDGE')
+    a.pon(Base_Color=a.mix(a.ruido(p,14,4),(.86,.80,.69),(.80,.72,.59)),Normal=a.bump(fib*.6+gr*1.1+a.rango(hil,0,.05,1,0)*.05,.00022,.75))
     V=[];C=[]; nx,ny=150,90
     for j in range(ny+1):
         for i in range(nx+1):
@@ -106,8 +106,8 @@ def construir(s,n):
         ex=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el))); ez=Vector((0,0,1)); ez=(ez-ex*ez.dot(ex)).normalized(); ey=ez.cross(ex); M_=Matrix((ex,ey,ez)).transposed().to_4x4(); P.rotation_mode='QUATERNION'; P.rotation_quaternion=M_.to_quaternion()
         P.location=Vector((x,y,.00052))+Vector((.3,.25,1)).normalized()*(.012*baja)+ex*(.13*sube**1.3)+Vector((.02,.01,0))*sube
     cada_cuadro(mover)
-    luz('SPOT',(-.62,.46,.30),27,(.008,-.002,0),.020,(1.0,.72,.42),angulo=math.radians(9.5),mezcla=1.0); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.35,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06); cielo('lythwood_room',.05,visible=False)
-    B=luz('AREA',(.05,.85,.40),1.5,(0,0,0),1.0,(1.0,.80,.52),tam_y=.12); B.visible_diffuse=False; anima(B.data,'energy',[(1,.35),(168,.35),(206,3.6),(n,3.0)])   # solo se ve reflejada en el oro y en la tinta humeda
+    luz('SPOT',(-.62,.46,.30),25,(.008,-.002,0),.020,(1.0,.76,.48),angulo=math.radians(9.5),mezcla=1.0); key=next(o for o in s.objects if o.type=='LIGHT' and o.data.type=='SPOT'); anima(key.data,'energy',[(1,25),(166,25),(212,8.5),(n,8.5)]); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.35,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06); cielo('lythwood_room',.05,visible=False)
+    B=luz('AREA',(.02,.62,.60),1.5,(0,0,0),1.0,(1.0,.76,.42),tam_y=.34); B.visible_diffuse=False; anima(B.data,'energy',[(1,.35),(168,.35),(208,11),(n,10)])   # solo se ve reflejada en el oro y en la tinta humeda
     # la camara persigue la punta con retraso de mano; al final sube y abarca la firma
     c=camara((0,-.17,.08),(0,0,0),85,foco=.18,f=5.6); sx=[tip(f) for f in range(1,n+40)]; k=np.hanning(75); k/=k.sum(); S=np.array([[np.convolve(np.pad([q[i] for q in sx],37,'edge'),k,'valid')[f] for f in range(n)] for i in(0,1)]).T; prev=None
     for f in range(1,n+1):

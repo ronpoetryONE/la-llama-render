@@ -24,7 +24,7 @@ def hoja_():
         V=[(rr*(1.5*math.cos(t)),rr*.62*math.sin(t)*(1-.35*math.cos(t)),0) for t in [2*math.pi*j/48 for j in range(48)]]; h=malla('Otra',V,[tuple(range(48))],neg); h.location=(x,y,-.030)
         for f in range(1,CORTES[0]+1): h.rotation_euler=(0,0,g0+.05*math.sin(f*.06+k)); h.location.x=x+.0015*math.sin(f*.05+k*2); h.keyframe_insert('rotation_euler',frame=f); h.keyframe_insert('location',frame=f)
         O.append(h)
-    L=[luz('SPOT',(.10,.16,-.42),13,(-.004,.003,0),.012,(1.0,.80,.50),angulo=math.radians(9),mezcla=1.0),luz('SPOT',(-.30,.30,-.50),7,(-.034,.018,0),.02,(1.0,.72,.36),angulo=math.radians(9),mezcla=1.0),luz('AREA',(-.14,.12,.13),.10,(0,0,0),.10,(.55,.72,1.0)),luz('AREA',(.05,.16,.03),.16,(0,0,0),.05,(1,.85,.6))]; return O+L
+    L=[luz('SPOT',(.10,.16,-.42),17,(-.004,.003,0),.012,(1.0,.80,.50),angulo=math.radians(9),mezcla=1.0),luz('SPOT',(-.30,.30,-.50),7,(-.034,.018,0),.02,(1.0,.72,.36),angulo=math.radians(9),mezcla=1.0),luz('AREA',(-.14,.12,.13),.10,(0,0,0),.10,(.55,.72,1.0)),luz('AREA',(.05,.16,.03),.16,(0,0,0),.05,(1,.85,.6))]; return O+L
 def nautilo_():
     b=math.log(3.05)/(2*math.pi); RM=.082; T1=0; T0=-2*math.pi*3.35; ro=lambda t:RM*math.exp(b*t)
     M,a=material('Nacar'); p=a.obj('Object'); r=a.ruido(p,60,5,.6); fin=a.ruido(p,700,4,.6); ang=a.m('ARCTAN2',a.xyz(p)[1],a.xyz(p)[0]); cre=a.atrib('t'); est=a.ruido(a.vec(cre*46,0,0),1,3,.7)
@@ -61,9 +61,9 @@ def tronco_():
     G=None
     for ang,r0,w in((.72,.004,.028),(2.55,.012,.018),(4.05,.003,.022),(5.35,.020,.016),(3.3,.026,.012)):
         d=a.m('ABSOLUTE',a.m('SUBTRACT',a.m('WRAP',an-ang+(a.ruido(a.vec(r*70,ang,0),1,4)-.5)*.16,math.pi,-math.pi),0)); g=a.rango(d-a.rango(r,r0,r0+.055,0,w*1.0,'LINEAR'),-.004,.004,1,0)*a.rango(r,r0,r0+.004); G=g if G is None else a.m('MAXIMUM',G,g)
-    alb=a.rango(r+on,.030,.050); cl=a.mix(alb,(.40,.18,.062),(.66,.40,.17)); os=a.mix(alb,(.035,.011,.004),(.105,.040,.012)); c=a.mix(tar,cl,os); c=a.mix(rad*.28,c,(.80,.55,.29)); c=a.mix(a.ruido(p,40,5,.65)*.35,c,(.20,.095,.04)); c=a.mix(a.rango(r,.0008,.0022,.85,0),c,(.09,.035,.014)); c=a.mix(poro*.45,c,(.12,.05,.02)); c=a.mix(G,c,(.008,.004,.002))
+    alb=a.rango(r+on,.030,.050); cl=a.mix(alb,(.50,.25,.095),(.66,.40,.17)); os=a.mix(alb,(.035,.011,.004),(.105,.040,.012)); c=a.mix(tar,cl,os); c=a.mix(rad*.28,c,(.80,.55,.29)); c=a.mix(a.ruido(p,40,5,.65)*.35,c,(.20,.095,.04)); c=a.mix(a.rango(r,.0008,.0022,.85,0),c,(.09,.035,.014)); c=a.mix(poro*.45,c,(.12,.05,.02)); c=a.mix(G,c,(.008,.004,.002))
     sie=a.m('SINE',(x*.8+y*.6+(a.ruido(p,9,2)-.5)*.01)*2600); a.pon(Base_Color=c,Roughness=.62-tar*.18+fib*.12,Normal=a.bump(tar*.35+fib*.5-poro*.5-G*7+sie*.10+rad*.2,.00026,.9),Coat_Weight=.10,Coat_Roughness=.35)
-    o=disco(.13,40,200,lambda r,t:.0006*math.sin(t*2+1)*r,M); L=[luz('SPOT',(-.40,.22,.090),13,(-.004,.002,0),.014,(1.0,.72,.42),angulo=math.radians(13),mezcla=1.0),luz('AREA',(.24,-.05,.16),.28,(0,0,0),.12,(.48,.66,1.0))]; return [o]+L
+    o=disco(.13,40,200,lambda r,t:.0006*math.sin(t*2+1)*r,M); L=[luz('SPOT',(-.40,.22,.090),38,(-.004,.002,0),.014,(1.0,.72,.42),angulo=math.radians(13),mezcla=1.0),luz('AREA',(.24,-.05,.16),.28,(0,0,0),.12,(.48,.66,1.0))]; return [o]+L
 def construir(s,n):
     G=[hoja_(),nautilo_(),tronco_()]; cielo('lythwood_room',.05,visible=False); w=s.world
     def quien(f):
@@ -72,10 +72,10 @@ def construir(s,n):
             for o in g: o.hide_render=i!=k
     cada_cuadro(quien); E0,E1=CORTES; c=camara((0,-.05,.2),(0,0,0),85,foco=.2,f=5.6); prev=None
     # mismo centro en los tres; el giro y el acercamiento continuan a traves de cada corte
-    for i,(a,b,d0,d1,g0,el,ff) in enumerate(((1,E0-1,.150,.126,0,62,4.0),(E0,E1-1,.330,.288,.10,66,8.0),(E1,n,.215,.185,.20,64,5.6))):
+    for i,(a,b,d0,d1,g0,el,ff) in enumerate(((1,E0-1,.150,.126,0,62,9.0),(E0,E1-1,.330,.288,.10,66,8.0),(E1,n,.215,.185,.20,64,9.0))):
         for f in range(a,b+1):
             t=(f-a)/(b-a); d=d0+(d1-d0)*t; az=math.radians(-90)+g0+.10*t; e=math.radians(el); m=Vector((0,0,0)) if i!=1 else Vector((0,0,-.004)); l=m+Vector((math.cos(e)*math.cos(az),math.cos(e)*math.sin(az),math.sin(e)))*d; q=(m-l).to_track_quat('-Z','Y'); q=q@Quaternion((0,0,1),.05*t+.05*i)
             if prev: q.make_compatible(prev)
-            prev=q.copy(); c.location=l; c.rotation_quaternion=q; c.data.dof.focus_distance=d-(.002 if i!=1 else .0); c.data.dof.aperture_fstop=ff
+            prev=q.copy(); c.location=l; c.rotation_quaternion=q; c.data.dof.focus_distance=d; c.data.dof.aperture_fstop=ff
             for r in('location','rotation_quaternion'): c.keyframe_insert(r,frame=f)
             c.data.dof.keyframe_insert('focus_distance',frame=f); c.data.dof.keyframe_insert('aperture_fstop',frame=f)
