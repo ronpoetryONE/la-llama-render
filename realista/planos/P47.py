@@ -31,7 +31,7 @@ def construir(s,n):
     for v in la.data.vertices: v.co.xy*=1+.10*noise.noise(Vector((v.co.x*170,v.co.y*170,2)))
     # una sola fuente: el haz rasante de una lampara de mesa, atras a la izquierda
     luz('SPOT',(-.27,.12,.125),13,(-.02,-.07,0),.010,(1.0,.74,.46),angulo=math.radians(37),mezcla=1.0)
-    luz('AREA',(.6,.9,.7),1.3,(0,0,0),.30,FRIO)
+    luz('AREA',(.6,.9,.7),2.6,(0,0,0),.30,FRIO); luz('AREA',(-.15,.55,.42),1.5,(0,-.05,.02),.22,(1.0,.70,.40))      # la segunda solo enciende el laton del aro
     # la camara enfoca la imagen virtual que forma la lente (16 mm bajo el papel): solo lo que mira la lupa esta nitido
     c=camara((.05,-.30,.20),(0,-.05,0),62,foco=.3,f=5.0); a,_=lup(1); b,_=lup(n); D=c.data.dof
     def pos(p,dx,d,el): return (p.x+dx+.012,p.y-d*math.cos(el),d*math.sin(el))

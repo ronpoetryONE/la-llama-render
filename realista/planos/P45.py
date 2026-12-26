@@ -57,7 +57,7 @@ def construir(s,n):
     m2=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],5.5,4,.6),.36),5,sat=True); x=mz(viejo,(.034,.062,.016),mt('MULTIPLY',mt('MULTIPLY',mus,m2),.88)); x=mz(x,(.008,.010,.012),mt('MULTIPLY',hum,.8)); q=N.nodes.new('ShaderNodeVectorMath'); q.operation='SCALE'; K(x,q.inputs[0]); K(mt('ADD',.42,mt('MULTIPLY',mt('POWER',g.outputs['Random Per Island'],1.4),.85)),q.inputs['Scale']); K(q.outputs[0],bs.inputs['Base Color'])      # cada piedra envejecio a su manera
     # matas que crecen en las juntas, en lo derruido y al pie: rompen el dibujo perfecto
     rv=random.Random(12); src=[]
-    for nm,es in(('shrub_03',1.0),('shrub_02',1.0),('fern_02',1.0)):
+    for nm,es in(('fern_02',1.0),):
         q=modelo(nm,'1k'); bpy.context.view_layer.update()
         for o in mallas(q):
             if 'LOD' in o.name and 'LOD0' not in o.name: continue
@@ -71,7 +71,7 @@ def construir(s,n):
         if ruina(a,r0+PASO*k)<.02 and rv.random()<.72: continue
         ok,pt,_,_=M.ray_cast(Vector((r*math.cos(a),r*math.sin(a),9)),Vector((0,0,-1)))
         if not ok or pt.z<-.05: continue
-        d,tam=src[rv.randrange(len(src))]; e=rv.uniform(.6,2.1)/max(tam,.05); o=bpy.data.objects.new('Mata',d); s.collection.objects.link(o); o.location=pt-Vector((0,0,.05)); o.scale=(e,e,e*rv.uniform(.6,1)); o.rotation_euler=(rv.gauss(0,.2),rv.gauss(0,.2),rv.random()*6.3)
+        d,tam=src[rv.randrange(len(src))]; e=rv.uniform(.5,1.9)/max(tam,.05); o=bpy.data.objects.new('Mata',d); s.collection.objects.link(o); o.location=pt-Vector((0,0,.05)); o.scale=(e,e,e*rv.uniform(.6,1)); o.rotation_euler=(rv.gauss(0,.2),rv.gauss(0,.2),rv.random()*6.3)
     # --- agua y bote
     P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=4.4,energia=2600,mece=0,semilla=3)
     # agua inmovil: refleja el cielo entero. El dibujo de piedra flota sobre las estrellas, y el que rema no las mira

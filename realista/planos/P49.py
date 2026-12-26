@@ -8,7 +8,7 @@ def construir(s,n):
     E.rotation_euler=(math.radians(90),0,0)
     negro=metal('Anodizado',(.13,.13,.14),(.10,.075,.05),rug=.40,edad=.35,escala=140,cepillo=(1,1,1))
     lat=metal('LatonGastado',(.72,.47,.20),(.10,.055,.03),rug=.24,edad=.62,escala=110)
-    acero=metal('AceroLamina',(.56,.61,.72),(.26,.22,.25),rug=.22,edad=.0,escala=260,cepillo=(1,7,1),relieve=.0000022)
+    acero=metal('AceroLamina',(.36,.41,.52),(.16,.15,.19),rug=.17,edad=.0,escala=260,cepillo=(1,7,1),relieve=.0000022)
     # cuerpo: aro exterior de laton gastado, roscas interiores, tubo negro hacia el iris (r en metros)
     torno(redondea([(.0290,-.020),(.0290,.0105),(.0300,.0120),(.0330,.0120),(.0338,.0112),(.0338,.0060),(.0352,.0050),(.0352,-.004),(.0400,-.006),(.0400,-.03)],.0005),lat,200,padre=E)
     r=[(.0166,-.0004)]                          # roscas antirreflejo
@@ -19,7 +19,7 @@ def construir(s,n):
     # iris: 14 laminas curvas que giran sobre su pivote, cada una montada sobre la siguiente
     NL=14; RP=.0205; ancho=.0098; V=[];C=[]; m=72; arc=math.radians(176); RA=RP*.985
     for i in range(m+1):                        # lamina en arco: del pivote (angulo 0) avanza por la corona
-        t=i/m; a=arc*t-.10; w=ancho*(1-.10*t)*min(1,(math.sin(math.pi*min(1,(t*.96+.02)*12)/2)))*min(1,math.sin(math.pi*min(1,(1.0-t*.98)*12)/2))
+        t=i/m; a=arc*t-.10; w=ancho*(1-.10*t)*math.sqrt(max(0,min(1,1-(1-min(1,(t*.98+.004)*9))**2)))*math.sqrt(max(0,min(1,1-(1-min(1,(1.002-t)*9))**2)))
         for q in(0,.25,.5,.75,1): rr=RA+ancho*.18-w*q*1.0; V.append((rr*math.cos(a)-RP,rr*math.sin(a),0))
     for i in range(m):
         for q in range(4): x=i*5+q; C.append((x,x+1,x+6,x+5))
