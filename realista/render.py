@@ -1,6 +1,6 @@
 import sys, os, argparse, time, importlib.util, fcntl, subprocess
 R = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(R, 'lib'))
+sys.path[:0] = [os.path.join(R, 'lib'), os.path.join(R, 'planos')]
 a = argparse.ArgumentParser()
 a.add_argument('plano')
 a.add_argument('--cuadros')

@@ -1,334 +1,29 @@
 {
- "version": "previa3",
+ "version": "previa4",
  "maquinas": 18,
  "planos": [
-  "S01",
-  "S02",
-  "S03",
-  "S04",
-  "S05",
-  "S06",
-  "S07",
-  "S08",
-  "S09",
-  "S10",
-  "S11",
   "S12",
   "S13",
-  "S14",
-  "S15",
-  "S16",
-  "S17",
-  "S18",
-  "S19"
+  "S20",
+  "S21",
+  "S22",
+  "S23",
+  "S24",
+  "S25",
+  "S26",
+  "S27",
+  "S28",
+  "S29",
+  "S30"
  ],
  "lotes": [
   {
-   "nombre": "previa3 S05 0de2",
+   "nombre": "previa4 S30 0de5",
    "tareas": [
     {
-     "plano": "S05",
-     "parte": "0/2",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S05 1de2",
-   "tareas": [
-    {
-     "plano": "S05",
-     "parte": "1/2",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S02 0de2",
-   "tareas": [
-    {
-     "plano": "S02",
-     "parte": "0/2",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S02 1de2",
-   "tareas": [
-    {
-     "plano": "S02",
-     "parte": "1/2",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S06 0de3",
-   "tareas": [
-    {
-     "plano": "S06",
-     "parte": "0/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S06 1de3",
-   "tareas": [
-    {
-     "plano": "S06",
-     "parte": "1/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S06 2de3",
-   "tareas": [
-    {
-     "plano": "S06",
-     "parte": "2/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S14 0de3",
-   "tareas": [
-    {
-     "plano": "S14",
-     "parte": "0/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S14 1de3",
-   "tareas": [
-    {
-     "plano": "S14",
-     "parte": "1/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S14 2de3",
-   "tareas": [
-    {
-     "plano": "S14",
-     "parte": "2/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S15 0de3",
-   "tareas": [
-    {
-     "plano": "S15",
-     "parte": "0/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S15 1de3",
-   "tareas": [
-    {
-     "plano": "S15",
-     "parte": "1/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S15 2de3",
-   "tareas": [
-    {
-     "plano": "S15",
-     "parte": "2/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S11 0de4",
-   "tareas": [
-    {
-     "plano": "S11",
-     "parte": "0/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S11 1de4",
-   "tareas": [
-    {
-     "plano": "S11",
-     "parte": "1/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S11 2de4",
-   "tareas": [
-    {
-     "plano": "S11",
-     "parte": "2/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S11 3de4",
-   "tareas": [
-    {
-     "plano": "S11",
-     "parte": "3/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S09 0de6",
-   "tareas": [
-    {
-     "plano": "S09",
-     "parte": "0/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S09 1de6",
-   "tareas": [
-    {
-     "plano": "S09",
-     "parte": "1/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S09 2de6",
-   "tareas": [
-    {
-     "plano": "S09",
-     "parte": "2/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S09 3de6",
-   "tareas": [
-    {
-     "plano": "S09",
-     "parte": "3/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S09 4de6",
-   "tareas": [
-    {
-     "plano": "S09",
-     "parte": "4/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S09 5de6",
-   "tareas": [
-    {
-     "plano": "S09",
-     "parte": "5/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S03 0de5",
-   "tareas": [
-    {
-     "plano": "S03",
+     "plano": "S30",
      "parte": "0/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -336,12 +31,12 @@
    ]
   },
   {
-   "nombre": "previa3 S03 1de5",
+   "nombre": "previa4 S30 1de5",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S30",
      "parte": "1/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -349,12 +44,12 @@
    ]
   },
   {
-   "nombre": "previa3 S03 2de5",
+   "nombre": "previa4 S30 2de5",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S30",
      "parte": "2/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -362,12 +57,12 @@
    ]
   },
   {
-   "nombre": "previa3 S03 3de5",
+   "nombre": "previa4 S30 3de5",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S30",
      "parte": "3/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -375,12 +70,12 @@
    ]
   },
   {
-   "nombre": "previa3 S03 4de5",
+   "nombre": "previa4 S30 4de5",
    "tareas": [
     {
-     "plano": "S03",
+     "plano": "S30",
      "parte": "4/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -388,194 +83,12 @@
    ]
   },
   {
-   "nombre": "previa3 S18 0de6",
+   "nombre": "previa4 S29 0de5",
    "tareas": [
     {
-     "plano": "S18",
-     "parte": "0/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S18 1de6",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "1/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S18 2de6",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "2/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S18 3de6",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "3/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S18 4de6",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "4/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S18 5de6",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "5/6",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S13 0de4",
-   "tareas": [
-    {
-     "plano": "S13",
-     "parte": "0/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S13 1de4",
-   "tareas": [
-    {
-     "plano": "S13",
-     "parte": "1/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S13 2de4",
-   "tareas": [
-    {
-     "plano": "S13",
-     "parte": "2/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S13 3de4",
-   "tareas": [
-    {
-     "plano": "S13",
-     "parte": "3/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S07 0de4",
-   "tareas": [
-    {
-     "plano": "S07",
-     "parte": "0/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S07 1de4",
-   "tareas": [
-    {
-     "plano": "S07",
-     "parte": "1/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S07 2de4",
-   "tareas": [
-    {
-     "plano": "S07",
-     "parte": "2/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S07 3de4",
-   "tareas": [
-    {
-     "plano": "S07",
-     "parte": "3/4",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S16 0de5",
-   "tareas": [
-    {
-     "plano": "S16",
+     "plano": "S29",
      "parte": "0/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -583,12 +96,12 @@
    ]
   },
   {
-   "nombre": "previa3 S16 1de5",
+   "nombre": "previa4 S29 1de5",
    "tareas": [
     {
-     "plano": "S16",
+     "plano": "S29",
      "parte": "1/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -596,12 +109,12 @@
    ]
   },
   {
-   "nombre": "previa3 S16 2de5",
+   "nombre": "previa4 S29 2de5",
    "tareas": [
     {
-     "plano": "S16",
+     "plano": "S29",
      "parte": "2/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -609,12 +122,12 @@
    ]
   },
   {
-   "nombre": "previa3 S16 3de5",
+   "nombre": "previa4 S29 3de5",
    "tareas": [
     {
-     "plano": "S16",
+     "plano": "S29",
      "parte": "3/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -622,12 +135,12 @@
    ]
   },
   {
-   "nombre": "previa3 S16 4de5",
+   "nombre": "previa4 S29 4de5",
    "tareas": [
     {
-     "plano": "S16",
+     "plano": "S29",
      "parte": "4/5",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -635,77 +148,12 @@
    ]
   },
   {
-   "nombre": "previa3 S08 0de5",
+   "nombre": "previa4 S28 0de4",
    "tareas": [
     {
-     "plano": "S08",
-     "parte": "0/5",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S08 1de5",
-   "tareas": [
-    {
-     "plano": "S08",
-     "parte": "1/5",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S08 2de5",
-   "tareas": [
-    {
-     "plano": "S08",
-     "parte": "2/5",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S08 3de5",
-   "tareas": [
-    {
-     "plano": "S08",
-     "parte": "3/5",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S08 4de5",
-   "tareas": [
-    {
-     "plano": "S08",
-     "parte": "4/5",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S17 0de4",
-   "tareas": [
-    {
-     "plano": "S17",
+     "plano": "S28",
      "parte": "0/4",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -713,12 +161,12 @@
    ]
   },
   {
-   "nombre": "previa3 S17 1de4",
+   "nombre": "previa4 S28 1de4",
    "tareas": [
     {
-     "plano": "S17",
+     "plano": "S28",
      "parte": "1/4",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -726,12 +174,12 @@
    ]
   },
   {
-   "nombre": "previa3 S17 2de4",
+   "nombre": "previa4 S28 2de4",
    "tareas": [
     {
-     "plano": "S17",
+     "plano": "S28",
      "parte": "2/4",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -739,12 +187,12 @@
    ]
   },
   {
-   "nombre": "previa3 S17 3de4",
+   "nombre": "previa4 S28 3de4",
    "tareas": [
     {
-     "plano": "S17",
+     "plano": "S28",
      "parte": "3/4",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -752,12 +200,12 @@
    ]
   },
   {
-   "nombre": "previa3 S01 0de6",
+   "nombre": "previa4 S26 0de6",
    "tareas": [
     {
-     "plano": "S01",
+     "plano": "S26",
      "parte": "0/6",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -765,12 +213,12 @@
    ]
   },
   {
-   "nombre": "previa3 S01 1de6",
+   "nombre": "previa4 S26 1de6",
    "tareas": [
     {
-     "plano": "S01",
+     "plano": "S26",
      "parte": "1/6",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -778,12 +226,12 @@
    ]
   },
   {
-   "nombre": "previa3 S01 2de6",
+   "nombre": "previa4 S26 2de6",
    "tareas": [
     {
-     "plano": "S01",
+     "plano": "S26",
      "parte": "2/6",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -791,12 +239,12 @@
    ]
   },
   {
-   "nombre": "previa3 S01 3de6",
+   "nombre": "previa4 S26 3de6",
    "tareas": [
     {
-     "plano": "S01",
+     "plano": "S26",
      "parte": "3/6",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -804,12 +252,12 @@
    ]
   },
   {
-   "nombre": "previa3 S01 4de6",
+   "nombre": "previa4 S26 4de6",
    "tareas": [
     {
-     "plano": "S01",
+     "plano": "S26",
      "parte": "4/6",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -817,12 +265,12 @@
    ]
   },
   {
-   "nombre": "previa3 S01 5de6",
+   "nombre": "previa4 S26 5de6",
    "tareas": [
     {
-     "plano": "S01",
+     "plano": "S26",
      "parte": "5/6",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -830,12 +278,363 @@
    ]
   },
   {
-   "nombre": "previa3 S12 0de3",
+   "nombre": "previa4 S24 0de4",
+   "tareas": [
+    {
+     "plano": "S24",
+     "parte": "0/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S24 1de4",
+   "tareas": [
+    {
+     "plano": "S24",
+     "parte": "1/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S24 2de4",
+   "tareas": [
+    {
+     "plano": "S24",
+     "parte": "2/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S24 3de4",
+   "tareas": [
+    {
+     "plano": "S24",
+     "parte": "3/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S23 0de7",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "0/7",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S23 1de7",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "1/7",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S23 2de7",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "2/7",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S23 3de7",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "3/7",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S23 4de7",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "4/7",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S23 5de7",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "5/7",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S23 6de7",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "6/7",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S13 0de4",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "0/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S13 1de4",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "1/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S13 2de4",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "2/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S13 3de4",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "3/4",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S25 0de6",
+   "tareas": [
+    {
+     "plano": "S25",
+     "parte": "0/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S25 1de6",
+   "tareas": [
+    {
+     "plano": "S25",
+     "parte": "1/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S25 2de6",
+   "tareas": [
+    {
+     "plano": "S25",
+     "parte": "2/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S25 3de6",
+   "tareas": [
+    {
+     "plano": "S25",
+     "parte": "3/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S25 4de6",
+   "tareas": [
+    {
+     "plano": "S25",
+     "parte": "4/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S25 5de6",
+   "tareas": [
+    {
+     "plano": "S25",
+     "parte": "5/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S21 0de6",
+   "tareas": [
+    {
+     "plano": "S21",
+     "parte": "0/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S21 1de6",
+   "tareas": [
+    {
+     "plano": "S21",
+     "parte": "1/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S21 2de6",
+   "tareas": [
+    {
+     "plano": "S21",
+     "parte": "2/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S21 3de6",
+   "tareas": [
+    {
+     "plano": "S21",
+     "parte": "3/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S21 4de6",
+   "tareas": [
+    {
+     "plano": "S21",
+     "parte": "4/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S21 5de6",
+   "tareas": [
+    {
+     "plano": "S21",
+     "parte": "5/6",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S12 0de3",
    "tareas": [
     {
      "plano": "S12",
      "parte": "0/3",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -843,12 +642,12 @@
    ]
   },
   {
-   "nombre": "previa3 S12 1de3",
+   "nombre": "previa4 S12 1de3",
    "tareas": [
     {
      "plano": "S12",
      "parte": "1/3",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -856,12 +655,12 @@
    ]
   },
   {
-   "nombre": "previa3 S12 2de3",
+   "nombre": "previa4 S12 2de3",
    "tareas": [
     {
      "plano": "S12",
      "parte": "2/3",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -869,12 +668,12 @@
    ]
   },
   {
-   "nombre": "previa3 S19 0de6",
+   "nombre": "previa4 S27 0de5",
    "tareas": [
     {
-     "plano": "S19",
-     "parte": "0/6",
-     "version": "previa3",
+     "plano": "S27",
+     "parte": "0/5",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -882,12 +681,12 @@
    ]
   },
   {
-   "nombre": "previa3 S19 1de6",
+   "nombre": "previa4 S27 1de5",
    "tareas": [
     {
-     "plano": "S19",
-     "parte": "1/6",
-     "version": "previa3",
+     "plano": "S27",
+     "parte": "1/5",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -895,12 +694,12 @@
    ]
   },
   {
-   "nombre": "previa3 S19 2de6",
+   "nombre": "previa4 S27 2de5",
    "tareas": [
     {
-     "plano": "S19",
-     "parte": "2/6",
-     "version": "previa3",
+     "plano": "S27",
+     "parte": "2/5",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -908,12 +707,12 @@
    ]
   },
   {
-   "nombre": "previa3 S19 3de6",
+   "nombre": "previa4 S27 3de5",
    "tareas": [
     {
-     "plano": "S19",
-     "parte": "3/6",
-     "version": "previa3",
+     "plano": "S27",
+     "parte": "3/5",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -921,12 +720,12 @@
    ]
   },
   {
-   "nombre": "previa3 S19 4de6",
+   "nombre": "previa4 S27 4de5",
    "tareas": [
     {
-     "plano": "S19",
-     "parte": "4/6",
-     "version": "previa3",
+     "plano": "S27",
+     "parte": "4/5",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -934,12 +733,12 @@
    ]
   },
   {
-   "nombre": "previa3 S19 5de6",
+   "nombre": "previa4 S20 0de5",
    "tareas": [
     {
-     "plano": "S19",
-     "parte": "5/6",
-     "version": "previa3",
+     "plano": "S20",
+     "parte": "0/5",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -947,12 +746,64 @@
    ]
   },
   {
-   "nombre": "previa3 S10 0de3",
+   "nombre": "previa4 S20 1de5",
    "tareas": [
     {
-     "plano": "S10",
+     "plano": "S20",
+     "parte": "1/5",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S20 2de5",
+   "tareas": [
+    {
+     "plano": "S20",
+     "parte": "2/5",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S20 3de5",
+   "tareas": [
+    {
+     "plano": "S20",
+     "parte": "3/5",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S20 4de5",
+   "tareas": [
+    {
+     "plano": "S20",
+     "parte": "4/5",
+     "version": "previa4",
+     "paso": 1,
+     "escala": 50,
+     "muestras": 10
+    }
+   ]
+  },
+  {
+   "nombre": "previa4 S22 0de3",
+   "tareas": [
+    {
+     "plano": "S22",
      "parte": "0/3",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -960,12 +811,12 @@
    ]
   },
   {
-   "nombre": "previa3 S10 1de3",
+   "nombre": "previa4 S22 1de3",
    "tareas": [
     {
-     "plano": "S10",
+     "plano": "S22",
      "parte": "1/3",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10
@@ -973,38 +824,12 @@
    ]
   },
   {
-   "nombre": "previa3 S10 2de3",
+   "nombre": "previa4 S22 2de3",
    "tareas": [
     {
-     "plano": "S10",
+     "plano": "S22",
      "parte": "2/3",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S04 0de2",
-   "tareas": [
-    {
-     "plano": "S04",
-     "parte": "0/2",
-     "version": "previa3",
-     "paso": 1,
-     "escala": 50,
-     "muestras": 10
-    }
-   ]
-  },
-  {
-   "nombre": "previa3 S04 1de2",
-   "tareas": [
-    {
-     "plano": "S04",
-     "parte": "1/2",
-     "version": "previa3",
+     "version": "previa4",
      "paso": 1,
      "escala": 50,
      "muestras": 10

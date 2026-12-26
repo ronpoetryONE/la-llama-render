@@ -196,10 +196,11 @@ class Guante:
         g.luz_e = luz_e
         g.brillo_hilo = puntadas
         g.estrella = []
-        for off, en, tam, col in (((-0.42, -0.3, 0.34), 0.62, 0.11, (1, 0.95, 0.88)), ((0.34, 0.3, 0.3), 0.55, 0.09, (0.62, 0.76, 1)), ((0.1, -0.42, -0.02), 0.35, 0.3, (1, 0.74, 0.48))):
+        for off, en, tam, col in (((-0.5, -0.1, 0.26), 0.6, 0.085, (1, 0.93, 0.84)), ((0.44, 0.16, 0.28), 0.62, 0.085, (0.6, 0.75, 1)), ((0.16, -0.44, -0.02), 0.3, 0.24, (1, 0.74, 0.48))):
             L = luz('AREA', (0, 0, 0), en, (0, 0, 0), tam, col)
             L.visible_camera = False
             L['off'] = off
+            L.visible_glossy = off[1] > -0.3
             L.data.spread = math.radians(70)
             g.estrella.append(L)
         if puntadas:
@@ -736,6 +737,7 @@ class Guante:
                 c.collision_quality = 3
                 mm = plano(30, (0, 0, (g.fis['mesa'] or 0) * 10))
                 mm.modifiers.new('C', 'COLLISION')
+                [(setattr(mm, 'location', (0, 0, z_)), mm.keyframe_insert('location', frame=f_)) for f_, z_ in g.fis.get('baja', ())]
                 mm.collision.thickness_outer = 0.01
                 mm.collision.cloth_friction = 20
             else:
