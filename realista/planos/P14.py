@@ -11,7 +11,7 @@ def construir(s,n):
     cielo_noche(.55,0,0); cerros(); agua(5000,loc=(0,0,-.75),onda=.012,escala=.7); s.cycles.adaptive_threshold=.03; halo(.40,.5,1.0); s.cycles.transparent_max_bounces=40; s.cycles.max_bounces=12
     enc=[(1,1),(36,1),(46,.62),(54,1.08),(63,.42),(71,.95),(78,.36),(APAGA-2,.26),(APAGA,.0),(n,0)]   # cae, se levanta, cae, se levanta, y no vuelve
     vi=[(1,0),(22,.05),(36,.30),(46,.85),(54,.15),(63,1.05),(71,.20),(78,1.2),(APAGA,.8),(n,0)]
-    P,fl,l=lampara((0,0,0),energia=2.4,rot=.35,encendida=enc,viento=vi,brillo=.62)
+    P,fl,l=lampara((0,0,0),energia=2.4,rot=.35,encendida=enc,viento=vi,brillo=.85)
     tab=pbr('weathered_brown_planks','2k',1.6,1,tinte=(.55,.48,.42)); caja((1.6,.42,.03),(0,.02,-.015),tab,.004)
     pabilo(P,[(1,.5),(APAGA-10,1.),(APAGA-1,9.),(APAGA+7,6.5),(n-6,1.2),(n,.8)])   # la brasa queda a la vista cuando la llama se va, y se enfria a trozos
     br=luz('POINT',(0,-.004,LLAMA_Z+.006),.0,tam=.003,color=(1,.2,.03)); br.visible_camera=br.visible_glossy=br.visible_transmission=False; anima(br.data,'energy',[(APAGA-6,0),(APAGA,.05),(n,.008)])

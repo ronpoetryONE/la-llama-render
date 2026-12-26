@@ -95,8 +95,8 @@ def _esf(sub=3,cache={}):
     return cache[k]
 def grano_mat():
     """Grano de granada: pulpa roja translucida y jugosa. La luz entra, se tine y deja ver la pepita clara; ningun grano es igual a otro."""
-    M=mat('Arilo',(.80,.03,.05),.07,trans=.66,ior=1.36,sss=.0,capa=.5); k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; g=k.n('ShaderNodeObjectInfo'); no=k.ruido(k.n('ShaderNodeTexCoord').outputs['Object'],210,3)
-    k.pon(b.inputs['Base Color'],k.mix(k.mr(no,.35,.70,0,.55),k.mix(g.outputs['Random'],(.62,.010,.026),(.98,.115,.135)),(.98,.22,.20))); return M
+    M=mat('Arilo',(.80,.03,.05),.07,trans=.82,ior=1.36,sss=.0,capa=.5); k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; g=k.n('ShaderNodeObjectInfo'); no=k.ruido(k.n('ShaderNodeTexCoord').outputs['Object'],210,3)
+    k.pon(b.inputs['Base Color'],k.mix(k.mr(no,.35,.70,0,.55),k.mix(g.outputs['Random'],(.80,.035,.055),(1.,.20,.215)),(1.,.34,.30))); return M
 def granada_abierta(R0=.046,semilla=4,esc=1.0):
     """Media granada: granos reales prensados unos contra otros (cada cara es el plano medio con su vecino), membranas, corteza. La cara cortada mira a +Z."""
     P=bpy.data.objects.new('Granada',None); bpy.context.scene.collection.objects.link(P); R=random.Random(semilla); arM=grano_mat(); seM=mat('Pepita',(.75,.55,.42),.5)

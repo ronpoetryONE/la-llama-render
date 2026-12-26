@@ -14,7 +14,7 @@ def arco(R0,R1,y0,y1,z,m,pasos=40,bis=.06):
     o=malla('Arco',V,C,m); b=o.modifiers.new('B','BEVEL'); b.width=bis; b.segments=2; b.limit_method='ANGLE'; return o
 def construir(s,n):
     # Una nave de piedra inmensa. Al fondo, sin apoyo, una esfera perfecta de luz: las costillas del templo son anillos que ella dibuja.
-    s.cycles.adaptive_threshold=.06; halo(.55,.72,1.0); cielo(None,.010,color=(.30,.50,1.0)); s.cycles.sample_clamp_indirect=4
+    s.cycles.adaptive_threshold=.06; halo(.42,.72,1.15); cielo(None,.010,color=(.30,.50,1.0)); s.cycles.sample_clamp_indirect=4
     pie=pbr('large_sandstone_blocks','2k',.105,1.3,tinte=(.72,.74,.80)); mur=pbr('seaworn_stone_tiles','2k',.085,1.4,tinte=(.62,.64,.70)); [setattr(q.inputs['Location'],'default_value',(.37,.21,.13)) for M_ in(pie,mur) for q in M_.node_tree.nodes if q.type=='MAPPING']; W=9.0; H=17.0; paso=9.0; N=9; ys=48.0
     for i in range(N):
         y=2+i*paso
@@ -37,7 +37,7 @@ def construir(s,n):
     ba=b.inputs['Base Color'].links[0].from_socket; k.pon(b.inputs['Base Color'],k.mix(h,ba,k.mix(1.,ba,(.30,.33,.38),'MULTIPLY'))); plano(120,(0,40,0),F)
     for i in range(6): caja((13-i*.9,1.1*(6-i)*2,.34),(0,ys,.17+i*.34),pie,.05)   # gradas vacias bajo la esfera
     R=3.4; C0=(0,ys,8.3)
-    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,1.1),(1.,.23,.018),(1.,.60,.17))); q.pon(e.inputs[1],q.m('ADD',.16,q.m('MULTIPLY',q.m('POWER',f,1.55),2.3))); gl=q.n('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.03; fr=q.n('ShaderNodeFresnel'); fr.inputs[0].default_value=1.9; ms=q.n('ShaderNodeMixShader'); q.pon(ms.inputs[0],fr.outputs[0]); q.pon(ms.inputs[1],e.outputs[0]); q.pon(ms.inputs[2],gl.outputs[0]); q.pon(out.inputs[0],ms.outputs[0])   # el borde se apaga hacia el ambar y espeja las columnas: es un cuerpo, no un disco
+    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,1.1),(1.,.20,.012),(1.,.50,.105))); ve=q.ruido(q.mapa(q.n('ShaderNodeTexCoord').outputs['Object'],(.42,.42,.62)).outputs[0],1,5,w=q.tiempo(.06),rug=.55); q.pon(e.inputs[1],q.m('MULTIPLY',q.mr(ve,.34,.66,.72,1.18),q.m('ADD',.10,q.m('MULTIPLY',q.m('POWER',f,2.1),1.45)))); gl=q.n('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.03; fr=q.n('ShaderNodeFresnel'); fr.inputs[0].default_value=1.9; ms=q.n('ShaderNodeMixShader'); q.pon(ms.inputs[0],fr.outputs[0]); q.pon(ms.inputs[1],e.outputs[0]); q.pon(ms.inputs[2],gl.outputs[0]); q.pon(out.inputs[0],ms.outputs[0])   # el borde se apaga hacia el ambar y espeja las columnas: es un cuerpo, no un disco
     bpy.ops.mesh.primitive_uv_sphere_add(segments=128,ring_count=64,radius=R,location=C0); e=bpy.context.object; e.data.materials.append(M); e.data.shade_smooth(); e.visible_diffuse=False; e.visible_shadow=False
     l=luz('POINT',C0,30000,tam=R,color=(1,.625,.27)); l.visible_glossy=False; l.visible_camera=False
     # aire: la esfera enciende la bruma en capas (1/distancia)

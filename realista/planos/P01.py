@@ -8,7 +8,7 @@ def construir(s,n):
     # Casi negro: apenas el perfil azul de un farol. Una chispa en la mecha, la llama duda, crece, y con ella aparece el mundo. A la derecha, vacio para el titulo.
     s.cycles.adaptive_threshold=.03; halo(.40,.5,1.0); s.cycles.transparent_max_bounces=24
     enc=[(1,0),(ENCIENDE+2,0),(ENCIENDE+8,.34),(ENCIENDE+13,.20),(36,.78),(44,.68),(62,1),(n,1)]
-    P,fl,l=lampara((0,0,0),energia=2.0,rot=.35,encendida=enc,brillo=.62)
+    P,fl,l=lampara((0,0,0),energia=2.0,rot=.35,encendida=enc,brillo=.9)
     pabilo(P,[(1,0),(ENCIENDE-1,0),(ENCIENDE+2,10.),(ENCIENDE+14,7.),(48,1.2),(n,.8)])
     plano(4,(0,0,0),pbr('dark_wooden_planks','2k',.8))
     luz('AREA',(-.8,.9,.7),5,(0,0,.12),.5,FRIO); luz('AREA',(.55,.95,.55),2.2,(0,0,.13),.35,(.42,.62,1.0))   # perfil frio del laton, por los dos cantos
