@@ -9,7 +9,7 @@ def cielo_oro(nombre,fuerza=1.0,az=0.0,res='4k',tinte=(1,1,1),sat=1.0,gama=1.0,a
     w=bpy.context.scene.world; k=_N(w.node_tree); bg=w.node_tree.nodes['Background']; u,_=SOLES[nombre]; g=-(u-.5)*2*math.pi-math.pi/2+az
     tc=k.n('ShaderNodeTexCoord').outputs['Generated']; v=tc
     if baja:
-        r=k.n('ShaderNodeMapping'); k.pon(r.inputs[0],v); r.inputs['Rotation'].default_value=(-baja,0,0); v=r.outputs[0]
+        r=k.n('ShaderNodeMapping'); k.pon(r.inputs[0],v); r.inputs['Rotation'].default_value=(baja,0,0); v=r.outputs[0]
     m=k.n('ShaderNodeMapping'); k.pon(m.inputs[0],v); m.inputs['Rotation'].default_value=(0,0,g)
     e=k.n('ShaderNodeTexEnvironment',interpolation='Cubic'); e.image=bpy.data.images.load(hdri(nombre,res),check_existing=True); k.pon(e.inputs[0],m.outputs[0]); c=e.outputs[0]
     if tope:
@@ -87,7 +87,7 @@ def bruma_oro(y,ancho,alto,alfa,sem,color=(.55,.30,.13),az=0.,vel=.12,x=0,rizo=1
     a=k.m('SUBTRACT',k.m('ARCTAN2',sx.outputs[0],sx.outputs[1]),az); w=k.m('EXPONENT',k.m('MULTIPLY',k.m('MULTIPLY',a,a),-1/.30**2))
     e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(w,sombra,color)); tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],k.m('MULTIPLY',d,alfa)); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
     o=malla('BrumaOro',[(x-ancho/2,y,0),(x+ancho/2,y,0),(x+ancho/2,y,alto),(x-ancho/2,y,alto)],[(0,1,2,3)],M); o.visible_shadow=False; o.visible_diffuse=False; return o
-def mat_hierba(tono=(.52,.33,.115),seca=.6):
+def mat_hierba(tono=(.50,.345,.150),seca=.6):
     """Hierba alta seca: refleja poco y deja pasar mucho la luz (a contraluz se enciende). El tono cambia por mata y de la raiz a la punta."""
     M=bpy.data.materials.new('Hierba'); M.use_nodes=True; k=_N(M.node_tree); M.node_tree.nodes.remove(M.node_tree.nodes['Principled BSDF']); out=M.node_tree.nodes['Material Output']
     oi=k.n('ShaderNodeObjectInfo').outputs['Random']; at=k.n('ShaderNodeAttribute',attribute_name='tono'); sx=k.n('ShaderNodeSeparateColor'); k.pon(sx.inputs[0],at.outputs['Color'])
@@ -124,3 +124,14 @@ def pradera(puntos,mallas_,sem=1,viento=.055,dirv=(1,.25)):
         for o,(x,y,rz,fa,q) in zip(obs,P):
             u=x*dv.x+y*dv.y; w=viento*(.55+.55*math.sin(u*.42-t*1.15)+.30*math.sin(u*1.3-t*2.0+fa*.4)+.16*math.sin(t*3.1+fa)); o.rotation_quaternion=Q(ax,w)@q
     al_cuadro(cuadro); return obs
+def perfil_farol(P,giro=-1.15):
+    """Gira el gancho del farol sobre su poste para que se lea de perfil cuando el bote se ve desde atras."""
+    x0=.40*3.4; e=bpy.data.objects.new('Giro',None); bpy.context.scene.collection.objects.link(e); e.parent=P; e.location=(x0,0,0); e.rotation_euler=(0,0,giro)
+    for o in list(P.children):
+        if o.name.startswith(('Gancho','Pivote')): o.parent=e; o.location=(o.location.x-x0,o.location.y,o.location.z)
+    return e
+def nucleo_llama(fl,fuerza=36.,radio=.0062):
+    """Corazon de la llama para planos lejanos: mantiene el punto de luz aunque la llama mida pocos pixeles."""
+    M,k,out=vacio('Nucleo'); e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(1,.40,.085,1); e.inputs[1].default_value=fuerza; k.pon(out.inputs[0],e.outputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=radio); r=bpy.context.object; r.data.materials.append(M); r.parent=fl; r.location=(0,0,.0135); r.scale=(.75,.75,1.9)
+    for a in('diffuse','volume_scatter','shadow'): setattr(r,'visible_'+a,False)
+    return r

@@ -5,8 +5,8 @@ AJUSTES=dict(muestras=40,paso=3)
 SONIDOS=[(1,'v2_amb_viento_olivos',.10,'largo')]
 def construir(s,n):
     # El bote ya no espera: avanza. El rio lo lleva entre la hierba encendida hacia el sol que nace.
-    AZ=.10; ANCHO=2.5
-    k,c,bg=cielo_oro('qwantani_sunset_puresky',.30,az=AZ,res='4k',baja=math.radians(2.6),comprime=7.,gama=1.2,sat=1.15,tinte=(1.05,.86,.64),luz_f=1.5)
+    AZ=.10; ANCHO=3.1
+    k,c,bg=cielo_oro('qwantani_sunset_puresky',.24,az=AZ,res='4k',baja=math.radians(3.5),comprime=9.,gama=1.32,sat=1.15,tinte=(1.05,.86,.64),luz_f=1.5)
     s.cycles.adaptive_threshold=.05; s.cycles.transparent_max_bounces=24; s.cycles.max_bounces=5
     rio=lambda y:1.25*math.sin(y/15.+.35)*min(1,.35+max(0,y)/30)+ max(0,y-26)*AZ*.9
     orilla=lambda y,l:rio(y)+l*(ANCHO*(1+.10*math.sin(y*.31+l))+.42*noise.noise(Vector((y*.35,l*4,2)))+max(0,y-30)*.035)
@@ -37,16 +37,16 @@ def construir(s,n):
     cerro(1900,-1900,1900,110,6.2,560,alto=95,cerca=(.27,.145,.065),lejos=(.62,.36,.15),oro=(.55,.26,.07),az=AZ,abre=.30)
     arboleda(420,-420,420,17,21,alto=22,cerca=(.110,.058,.026),lejos=(.46,.25,.095),oro=(.60,.26,.06),az=AZ,abre=.26)
     arboleda(230,-240,-14,12,4,forma=lambda x:min(1,max(0,(-14-x)/40)),alto=16,cerca=(.060,.034,.018),lejos=(.30,.16,.062),oro=(.45,.18,.04),az=AZ,abre=.26)
-    for y,h,a,se in((330,20,.55,3.1),(170,10,.42,5.2),(95,5.5,.34,7.7),(58,3.4,.28,1.4),(36,2.2,.22,9.3),(22,1.4,.17,4.4)): bruma_oro(y,y*2.4+16,h,a,se,color=(.95,.52,.19),sombra=(.30,.19,.11),az=AZ,vel=.14,k0=(.30,.72))
+    for y,h,a,se in((330,20,.55,3.1),(170,10,.42,5.2),(95,5.5,.34,7.7),(58,3.4,.28,1.4),(36,2.3,.36,9.3),(24,1.7,.30,4.4),(17,1.2,.22,6.1)): bruma_oro(y,y*2.4+16,h,a,se,color=(.95,.52,.19),sombra=(.30,.19,.11),az=AZ,vel=.14,k0=(.30,.72))
     # ---- bote y camara, los dos llevados por la corriente
-    P,F,fl,l=bote((0,0,0),rumbo=math.pi/2,energia=14,mece=.8); P.animation_data_clear(); yb=lambda f:3.0+(f-1)/24*.62
+    P,F,fl,l=bote((0,0,0),rumbo=math.pi/2,energia=14,mece=.8); P.animation_data_clear(); perfil_farol(P); nucleo_llama(fl,60.,.010); yb=lambda f:3.0+(f-1)/24*.62
     for f in range(1,n+1):
         y=yb(f); x=rio(y)*.75+.10; dx=(rio(y+1.6)-rio(y-1.2))*.75/2.8; P.location=(x,y,.004*math.sin(f*.06)); P.rotation_euler=(math.sin(f*.035)*.013,math.sin(f*.027+1)*.007,math.pi/2-math.atan(dx)*.9); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
     S=luz('SUN',(0,50,10),5.2,(0,0,0),.022,(1.,.56,.24)); al=math.radians(5.5); S.rotation_euler=Vector((-math.sin(AZ),-math.cos(AZ),-math.tan(al))).to_track_quat('-Z','Y').to_euler(); S.visible_glossy=False
     # semillas y mosquitos encendidos por el contraluz
-    polvo(420,(.5,9,1.3),(9,15,2.2),.0045,(.05,-.03,.012),(1.,.62,.25),2.2,5); polvo(130,(.2,1.5,1.5),(4,5,1.6),.0024,(.04,-.02,.010),(1.,.62,.25),2.0,9)
+    polvo(420,(.5,9,1.3),(9,15,2.2),.0030,(.05,-.03,.012),(1.,.50,.14),1.0,5); polvo(130,(.2,1.5,1.5),(4,5,1.6),.0013,(.04,-.02,.010),(1.,.50,.14),1.0,9)
     halo(.30,.7,1.0)
-    cam=camara((0,-3,1.7),(0,8,1),35,foco=7.,f=2.8)
+    cam=camara((0,-3,1.7),(0,8,1),35,foco=9.,f=5.0)
     def fn(f):
-        q=(f-1)/(n-1); y=yb(f)-5.6+.7*q; ym=y+9; return (rio(y+1.5)*.55-.35+.25*q,y,1.62+.30*q),(rio(ym)*.55+.45,ym,1.30+.26*q),35,5.9
+        q=(f-1)/(n-1); y=yb(f)-8.3+.9*q; ym=y+12; return (rio(y+4)*.6-.55+.35*q,y,2.30+.25*q),(rio(ym)*.55+.55,ym,1.42+.28*q),35,8.6
     camina(cam,fn)

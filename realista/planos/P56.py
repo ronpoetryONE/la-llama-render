@@ -2,6 +2,7 @@ from nucleo import *
 from carta import *
 from efectos_a import flor,lupa,nunca_cero
 from halo import halo
+from lago import _N
 import numpy as np
 AJUSTES=dict(muestras=56,paso=3)
 SONIDOS=[(1,'v2_amb_viento_olivos',.05,'largo')]
@@ -14,7 +15,7 @@ def rocio(raices,n,sem,rmin,rmax,m,lim=None):
         e=o.evaluated_get(dg); me=e.to_mesh(); W=e.matrix_world; N3=W.to_3x3().inverted().transposed()
         for v in me.vertices: P.append((W@v.co,(N3@v.normal).normalized()))
         e.to_mesh_clear()
-    P=[p for p in P if p[1].z>.05 and (lim is None or lim(p[0]))]; bpy.ops.mesh.primitive_uv_sphere_add(segments=28,ring_count=16,radius=1); b=bpy.context.object; b.data.shade_smooth(); b.data.materials.append(m); puestos=[]; k=0
+    P=[p for p in P if p[1].y<.35 and p[1].z>-.25 and (lim is None or lim(p[0]))]; bpy.ops.mesh.primitive_uv_sphere_add(segments=28,ring_count=16,radius=1); b=bpy.context.object; b.data.shade_smooth(); b.data.materials.append(m); puestos=[]; k=0
     while len(puestos)<n and k<n*40:
         k+=1; p,q=R.choice(P); r=rmin+(rmax-rmin)*R.random()**3.2
         if any((p-a).length<(r+c)*1.15 for a,c in puestos): continue
@@ -27,16 +28,17 @@ def construir(s,n):
     W=lambda x,y,z=0: Matrix.Rotation(ROT,3,'Z')@Vector((x/1000-ANCHO/2,ALTO/2-y/1000,z))
     plano(3,(0,0,0),pbr('dark_wood','2k',1.6,1.0,tinte=(.80,.58,.42),rug=.95))
     # flor cortada, apoyada en el borde de la hoja
-    fp=W(3,172); F=flor(.031,semilla=5); F.location=(fp.x-.012,fp.y-.004,.0235); F.rotation_euler=(math.radians(50),math.radians(-6),.42)
+    fp=W(3,172); F=flor(.031,semilla=5); F.location=(fp.x-.019,fp.y-.007,.0235); F.rotation_euler=(math.radians(50),math.radians(-6),.42)
     cv=bpy.data.curves.new('Tallo','CURVE'); cv.dimensions='3D'; cv.bevel_depth=.0013; cv.bevel_resolution=4; cv.materials.append(mat('Tallo',(.13,.20,.06),.5,sss=.3,sesc=.002)); sp=cv.splines.new('BEZIER'); sp.bezier_points.add(2)
     q=F.location
     for b,c in zip(sp.bezier_points,((q.x,q.y+.002,q.z),(q.x-.016,q.y+.034,.007),(q.x-.055,q.y+.085,.0016))): b.co=c; b.handle_left_type=b.handle_right_type='AUTO'
     s.collection.objects.link(bpy.data.objects.new('Tallo',cv))
+    M=F.children[0].data.materials[0]; k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; tr=k.n('ShaderNodeBsdfTranslucent'); k.pon(tr.inputs[0],k.mix(1.,b.inputs['Base Color'].links[0].from_socket,(1.35,1.18,.98),'MULTIPLY')); ms=k.n('ShaderNodeMixShader'); ms.inputs[0].default_value=.48; k.pon(ms.inputs[1],b.outputs[0]); k.pon(ms.inputs[2],tr.outputs[0]); k.pon(M.node_tree.nodes['Material Output'].inputs[0],ms.outputs[0])   # a contraluz el petalo se enciende
     # dos petalos caidos
     pe=[x for x in F.children if x.name.startswith('Petalo')]
     for (x,y,rz,rx) in((26,199,1.9,.05),(-22,196,.4,-.04)):
         o=pe[2].copy(); s.collection.objects.link(o); o.parent=None; p=W(x,y); o.matrix_world=Matrix.Identity(4); o.rotation_euler=(rx,.25,rz); o.location=(p.x,p.y,.0045); o.scale=(.8,.8,.55); pe.append(o)
-    ag=mat('Rocio',(1,1,1),0,trans=1,ior=1.333); bpy.context.view_layer.update(); rocio(pe,150,3,.00028,.00165,ag)
+    ag=mat('Rocio',(1,1,1),0,trans=1,ior=1.333); bpy.context.view_layer.update(); rocio(pe,420,3,.00026,.00190,ag)
     # unas gotas cayeron en la madera
     R=random.Random(9); bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=1,location=(0,0,-1)); bg_=bpy.context.object; bg_.data.shade_smooth(); bg_.data.materials.append(ag)
     for _ in range(16): 
@@ -44,8 +46,8 @@ def construir(s,n):
     # la lupa descansa atras: ya no hace falta
     L=lupa(radio=.031,curva=.088); L.rotation_euler=(math.radians(-90),0,math.radians(-58)); L.location=(.098,.128,.0068)
     # sol de la manana, bajo y desde atras, colado entre hojas que se mueven
-    S=luz('SUN',tuple(SOLD),9.5,(0,0,0),.012,(1.,.68,.38)); cielo('pretoria_gardens',.10,giro=1.2,color=(1.,.86,.70),visible=True)
-    luz('AREA',(-.9,1.1,.8),5,(0,0,0),.6,(1.,.78,.52)); luz('AREA',(.7,-.7,.6),1.1,(0,0,0),.6,(.62,.76,1.0))
+    S=luz('SUN',tuple(SOLD),9.5,(0,0,0),.012,(1.,.68,.38)); cielo('pretoria_gardens',.30,giro=1.2,color=(1.,.86,.70),visible=True)
+    luz('AREA',(-.9,1.1,.8),1.6,(0,0,0),.6,(1.,.78,.52)); luz('AREA',(.45,-.85,.7),4.2,(-.05,-.08,0),.7,(1.,.90,.78))
     ej=SOLD.to_track_quat('Z','Y'); hm=mat('HojaSombra',(.02,.03,.01),.8); V=[];C=[]; m=12
     for i in range(m+1): t=i/m; w=.32*math.sin(math.pi*t**.85)**.9*(1-t*.25); V+=[(t,-w,.10*w),(t,0,0),(t,w,.10*w)]
     for i in range(m): a=3*i; C+=[(a,a+3,a+4,a+1),(a+1,a+4,a+5,a+2)]
