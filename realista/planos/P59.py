@@ -36,32 +36,34 @@ def vela(loc,r,h,sem,m,usada=1.0):
     # brasa en la punta
     return Vector(loc)+Vector((ix*1.6,0,h-.0065*usada+al))
 def construir(s,n):
-    # Una llama grande y serena, y una vela pequena que nunca ardio. Un soplo inclina a la grande; la pequena recibe el fuego; detras, el sol.
-    AZ=.0; k,c,bg=cielo_oro('industrial_sunset_02_puresky',.16,az=.9,res='4k',tinte=(1.,.66,.42),comprime=8.,gama=1.2,sat=1.15,alto=(.16,.24,.55),alto_r=(.0,.16),luz_f=.7)
-    alt=lambda f: mezcla(-.010,.034,suave(f/(n+6)))
-    sol(k,c,alt,.035,radio=.0125,fuerza=16,aura=3.0,color=(1.,.44,.11))
-    s.cycles.adaptive_threshold=.025
+    # Una llama grande y serena, y una vela fina que nunca ardio. Un soplo inclina a la grande; la pequena recibe el fuego; detras, el sol.
+    k,c,bg=cielo_oro('industrial_sunset_02_puresky',.060,az=1.0,res='4k',tinte=(1.,.62,.44),comprime=8.,gama=1.25,sat=1.15,alto=(.10,.19,.55),alto_r=(.005,.125),luz_f=1.0)
+    AZ=-.006; alt=lambda f: mezcla(-.030,.022,suave((f+8)/(n+30)))
+    sol(k,c,alt,AZ,radio=.0125,fuerza=5.5,aura=.75,color=(1.,.36,.075))
+    s.cycles.adaptive_threshold=.02; s.cycles.max_bounces=10
     # repisa de piedra gastada junto al agua
-    pi=pbr('rock_ground_02','2k',2.2,1.0,tinte=(.42,.36,.33),rug=.8); V=[];C=[]; nx,ny=150,70
+    pi=pbr('rock_ground_02','2k',2.6,1.0,tinte=(.50,.42,.38),rug=.8); V=[];C=[]; nx,ny=190,90; GX,PX=-.040,.0185
     for j in range(ny+1):
         for i in range(nx+1):
-            x=(i/nx-.5)*1.5; y=-.42+.80*j/ny; z=.006*noise.noise(Vector((x*5,y*5,1)))+.0022*noise.noise(Vector((x*19,y*19,2))); z-=max(0,(y-.24+.03*noise.noise(Vector((x*4,1,3)))))**1.5*3.2
-            q=min(1,max(0,(math.hypot(x+.062,y)-.045)/.05)); q2=min(1,max(0,(math.hypot(x-.045,y+.012)-.025)/.04)); z*=min(q,q2); V.append((x,y,z))
+            x=(i/nx-.5)*1.5; y=-.42+.72*j/ny; z=.006*noise.noise(Vector((x*5,y*5,1)))+.0030*noise.noise(Vector((x*19,y*19,2)))+.0012*noise.noise(Vector((x*60,y*60,4))); z-=max(0,(y-.13+.05*noise.noise(Vector((x*4,1,3)))+.02*noise.noise(Vector((x*15,1,6)))))**1.4*2.6
+            q=min(1,max(0,(math.hypot(x-GX,y)-.030)/.05)); q2=min(1,max(0,(math.hypot(x-PX,y+.004)-.014)/.03)); z*=min(q,q2); V.append((x,y,z))
     for j in range(ny):
         for i in range(nx): a=j*(nx+1)+i; C.append((a,a+1,a+nx+2,a+nx+1))
     malla('Repisa',V,C,pi,True)
-    agua(3000,loc=(0,0,-6),onda=.02,escala=.4,vel=.4,color=(.010,.009,.010))
-    cerro(1500,-1500,1500,70,4.2,520,alto=70,cerca=(.050,.030,.032),lejos=(.16,.075,.040),oro=(.30,.10,.02),az=.035,abre=.22)
-    GX,PX=-.062,.045; m1=cera('CeraGrande',(.80,.52,.22),.0)[0]; m2=cera('CeraPequena',(.86,.66,.38),.0)[0]
-    pg=vela((GX,0,0),.031,.118,3,m1); pp=vela((PX,-.012,0),.0135,.112,8,m2,usada=.35)
-    # la llama grande: se inclina hacia la pequena, la toca y se endereza
-    HG=.058; HP=.034; vi=[(1,0),(22,.02),(PRENDE-10,1.75),(PRENDE+4,1.80),(PRENDE+34,.0),(n,0)]
-    G,LG=llama(tuple(pg-Vector((0,0,.004))),HG,3.6,semilla=1,viento=vi,brillo=.62)
-    for v in G.data.vertices: v.co.x=v.co.x*1.0+(.062 if v.co.x>0 else 0)       # el dominio alcanza a la vecina
-    Q,LP=llama(tuple(pp-Vector((0,0,.004))),HP,1.9,semilla=6,encendida=[(1,0),(PRENDE-1,0),(PRENDE+5,.40),(PRENDE+12,.62),(PRENDE+20,.50),(PRENDE+44,1),(n,1)],viento=[(1,.5),(PRENDE,.6),(PRENDE+30,.0),(n,0)],brillo=.62)
-    for L,r in((LG,.007),(LP,.005)): L.data.shadow_soft_size=r
-    luz('AREA',(.5,-.9,.6),.55,(0,0,.08),.5,(.45,.60,1.0))
-    S=luz('SUN',(0,5,1),0,(0,0,0),.03,(1.,.45,.16)); S.rotation_euler=Vector((-.035,-1,-.10)).to_track_quat('-Z','Y').to_euler(); anima(S.data,'energy',[(1,.5),(n,3.2)])
-    halo(.34,.6,1.0)
-    cam=camara((0,-.62,.14),(0,0,.14),85,foco=(0,-.008,.13),f=2.4)
-    recorrido(cam,[(1,(-.012,-.60,.150),(.004,0,.1405)),(n,(.010,-.655,.142),(-.002,0,.1415))],.0008)
+    agua(6000,loc=(0,0,-3),onda=.02,escala=.4,vel=.4,color=(.010,.009,.010))
+    cerro(1500,-1500,1500,60,4.2,520,alto=60,cerca=(.020,.013,.020),lejos=(.060,.028,.020),oro=(.16,.05,.010),az=AZ,abre=.10)
+    m1=cera('CeraGrande',(.60,.33,.105),.0)[0]; m2=cera('CeraPequena',(.70,.46,.20),.0)[0]
+    pg=vela((GX,0,0),.0265,.070,3,m1); pp=vela((PX,-.004,0),.0098,.0755,8,m2,usada=.30)
+    # la llama grande se inclina hacia la pequena, la toca, y se endereza
+    HG=.052; HP=.034; G,LG=llama(tuple(pg-Vector((0,0,.0045))),HG,.30,semilla=1,viento=[(1,0),(26,0),(PRENDE-6,.55),(PRENDE+6,.5),(PRENDE+40,0),(n,0)],brillo=.80)
+    cl=[(1,0),(20,.0),(PRENDE-7,1.0),(PRENDE+5,1.03),(PRENDE+42,0),(n,0)]
+    for f in range(1,n+1):
+        j=0
+        while j<len(cl)-2 and f>cl[j+1][0]: j+=1
+        p,q=cl[j],cl[j+1]; w=mezcla(p[1],q[1],suave((f-p[0])/max(1,q[0]-p[0]))); G.rotation_euler=(.02*math.sin(f*.13),w*math.radians(57)+w*.05*math.sin(f*.55)+.02*math.sin(f*.09),0); G.keyframe_insert('rotation_euler',frame=f)
+    Q,LP=llama(tuple(pp-Vector((0,0,.004))),HP,.15,semilla=6,encendida=[(1,0),(PRENDE-1,0),(PRENDE+5,.40),(PRENDE+13,.62),(PRENDE+22,.50),(PRENDE+46,1),(n,1)],viento=[(1,.6),(PRENDE,.7),(PRENDE+30,.0),(n,0)],brillo=.80)
+    luz('AREA',(.7,-.5,.5),.9,(0,0,.06),.4,(.42,.58,1.0)); luz('AREA',(-.55,.75,.40),2.2,(0,0,.05),.35,(1.,.48,.20))
+    S=luz('SUN',(0,5,1),0,(0,0,0),.03,(1.,.42,.14)); S.rotation_euler=Vector((-AZ,-1,-.10)).to_track_quat('-Z','Y').to_euler(); anima(S.data,'energy',[(1,.15),(n,1.3)]); S.visible_glossy=False
+    halo(.26,.62,1.0)
+    cam=camara((0,-.62,.14),(0,0,.14),70,foco=(0,-.004,.085),f=2.6)
+    recorrido(cam,[(1,(-.004,-.62,.1005),(.003,0,.0905)),(n,(.004,-.70,.0985),(.0,0,.0885))],.0008)

@@ -29,7 +29,18 @@ def construir(s,n):
             for i in range(m): C.append((2*i,2*i+2,2*i+3,2*i+1))
             o=malla('Cubierta',V,C,mi); so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.018; so.offset=0; b=o.modifiers.new('B','BEVEL'); b.width=.0025; b.segments=2; o.parent=P
     xl=(.885-.5)*L; zb=borda(.885)[1]+.004
-    o=caja((.17,.19,.075),(xl,0,zb+.0375),mi,.006); o.rotation_euler=(0,0,.10); o.parent=P    # taco de madera donde se apoya el farol
+    G=bpy.data.objects.new('Taco',None); s.collection.objects.link(G); G.parent=P; G.location=(xl,0,zb); G.rotation_euler=(0,0,.07)      # peana de tablas clavadas donde se apoya el farol
+    for q,z,t_ in((-.060,.0655,(.17,.056,.017)),(.0005,.066,(.176,.058,.018)),(.0610,.0652,(.168,.057,.017))): o=caja(t_,(0,q,z),mi,.003); o.rotation_euler=(0,.004*q/.06,.012*q/.06); o.parent=G
+    for q in(-.062,.062): o=caja((.024,.170,.056),(q,0,.029),mi,.004); o.parent=G
+    hi=mat('Clavo',(.05,.035,.028),.5,.9)
+    for x in(-.062,.062):
+        for y in(-.070,-.048,-.012,.014,.050,.072): bpy.ops.mesh.primitive_cylinder_add(radius=.0028,depth=.0016,vertices=16,location=(0,0,0)); o=bpy.context.object; o.data.materials.append(hi); o.parent=G; o.location=(x,y,.0752)
+    # un cabo adujado en la cubierta
+    cv=bpy.data.curves.new('Cabo','CURVE'); cv.dimensions='3D'; cv.bevel_depth=.0058; cv.bevel_resolution=4; ca=mat('Canamo',(.30,.21,.12),.9); k3=_N(ca.node_tree); b3=ca.node_tree.nodes['Principled BSDF']; wv=k3.n('ShaderNodeTexWave'); wv.inputs['Scale'].default_value=34; wv.inputs['Distortion'].default_value=1.5; k3.pon(wv.inputs['Vector'],k3.n('ShaderNodeTexCoord').outputs['Object']); bu=k3.n('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0015; k3.pon(bu.inputs['Height'],wv.outputs[1]); k3.pon(b3.inputs['Normal'],bu.outputs[0]); cv.materials.append(ca); sp=cv.splines.new('POLY'); m=260; sp.points.add(m)
+    for i,p in enumerate(sp.points):
+        t=i/m; a=t*6.283*4.6; r=.030+.013*t*4.6/1.05; p.co=(r*math.cos(a)*1.04,r*math.sin(a),.0060+.0022*math.sin(a*1.7),1)
+        if t>.965: q=(t-.965)/.035; p.co=(p.co[0]+.10*q*q,p.co[1]-.05*q,p.co[2],1)
+    o=bpy.data.objects.new('Cabo',cv); s.collection.objects.link(o); o.parent=P; o.location=(xl-.215,-.115,borda(.82)[1]+.006)
     FA,fl,l=lampara((xl,0,zb+.075),energia=2.6,rot=-math.pi/2+.22,semilla=2); FA.parent=P
     # un cabo enrollado y un remo descansan dentro: alguien viaja aqui
     so_=luz('SUN',(0,50,2),0,(0,0,0),.02,(1.,.50,.20)); so_.rotation_euler=(Vector((0,-1,-math.tan(.06)))).to_track_quat('-Z','Y').to_euler(); anima(so_.data,'energy',[(20,0),(UNA,7.0)])
