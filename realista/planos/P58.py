@@ -1,13 +1,13 @@
 from nucleo import *
 from origen import *
 from halo import halo
-AJUSTES=dict(muestras=40,paso=3)
+AJUSTES=dict(muestras=24,paso=4)
 SONIDOS=[(1,'v2_amb_viento_olivos',.10,'largo')]
 def construir(s,n):
     # El bote ya no espera: avanza. El rio lo lleva entre la hierba encendida hacia el sol que nace.
     AZ=.10; ANCHO=3.1
     k,c,bg=cielo_oro('qwantani_sunset_puresky',.24,az=AZ,res='4k',baja=math.radians(2.7),comprime=9.,gama=1.32,sat=1.15,tinte=(1.05,.86,.64),luz_f=1.5,alto=(.42,.58,.98),alto_r=(.10,.42))
-    s.cycles.adaptive_threshold=.05; s.cycles.transparent_max_bounces=24; s.cycles.max_bounces=5
+    s.cycles.adaptive_threshold=.05; s.cycles.transparent_max_bounces=24; s.cycles.max_bounces=4; s.cycles.diffuse_bounces=2
     rio=lambda y:1.25*math.sin(y/15.+.35)*min(1,.35+max(0,y)/30)+ max(0,y-26)*AZ*.9
     orilla=lambda y,l:rio(y)+l*(ANCHO*(1+.10*math.sin(y*.31+l))+.42*noise.noise(Vector((y*.35,l*4,2)))+max(0,y-30)*.035)
     def suelo(x,y):
@@ -22,7 +22,7 @@ def construir(s,n):
     for j in range(len(ys)-1):
         for i in range(m-1): a=j*m+i; C.append((a,a+1,a+m+1,a+m))
     malla('Tierra',V,C,pbr('brown_mud_03','2k',.5,1.0,tinte=(.62,.48,.30)),True)
-    agua(3000,onda=.012,escala=.9,vel=.35,color=(.010,.012,.010),loc=(0,1400,0))
+    EST=bpy.data.objects.new('Estela',None); s.collection.objects.link(EST); agua(3000,onda=.012,escala=.9,vel=.35,color=(.010,.012,.010),loc=(0,1400,0),estela=EST)
     # hierba: cuatro matas distintas, densas en la orilla y cada vez mas grandes y ralas a lo lejos
     mh=mat_hierba(); MA=[mata(i,mh,hojas=60+8*i,espigas=(16,22,9,28)[i],alto=(1.0,1.12,.85,1.22)[i]) for i in range(4)]
     R=random.Random(4); pts=[]
@@ -39,7 +39,7 @@ def construir(s,n):
     arboleda(230,-240,-14,12,4,forma=lambda x:min(1,max(0,(-14-x)/40)),alto=16,cerca=(.060,.034,.018),lejos=(.30,.16,.062),oro=(.45,.18,.04),az=AZ,abre=.26)
     for y,h,a,se in((330,20,.55,3.1),(170,10,.42,5.2),(95,5.5,.34,7.7),(58,3.4,.28,1.4),(36,2.3,.36,9.3),(24,1.7,.30,4.4),(17,1.2,.22,6.1)): bruma_oro(y,y*2.4+16,h,a,se,color=(.95,.52,.19),sombra=(.30,.19,.11),az=AZ,vel=.14,k0=(.30,.72))
     # ---- bote y camara, los dos llevados por la corriente
-    P,F,fl,l=bote((0,0,0),rumbo=math.pi/2,energia=14,mece=.8); P.animation_data_clear(); fondo_bote(P); perfil_farol(P); nucleo_llama(fl,60.,.010); yb=lambda f:3.0+(f-1)/24*.62
+    P,F,fl,l=bote((0,0,0),rumbo=math.pi/2,energia=14,mece=.8); EST.parent=P; EST.location=(.9,0,0); P.animation_data_clear(); fondo_bote(P); perfil_farol(P); nucleo_llama(fl,60.,.010); yb=lambda f:3.0+(f-1)/24*.62
     for f in range(1,n+1):
         y=yb(f); x=rio(y)*.75+.10; dx=(rio(y+1.6)-rio(y-1.2))*.75/2.8; P.location=(x,y,.004*math.sin(f*.06)); P.rotation_euler=(math.sin(f*.035)*.013,math.sin(f*.027+1)*.007,math.pi/2-math.atan(dx)*.9); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
     S=luz('SUN',(0,50,10),5.2,(0,0,0),.022,(1.,.56,.24)); al=math.radians(5.5); S.rotation_euler=Vector((-math.sin(AZ),-math.cos(AZ),-math.tan(al))).to_track_quat('-Z','Y').to_euler(); S.visible_glossy=False
