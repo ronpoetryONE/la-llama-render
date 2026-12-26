@@ -1135,6 +1135,37 @@ def patron(loc=(0, 0, 0), rot=(0, 0, 0), w=0.46, h=0.36, firma=True, entero=Fals
     q['fx'], q['fy'] = (w / 2 - 0.026, -h / 2 + 0.024)
     return q
 
+def ondas(e, cen, golpes, r0=0.006, r1=0.215, giro=(0, 0, 0), mota=0.0062, fuerza=7, hasta=None, semilla=24, cuantas=230):
+    rn = random.Random(semilla)
+    n = e.n
+    F = e.f
+    O = []
+    for t0, fu in golpes:
+        M = mat('Onda', (1, 0.7, 0.36), 0.6, emision=(1, 0.5, 0.15), fuerza=0).copy()
+        vs, fs = ([], [])
+        for j in range(cuantas):
+            a = j / cuantas * math.tau + rn.uniform(-0.012, 0.012)
+            d = 1 + rn.gauss(0, 0.022)
+            z = mota * rn.uniform(0.35, 1)
+            q = Vector((d * math.cos(a), rn.gauss(0, 0.05), d * math.sin(a)))
+            n0 = len(vs)
+            vs += [tuple(q + Vector(v) * z) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+            fs += [tuple((n0 + k for k in t_)) for t_ in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]
+        o = malla('Onda', vs, fs, M, True)
+        o.location = cen
+        o.rotation_euler = [math.radians(v) for v in giro]
+        o.visible_shadow = False
+        O.append(o)
+        for f in range(max(1, F(t0) - 1), min(n, F(t0 + 1.7)) + 1):
+            u = max(0, (f - 1) / 24 + e.ini - t0)
+            r = r0 + r1 * u ** 0.8
+            o.scale = (r, 0.5 * r + 0.02, r * 1.04 if not any(giro) else r)
+            o.keyframe_insert('scale', frame=f)
+        e._lin(o)
+        e.valor(M.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], 'default_value', [(e.ini, 0), (t0, 0), (t0 + 0.05, fuerza * fu, 'e'), (t0 + 0.5, fuerza * 0.46 * fu), (t0 + 1.3, 0)])
+        visible(o, [(F(t0), min(F(t0 + 1.35), F(hasta) - 1 if hasta else n))])
+    return O
+
 def traer_escena(e, mod, fn, centro, t0, t1, luz_=0.68):
     s = e.s
     f0, f1 = (e(t0), e(t1) - 1)
