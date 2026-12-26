@@ -3,7 +3,8 @@ from bloqueg import *
 from cielo_g import via_lactea
 AJUSTES=dict(muestras=24,paso=4)
 SONIDOS=[]          # el agua ya suena en el ambiente; el bote no golpea nada
-CIELO=(math.radians(-2*180*(.60-.5)),61,0,22)     # azimut y altura del trozo de cielo que se refleja, su giro y su fuerza (el agua refleja poco)
+FOG=float(os.environ.get('FOG',.6))
+CIELO=(math.radians(-2*180*(.60-.5)),63,math.radians(35),8)     # azimut y altura del trozo de cielo que se refleja, su giro y su fuerza (el agua refleja poco)
 def construir(s,n):
     # Cenital: el bote da vueltas junto a la luz del centro. Nosotros vemos la luz; desde el agua, el muro la tapa.
     rnd=random.Random(5); ALT=2.0
@@ -62,8 +63,8 @@ def construir(s,n):
     for f in(1,n): tn.inputs['W'].default_value=f/24*.30; tn.inputs['W'].keyframe_insert('default_value',frame=f)
     tb=N.nodes.new('ShaderNodeTexCoord'); tb.object=P; ln=N.nodes.new('ShaderNodeVectorMath'); ln.operation='LENGTH'; K(tb.outputs['Object'],ln.inputs[0]); d=ln.outputs['Value']; fa=N.nodes.new('ShaderNodeValue')
     for f in(1,n): fa.outputs[0].default_value=-f/24*4.2; fa.outputs[0].keyframe_insert('default_value',frame=f)
-    on=mt('MULTIPLY',mt('SINE',mt('ADD',mt('MULTIPLY',d,7.5),fa.outputs[0])),mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d,-.42)),3.2))       # ondas que salen del bote
-    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=1; bu.inputs['Distance'].default_value=.0065; K(mt('ADD',tn.outputs[0],on),bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal']); plano(400,(0,0,0),A)
+    on=mt('MULTIPLY',mt('SINE',mt('ADD',mt('MULTIPLY',d,7.5),fa.outputs[0])),mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d,-.42)),7))       # ondas que salen del bote
+    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=1; bu.inputs['Distance'].default_value=.0022; K(mt('ADD',tn.outputs[0],on),bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal']); plano(400,(0,0,0),A)
     for ac in(N.animation_data.action,):
         for fc in ac.layers[0].strips[0].channelbags[0].fcurves:
             for p_ in fc.keyframe_points: p_.interpolation='LINEAR'
@@ -83,14 +84,14 @@ def construir(s,n):
     ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=26); fu=torno([(1e-6,.03),(.34,.03),(.42,.0)],ag,48); fu.visible_glossy=True
     lc=luz('POINT',(0,0,.8),1700,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,1700,.05,.12,5); lc.data.shadow_soft_size=.3
     # niebla baja: el paso repetido del bote la ha abierto en un anillo limpio (ha dado muchas vueltas)
-    nb=niebla((170,84,3.8),(0,0,1.5),.034,.25,(.80,.90,1.0),variacion=.9,altura=3.3); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
+    nb=niebla((150,80,3.8),(0,0,1.5),FOG*.034,.25,(.80,.90,1.0),variacion=.9,altura=3.3); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
     tn=next(x for x in N.nodes if x.type=='TEX_NOISE'); tn.inputs['Scale'].default_value=.10; tn.inputs['Detail'].default_value=4; tn.inputs['Distortion'].default_value=.8; tn.noise_dimensions='4D'
     for f in(1,n): tn.inputs['W'].default_value=f*.0012; tn.inputs['W'].keyframe_insert('default_value',frame=f)
     g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); q=mt('DIVIDE',mt('SUBTRACT',r,RB),1.25)
     K(mt('MULTIPLY',de,mt('SUBTRACT',1,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),.55))),vs.inputs['Density'])
     # noche: luna fria y rasante; en el agua, la Via Lactea del cenit
     q=(Matrix.Rotation(CIELO[0],3,'Z')@Matrix.Rotation(math.radians(90-CIELO[1]),3,'Y')@Matrix.Rotation(CIELO[2],3,'Z')).to_euler()
-    via_lactea(CIELO[3],tuple(q),luz_=.16,sat=.6,suelo=0,contraste=1.25); luz('SUN',(-20,14,15),3.0,(0,0,0),.02,LUNA)
+    via_lactea(CIELO[3],tuple(q),luz_=.16,sat=.6,suelo=0,contraste=1.25); luz('SUN',(-20,14,15),9.0,(0,0,0),.02,LUNA)
     s.cycles.volume_max_steps=40; s.cycles.adaptive_threshold=.035
     c=camara((0,0,44),(0,.01,0),42); c.data.sensor_width=36
     # baja despacio y gira apenas: comprender es ver el dibujo entero

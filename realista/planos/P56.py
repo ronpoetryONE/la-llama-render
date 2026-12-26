@@ -17,7 +17,7 @@ def rocio(raices,n,sem,rmin,rmax,m,lim=None):
         e.to_mesh_clear()
     P=[p for p in P if p[1].y<.35 and p[1].z>-.25 and (lim is None or lim(p[0]))]; bpy.ops.mesh.primitive_uv_sphere_add(segments=28,ring_count=16,radius=1); b=bpy.context.object; b.data.shade_smooth(); b.data.materials.append(m); puestos=[]; k=0
     while len(puestos)<n and k<n*40:
-        k+=1; p,q=R.choice(P); r=rmin+(rmax-rmin)*R.random()**3.2
+        k+=1; p,q=R.choice(P); r=rmin+(rmax-rmin)*R.random()**2.6
         if any((p-a).length<(r+c)*1.15 for a,c in puestos): continue
         puestos.append((p,r)); o=bpy.data.objects.new('Gota',b.data); bpy.context.scene.collection.objects.link(o); o.location=p+q*r*.42; o.rotation_mode='QUATERNION'; o.rotation_quaternion=q.to_track_quat('Z','Y'); o.scale=(r,r,r*.80); o.visible_shadow=False
     b.hide_render=True; return puestos
@@ -26,19 +26,19 @@ def construir(s,n):
     s.cycles.transmission_bounces=8; s.cycles.max_bounces=9; s.cycles.transparent_max_bounces=16; s.cycles.adaptive_threshold=.03
     ROT=.10; h=carta((0,0,0),rot=ROT,abre=1.25,esquina=.010,trasluz=.22,tono=(.84,.75,.60)); h.location.z=.0002-min(v.co.z for v in h.data.vertices)
     W=lambda x,y,z=0: Matrix.Rotation(ROT,3,'Z')@Vector((x/1000-ANCHO/2,ALTO/2-y/1000,z))
-    plano(3,(0,0,0),pbr('dark_wood','2k',1.6,1.0,tinte=(.80,.58,.42),rug=.95))
+    mm=pbr('dark_wood','2k',1.6,1.0,tinte=(.62,.42,.29),rug=1.15); mm.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.16; plano(3,(0,0,0),mm)
     # flor cortada, apoyada en el borde de la hoja
     fp=W(3,172); F=flor(.031,semilla=5); F.location=(fp.x-.019,fp.y-.007,.0235); F.rotation_euler=(math.radians(50),math.radians(-6),.42)
     cv=bpy.data.curves.new('Tallo','CURVE'); cv.dimensions='3D'; cv.bevel_depth=.0013; cv.bevel_resolution=4; cv.materials.append(mat('Tallo',(.13,.20,.06),.5,sss=.3,sesc=.002)); sp=cv.splines.new('BEZIER'); sp.bezier_points.add(2)
     q=F.location
     for b,c in zip(sp.bezier_points,((q.x,q.y+.002,q.z),(q.x-.016,q.y+.034,.007),(q.x-.055,q.y+.085,.0016))): b.co=c; b.handle_left_type=b.handle_right_type='AUTO'
     s.collection.objects.link(bpy.data.objects.new('Tallo',cv))
-    M=next(x for x in F.children if x.name.startswith('Petalo')).data.materials[0]; k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; tr=k.n('ShaderNodeBsdfTranslucent'); k.pon(tr.inputs[0],k.mix(1.,b.inputs['Base Color'].links[0].from_socket,(1.35,1.18,.98),'MULTIPLY')); ms=k.n('ShaderNodeMixShader'); ms.inputs[0].default_value=.48; k.pon(ms.inputs[1],b.outputs[0]); k.pon(ms.inputs[2],tr.outputs[0]); k.pon(M.node_tree.nodes['Material Output'].inputs[0],ms.outputs[0])   # a contraluz el petalo se enciende
+    M=next(x for x in F.children if x.name.startswith('Petalo')).data.materials[0]; k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; bc=k.mix(.52,b.inputs['Base Color'].links[0].from_socket,(.90,.86,.80)); k.pon(b.inputs['Base Color'],bc); tr=k.n('ShaderNodeBsdfTranslucent'); k.pon(tr.inputs[0],k.mix(1.,bc,(1.10,.98,.80),'MULTIPLY')); ms=k.n('ShaderNodeMixShader'); ms.inputs[0].default_value=.58; k.pon(ms.inputs[1],b.outputs[0]); k.pon(ms.inputs[2],tr.outputs[0]); k.pon(M.node_tree.nodes['Material Output'].inputs[0],ms.outputs[0])   # a contraluz el petalo se enciende
     # dos petalos caidos
     pe=[x for x in F.children if x.name.startswith('Petalo')]
     for (x,y,rz,rx) in((26,199,1.9,.05),(-22,196,.4,-.04)):
         o=pe[2].copy(); s.collection.objects.link(o); o.parent=None; p=W(x,y); o.matrix_world=Matrix.Identity(4); o.rotation_euler=(rx,.25,rz); o.location=(p.x,p.y,.0045); o.scale=(.8,.8,.55); pe.append(o)
-    ag=mat('Rocio',(1,1,1),0,trans=1,ior=1.333); bpy.context.view_layer.update(); rocio(pe,420,3,.00026,.00190,ag)
+    ag=mat('Rocio',(1,1,1),0,trans=1,ior=1.333); bpy.context.view_layer.update(); rocio(pe,520,3,.00036,.00205,ag)
     # unas gotas cayeron en la madera
     R=random.Random(9); bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=1,location=(0,0,-1)); bg_=bpy.context.object; bg_.data.shade_smooth(); bg_.data.materials.append(ag)
     for _ in range(16): 
@@ -46,8 +46,8 @@ def construir(s,n):
     # la lupa descansa atras: ya no hace falta
     L=lupa(radio=.031,curva=.088); L.rotation_euler=(math.radians(-90),0,math.radians(-58)); L.location=(.098,.128,.0068)
     # sol de la manana, bajo y desde atras, colado entre hojas que se mueven
-    S=luz('SUN',tuple(SOLD),9.5,(0,0,0),.012,(1.,.68,.38)); cielo('pretoria_gardens',.30,giro=1.2,color=(1.,.86,.70),visible=True)
-    luz('AREA',(-.9,1.1,.8),1.6,(0,0,0),.6,(1.,.78,.52)); luz('AREA',(.45,-.85,.7),4.2,(-.05,-.08,0),.7,(1.,.90,.78))
+    S=luz('SUN',tuple(SOLD),10.5,(0,0,0),.012,(1.,.68,.38)); cielo('pretoria_gardens',.30,giro=1.2,color=(1.,.86,.70),visible=True)
+    luz('AREA',(-.9,1.1,.8),1.6,(0,0,0),.6,(1.,.78,.52)); luz('AREA',(.45,-.85,.7),2.8,(-.05,-.08,0),.7,(1.,.90,.78))
     ej=SOLD.to_track_quat('Z','Y'); hm=mat('HojaSombra',(.02,.03,.01),.8); V=[];C=[]; m=12
     for i in range(m+1): t=i/m; w=.32*math.sin(math.pi*t**.85)**.9*(1-t*.25); V+=[(t,-w,.10*w),(t,0,0),(t,w,.10*w)]
     for i in range(m): a=3*i; C+=[(a,a+3,a+4,a+1),(a+1,a+4,a+5,a+2)]
@@ -62,8 +62,8 @@ def construir(s,n):
         for o,c,a,fa,inc in hs: o.location=c+Vector((.010*math.sin(t*.9+fa*.3),.0,.007*math.sin(t*1.2+fa*.3))); o.rotation_quaternion=ej@Euler((inc+.10*math.sin(t*1.7+fa),.12*math.sin(t*1.3+fa*2),a+.08*math.sin(t*1.1+fa))).to_quaternion()
     bpy.app.handlers.frame_change_pre.append(lambda sc,dg=None:hojas(sc.frame_current)); hojas(1)
     polvo(170,(0,.02,.10),(.40,.30,.18),.00030,(.006,.0,.003),(1,.85,.6))
-    halo(.16,.5,1.1)
-    c=camara((0,-.36,.19),(0,-.05,0),62,foco=.3,f=3.4); D=c.data.dof; fl=Vector((F.location.x+.004,F.location.y-.018,.034)); le=W(97,181,.002)
+    halo(.20,.5,1.0); s.view_settings.exposure=-.28; s.view_settings.look='AgX - High Contrast'
+    c=camara((0,-.36,.19),(0,-.05,0),62,foco=.3,f=4.2); D=c.data.dof; fl=Vector((F.location.x+.004,F.location.y-.018,.034)); le=W(97,181,.002)
     def pos(f):
         t=(f-1)/(n-1); t=.4*t+.6*suave(t); return Vector(mezcla((-.050,-.385,.168),(-.008,-.352,.190),t)),Vector(mezcla((-.040,-.070,.017),(-.018,-.062,.006),t))
     recorrido(c,[(f,tuple(pos(f)[0]),tuple(pos(f)[1])) for f in range(1,n+1)],.0,foco=False)
