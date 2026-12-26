@@ -1,17 +1,18 @@
 {
- "numero": 1798281871,
+ "numero": 1798281947,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S20"
+  "S28",
+  "S24"
  ],
  "lotes": [
   {
-   "nombre": "final S20 0de8",
+   "nombre": "final S24 0de6",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "0/8",
+     "plano": "S24",
+     "parte": "0/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -20,11 +21,11 @@
    ]
   },
   {
-   "nombre": "final S20 1de8",
+   "nombre": "final S24 1de6",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "1/8",
+     "plano": "S24",
+     "parte": "1/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -33,11 +34,11 @@
    ]
   },
   {
-   "nombre": "final S20 2de8",
+   "nombre": "final S24 2de6",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "2/8",
+     "plano": "S24",
+     "parte": "2/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -46,11 +47,11 @@
    ]
   },
   {
-   "nombre": "final S20 3de8",
+   "nombre": "final S24 3de6",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "3/8",
+     "plano": "S24",
+     "parte": "3/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -59,11 +60,11 @@
    ]
   },
   {
-   "nombre": "final S20 4de8",
+   "nombre": "final S24 4de6",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "4/8",
+     "plano": "S24",
+     "parte": "4/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -72,11 +73,11 @@
    ]
   },
   {
-   "nombre": "final S20 5de8",
+   "nombre": "final S24 5de6",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "5/8",
+     "plano": "S24",
+     "parte": "5/6",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -85,11 +86,11 @@
    ]
   },
   {
-   "nombre": "final S20 6de8",
+   "nombre": "final S28 0de9",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "6/8",
+     "plano": "S28",
+     "parte": "0/9",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -98,11 +99,102 @@
    ]
   },
   {
-   "nombre": "final S20 7de8",
+   "nombre": "final S28 1de9",
    "tareas": [
     {
-     "plano": "S20",
-     "parte": "7/8",
+     "plano": "S28",
+     "parte": "1/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S28 2de9",
+   "tareas": [
+    {
+     "plano": "S28",
+     "parte": "2/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S28 3de9",
+   "tareas": [
+    {
+     "plano": "S28",
+     "parte": "3/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S28 4de9",
+   "tareas": [
+    {
+     "plano": "S28",
+     "parte": "4/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S28 5de9",
+   "tareas": [
+    {
+     "plano": "S28",
+     "parte": "5/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S28 6de9",
+   "tareas": [
+    {
+     "plano": "S28",
+     "parte": "6/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S28 7de9",
+   "tareas": [
+    {
+     "plano": "S28",
+     "parte": "7/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S28 8de9",
+   "tareas": [
+    {
+     "plano": "S28",
+     "parte": "8/9",
      "version": "final",
      "paso": 1,
      "escala": 75,
