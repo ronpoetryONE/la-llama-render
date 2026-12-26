@@ -3,7 +3,7 @@ from bloqueg import *
 from cielo_g import via_lactea
 AJUSTES=dict(muestras=24,paso=4)
 SONIDOS=[]          # el agua ya suena en el ambiente; el bote no golpea nada
-FOG=float(os.environ.get('FOG',.6))
+FOG=float(os.environ.get('FOG',.75))
 CIELO=(math.radians(-2*180*(.60-.5)),63,math.radians(35),8)     # azimut y altura del trozo de cielo que se refleja, su giro y su fuerza (el agua refleja poco)
 def construir(s,n):
     # Cenital: el bote da vueltas junto a la luz del centro. Nosotros vemos la luz; desde el agua, el muro la tapa.
@@ -63,7 +63,9 @@ def construir(s,n):
     for f in(1,n): tn.inputs['W'].default_value=f/24*.30; tn.inputs['W'].keyframe_insert('default_value',frame=f)
     tb=N.nodes.new('ShaderNodeTexCoord'); tb.object=P; ln=N.nodes.new('ShaderNodeVectorMath'); ln.operation='LENGTH'; K(tb.outputs['Object'],ln.inputs[0]); d=ln.outputs['Value']; fa=N.nodes.new('ShaderNodeValue')
     for f in(1,n): fa.outputs[0].default_value=-f/24*4.2; fa.outputs[0].keyframe_insert('default_value',frame=f)
-    on=mt('MULTIPLY',mt('SINE',mt('ADD',mt('MULTIPLY',d,7.5),fa.outputs[0])),mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d,-.42)),7))       # ondas que salen del bote
+    so=N.nodes.new('ShaderNodeSeparateXYZ'); K(tb.outputs['Object'],so.inputs[0]); sg=N.nodes.new('ShaderNodeSeparateXYZ'); K(g,sg.inputs[0]); rr=mt('SQRT',mt('ADD',mt('MULTIPLY',sg.outputs[0],sg.outputs[0]),mt('MULTIPLY',sg.outputs[1],sg.outputs[1])))
+    canal=mt('MULTIPLY',mt('SUBTRACT',1.75,mt('ABSOLUTE',mt('SUBTRACT',rr,RB))),6,sat=True); tras=mt('ADD',.30,mt('MULTIPLY',mt('MULTIPLY',so.outputs[0],-.30),.8,sat=True))     # los muros las encierran; detras del bote son mas vivas
+    on=mt('MULTIPLY',mt('SINE',mt('ADD',mt('ADD',mt('MULTIPLY',d,6.2),mt('MULTIPLY',ruido(g,.9,2),9)),fa.outputs[0])),mt('MULTIPLY',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d,-.36)),7),mt('MULTIPLY',canal,tras)))       # ondas que salen del bote
     bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=1; bu.inputs['Distance'].default_value=.0022; K(mt('ADD',tn.outputs[0],on),bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal']); plano(400,(0,0,0),A)
     for ac in(N.animation_data.action,):
         for fc in ac.layers[0].strips[0].channelbags[0].fcurves:
@@ -81,8 +83,8 @@ def construir(s,n):
     b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.62,.72,.80,1); b.inputs['Roughness'].default_value=.9; K(mt('MULTIPLY',al,.85),b.inputs['Alpha'])
     V2=[(rr*math.cos(k*math.pi/64),rr*math.sin(k*math.pi/64),.006) for k in range(128) for rr in(RB-1.72,RB+1.72)]; malla('Estela',V2,[(2*k,2*k+1,(2*k+3)%256,(2*k+2)%256) for k in range(128)],E)
     # --- la luz del centro: brota del agua, dora por dentro el muro y el aire
-    ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=26); fu=torno([(1e-6,.03),(.34,.03),(.42,.0)],ag,48); fu.visible_glossy=True
-    lc=luz('POINT',(0,0,.8),1700,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,1700,.05,.12,5); lc.data.shadow_soft_size=.3
+    ag=mat('Fuente',(0,0,0),1,emision=(1.0,.60,.24),fuerza=22); fu=torno([(1e-6,.06),(.10,.05),(.19,.02),(.21,.0)],ag,48); fu.visible_glossy=True
+    lc=luz('POINT',(0,0,.8),3000,tam=.35,color=(1.0,.62,.28)); parpadeo(lc,3000,.05,.12,5); lc.data.shadow_soft_size=.3
     # niebla baja: el paso repetido del bote la ha abierto en un anillo limpio (ha dado muchas vueltas)
     nb=niebla((150,80,3.8),(0,0,1.5),FOG*.034,.25,(.80,.90,1.0),variacion=.9,altura=3.3); mn=nb.active_material; N,K,mt,mz,ruido=nodos(mn); vs=next(x for x in N.nodes if x.type=='VOLUME_SCATTER'); de=vs.inputs['Density'].links[0].from_socket
     tn=next(x for x in N.nodes if x.type=='TEX_NOISE'); tn.inputs['Scale'].default_value=.10; tn.inputs['Detail'].default_value=4; tn.inputs['Distortion'].default_value=.8; tn.noise_dimensions='4D'

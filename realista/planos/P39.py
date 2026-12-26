@@ -52,13 +52,13 @@ def piezas(cara):
             return np.minimum(d,np.hypot(X-.44,Y-.905)-.062)
         return f
     def fu(X,Y): return sm(fp(1)(X,Y),fp(-1)(X,Y),.04)
-    if q['corazon']=='puente':
+    if cara['corazon']=='puente':
         ag=[circ(.036,48),circ(.036,48,0,DC),circ(.036,48,0,-DC)]
         ad(chapa('Puente',contorno(fu,-.6,.6,-1.02,1.02,.006)+ag,.034,.008,puente,.068,3))
         for x,y in((0,0),(0,DC),(0,-DC)):
             ad(torno('Chaton',[(.022,.092),(.024,.104),(.031,.107),(.038,.104),(.040,.098),(.040,.07)],laton2,56),(x,y,0)); ad(torno('Rubi',[(.0045,.088),(.006,.097),(.014,.102),(.022,.100),(.0245,.094),(.0245,.07)],rubi,48),(x,y,0)); ad(torno('Pivote',[(0,.097),(.003,.0965),(.0045,.094),(.0045,.05)],acero,20),(x,y,0))
         for q in(1,-1): ad(tornillo(.026,azul,.100),(q*.44,q*.905,0),.7*q+.3); ad(torno('Pilar',[(.03,.07),(.03,-.10)],laton2,32),(q*.44,q*.905,0)); ad(tornillo(.014,azul,.100),(q*.052,q*.30,0),1.1*q)
-    if q['corazon']=='volante':   # el corazon del reloj: volante con tornillos de oro y espiral que respira
+    if cara['corazon']=='volante':   # el corazon del reloj: volante con tornillos de oro y espiral que respira
         ro=[circ(.40,150),circ(.355,150)]; ad(chapa('VolanteAro',ro,.040,.006,laton2,.070),v='volante'); ad(chapa('VolanteRayos',calado_brazos(.372,3),.018,.004,laton2,.080),v='volante')
         for k in range(12): a=k*math.pi/6+.2; o=torno('Pesa',[(0,.030),(.012,.030),(.016,.026),(.016,0),(.007,0),(.007,-.012)],cobre,20); o.data.transform(Matrix.Translation((.398*math.cos(a),.398*math.sin(a),.090))@Matrix.Rotation(a,4,'Z')@Matrix.Rotation(math.pi/2,4,'Y')); ad(o,v='volante')
         cv=bpy.data.curves.new('Espiral','CURVE'); cv.dimensions='3D'; cv.bevel_depth=.0032; cv.bevel_resolution=2; sp=cv.splines.new('POLY'); m=700; sp.points.add(m)
@@ -68,7 +68,7 @@ def piezas(cara):
         def gallo(X,Y): return sdf_une(np.hypot(X,Y)-.075,sdf_une(sdf_capsula(X,Y,(.0,.0),(-.42,.62),.05,.075),np.hypot(X+.50,Y-.74)-.13,.10),.08)
         ad(chapa('Gallo',contorno(gallo,-.8,.2,-.2,1.0,.006)+[circ(.030,48)],.030,.007,puente,.145,3)); ad(torno('Pilar',[(.05,.146),(.05,-.10)],laton2,32),(-.50,.74,0)); ad(tornillo(.034,azul,.174),(-.50,.74,0),.6)
         ad(torno('Chaton',[(.018,.168),(.020,.180),(.027,.184),(.036,.180),(.038,.172),(.038,.15)],laton2,56)); ad(torno('Rubi',[(0,.176),(.012,.175),(.020,.170),(.020,.15)],rubi,48))
-    if q['corazon']=='calado':   # puente de tres brazos, calado, con el sol a la vista
+    if cara['corazon']=='calado':   # puente de tres brazos, calado, con el sol a la vista
         def tres(X,Y):
             d=np.maximum(np.hypot(X,Y)-.10,0*X-1); 
             for k in range(3): a=k*2*math.pi/3+.5; d=sdf_une(d,sdf_capsula(X,Y,(.0,.0),(.66*math.cos(a),.66*math.sin(a)),.040,.026),.10); d=sdf_une(d,np.hypot(X-.70*math.cos(a),Y-.70*math.sin(a))-.062,.05)
