@@ -1,6 +1,6 @@
 from nucleo import *
 import numpy as np
-AJUSTES=dict(muestras=24,paso=4)
+AJUSTES=dict(muestras=20,paso=4)
 SONIDOS=[]     # nadie golpea nada: la nave respira en el ambiente
 ALTO=62; ANCHO=17; PASO=15; LUZY=112
 def curva(pts,r,m,ciclica=False,res=3):
@@ -66,7 +66,7 @@ def columna(y,semilla,pesos,fuerza,color,H=96):
     im=haces(semilla,pesos,H); F=bpy.context.scene.frame_end
     def sal(N,mt,x,z,ob):
         K=N.links.new; c=N.nodes.new('ShaderNodeCombineXYZ'); K(mt('ADD',mt('DIVIDE',x,60),.5),c.inputs[0]); K(mt('DIVIDE',z,H),c.inputs[1]); t=N.nodes.new('ShaderNodeTexImage'); t.image=im; t.extension='CLIP'; t.interpolation='Cubic'; K(c.outputs[0],t.inputs[0]); v=t.outputs[0]
-        for esc,vel,a,b_,lo,hi in(((.34,1,.040),.012,.30,.72,.45,1.45),((1.5,1,.22),.045,.35,.75,.72,1.30)):     # hebras largas, y polvo menudo que baja
+        for esc,vel,a,b_,lo,hi in(((.22,1,.026),.012,.25,.75,.68,1.26),((.9,1,.30),.030,.30,.75,.88,1.14)):     # hebras largas, y polvo menudo que baja
             mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=esc; K(ob,mp.inputs[0])
             for f in(1,F): mp.inputs['Location'].default_value=(semilla*3.1+f*.0008,semilla*1.7+f*.0015,f*vel*.24); mp.inputs['Location'].keyframe_insert('default_value',frame=f)
             for fc in N.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
@@ -101,7 +101,7 @@ def construir(s,n):
     malla('Boveda',V,C,piedra,True)
     # El bote deriva hacia la luz sin acercarse nunca.
     B,F,fl,l=bote((0,30,0),rumbo=.95,energia=260,mece=.8)
-    for f in(1,n): B.location=(-8.2+.9*(f/n),33.0+1.4*(f/n),0); B.keyframe_insert('location',frame=f)
+    for f in(1,n): B.location=(-7.4+.9*(f/n),33.0+1.4*(f/n),0); B.keyframe_insert('location',frame=f)
     agua(700,onda=.020,escala=.55,vel=.35,color=(.003,.006,.010),estela=B)
     c1=(.74,.86,1.0)
     columna(LUZY-5,1,(.30,.22,.20),.55,(.70,.84,1.0)); columna(LUZY,2,(.55,.40,.30,.22),.80,(.80,.90,1.0)); columna(LUZY+6,3,(.30,.25,.20),.50,(.45,.68,1.0))
@@ -111,10 +111,10 @@ def construir(s,n):
         o=luz('AREA',(0,LUZY,30),9000,(math.sin(ang)*40,LUZY-math.cos(ang)*40,30),4,(.55,.74,1.0),tam_y=58); o.visible_camera=False; o.visible_glossy=False; o.data.shape='RECTANGLE'
     # Claridad fria que baja de los ventanales altos (fuera de cuadro): separa los pilares del negro sin aplanarlos.
     for k in range(7):
-        for l in(-1,1): o=luz('AREA',(l*(ANCHO-6),k*PASO*2-8,52),2600 if l<0 else 1500,(l*(ANCHO+5),k*PASO*2+4,8),9,(.36,.56,1.0),tam_y=3); o.visible_camera=False; o.visible_glossy=False
+        for l in(-1,1): o=luz('AREA',(l*(ANCHO-6),k*PASO*2-8,52),5200 if l<0 else 3000,(l*(ANCHO+5),k*PASO*2+4,8),9,(.36,.56,1.0),tam_y=3); o.visible_camera=False; o.visible_glossy=False
     cielo(None,1,color=(.0010,.0018,.0036))
-    for k,(y,fu) in enumerate(((172,.040),(142,.040),(112,.034),(97,.026),(82,.018),(67,.013),(52,.009),(37,.005))): velo(y,fu,26,k)
-    polvo(420,(0,LUZY-9,26),(15,3,52),.055,(.05,.02,-.45),c1,2.2,4)     # motas que bajan por la luz
+    for k,(y,fu) in enumerate(((172,.060),(128,.060),(94,.050),(66,.036),(43,.022))): velo(y,fu,26 if y>50 else 11,k)
+    polvo(170,(0,LUZY-9,24),(17,3,48),.048,(.10,.02,-.30),c1,1.5,4)     # motas que bajan por la luz
     # La llama, vista de lejos, se lee por su halo: brasa y aire tibio alrededor del farol.
     e=mat('Brasa',LLAMA,1,emision=(1,.36,.08),fuerza=95); bpy.ops.mesh.primitive_uv_sphere_add(radius=.032,segments=16,ring_count=10); o=bpy.context.object; o.scale=(1,1,1.9); o.data.materials.append(e); o.parent=F; o.location=(0,0,LLAMA_Z+.012); o.visible_shadow=False; o.visible_diffuse=False
     def tibio(N,mt,x,z,ob): d=mt('SQRT',mt('ADD',mt('MULTIPLY',x,x),mt('MULTIPLY',mt('SUBTRACT',z,2.4),mt('SUBTRACT',z,2.4)))); return mt('MULTIPLY',mt('POWER',mt('SUBTRACT',1,mt('DIVIDE',d,2.4),True),4),.42)

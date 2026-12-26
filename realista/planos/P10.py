@@ -19,7 +19,7 @@ def esquirlas(piezas,padre,n,m,semilla=2,lejos=.45):
         v=me.vertices[r.choice(list(borde))]; p0=Vector(o0['casa'])+v.co-v.normal*r.uniform(.002,.015); o=bpy.data.objects.new('Lasca',r.choice(formas)); bpy.context.scene.collection.objects.link(o); o.parent=padre
         t=r.random(); o.scale=[(.0008+.0042*t**5)*r.uniform(.5,1.3) for _ in range(3)]; d=(Vector(o0['afuera'])*r.uniform(.03,.13)+Vector((r.gauss(0,.02),r.gauss(0,.02),r.gauss(.0,.022)))); g=[r.uniform(-1,1)*2.2 for _ in range(3)]
         ini=CRUJE if r.random()<.35 else ABRE+r.randint(-4,16)
-        if r.random()<lejos: d=Vector((r.uniform(.12,.95),r.uniform(-.25,.35),r.gauss(.02,.10))); d.rotate(Euler((0,0,-.62))); ini=ABRE+r.randint(-6,10)     # las que se van de verdad, hacia donde mira el rostro
+        if r.random()<lejos: d=Vector((r.uniform(.12,.95),r.uniform(-.25,.35),r.gauss(.02,.10))); d.rotate(Euler((0,0,-.62))); o.scale=[c*r.uniform(1.2,2.6) for c in o.scale]; ini=ABRE+r.randint(-6,10)     # las que se van de verdad, hacia donde mira el rostro
         for f in range(1,F+1,3):
             u=max(0,(f-ini)/(F-ini)); u=1-(1-u)**1.7 if u<1 else 1; u=u if f>ini else 0
             o.location=p0+d*u; o.rotation_euler=[a*u for a in g]; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)
