@@ -11,7 +11,7 @@ class Escena:
             import inspect; idn=os.path.basename(inspect.stack()[1].filename)[:-3]; e.ini=next(p['ini'] for p in PLAN['planos'] if p['id']==idn)
     def f(e,seg): return int(round((seg-e.ini)*24))+1
     def __call__(e,seg): return max(1,min(e.n,e.f(seg)))
-    def guante(e,**k): g=Guante(e.s,e.n,**k); g.e=e; return g
+    def guante(e,**k): g=Guante(e.s,e.n,**k); g.e=e; e.__dict__.setdefault('guantes',[]).append(g); return g
     def curva(e,claves,f):
         """Valor (numero o tupla) en el cuadro f de claves=[(seg,valor,modo)]; llega a tiempo a cada segundo."""
         a=claves[0]
@@ -50,7 +50,7 @@ class Escena:
             if q: r.make_compatible(q)
             q=r; o.location=l; o.rotation_quaternion=r; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_quaternion',frame=f)
         e._lin(o); return o
-    def soga(e,fa,fb,largo,k=26,radio=.0007,brillo=1.6,piso=0.,suelta=None,g=9.8,nombre='Hilo',roce=.985,dentro=None):
+    def soga(e,fa,fb,largo,k=26,radio=.00048,brillo=1.1,piso=0.,suelta=None,g=9.8,nombre='Hilo',roce=.985,dentro=None):
         """Hilo con fisica: puntas fa(f), fb(f) (None = libre), largo en m (numero o funcion f). dentro(p)->z del apoyo bajo el punto."""
         L=largo if callable(largo) else (lambda f:largo); a=np.array(fa(1)); b=np.array(fb(1)) if fb and fb(1) is not None else a+np.array((.05,.0,-.05)); P=np.array([a+(b-a)*i/(k-1) for i in range(k)]); P[:,2]-=np.sin(np.linspace(0,math.pi,k))*max(0,L(1)-np.linalg.norm(b-a))*.5; V=P.copy(); sal=[]
         for f in range(-30,e.n+1):
@@ -64,15 +64,48 @@ class Escena:
                 z=piso+radio if dentro is None else np.array([dentro(q) for q in P])+radio; m=P[:,2]<z; P[:,2]=np.where(m,z,P[:,2]); V[m]=V[m]*.25+P[m]*.75
             if f>=1: sal.append(P.copy())
         e.sogas=getattr(e,'sogas',{}); e.sogas[nombre]=sal; return hilo(e,lambda f:sal[f-1],radio,brillo=brillo,nombre=nombre)
+    def _encuadra(e,L,d,f0):
+        """L=[(l,mi,lente)] de un plano. Corrige lo minimo (giro suave y, si hace falta, lente mas abierto) para que el guante quepa en cuadro."""
+        gs=d.get('ve',getattr(e,'guantes',[])[:1])
+        if not gs or gs is True: return L
+        gs=gs if isinstance(gs,(list,tuple)) else [gs]; mx,my=d.get('margen',(.93,.88)); corte=d.get('corte',.012); F=len(L); esc=np.ones(F); sh=np.zeros((F,2)); bas=[]
+        for k in range(F):
+            l,mi,le=L[k]; z=(mi-l).normalized(); x=z.cross(Vector((0,0,1))).normalized(); y=x.cross(z); bas.append((x,y,z)); q=[]
+            for g in gs:
+                if not hasattr(g,'V'): continue
+                if not hasattr(g,'_mu'): g._mu=np.where(g.S[:,1]>corte)[0][::17]
+                p=g.V[f0-1+k][g._mu]-np.array(l); w=p@np.array(z); 
+                if w.min()<.03: continue
+                q.append(np.stack([p@np.array(x)/w/18,p@np.array(y)/w/(18*536/1280)],1))
+            if q and d.get('con'):   # cosas que tambien deben verse
+                p=np.array([c(f0+k) if callable(c) else c for c in d['con']],float)-np.array(l); w=p@np.array(z); p=p[w>.03]; w=w[w>.03]; q.append(np.stack([p@np.array(x)/w/18,p@np.array(y)/w/(18*536/1280)],1))
+            if not q: bas[-1]=None; continue
+            q=np.concatenate(q); lo,hi=q.min(0)*le,q.max(0)*le; esc[k]=max(1,(hi[0]-lo[0])/(2*mx),(hi[1]-lo[1])/(2*my)); sh[k]=(0,0); bas[-1]=(*bas[-1],lo,hi)
+        E=min(d.get('abre',1.9),float(np.quantile(esc,.97))); 
+        for k in range(F):
+            if bas[k] is None: sh[k]=sh[k-1] if k else 0; continue
+            lo,hi=bas[k][3]/E,bas[k][4]/E; le=L[k][2]/E
+            for a,m in((0,mx),(1,my)):
+                v=((hi[a]+lo[a])/2 if hi[a]-lo[a]>2*m else max(0,hi[a]-m)+min(0,lo[a]+m)); sh[k,a]=v*(18 if a==0 else 18*536/1280)/le
+        sg=d.get('calma',7.); w=np.exp(-.5*(np.arange(-24,25)/sg)**2); w/=w.sum(); S=np.stack([np.convolve(np.pad(sh[:,a],24,mode='edge'),w,'valid') for a in(0,1)],1); sal=[]
+        for k,(l,mi,le) in enumerate(L):
+            z=(mi-l); di=z.length; z=z.normalized(); x=z.cross(Vector((0,0,1))).normalized(); y=x.cross(z); sal.append((l,l+(z+x*S[k,0]+y*S[k,1]).normalized()*di,le/E))
+        if E>1.02: print(f'  camara {f0}: lente abierto x{E:.2f}')
+        return sal
     def camara(e,planos,borroso=True):
         """planos=[(segundo, dict(l=,m=,lente=,f=,foco=, l2=,m2=,lente2=, tiembla=, curva=))]. Cada uno empieza en corte seco."""
         c=camara((0,-1,0),(0,0,0),35,foco=1.,f=2.8); cs=[(e(t) if t>e.ini else 1,d) for t,d in planos]; assert cs[0][0]==1,'la primera camara debe empezar con la escena'; e.cortes|={f for f,_ in cs[1:]}; e.cam=c; prev=None
         for i,(f0,d) in enumerate(cs):
-            f1=cs[i+1][0]-1 if i+1<len(cs) else e.n
+            f1=cs[i+1][0]-1 if i+1<len(cs) else e.n; L_=[]
             for f in range(f0,f1+1):
                 t=(f-f0)/max(1,f1-f0); m=d.get('curva','s'); u=suave(t)*.6+t*.4 if m=='s' else 1-(1-t)**3 if m=='f' else t*t*t if m=='e' else t
                 if 'pausa' in d: u=max(0,min(1,(t-d['pausa'][0])/(d['pausa'][1]-d['pausa'][0]))); u=suave(u)
-                l=Vector(mezcla(d['l'],d.get('l2',d['l']),u)); mi=Vector(mezcla(d['m'],d.get('m2',d['m']),u)); a=d.get('tiembla',.0015)*max(.3,(mi-l).length)
+                L_.append((Vector(mezcla(d['l'],d.get('l2',d['l']),u)),Vector(mezcla(d['m'],d.get('m2',d['m']),u)),mezcla(d.get('lente',40),d.get('lente2',d.get('lente',40)),u)))
+            L_=e._encuadra(L_,d,f0)
+            for f in range(f0,f1+1):
+                t=(f-f0)/max(1,f1-f0); m=d.get('curva','s'); u=suave(t)*.6+t*.4 if m=='s' else 1-(1-t)**3 if m=='f' else t*t*t if m=='e' else t
+                if 'pausa' in d: u=max(0,min(1,(t-d['pausa'][0])/(d['pausa'][1]-d['pausa'][0]))); u=suave(u)
+                l,mi,le_=L_[f-f0]; l=l.copy(); mi=mi.copy(); a=d.get('tiembla',.0015)*max(.3,(mi-l).length)
                 nz=lambda k,v:Vector((noise.noise(Vector((f*v,k,i*3.7))),noise.noise(Vector((f*v,k+9,i*3.7))),noise.noise(Vector((f*v,k+17,i*3.7))))); l+=nz(1,.05)*a*2; mi+=nz(30,.06)*a*3
                 for g0,am in d.get('golpes',()):   # sacudida breve cuando algo cae
                     k=f-e.f(g0)
@@ -80,7 +113,7 @@ class Escena:
                 c.location=l; q=(mi-l).to_track_quat('-Z','Y')
                 if d.get('rueda'): q=q@Quaternion((0,0,1),math.radians(d['rueda']))
                 if prev is not None: q.make_compatible(prev)
-                prev=q.copy(); c.rotation_quaternion=q; c.data.lens=mezcla(d.get('lente',40),d.get('lente2',d.get('lente',40)),u); fo=d.get('foco'); fo2=d.get('foco2',fo); c.data.dof.aperture_fstop=d.get('f',2.8)
+                prev=q.copy(); c.rotation_quaternion=q; c.data.lens=le_; fo=d.get('foco'); fo2=d.get('foco2',fo); c.data.dof.aperture_fstop=d.get('f',2.8)
                 if fo is None: dist=(mi-l).length
                 else:
                     a_=(Vector(fo)-l).length; b_=(Vector(fo2)-l).length; v=u if 'cambio' not in d else suave((f-e.f(d['cambio']))/7+.0); dist=a_+(b_-a_)*v
@@ -140,6 +173,7 @@ def taller(e,luna=1.0,relleno=1.0,luz_puerta=1.0,sombras=(),abre=None,muebles=Tr
     muro(-2.6,XE,-.78,3.4,1.0,mu,[vh]); muro(XE+AE,2.6,-.78,3.4,1.0,mu); muro(XE,XE+AE,2.9,3.4,1.0,mu)
     for x in(-2.6,2.6): caja((.1,5,4.2),(x,-1.4,1.3),mu,0)
     caja((7,6,.05),(0,-1.2,-.805),pbr('wood_planks','2k',.6,1,tinte=(.7,.52,.4)),0); mad=pbr('wood_table_worn','2k',1.05,1,tinte=(.8,.62,.5))
+    te=caja((7,6,.05),(0,-1.2,3.38),mad,0); te.visible_shadow=False; te.visible_diffuse=False
     for x in(-1.05,1.05): caja((.07,.07,.74),(x,.48,-.42),mad,.005)
     # ventana: cielo de noche, cuarterones y marco
     ci=mat('Noche',(0,0,0),1,emision=noche,fuerza=1); N=ci.node_tree; R=Red(N); b_=N.nodes['Principled BSDF']; b_.inputs['Specular IOR Level'].default_value=0; g=R.nodo('ShaderNodeNewGeometry'); x=R.nodo('ShaderNodeSeparateXYZ'); P_=g.outputs['Position']; R.une(P_,x.inputs[0])

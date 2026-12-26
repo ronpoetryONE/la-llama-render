@@ -3,7 +3,7 @@ AJUSTES=dict(muestras=22)
 SONIDOS=[(44.40,'cuero',.20),(44.72,'cuerda_grave',.5,'D2'),(45.80,'pizz',.5,'A3'),(45.88,'pizz',.5,'B3'),(45.96,'pizz',.5,'D4'),(47.24,'aire_entra',.4),(47.82,'soplo',.55),(48.02,'cae_cuero',.6),(48.52,'gota',.6,'A4'),(49.56,'cuero',.25),(49.84,'pizz',.45,'F#4'),(50.08,'pizz',.5,'A4'),(51.33,'vela',.45),(51.84,'madera',.45),(52.38,'cruje',.6)]
 def construir(s,n):
     e=Escena(s,n); taller(e,relleno=.6)
-    vela(e,(-.47,-.24,0),.125,energia=20,baja=[(1,.125),(e(51.33),.125),(e(51.33)+3,.058)])
+    vela(e,(-.47,-.24,0),.125,energia=11,baja=[(1,.125),(e(51.33),.125),(e(51.33)+3,.058)])
     g=e.guante(vejez=[(1,0),(e(52.34),0),(e(52.95),1),(n+1,1)],aceite=[(1,0),(e(48.52),0),(e(49.35),1),(n+1,1)],loc=(-.34,.06,.05),mesa=0,semilla=4); g.parche()
     g.p(44.27,'relajada',gira=150,ant=1)
     g.p(44.42,'susto',gira=60,vuelca=16,y=-.02,z=.075,ladea=-10)                  # descubre su sombra enorme
@@ -12,7 +12,7 @@ def construir(s,n):
     g.a(46.35,dobla=6,rueda=-3,z=.075); g.a(46.9,dobla=11,yema=10,z=.055)
     g.p(47.22,'abierta',hincha=.6,dobla=-18,z=.11,brillo=1.5,rueda=0,yema=0); g.p(47.56,hincha=1.0,dobla=-23,pulgar=-10,rueda=8)
     g.p(47.82,'triste',ant=2,dur=1,modo='l',vacio=1,hincha=0,brillo=.10,vida=0)    # se queda sin aire y cae de verdad
-    g.p(47.98,ant=1,dur=2,modo='l',gira=196,vuelca=70,z=-.06,dobla=0,dedos=8,pulgar=8,rueda=0)
+    g.p(47.98,ant=1,dur=2,modo='l',gira=206,vuelca=84,z=-.088,dobla=0,dedos=6,abre=6,pulgar=2,rueda=0)
     g.p(49.00,vacio=.55,brillo=.5,vida=.4,dur=5); g.p(49.54,'relajada',vacio=0,brillo=1.15,vuelca=0,z=.05,dobla=10,gira=180,vida=1,ant=8,dur=4)
     g.p(49.80,'pecho',dobla=14,pulgar=66); g.p(50.08,pulgar=94,saluda=10,ant=4); g.a(50.45,pulgar=84,saluda=-8,dur=4,ant=5); g.a(50.85,pulgar=95,saluda=10,dur=5,ant=8)
     g.p(51.33,'susto',gira=120,vuelca=10,dobla=-8,z=.09,pulgar=-5); g.p(51.84,'relajada',gira=200,dobla=4,z=.07)

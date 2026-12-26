@@ -20,27 +20,27 @@ def cuero(tinte=(.0085,.0076,.0074),rug=.33,vejez=None,aceite=None):
     gra=R.rango(vo.outputs['Distance'],0,.10); fino=R.ruido(V,260,5); h=R.m('ADD',R.m('MULTIPLY',gra,.5),R.m('MULTIPLY',fino,.9)); gr=None
     if vejez is not None:
         ve=vejez(R); fr=R.rango(ve,0,1,-.03,.30,False); pasa=R.rango(R.m('SUBTRACT',fr,R.m('ADD',y,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(V,28,2),.5),.05))),0,.018); gs=[]
-        for es,an in((85,.035),(210,.05)):
+        for es,an in((150,.030),(420,.05)):
             q=R.nodo('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE'); q.inputs['Scale'].default_value=es; R.une(de.outputs[0],q.inputs['Vector']); gs.append(R.rango(q.outputs['Distance'],0,an,1,0))
-        gr=R.m('MULTIPLY',R.m('MAXIMUM',gs[0],R.m('MULTIPLY',gs[1],.6)),pasa); h=R.m('SUBTRACT',h,R.m('MULTIPLY',gr,3))
-    bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.00035; bu.inputs['Strength'].default_value=.55; R.une(h,bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal'])
+        gr=R.m('MULTIPLY',R.m('MULTIPLY',R.m('MAXIMUM',gs[0],R.m('MULTIPLY',gs[1],.5)),R.rango(R.ruido(V,38,3),.42,.62,.08,1)),pasa); h=R.m('SUBTRACT',h,R.m('MULTIPLY',gr,3))
+    bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.00030; bu.inputs['Strength'].default_value=.34; R.une(h,bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal'])
     ge=R.nodo('ShaderNodeNewGeometry'); gas=R.rango(ge.outputs['Pointiness'],.52,.62); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',gas,R.rango(R.ruido(V,40,4),.35,.7,.15,.9)),mx.inputs[0]); mx.inputs[6].default_value=(*tinte,1); mx.inputs[7].default_value=(tinte[0]*4.2,tinte[1]*3.6,tinte[2]*3.2,1); base=mx.outputs[2]
     if gr is not None:
-        q=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(pasa,q.inputs[0]); R.une(base,q.inputs[6]); q.inputs[7].default_value=(.085,.072,.062,1); q2=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',gr,.9),q2.inputs[0]); R.une(q.outputs[2],q2.inputs[6]); q2.inputs[7].default_value=(.008,.006,.005,1); base=q2.outputs[2]
+        q=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(pasa,q.inputs[0]); R.une(base,q.inputs[6]); q.inputs[7].default_value=(.030,.030,.032,1); q2=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',gr,.9),q2.inputs[0]); R.une(q.outputs[2],q2.inputs[6]); q2.inputs[7].default_value=(.075,.072,.070,1); base=q2.outputs[2]
     R.une(base,b.inputs['Base Color']); ru=R.m('ADD',rug-.10,R.m('MULTIPLY',R.ruido(V,55,4),.22))
     if vejez is not None: ru=R.m('ADD',ru,R.m('MULTIPLY',pasa,.28))
     if aceite is not None: ru=R.m('SUBTRACT',ru,R.m('MULTIPLY',aceite(R),.16),sat=True)
-    R.une(ru,b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.55; b.inputs['Sheen Weight'].default_value=.02; return M
-def forrar(M,vb,color=(.30,.10,.025),luz_=(1,.36,.07)):
+    R.une(ru,b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.45; b.inputs['Sheen Weight'].default_value=.02; return M
+def forrar(M,vb,color=(.13,.034,.004),luz_=(1,.27,.03),limite=.052):
     """El reverso del cuero: seda que recibe la luz de adentro, mas viva cuanto mas hondo. Una sola piel de dos caras: nunca se atraviesa."""
     N=M.node_tree; R=Red(N); fu=N.nodes['Principled BSDF']; sal=N.nodes['Material Output']; b=N.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value=(*color,1); b.inputs['Roughness'].default_value=.42; b.inputs['Sheen Weight'].default_value=.4; at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(at.outputs['Vector'],sx.inputs[0]); b.inputs['Emission Color'].default_value=(*luz_,1)
-    R.une(R.m('MULTIPLY',R.m('MULTIPLY',R.rango(sx.outputs[1],-.036,.060,.10,1.5),R.rango(R.ruido(at.outputs['Vector'],45,3),.3,.7,.75,1.2)),vb(R)),b.inputs['Emission Strength'])
-    ge=R.nodo('ShaderNodeNewGeometry'); mx=N.nodes.new('ShaderNodeMixShader'); R.une(ge.outputs['Backfacing'],mx.inputs[0]); R.une(fu.outputs[0],mx.inputs[1]); R.une(b.outputs[0],mx.inputs[2]); R.une(mx.outputs[0],sal.inputs['Surface']); return M
+    R.une(R.m('MULTIPLY',R.m('MULTIPLY',R.rango(sx.outputs[1],-.036,.060,.06,.95),R.rango(R.ruido(at.outputs['Vector'],45,3),.3,.7,.75,1.2)),vb(R)),b.inputs['Emission Strength'])
+    ge=R.nodo('ShaderNodeNewGeometry'); mx=N.nodes.new('ShaderNodeMixShader'); R.une(R.m('MULTIPLY',ge.outputs['Backfacing'],R.m('LESS_THAN',sx.outputs[1],limite)),mx.inputs[0]); R.une(fu.outputs[0],mx.inputs[1]); R.une(b.outputs[0],mx.inputs[2]); R.une(mx.outputs[0],sal.inputs['Surface']); return M
 class Guante:
     """Canales en grados salvo x,y,z (m) y vacio, hincha, vida, brillo, cuenco (0..1). gira 0: la palma mira a +y; 180: mira a la camara de -y.
     vuelca +: cae hacia atras. dobla +: se inclina hacia la palma. dedos +: se cierran. abre +: separa. vacio 1: el cuero queda suelto y cae de verdad."""
-    def __init__(g,s,n,nombre='Guante',loc=(0,0,0),esc=1.0,tinte=(.0085,.0076,.0074),rug=.33,luz_e=.60,cortes=(),vejez=None,aceite=None,semilla=1,color_luz=(1,.58,.24),mesa=None,firme=1.0,flexion=.35,sobra=.045,interior=.6,memoria=.17,aire=7,forro=None,puntadas=1.0):
-        g.s,g.n,g.nombre,g.semilla,g.esc=s,n,nombre,semilla,esc; g.tinte,g.rug=tinte,rug; g.vo=[]; g.K={c:[(1,0.0,'s')] for c in CANALES}; g.K['x'][0]=(1,loc[0],'s'); g.K['y'][0]=(1,loc[1],'s'); g.K['z'][0]=(1,loc[2],'s'); g.K['dedos'][0]=(1,14.,'s'); g.K['vida'][0]=(1,1.,'s'); g.K['brillo'][0]=(1,1.,'s'); g.K['cuenco'][0]=(1,.5,'s'); g.cortes=set(cortes); g.par=[]; g.fis=dict(firme=firme,flexion=flexion,sobra=sobra,mesa=mesa,interior=interior,memoria=memoria,aire=aire)
+    def __init__(g,s,n,nombre='Guante',loc=(0,0,0),esc=1.0,tinte=(.0085,.0076,.0074),rug=.33,luz_e=.34,cortes=(),vejez=None,aceite=None,semilla=1,color_luz=(1,.52,.18),mesa=None,firme=1.0,flexion=.35,sobra=.045,interior=.6,memoria=.20,aire=7,forro=None,puntadas=1.0):
+        g.s,g.n,g.nombre,g.semilla,g.esc=s,n,nombre,semilla,esc; g.tinte,g.rug=tinte,rug; g._vj=vejez; g.vo=[]; g.K={c:[(1,0.0,'s')] for c in CANALES}; g.K['x'][0]=(1,loc[0],'s'); g.K['y'][0]=(1,loc[1],'s'); g.K['z'][0]=(1,loc[2],'s'); g.K['dedos'][0]=(1,14.,'s'); g.K['vida'][0]=(1,1.,'s'); g.K['brillo'][0]=(1,1.,'s'); g.K['cuenco'][0]=(1,.5,'s'); g.cortes=set(cortes); g.par=[]; g.fis=dict(firme=firme,flexion=flexion,sobra=sobra,mesa=mesa,interior=interior,memoria=memoria,aire=aire)
         g.S=_M['S'].astype('f8'); g.C=[tuple(int(i) for i in c if i>=0) for c in _M['C']]; g.vb=[]; g.pegados=[]; v=lambda cl:(None if cl is None else (lambda R:R.valor(cl) if isinstance(cl,list) else R.valor(None,cl)))
         def vbr(R): q=R.nodo('ShaderNodeValue'); q.outputs[0].default_value=1; g.vb.append(q); return q.outputs[0]
         g.vbr=vbr; me=bpy.data.meshes.new(nombre); me.from_pydata(g.S.tolist(),[],g.C); me.update(); g._reposo(me,g.S); me.shade_smooth(); me.materials.append(forrar(cuero(tinte,rug,v(vejez),v(aceite)),vbr,*(forro or ()))); o=bpy.data.objects.new(nombre,me); s.collection.objects.link(o); g.o=o
@@ -50,7 +50,7 @@ class Guante:
         for hu,loc_,k,tam in(('base',(0,-.012,0),1.0,.013),('palma',(0,-.050,0),.30,.008)):   # la luz vive en el hueco: baja por el puno y bana lo que tiene debajo
             L=luz('POINT',(0,0,0),luz_e*k,tam=tam,color=color_luz); L.visible_camera=False; L.visible_glossy=False; L['k']=k; L['h']=hu; L['p']=(0,.030,0) if hu=='base' else (0,.075,0); g.luces.append(L)
         g.luz_e=luz_e; g.brillo_hilo=puntadas; g.estrella=[]
-        for off,en,tam,col in((( -.42,-.30,.34),1.0,.11,(1,.96,.90)),((.34,.30,.30),1.0,.09,(.62,.76,1)),((.10,-.42,-.02),.35,.30,(1,.74,.48))):
+        for off,en,tam,col in((( -.42,-.30,.34),.62,.11,(1,.95,.88)),((.34,.30,.30),.55,.09,(.62,.76,1)),((.10,-.42,-.02),.35,.30,(1,.74,.48))):
             L=luz('AREA',(0,0,0),en,(0,0,0),tam,col); L.visible_camera=False; L['off']=off; L.data.spread=math.radians(70); g.estrella.append(L)
         if puntadas: g._puntadas(); g._bordado()
     def _reposo(g,me,P): at=me.attributes.new('reposo','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',np.asarray(P,'f4').ravel())
@@ -256,8 +256,8 @@ class Guante:
             else: mm=None
             aire0=g.fis.get('interior',1.0); t.use_pressure=True
             for f,h in enumerate(g.hist,1):
-                t.effector_weights.gravity=.35+.75*min(1,h['vacio']); t.effector_weights.keyframe_insert('gravity',frame=f); t.pin_stiffness=g.fis['firme']*(1-min(1,h['vacio']))**2; t.keyframe_insert('pin_stiffness',frame=f)
-                t.uniform_pressure_force=aire0*(1-min(1,h['vacio']))+h['hincha']*6; t.keyframe_insert('uniform_pressure_force',frame=f)
+                t.effector_weights.gravity=.35+.75*min(1,h['vacio']); t.effector_weights.keyframe_insert('gravity',frame=f); t.pin_stiffness=g.fis['firme']*(1-.78*min(1,h['vacio']))**2; t.keyframe_insert('pin_stiffness',frame=f)
+                t.uniform_pressure_force=aire0*(1-2.2*min(1,h['vacio']))+h['hincha']*6; t.keyframe_insert('uniform_pressure_force',frame=f)
             # aire que mueve el puno
             bpy.ops.object.effector_add(type='TURBULENCE',location=(0,0,0)); tu=bpy.context.object; tu.field.strength=g.fis.get('aire',7); tu.field.size=2.2; tu.field.flow=.0; tu.field.noise=.6
             pre=24; s.frame_start=1-pre; m.point_cache.frame_start=1-pre; m.point_cache.frame_end=g.n; V=np.empty((g.n,n,3),'f4')
@@ -278,6 +278,30 @@ class Guante:
         g.boca=V[:,(g.S[:,1]<-.024)].mean(1); g.V=V; g._cache(g.o,ruta,n); g.o.modifiers.new('sb','SUBSURF').render_levels=1; g.o.modifiers['sb'].levels=0;
         for i,(o,I,B,H) in enumerate(g.pegados):
             r2=f'{dr}/{cl}_cosido{i}_{len(H)}.pc2'; U=np.stack([g._viaja(V[k],I,B,H) for k in range(g.n)]); _pc2(r2,U); g._cache(o,r2,len(H))
+    def corta(g,dedo,f0,ancla=lambda f:None,largo=lambda f:.07,pega=lambda f:0.,empuje=(.10,-.25,.35)):
+        """Desde f0 el dedo se suelta y cuelga de un hilo con fisica de pendulo. pega(f) 0..1: vuelve a su sitio. Devuelve (objeto, socket(f), base(f))."""
+        w=g.W[dedo+'0']+g.W[dedo+'1']+g.W[dedo+'2']; esta=w>.5; ma=forrar(cuero(g.tinte,g.rug,(lambda R:R.valor(g._vj)) if g._vj else None),g.vbr,limite=9.)
+        idx=np.where(esta)[0]; pos=-np.ones(len(g.S),int); pos[idx]=range(len(idx)); caras=[c for c in g.C if all(esta[i] for i in c)]; resto=[c for c in g.C if not all(esta[i] for i in c)]
+        me=bpy.data.meshes.new('SinDedo'); me.from_pydata(g.S.tolist(),[],resto); me.update(); g._reposo(me,g.S); me.shade_smooth(); me.materials.append(ma); o2=bpy.data.objects.new('SinDedo',me); g.s.collection.objects.link(o2); g._cache(o2,g.ruta_sim,len(g.S)); o2.modifiers.new('sb','SUBSURF').render_levels=1
+        V0=g.V[f0-1][idx]; bi=np.where((w[idx]<.75))[0]; B0=V0[bi].mean(0); d=malla('Dedo',(V0-B0).tolist(),[tuple(int(pos[i]) for i in c) for c in caras],ma,True); g._reposo(d.data,g.S[idx]); d.modifiers.new('sb','SUBSURF').render_levels=1
+        visible(g.o,[(1,f0-1)]); visible(o2,[(f0,g.n)]); visible(d,[(f0,g.n)])
+        tri=np.array(g._tri)   # las puntadas que iban en el dedo se van con el
+        for o,I,Bc,H in g.pegados:
+            k=np.where(esta[I].all(1))[0]
+            if len(k)==0: continue
+            nv=len(I); ruta=o.modifiers['Cache'].filepath; U=np.fromfile(ruta,'<f4',offset=32).reshape(g.n,nv,3); U[f0-1:,k]=np.array([0,0,-50.]); _pc2(ruta,U)
+        ejes=V0[np.argmax(g.S[idx,1])]-B0; ejes/=np.linalg.norm(ejes); so=lambda f: Vector(g.V[max(1,min(g.n,f))-1][idx[bi]].mean(0)); M0=g.mat[f0]['m_'+dedo].inverted(); p=np.array(so(f0)); v=np.array(empuje); dirv=Vector(ejes); G=[]; d.rotation_mode='QUATERNION'; sub=8
+        for f in range(1,g.n+1):
+            if f<f0: G.append(so(f)); continue
+            A=np.array(so(f)); L=max(.001,largo(f)); u=pega(f)
+            for _ in range(sub):
+                v[2]-=9.8/24/sub; v*=.993; p=p+v/24/sub; r=p-A; R_=np.linalg.norm(r)
+                if R_>L: n_=r/R_; p=A+n_*L; v-=n_*max(0,v@n_)
+            r=Vector(p-A); cae=(r.normalized() if r.length>.004 else Vector((0,0,-1))); dirv=dirv.lerp(cae,.16).normalized(); q=Vector(ejes).rotation_difference(dirv); M=g.mat[f]['m_'+dedo]@M0; qm=M.to_quaternion(); pm=M@Vector(B0)
+            Q=q.slerp(qm,u); P=Vector(p).lerp(pm,u)
+            if u>.98: p=np.array(pm); v=np.zeros(3); dirv=(qm@Vector(ejes)).normalized()
+            d.location=P; d.rotation_quaternion=Q; d.keyframe_insert('location',frame=f); d.keyframe_insert('rotation_quaternion',frame=f); G.append(P.copy())
+        constante(d,g.cortes); g.dedo=d; return d,so,lambda f:G[max(1,min(g.n,f))-1]
     def _cache(g,o,ruta,n):
         m=o.modifiers.new('Cache','MESH_CACHE'); m.cache_format='PC2'; m.filepath=ruta; m.frame_start=1; m.interpolation='LINEAR'; m.forward_axis='POS_Y'; m.up_axis='POS_Z'; m.deform_mode='OVERWRITE'
     def _fk(g,e,f):
