@@ -1,8 +1,9 @@
 from nucleo import *
 from habitacion import *
-AJUSTES=dict(muestras=40)
+AJUSTES=dict(muestras=28)
 def construir(s,n):
     # la misma habitacion; la puerta se abre sola y el alba entra hasta nuestros pies. En el umbral espera el farol.
+    s.cycles.adaptive_threshold=.035; s.cycles.max_bounces=6; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=3
     cielo('qwantani_sunrise',.30,giro=-2.13,color=(1,.84,.70))
     R=habitacion([(1,0),(n,0)],1,silla=None); px,pw,ph=PUERTA; p=R['puerta']
     for f in range(1,n+1): t=max(0,min(1,(f-10)/140)); p.rotation_euler=(0,0,-math.radians(106)*(suave(t)*.7+t*.3 if t<1 else 1)); p.keyframe_insert('rotation_euler',frame=f)

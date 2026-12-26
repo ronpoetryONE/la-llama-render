@@ -1,8 +1,9 @@
 from nucleo import *
 from cafe import *
-AJUSTES=dict(muestras=48,paso=1)
+AJUSTES=dict(muestras=32,paso=2)
 def construir(s,n):
     # el sol cruza la mesa y enciende las tazas una tras otra; dos hilos de vapor se trenzan
+    s.cycles.adaptive_threshold=.035; s.cycles.max_bounces=6; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=3
     A,B=(-.086,.0),(.086,.012); local(sol=9,fuerza=3,repisa=False); servicio(A,B,cosas=False); arbol(hueco=.16)
     luz('AREA',(-1.2,-1.4,1.6),7,(0,0,.8),1.2,(1,.66,.40))
     # una nube baja (panel opaco fuera de cuadro) se retira y deja pasar el sol de izquierda a derecha

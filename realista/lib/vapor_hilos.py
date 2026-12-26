@@ -29,7 +29,7 @@ def hilos(cuadro,fuentes,ancho,alto,W=360,vida=108,puntos=170,sube=.155,turb=.08
         z=P[:,2]; s=np.clip(z/alto,0,1.2); v=_lee(F,P/escala*15+np.array([3+T*1.1,7+T*.7,11-T*2.2],np.float32)); v2=_lee(F,P/(escala*2.6)*15+np.array([13+T*.5,21,5-T*.8],np.float32)); am=turb*np.clip(z/.05,.05,1)*(.55+.75*s); d=(v*.55*np.clip(z/.09,.15,1)[:,None]+v2*.75)*am[:,None]*abre; d[:,2]=d[:,2]*.35+sube*(.75+.5*np.clip(z/.10,0,1))
         if trenza and len(fuentes)==2:
             def eje(q):   # linea central de cada hilo; se usa su pendiente para no comprimir el vapor
-                sv=np.clip((q-.04)/.30,0,1); sv=sv*sv*(3-2*sv); f=4.6*q+T*.07+Q*np.pi; xc=sum(f_[0] for f_ in fuentes)/2; x0=np.where(Q==0,fuentes[0][0],fuentes[1][0]); return x0*(1-sv)+(xc+trenza*np.cos(f))*sv, trenza*np.sin(f)*sv
+                sv=np.clip((q-.04)/.30,0,1); sv=sv*sv*(3-2*sv); f=6.4*q-.25-T*.02+Q*np.pi; xc=sum(f_[0] for f_ in fuentes)/2; x0=np.where(Q==0,fuentes[0][0],fuentes[1][0]); return x0*(1-sv)+(xc+trenza*np.cos(f))*sv, trenza*np.sin(f)*sv
             (xa,ya),(xb,yb)=eje(s),eje(s+.02); vz=d[:,2]/(alto*.02); d[:,0]+=(xb-xa)*vz; d[:,1]+=(yb-ya)*vz
         P=P+d.astype(np.float32)*h
     ed=(T-E)/dt; pe=K*np.clip(ed/6,0,1)*np.clip((1-ed/vida)*1.6,0,1)*np.clip((alto*.97-P[:,2])/(alto*.35),0,1); o=np.zeros((H,W),np.float32); px=(P[:,0]/ancho+.5)*W; py=P[:,2]/alto*H
