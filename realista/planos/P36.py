@@ -35,7 +35,7 @@ def superficie(n):
     h=None
     for e,k,v in((.55,.62,.6),(1.7,.36,1),(4.9,.125,1.4),(13,.026,1.8)):
         t=R.nodo('ShaderNodeTexNoise',noise_dimensions='4D'); t.inputs['Scale'].default_value=e; t.inputs['Detail'].default_value=0; R.une(pos,t.inputs['Vector']); R.une(R.m('MULTIPLY',w,v),t.inputs['W']); q=R.m('MULTIPLY',t.outputs[0],k); h=q if h is None else R.m('ADD',h,q)
-    bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.62; R.une(h,bu.inputs['Height']); gl=R.nodo('ShaderNodeBsdfGlass'); gl.inputs['IOR'].default_value=1.333; gl.inputs['Roughness'].default_value=0; R.une(bu.outputs[0],gl.inputs['Normal'])
+    bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.36; R.une(h,bu.inputs['Height']); gl=R.nodo('ShaderNodeBsdfGlass'); gl.inputs['IOR'].default_value=1.333; gl.inputs['Roughness'].default_value=0; R.une(bu.outputs[0],gl.inputs['Normal'])
     lp=R.nodo('ShaderNodeLightPath'); em=R.nodo('ShaderNodeEmission'); em.inputs[0].default_value=(.0055,.0275,.0375,1); em.inputs[1].default_value=1; mx=R.nodo('ShaderNodeMixShader'); R.une(R.rango(lp.outputs['Ray Length'],1.5,10.5,0,1),mx.inputs[0]); R.une(gl.outputs[0],mx.inputs[1]); R.une(em.outputs[0],mx.inputs[2]); R.une(mx.outputs[0],N.nodes['Material Output'].inputs['Surface']); o=plano(200,(0,0,SUP),M); o.visible_shadow=False; o.visible_diffuse=False; return o
 def construir(s,n):
     # El farol se hunde y casi se apaga; en «Dios» (cuadro 92) baja la luz, lo envuelve y lo sube hasta la superficie de oro.
@@ -46,7 +46,7 @@ def construir(s,n):
         return c.outputs[0]
     hondo=rampa(R.rango(z,-.85,.0,0,1,False),[(0,(.0005,.0020,.0046)),(.55,(.0024,.0115,.0200)),(1,(.0055,.0275,.0375))])
     zs_=R.m('ADD',R.m('MULTIPLY',z,.905),R.m('MULTIPLY',sx.outputs[1],.425)); cie=rampa(R.rango(zs_,0,1,0,1,False),[(0,(.01,.03,.045)),(.55,(.012,.036,.042)),(.78,(.10,.055,.03)),(.90,(.34,.15,.04)),(.965,(1.1,.52,.15)),(.99,(3.2,1.8,.62)),(1,(11,7.4,3.2))])
-    su=R.valor([(1,.10),(80,.08),(140,1.0),(n,2.9)]); es=R.nodo('ShaderNodeVectorMath',operation='SCALE'); R.une(cie,es.inputs[0]); R.une(su,es.inputs['Scale']); lp=R.nodo('ShaderNodeLightPath'); arr=R.m('MULTIPLY',R.m('GREATER_THAN',z,0),R.m('GREATER_THAN',lp.outputs['Transmission Depth'],.5)); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(arr,mx.inputs[0]); R.une(hondo,mx.inputs[6]); R.une(es.outputs[0],mx.inputs[7]); R.une(mx.outputs[2],N.nodes['Background'].inputs[0]); N.nodes['Background'].inputs[1].default_value=1
+    su=R.valor([(1,.10),(80,.08),(140,1.0),(n,4.0)]); es=R.nodo('ShaderNodeVectorMath',operation='SCALE'); R.une(cie,es.inputs[0]); R.une(su,es.inputs['Scale']); lp=R.nodo('ShaderNodeLightPath'); arr=R.m('MULTIPLY',R.m('GREATER_THAN',z,0),R.m('GREATER_THAN',lp.outputs['Transmission Depth'],.5)); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(arr,mx.inputs[0]); R.une(hondo,mx.inputs[6]); R.une(es.outputs[0],mx.inputs[7]); R.une(mx.outputs[2],N.nodes['Background'].inputs[0]); N.nodes['Background'].inputs[1].default_value=1
     superficie(n)
     B=bpy.data.objects.new('Hundido',None); s.collection.objects.link(B); vida=[(1,.95),(46,.62),(88,.20),(104,.22),(150,.85),(n,1.0)]
     P,F,l=lampara((0,0,-.13),1.0,1.5,rot=.5,semilla=6,encendida=vida,brillo=5); P.parent=B
@@ -74,7 +74,7 @@ def construir(s,n):
     # camara: baja con el, se detiene en lo hondo y luego levanta la vista
     c=camara((0,-1.5,.5),(0,0,.5),45,foco=(0,0,.5),f=2.0); prev=None; zs=zb(1)-.02; xs=0
     for f in range(1,n+1):
-        s.frame_set(f); zs+=(zb(f)-zs)*.24; k=suave((f-104)/(n-112)); xs+=(B.location.x-xs)*.04; l=Vector((.10*math.sin(f*.01),-mezcla(1.25,1.36,k),mezcla(zs-.05,zs-.68,k))); m=Vector((xs*.7,0,mezcla(zs-.03,zb(f)+.27,k))); q=(m-l).to_track_quat('-Z','Y')
+        s.frame_set(f); zs+=(zb(f)-zs)*.24; k=suave((f-104)/(n-112)); xs+=(B.location.x-xs)*.04; l=Vector((.10*math.sin(f*.01),-mezcla(1.25,1.36,k),mezcla(zs-.05,zs-.68,k))); m=Vector((xs*.7,0,mezcla(zs-.03,zb(f)+.34,k))); q=(m-l).to_track_quat('-Z','Y')
         if prev: q.make_compatible(prev)
         prev=q.copy(); c.location=l; c.rotation_quaternion=q; c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_quaternion',frame=f); bl=B.matrix_world@Vector((0,0,-.035)); c.data.dof.focus_distance=(bl-l).length; c.data.dof.keyframe_insert('focus_distance',frame=f); c.data.lens=mezcla(45,27,k); c.data.keyframe_insert('lens',frame=f)
         ha.location=bl+(bl-l).normalized()*.12; ha.rotation_mode='QUATERNION'; ha.rotation_quaternion=(l-bl).to_track_quat('Z','Y'); ha.keyframe_insert('location',frame=f); ha.keyframe_insert('rotation_quaternion',frame=f)
