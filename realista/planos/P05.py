@@ -3,7 +3,7 @@ from efectos_a import *
 from efectos_a import _N, _esf
 AJUSTES=dict(muestras=22,paso=2)
 SALTO=20   # cuadro en que ceden las hebras de la cuerda («no depender de nada»)
-SONIDOS=[]
+SONIDOS=[(SALTO,'scratch',.11),(SALTO+5,'card',.06)]   # dos hebras saltan
 SALTAN={4:SALTO,9:SALTO,1:SALTO+5}   # hebra: cuadro
 def cuerda(z0,z1,zr,x=0,y=0,radio=.0125,sem=1):
     """Cuerda de canamo de tres cordones hechos de hebras. En zr dos cordones estan rotos y abiertos; uno solo aguanta."""

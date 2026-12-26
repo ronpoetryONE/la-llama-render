@@ -165,6 +165,23 @@ def granos_sueltos(pts,semilla=3,esc=1.0):
                 if e>0: c-=n_*e*.85
             t=(c.z+1)/2; f=1-.38*t**2; b.append((c.x*.0036*f,c.y*.0036*f,c.z*.0052))
         o=malla('Arilo',b,[tuple(p.vertices) for p in _esf(4).polygons],M,True); o.parent=P; g=bpy.data.objects.new('P',_esf(3).copy()); g.data.materials.clear(); g.data.materials.append(se); bpy.context.scene.collection.objects.link(g); g.scale=(.0011,.0014,.0028); g.parent=P
+def pabilo(P,cal,frio=None):
+    """Mecha del farol: cinta de algodon chamuscada, apoyada en LLAMA_Z. cal: claves de calor de la brasa (0 apagada). La brasa vive en manchas del borde y se enfria a trozos."""
+    M=mat('Pabilo',(.30,.25,.19),.95); M.cycles.emission_sampling='NONE'; k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; tc=k.n('ShaderNodeTexCoord').outputs['Object']; sx=k.n('ShaderNodeSeparateXYZ'); k.pon(sx.inputs[0],tc); no=k.ruido(tc,620,5,w=k.tiempo(.5),rug=.62); z=k.m('ADD',sx.outputs[2],k.m('MULTIPLY',k.m('SUBTRACT',no,.5),.0030))
+    k.pon(b.inputs['Base Color'],k.mix(k.mr(z,.0006,.0026),(.060,.045,.032),(.004,.0035,.0035))); c=k.valor(cal); br=k.m('MULTIPLY',k.mr(z,.0028,.0050),k.mr(no,.40,.62,.02,1.5)); k.pon(b.inputs['Emission Color'],k.mix(br,(1,.05,.004),(1,.27,.045))); k.pon(b.inputs['Emission Strength'],k.m('MULTIPLY',c,k.m('POWER',br,1.6)))
+    nx,ny=48,8; T=[]
+    for j in range(ny+1):
+        for i in range(nx+1):
+            u=i/nx-.5; v=j/ny-.5; T.append((u*.0074+.00035*noise.noise(Vector((u*9,v*3,3)))+.00012*noise.noise(Vector((u*60,v*9,5))),v*.0019+.0003*noise.noise(Vector((u*7,v*4,8))),.0040+.0009*noise.noise(Vector((u*5,v*2,1)))+.0006*noise.noise(Vector((u*19,v*7,2)))+.00025*noise.noise(Vector((u*70,v*20,4)))-.0012*abs(u*2)**3))
+    B=[((i/nx-.5)*.0074,(j/ny-.5)*.0019,0) for j in range(ny+1) for i in range(nx+1)]; q=len(B); W=nx+1; C=[(q+j*W+i,q+j*W+i+1,q+(j+1)*W+i+1,q+(j+1)*W+i) for j in range(ny) for i in range(nx)]
+    C+=[(i,i+1,q+i+1,q+i) for i in range(nx)]+[(ny*W+i+1,ny*W+i,q+ny*W+i,q+ny*W+i+1) for i in range(nx)]+[((j+1)*W,j*W,q+j*W,q+(j+1)*W) for j in range(ny)]+[(j*W+nx,(j+1)*W+nx,q+(j+1)*W+nx,q+j*W+nx) for j in range(ny)]
+    o=malla('Pabilo',B+T,C,M,True); o.location=(0,0,LLAMA_Z-.0030); o.parent=P; R=random.Random(4)
+    pe=mat('Hilacha',(.012,.010,.009),.9)
+    for i in range(16):   # hilachas quemadas
+        x=R.uniform(-.0035,.0035); cv=bpy.data.curves.new('Hi','CURVE'); cv.dimensions='3D'; cv.bevel_depth=.00007; cv.materials.append(pe); sp=cv.splines.new('POLY'); sp.points.add(5); d=Vector((R.gauss(0,.5),R.gauss(0,.4),1)).normalized(); L=R.uniform(.0006,.0017)
+        for a,p in enumerate(sp.points): t=a/5; p.co=(x+d.x*L*t,R.uniform(-.0002,.0002)+d.y*L*t,.0036+d.z*L*t-.0005*t*t,1)
+        h=bpy.data.objects.new('Hi',cv); bpy.context.scene.collection.objects.link(h); h.parent=o
+    return o
 def nunca_cero(minimo=1e-4):
     """Una luz que llega a energia 0 hace que Cycles pierda las demas al reusar datos entre cuadros: se deja en casi cero."""
     for o in bpy.data.objects:
