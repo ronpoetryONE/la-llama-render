@@ -39,7 +39,7 @@ def construir(s,n):
     # Una llama grande y serena, y una vela fina que nunca ardio. Un soplo inclina a la grande; la pequena recibe el fuego; detras, el sol.
     k,c,bg=cielo_oro('industrial_sunset_02_puresky',1.,az=1.0,res='4k',tinte=(.115,.071,.050),comprime=8.,gama=1.25,sat=1.15,alto=(.10,.19,.55),alto_r=(.005,.125))
     AZ=.082; alt=lambda f: mezcla(-.030,.022,suave((f+8)/(n+30)))
-    sol(k,c,alt,AZ,radio=.0125,fuerza=9.,aura=1.7,color=(1.,.36,.075))
+    sol(k,c,alt,AZ,radio=.0125,fuerza=5.2,aura=1.9,color=(1.,.40,.085))
     for f in range(1,n+1): bg.inputs[1].default_value=mezcla(.55,1.30,suave((f-20)/(n-25))); bg.inputs[1].keyframe_insert('default_value',frame=f)     # amanece mientras prende
     s.cycles.adaptive_threshold=.02; s.cycles.max_bounces=10
     # repisa de piedra gastada junto al agua
@@ -51,7 +51,7 @@ def construir(s,n):
     for j in range(ny):
         for i in range(nx): a=j*(nx+1)+i; C.append((a,a+1,a+nx+2,a+nx+1))
     malla('Repisa',V,C,pi,True)
-    agua(6000,loc=(0,0,-3),onda=.02,escala=.4,vel=.4,color=(.010,.009,.010))
+    agua(6000,loc=(0,0,-3),onda=.30,escala=.55,vel=.5,rug=.10,color=(.010,.009,.010))
     cerro(1500,-1500,1500,60,4.2,520,alto=60,cerca=(.020,.013,.020),lejos=(.060,.028,.020),oro=(.16,.05,.010),az=AZ,abre=.10)
     m1=cera('CeraGrande',(.70,.49,.19),.0)[0]; m2=cera('CeraPequena',(.70,.46,.20),.0)[0]
     pg=vela((GX,0,0),.0255,.066,3,m1); pp=vela((PX,-.004,0),.0095,.0742,8,m2,usada=.30)
