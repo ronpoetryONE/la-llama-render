@@ -44,11 +44,15 @@ def construir(s, n):
     visible(ni, [(F(446.52), F(449.28) - 1)])
     PU = [(443.8, 95), (444.78, 95), (444.9, 130, 'e'), (445.4, 60), (446.5, 60), (446.54, 2.0, 'h'), (446.95, 5, 'e'), (449.26, 5.5), (449.3, 70, 'h'), (451.05, 70), (451.4, 12, 'e'), (453.2, 10)]
     e.valor(e.luz_puerta.data, 'energy', PU)
-    puerta_abre(e, [(443.8, 0), (451.1, 0), (451.24, 9, 'e'), (452.3, 96, 's'), (453.2, 104)], [(443.8, 0), (451.08, 0), (451.3, 1.5), (452.0, 4), (452.4, 6), (453.2, 12)], sol=400)
+    _A, _S = puerta_abre(e, [(443.8, 0), (451.1, 0), (451.24, 9, 'e'), (452.3, 96, 's'), (453.2, 104)], [(443.8, 0), (451.08, 0), (451.3, 1.5), (452.0, 4), (452.4, 6), (453.2, 12)], sol=400)
     lp = next((m for m in bpy.data.materials if m.name.startswith('LuzPuerta'))).node_tree.nodes['Principled BSDF'].inputs
     v = lp['Emission Strength'].default_value
-    lp['Emission Color'].default_value = (1, 0.6, 0.28, 1)
-    e.valor(lp['Emission Strength'], 'default_value', [(443.8, v), (451.08, v), (451.3, 4, 'e'), (452.2, 4.0), (453.2, 9)])
+    e.valor(lp['Emission Strength'], 'default_value', [(443.8, v * 1.8), (451.08, v * 1.8), (451.3, 9, 'e'), (451.75, 7), (452.75, 1.6), (453.2, 1.5)])
+    e.valor(_A.data, 'energy', [(443.8, 0), (451.08, 0), (451.3, 1.5), (452.0, 5), (452.8, 9), (453.2, 10)])
+    e.valor(_S.data, 'energy', [(443.8, 0), (451.08, 0), (451.3, 600), (451.7, 1700, 'e'), (452.75, 320), (453.2, 260)])
+    _S.visible_glossy = False
+    resplandor(e, (PX - 0.08, 1.42), 0.8)
+    luz_viva(e, (PX - 0.08, 1.42))
     hz = haz((PX, 4.62, 2.05), (PX, 2.0, 0.35), 0.4, 1.0, (1, 0.7, 0.4), 0.016, exp=1.6)
     hz.visible_shadow = False
     visible(hz, [(F(451.22), n)])
