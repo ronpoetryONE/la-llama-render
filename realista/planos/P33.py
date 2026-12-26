@@ -1,7 +1,9 @@
 from nucleo import *
 from oficina import *
 from nucleo import _img
-AJUSTES=dict(muestras=32,paso=3)
+PRENDE=16                                         # cuadro en que nace la llama
+AJUSTES=dict(muestras=28,paso=4)
+SONIDOS=[(PRENDE,'v2_fosforo',.12)]
 # «Un pequeño Yo Soy»: la Biblia abierta en Éxodo 3, las gafas encima. Nace la llama y aparece, viva y diminuta, en cada cristal.
 def pagina(q,lado,a=.158,l=.232,alto=.021,img=None):
     """Mitad del libro abierto: el lomo de hojas sube desde el pliegue y baja al borde. lado=-1 izquierda, 1 derecha."""
@@ -43,8 +45,8 @@ def construir(s,n):
                 F=pt+rr*d; fuera=abs(math.atan2(F.x-CF.x,F.y-CF.y)); e=abs(d-.27)*2+abs(w-.30)+abs(u-.10)*.5+(3 if fuera<.6 else 0)+(2 if F.y>y-.335 and abs(F.x-x)<.24 else 0)
                 if mejor is None or e<mejor[0]: mejor=(e,F,pt,d,u,w)
     _,F,PT,d,u,w=mejor; print('reflejo: farol',[round(k,3) for k in (F-Vector((x,y,z)))],'dist',round(d,3),'punto',round(u,2),round(w,2)); lam=(F.x,F.y,z-.001)
-    K0=[(1,0),(16,0),(46,.75),(76,1),(n,1)]; lampara(lam,energia=9.5,rot=-1.50,encendida=K0,semilla=2,brillo=4.5)
-    a=luz('AREA',(-.3,4.2,2.4),16,(0,1.6,.8),2.0,(.45,.62,1.0)); a.visible_camera=False; a.visible_glossy=True
+    K0=[(1,0),(PRENDE,0),(46,.75),(76,1),(n,1)]; lampara(lam,energia=9.5,rot=-1.50,encendida=K0,semilla=2,brillo=4.5)
+    a=luz('AREA',(-.3,4.2,2.4),27,(0,1.6,.8),2.0,(.45,.62,1.0)); a.visible_camera=False; a.visible_glossy=True
     c=camara((x+.07,y-.62,z+.19),(x+.05,y-.13,z+.05),70,foco=(x+.05,y-.14,z+.05),f=3.2)
     recorrido(c,[(1,(x-.015,y-.66,z+.205),(x+.035,y-.13,z+.045),62),(n,tuple(CF),tuple(PT+Vector((-.004,0,-.003))),88)],.0,foco=False)
     D=(PT-CF).length; vi=Rl/2*d/(Rl/2+d); print('imagen virtual a',round(vi,3),'detras del cristal, alto',round(.028*Rl/2/(Rl/2+d),4))

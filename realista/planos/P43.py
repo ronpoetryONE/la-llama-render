@@ -1,6 +1,8 @@
 from nucleo import *
 from bloqueg import *
-AJUSTES=dict(muestras=22,paso=6)
+import taller as TL
+AJUSTES=dict(muestras=22,paso=4)
+SONIDOS=[]          # nadie se mueve: el silencio de la sala es la accion
 def libro_abierto(mp,mt_,semilla):
     """Libro abierto con lomo hundido y hojas que se curvan; el papel lleva renglones grises, no palabras."""
     r=random.Random(semilla); g=vacio(); W,H=.125,.185; ap=r.uniform(.35,.65)
@@ -50,7 +52,11 @@ def construir(s,n):
     for f in range(1,n+1,4): cx.outputs[0].default_value=.35*math.sin(f*.011); cz.outputs[0].default_value=2.55+.12*math.sin(f*.017+1); cx.outputs[0].keyframe_insert('default_value',frame=f); cz.outputs[0].keyframe_insert('default_value',frame=f)
     dx=mt('SUBTRACT',sx.outputs[0],cx.outputs[0]); dz=mt('SUBTRACT',sx.outputs[2],cz.outputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',dx,dx),mt('MULTIPLY',mt('MULTIPLY',dz,dz),1.15)))
     ne=ruido(g,.55,3,.5); gl=ruido(g,38,2); pi=mt('FLOOR',mt('DIVIDE',mt('ADD',sx.outputs[0],50),1.3),0); pj=mt('FLOOR',mt('DIVIDE',mt('ADD',sx.outputs[2],50),1.2),0); wn=N.nodes.new('ShaderNodeTexWhiteNoise'); cb=N.nodes.new('ShaderNodeCombineXYZ'); K(pi,cb.inputs[0]); K(pj,cb.inputs[1]); K(cb.outputs[0],wn.inputs[0])
-    halo=mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('POWER',r,2),-.75)),11),mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',r,-.55)),3.0),.06))
+    halo=mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('POWER',r,2),-.62)),6.2),mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',r,-.55)),3.0),.06))
+    rm=N.nodes.new('ShaderNodeMapping'); K(g,rm.inputs[0]); rm.inputs['Scale'].default_value=(1,1,.62); rm.inputs['Rotation'].default_value=(0,.5,0)
+    for f in range(1,n+1,4): rm.inputs['Location'].default_value=(.10*math.sin(f*.021)+.04*math.sin(f*.047),0,.05*math.sin(f*.030+1)); rm.inputs['Location'].keyframe_insert('default_value',frame=f)
+    hoj=mt('MULTIPLY',mt('SUBTRACT',ruido(rm.outputs[0],1.15,6,.66),.43),7,sat=True); lej=mt('DIVIDE',mt('ADD',mt('ABSOLUTE',sx.outputs[0]),mt('MULTIPLY',sx.outputs[2],.55)),4.6,sat=True)      # ramas de jardin: apenas sombra junto a la luz, mas densas hacia las esquinas
+    halo=mt('MULTIPLY',halo,mt('SUBTRACT',1,mt('MULTIPLY',mt('SUBTRACT',1,hoj),mt('ADD',.10,mt('MULTIPLY',lej,.62)))))
     fz=mt('MULTIPLY',mt('MULTIPLY',halo,mt('ADD',.72,mt('MULTIPLY',ne,.55))),mt('MULTIPLY',mt('ADD',.86,mt('MULTIPLY',wn.outputs[0],.20)),mt('ADD',.90,mt('MULTIPLY',gl,.20))))
     co=N.nodes.new('ShaderNodeValToRGB'); K(mt('DIVIDE',r,6.5),co.inputs[0]); e=co.color_ramp.elements; e[0].color=(1.0,.68,.34,1); e[1].color=(.12,.26,.26,1); x=e.new(.22); x.color=(.95,.64,.34,1); x=e.new(.5); x.color=(.42,.55,.46,1)
     em=N.nodes.new('ShaderNodeEmission'); K(co.outputs[0],em.inputs[0]); K(fz,em.inputs[1]); gy=N.nodes.new('ShaderNodeBsdfGlossy'); gy.inputs[0].default_value=(.04,.045,.045,1); gy.inputs['Roughness'].default_value=.35; ad=N.nodes.new('ShaderNodeAddShader'); K(em.outputs[0],ad.inputs[0]); K(gy.outputs[0],ad.inputs[1]); K(ad.outputs[0],N.nodes['Material Output'].inputs[0])
@@ -59,7 +65,7 @@ def construir(s,n):
     for i in range(11): x=-6.5+i*1.3; o=caja((.055 if i%5 else .11,.09,Hs),(x,F,Hs/2),hi,.006)
     for j in range(7): z=j*1.2; o=caja((A,.075,.05 if j%3 else .10),(0,F-.004,z),hi,.006)
     # --- sala: muros en penumbra con pilastras, piso de piedra pulida
-    pared=pbr('grey_plaster_02','2k',.35,1.0,tinte=(.42,.46,.42)); piso=pbr('herringbone_parquet','2k',.45,.8,tinte=(.50,.42,.34),rug=.62)
+    pared=pbr('grey_plaster_02','2k',.35,1.0,tinte=(.42,.46,.42)); piso=pbr('herringbone_parquet','2k',.62,.8,tinte=(.44,.40,.36),rug=.60)
     plano(30,(0,-3,0),piso,1)
     for l in(-1,1):
         caja((.3,26,9),(l*(A/2+.15),-4,4.5),pared,.01)
@@ -70,6 +76,7 @@ def construir(s,n):
     nog=pbr('dark_wood','1k',1.4,1.0,tinte=(.55,.42,.33),rug=.8); p=modelo('painted_wooden_chair_01','1k'); poner(p,nog); silla=une(p,'Silla'); bb=[max(v.co[i] for v in silla.data.vertices)-min(v.co[i] for v in silla.data.vertices) for i in range(3)]; print('silla',bb,[min(v.co[i] for v in silla.data.vertices) for i in range(3)])
     # altura del asiento: se mide con un rayo en el centro de la malla
     bpy.context.view_layer.update(); ok,pt,_,_=silla.ray_cast(Vector((0,-.03,.75)),Vector((0,0,-1))); zs=pt.z if ok else .45; print('asiento',zs)
+    p2=modelo('painted_wooden_chair_02','1k'); poner(p2,pbr('dark_wood','1k',1.1,1.0,tinte=(.72,.50,.36),rug=.9)); silla2=une(p2,'Silla2'); bpy.context.view_layer.update(); ok,pt,_,_=silla2.ray_cast(Vector((0,-.03,.75)),Vector((0,0,-1))); zs2=pt.z if ok else .45; print('silla2',ok,zs2,[(min(v.co[i] for v in silla2.data.vertices),max(v.co[i] for v in silla2.data.vertices)) for i in range(3)])
     pap=bpy.data.materials.new('PaginaLibro'); pap.use_nodes=True; N,K,mt,mz,ruido=nodos(pap); b=N.nodes['Principled BSDF']; uv=N.nodes.new('ShaderNodeTexCoord').outputs['UV']; sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(uv,sx.inputs[0])
     ren=mt('MULTIPLY',mt('LESS_THAN',mt('FRACT',mt('MULTIPLY',sx.outputs[1],30)),.42),mt('GREATER_THAN',ruido(uv,1,1,.5,(38,30,1)),.40)); mg=mt('MULTIPLY',mt('MULTIPLY',mt('GREATER_THAN',sx.outputs[0],.14),mt('LESS_THAN',sx.outputs[0],.87)),mt('MULTIPLY',mt('GREATER_THAN',sx.outputs[1],.10),mt('LESS_THAN',sx.outputs[1],.90)))
     K(mz((.74,.67,.54),(.16,.14,.12),mt('MULTIPLY',mt('MULTIPLY',ren,mg),.75)),b.inputs['Base Color']); b.inputs['Roughness'].default_value=.75; b.inputs['Subsurface Weight'].default_value=0
@@ -82,21 +89,30 @@ def construir(s,n):
             if m and 'glass' in (m.name+o.name).lower() or m and 'lens' in (m.name+o.name).lower(): print('lente',o.name,m.name)
     gaf=une(q,'Gafas'); print('gafas',[(min(v.co[i] for v in gaf.data.vertices),max(v.co[i] for v in gaf.data.vertices)) for i in range(3)],[m.name for m in gaf.data.materials])
     col=s.collection.objects; rnd=random.Random(21)
+    VACIAS={(0,-4),(1,2),(1,-3),(3,4),(4,-2),(5,-5)}; LEVANTADA=(4,-1); rt=random.Random(8); otra=vacio((0,0,0))
     for j in range(7):
-        y=6.1-j*1.42
+        y=6.1-j*1.42; cur=rnd.gauss(0,.05)
         for i in range(-5,6):
             if i==0: continue                 # pasillo central: por ahi va la mirada
-            x=(abs(i)*.98-.12)*(1 if i>0 else -1); px,py,pr=x+rnd.gauss(0,.03),y+rnd.gauss(0,.035),rnd.gauss(0,.05)
-            if j==2 and i==3: pr=.5; px+=.12  # una silla movida, como si alguien acabara de irse
-            o=bpy.data.objects.new('Silla',silla.data); col.link(o); o.location=(px,py,0); o.rotation_euler=(0,0,pr+math.pi)
-            l=bpy.data.objects.new('Libro',libros[rnd.randrange(5)].data); col.link(l); w=vacio((px,py,0),(0,0,pr)); l.parent=w; l.location=(rnd.gauss(0,.015),.02+rnd.gauss(0,.02),zs+.001); l.rotation_euler=(0,0,rnd.gauss(0,.10))
-            h=bpy.data.objects.new('Gafas',gaf.data); col.link(h); h.parent=w; h.location=(rnd.choice((-1,1))*.055,-.075+rnd.gauss(0,.015),zs+.046); h.rotation_euler=(-.13,0,rnd.gauss(0,.35))
-    for o in [silla,gaf]+libros: o.hide_render=True; o.location.z=-20
+            x=(abs(i)*.98-.12)*(1 if i>0 else -1); px,py,pr=x+rnd.gauss(0,.055),y+cur+.05*math.sin(i*.9+j)+rnd.gauss(0,.05),rnd.gauss(0,.10)
+            if (j,i) in VACIAS: continue       # huecos: la fila no es una plantilla
+            if (j,i)==(2,3): pr=.55; px+=.12   # una silla movida, como si alguien acabara de irse
+            if (j,i)==LEVANTADA: pr=-.42; px-=.10
+            dos=rt.random()<.36 and j<6; z_=zs2 if dos else zs
+            if (j,i)==(5,-1):                  # la chaqueta de alguien, en su respaldo
+                TL.chaqueta('cuero',(px,py,0),pr+math.pi,madera=nog)
+            else: o=bpy.data.objects.new('Silla',(silla2 if dos else silla).data); col.link(o); o.location=(px,py,0); o.rotation_euler=(0,0,pr+math.pi)
+            w=vacio((px,py,0),(0,0,pr)); q=rt.random()
+            l=bpy.data.objects.new('Libro',libros[rnd.randrange(5)].data); col.link(l); l.parent=w; l.location=(rnd.gauss(0,.02),.02+rnd.gauss(0,.025),z_+.001); l.rotation_euler=(0,0,rnd.gauss(0,.22))
+            if q<.80 or j==6: h=bpy.data.objects.new('Gafas',gaf.data); col.link(h); h.parent=w; h.location=(rnd.choice((-1,1))*.055,-.075+rnd.gauss(0,.015),z_+.046); h.rotation_euler=(-.13,0,rnd.gauss(0,.35))
+    # un libro que cayo abierto en el pasillo y nadie recogio
+    l=bpy.data.objects.new('Libro',libros[2].data); col.link(l); l.location=(-.52,-.28,.001); l.rotation_euler=(0,0,.75)
+    for o in [silla,silla2,gaf]+libros: o.hide_render=True; o.location.z=-20
     polvo(500,(0,3.0,2.4),(8,9,3.8),.0032,(.10,-.05,.05),(1,.9,.7),0,semilla=5)
-    niebla((A,16,7),(0,1,3.5),.013,.72,(1,.95,.88))
+    niebla((A,16,7),(0,1,3.5),.013,.72,(.90,.96,1.0))
     s.cycles.volume_max_steps=24; s.cycles.adaptive_threshold=.035
-    luz('AREA',(0,-7,6.0),26,(0,0,.5),5,FRIO)
+    luz('AREA',(0,-7,6.0),44,(0,0,.5),5,FRIO)
     y0=6.1-6*1.42                             # primera fila, la que se lee
-    luz('AREA',(0,6.4,5.6),440,(0,y0-.3,.4),3.2,(1.0,.72,.42))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
+    luz('AREA',(0,6.4,5.6),440,(0,y0-.3,.4),3.2,(1.0,.76,.50))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
     c=camara((.38,y0-2.2,1.12),(.05,8.5,.4),30,foco=(.86,y0-.05,.50),f=2.0)
     recorrido(c,[(1,(.18,y0-3.25,1.42),(.02,8.5,.22)),(n,(.30,y0-2.75,1.38),(.09,8.5,-.12))],.004)
