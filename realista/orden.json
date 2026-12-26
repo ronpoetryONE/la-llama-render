@@ -1,17 +1,17 @@
 {
- "numero": 1798281488,
+ "numero": 1798281656,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S21"
+  "S16"
  ],
  "lotes": [
   {
-   "nombre": "final S21 0de11",
+   "nombre": "final S16 0de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "0/11",
+     "plano": "S16",
+     "parte": "0/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -20,11 +20,11 @@
    ]
   },
   {
-   "nombre": "final S21 1de11",
+   "nombre": "final S16 1de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "1/11",
+     "plano": "S16",
+     "parte": "1/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -33,11 +33,11 @@
    ]
   },
   {
-   "nombre": "final S21 2de11",
+   "nombre": "final S16 2de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "2/11",
+     "plano": "S16",
+     "parte": "2/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -46,11 +46,11 @@
    ]
   },
   {
-   "nombre": "final S21 3de11",
+   "nombre": "final S16 3de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "3/11",
+     "plano": "S16",
+     "parte": "3/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -59,11 +59,11 @@
    ]
   },
   {
-   "nombre": "final S21 4de11",
+   "nombre": "final S16 4de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "4/11",
+     "plano": "S16",
+     "parte": "4/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -72,11 +72,11 @@
    ]
   },
   {
-   "nombre": "final S21 5de11",
+   "nombre": "final S16 5de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "5/11",
+     "plano": "S16",
+     "parte": "5/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -85,11 +85,11 @@
    ]
   },
   {
-   "nombre": "final S21 6de11",
+   "nombre": "final S16 6de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "6/11",
+     "plano": "S16",
+     "parte": "6/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -98,11 +98,11 @@
    ]
   },
   {
-   "nombre": "final S21 7de11",
+   "nombre": "final S16 7de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "7/11",
+     "plano": "S16",
+     "parte": "7/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -111,11 +111,11 @@
    ]
   },
   {
-   "nombre": "final S21 8de11",
+   "nombre": "final S16 8de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "8/11",
+     "plano": "S16",
+     "parte": "8/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -124,24 +124,11 @@
    ]
   },
   {
-   "nombre": "final S21 9de11",
+   "nombre": "final S16 9de10",
    "tareas": [
     {
-     "plano": "S21",
-     "parte": "9/11",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S21 10de11",
-   "tareas": [
-    {
-     "plano": "S21",
-     "parte": "10/11",
+     "plano": "S16",
+     "parte": "9/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
