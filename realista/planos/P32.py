@@ -48,7 +48,7 @@ def construir(s,n):
     bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=.011,depth=.09,location=(0,0,-.048)); poner(bpy.context.object,lat)
     bpy.ops.mesh.primitive_cylinder_add(vertices=96,radius=.05,depth=.012,location=(0,0,-.092)); o=bpy.context.object; poner(o,lat); q=o.modifiers.new('B','BEVEL'); q.width=.003; q.segments=3
     plano(3,(0,.6,-.098),pbr('dark_wooden_planks','2k',.8,.9,tinte=(.30,.235,.20)))
-    lampara((-.245,.17,-.098),energia=7,rot=1.59,semilla=3)
+    lampara((-.245,.17,-.098),energia=7,rot=1.33,semilla=3)
     a=luz('AREA',(-.46,.03,.15),15,(.05,0,0),.05,(1,.60,.30)); b=luz('AREA',(.40,.80,.42),1.8,(0,0,0),.30,FRIO); a.visible_glossy=False
     c=camara((.02,-.42,.13),(0,0,0),50,foco=(0,-.02,0),f=4)
     recorrido(c,[(1,(.07,-.33,.075),(-.040,.03,.006),50),(n,(.0,-.60,.60),(-.022,.012,0),47)],.0008)
