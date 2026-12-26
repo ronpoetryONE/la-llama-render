@@ -8,9 +8,9 @@ def construir(s,n):
     # Rima con el primer plano: la misma llama en macro. Vamos dentro del bote; al retroceder, el sol nace exactamente detras de ella.
     AZ=0.; ALT=.0215
     alt=lambda f: mezcla(-.012,ALT,suave((f-1)/(UNA-1))**.9)
-    k,c,bg=cielo_oro('industrial_sunset_02_puresky',.34,az=.55,res='8k',tinte=(1.0,.80,.66),sat=1.05,gama=1.25,tope=3.,alto=(.30,.42,.80))
-    sol(k,c,alt,AZ,radio=.0078,fuerza=60,aura=1.5)
-    for f in range(1,n+1): bg.inputs[1].default_value=mezcla(.16,.40,suave((f-10)/(UNA-5))); bg.inputs[1].keyframe_insert('default_value',frame=f)
+    k,c,bg=cielo_oro('industrial_sunset_02_puresky',.34,az=.55,res='8k',tinte=(.98,.76,.62),comprime=5.,sat=1.05,gama=1.25,tope=3.,alto=(.13,.22,.50))
+    sol(k,c,alt,AZ,radio=.0100,fuerza=70,aura=5.0)
+    for f in range(1,n+1): bg.inputs[1].default_value=mezcla(.13,.36,suave((f-10)/(UNA-5))); bg.inputs[1].keyframe_insert('default_value',frame=f)
     s.cycles.adaptive_threshold=.03; s.cycles.transparent_max_bounces=32
     agua(6000,onda=.010,escala=.55,vel=.28,color=(.006,.009,.014))
     v=lambda x:.22+.9*(1-math.exp(-(x/330)**2))
@@ -30,10 +30,10 @@ def construir(s,n):
             o=malla('Cubierta',V,C,mi); so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.018; so.offset=0; b=o.modifiers.new('B','BEVEL'); b.width=.0025; b.segments=2; o.parent=P
     xl=(.885-.5)*L; zb=borda(.885)[1]+.004
     o=caja((.17,.19,.075),(xl,0,zb+.0375),mi,.006); o.rotation_euler=(0,0,.10); o.parent=P    # taco de madera donde se apoya el farol
-    FA,fl,l=lampara((xl,0,zb+.075),energia=2.6,rot=.35,semilla=2); FA.parent=P
+    FA,fl,l=lampara((xl,0,zb+.075),energia=2.6,rot=-math.pi/2+.22,semilla=2); FA.parent=P
     # un cabo enrollado y un remo descansan dentro: alguien viaja aqui
     so_=luz('SUN',(0,50,2),0,(0,0,0),.02,(1.,.50,.20)); so_.rotation_euler=(Vector((0,-1,-math.tan(.06)))).to_track_quat('-Z','Y').to_euler(); anima(so_.data,'energy',[(20,0),(UNA,2.2)]); so_.visible_glossy=False
-    luz('AREA',(0,-2.8,2.6),3.0,(0,.6,.3),2.2,(.42,.58,1.0)).visible_glossy=False
+    luz('AREA',(0,-2.8,2.6),7.0,(0,.6,.3),2.2,(.42,.58,1.0)).visible_glossy=False
     g=halo(.42,.75,.9,.5); I=g.inputs['Strength']
     for f in range(1,n+1): I.default_value=mezcla(.34,.62,suave((f-70)/(UNA-60))); I.keyframe_insert('default_value',frame=f)
     # ---- camara: siempre sobre la recta que une el sol con la llama desde que se encuentran
