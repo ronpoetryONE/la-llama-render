@@ -26,7 +26,7 @@ def suelo(x,y,d=None):
     return b
 def mat_ribera():
     """Limo mojado en el borde, hierba alta seca y verde, tierra en las pendientes. Coordenadas de mundo."""
-    M=pbr('aerial_grass_rock','2k',.045,1.6,tinte=(.80,.78,.52)); N=M.node_tree; b=N.nodes['Principled BSDF']; K=N.links.new; s=b.inputs['Base Color'].links[0].from_socket; g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0])
+    M=pbr('aerial_grass_rock','2k',.045,1.6,tinte=(.46,.47,.30)); N=M.node_tree; b=N.nodes['Principled BSDF']; K=N.links.new; s=b.inputs['Base Color'].links[0].from_socket; g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0])
     r=N.nodes.new('ShaderNodeMapRange'); r.interpolation_type='SMOOTHSTEP'; r.inputs[1].default_value=.05; r.inputs[2].default_value=.75; K(sx.outputs[2],r.inputs[0]); m=N.nodes.new('ShaderNodeMix'); m.data_type='RGBA'; K(r.outputs[0],m.inputs[0]); m.inputs[6].default_value=(.030,.024,.017,1); K(s,m.inputs[7])
     t=N.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=.03; t.inputs['Detail'].default_value=8; t.inputs['Roughness'].default_value=.65; K(g.outputs['Position'],t.inputs['Vector']); c=N.nodes.new('ShaderNodeValToRGB'); c.color_ramp.elements[0].position=.36; c.color_ramp.elements[0].color=(.35,.42,.22,1); c.color_ramp.elements[1].position=.64; c.color_ramp.elements[1].color=(1.0,.82,.48,1); K(t.outputs[0],c.inputs[0]); q=N.nodes.new('ShaderNodeMix'); q.data_type='RGBA'; q.blend_type='MULTIPLY'; q.inputs[0].default_value=1; K(m.outputs[2],q.inputs[6]); K(c.outputs[0],q.inputs[7]); K(q.outputs[2],b.inputs['Base Color'])
     f=N.nodes.new('ShaderNodeTexNoise'); f.inputs['Scale'].default_value=2.4; f.inputs['Detail'].default_value=6; f.inputs['Roughness'].default_value=.7; K(g.outputs['Position'],f.inputs['Vector']); u=N.nodes.new('ShaderNodeBump'); u.inputs['Distance'].default_value=.5; u.inputs['Strength'].default_value=.8; K(f.outputs[0],u.inputs['Height']); K(b.inputs['Normal'].links[0].from_socket,u.inputs['Normal']); K(u.outputs[0],b.inputs['Normal']); return M
@@ -112,12 +112,15 @@ def construir(s,n):
     az=math.radians(27); cielo_partido(math.radians(34))
     A.terreno(lambda X,Y:suelo(X,Y),-260,260,-60,420,840,900,mat_ribera(),'Ribera',1.5)
     A.terreno(lambda X,Y:suelo(X,Y)-np.where((np.abs(X)<250)&(Y<410),14,0),-1500,1500,60,2300,520,520,bpy.data.materials['aerial_grass_rock'],'Sierra',1.7)
-    print('abetos',bosque(),'matas',ribera()); s.view_settings.exposure=.40
+    print('abetos',bosque(),'matas',ribera()); s.view_settings.exposure=.45
     B,F,fl,l=bote((0,41,0),rumbo=math.pi/2-.50,energia=420,mece=.7)
     for f in(1,n): B.location=(-.4+.2*f/n,41+4.5*f/n,0); B.keyframe_insert('location',frame=f)
     agua(4200,onda=.040,escala=.42,vel=.5,color=(.006,.012,.014),rug=.03)
     e=mat('Brasa',LLAMA,1,emision=(1,.36,.08),fuerza=110); bpy.ops.mesh.primitive_uv_sphere_add(radius=.035,segments=16,ring_count=10); o=bpy.context.object; o.scale=(1,1,1.7); o.data.materials.append(e); o.parent=F; o.location=(0,0,LLAMA_Z+.012); o.visible_shadow=False; o.visible_diffuse=False
-    luz('SUN',(math.sin(az)*100,math.cos(az)*100,21),15,(0,0,0),.012,(1.0,.60,.30))
+    luz('SUN',(math.sin(az)*100,math.cos(az)*100,17.5),6.5,(0,0,0),.035,(1.0,.60,.30))
+    # Una sierra fuera de cuadro tapa el sol del brazo izquierdo: ahi sigue siendo de noche.
+    q=lambda u,D,z:(u*math.cos(az)+D*math.sin(az),-u*math.sin(az)+D*math.cos(az),z)
+    o=malla('Tapa',[q(-2500,520,-60),q(-58,520,-60),q(-36,520,700),q(-2500,520,700)],[(0,1,2,3)],mat('Negro',(0,0,0),1)); o.visible_camera=o.visible_diffuse=o.visible_glossy=o.visible_transmission=False
     bruma((1800,1500,130),(0,700,62),az)
     s.cycles.transparent_max_bounces=12; s.cycles.max_bounces=4; s.cycles.adaptive_threshold=.04; s.cycles.volume_step_rate=6; s.cycles.volume_max_steps=48
     import halo; halo.halo(.22,.6,1.3)
