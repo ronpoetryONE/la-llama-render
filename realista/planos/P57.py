@@ -30,7 +30,7 @@ def construir(s,n):
         e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(k.valor([(1,0.),(n-20,1.),(n,1.)]),tono,(.80,.81,.815))); tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],d); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
         w=y*2.8+26; o=malla('Velo',[(-w/2,y,0),(w/2,y,0),(w/2,y,alto*6.2),(-w/2,y,alto*6.2)],[(0,1,2,3)],M); o.visible_shadow=False; o.visible_diffuse=False; return o
     for y,h,se,a,b in((900,60,1.1,1,70),(420,34,2.7,1,80),(150,15,4.9,8,92),(70,7.5,6.1,22,104),(34,4.0,8.3,38,116),(19,2.4,3.9,52,130),(12.2,1.7,5.5,66,142)): velo(y,h,se,a,b,vel=.10+.12*R.random())
-    velo(10.7,1.5,7.7,84,156,v0=.12); velo(7.3,1.2,2.3,104,166,v0=.10,k0=(.30,.72)); velo(5.4,.95,9.1,112,170,v0=.10,k0=(.34,.74)); velo(3.0,.7,4.4,122,BLANCO+6,v0=.10,k0=(.38,.76))
+    velo(10.7,1.5,7.7,84,160,v0=.12); velo(7.3,1.2,2.3,126,178,v0=.10,k0=(.30,.72)); velo(5.4,.95,9.1,132,182,v0=.10,k0=(.34,.74)); velo(3.0,.7,4.4,136,n-1,v0=.10,k0=(.38,.76))
     # el ultimo velo va pegado a la lente: el blanco final es completo y uniforme
     c=camara((-.6,-5.5,.85),(.25,9,1.15),40,foco=(1.2,8.2,.6),f=2.8)
     M,k,out=vacio('Final'); e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(k.valor([(1,0.),(112,0.),(BLANCO+8,1.),(n,1.)]),(.72,.75,.775),(2.5,2.42,2.28)))

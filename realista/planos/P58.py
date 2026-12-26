@@ -6,14 +6,14 @@ SONIDOS=[(1,'v2_amb_viento_olivos',.10,'largo')]
 def construir(s,n):
     # El bote ya no espera: avanza. El rio lo lleva entre la hierba encendida hacia el sol que nace.
     AZ=.10; ANCHO=3.1
-    k,c,bg=cielo_oro('qwantani_sunset_puresky',.24,az=AZ,res='4k',baja=math.radians(3.5),comprime=9.,gama=1.32,sat=1.15,tinte=(1.05,.86,.64),luz_f=1.5)
+    k,c,bg=cielo_oro('qwantani_sunset_puresky',.24,az=AZ,res='4k',baja=math.radians(2.7),comprime=9.,gama=1.32,sat=1.15,tinte=(1.05,.86,.64),luz_f=1.5,alto=(.42,.58,.98),alto_r=(.10,.42))
     s.cycles.adaptive_threshold=.05; s.cycles.transparent_max_bounces=24; s.cycles.max_bounces=5
     rio=lambda y:1.25*math.sin(y/15.+.35)*min(1,.35+max(0,y)/30)+ max(0,y-26)*AZ*.9
     orilla=lambda y,l:rio(y)+l*(ANCHO*(1+.10*math.sin(y*.31+l))+.42*noise.noise(Vector((y*.35,l*4,2)))+max(0,y-30)*.035)
     def suelo(x,y):
         d=max(orilla(y,-1)-x,x-orilla(y,1)); return -.35+ .62*suave((d+.55)/1.25)+.22*suave(d/9)+(.10*noise.noise(Vector((x*.5,y*.5,1))) if d>0 else 0)
     # terreno: malla que se abre con la distancia
-    ys=[-9+i*.45 for i in range(120)]+[45+1.06**i*.5*i for i in range(1,62)]; xs=[]
+    ys=[-12+i*.45 for i in range(127)]+[45+1.06**i*.5*i for i in range(1,62)]; xs=[]
     V=[];C=[]; mx=[(-1 if i<0 else 1)*(abs(i)/42)**2.4*170 for i in range(-42,43)]; mx=[x if abs(x)>.0 else 0 for x in mx]
     mx=sorted([-(2.0+q*.16) for q in range(26)]+[2.0+q*.16 for q in range(26)]+[-(6.2+1.16**q*.6*q) for q in range(1,22)]+[6.2+1.16**q*.6*q for q in range(1,22)])
     for y in ys:
@@ -31,7 +31,7 @@ def construir(s,n):
             y=R.uniform(y0,y1); l=R.choice((-1,1)); d=dmax*R.random()**1.7; x=orilla(y,l)+l*(d-.10)
             if noise.noise(Vector((x*.28,y*.28,7)))<-.32 and d>.5: continue
             pts.append((x,y,suelo(x,y)-.02,R.uniform(e0,e1)*(.72 if d<.35 else 1)))
-    siembra(-5,16,8.5,6.5,.75,1.15); siembra(16,42,5.0,11,.85,1.3); siembra(42,95,1.5,26,1.2,1.9); siembra(95,190,.42,60,1.8,2.9)
+    siembra(-8,16,8.5,6.5,.75,1.15); siembra(16,42,5.0,11,.85,1.3); siembra(42,95,1.5,26,1.2,1.9); siembra(95,190,.42,60,1.8,2.9)
     pradera(pts,MA,2)
     # lejania
     cerro(1900,-1900,1900,110,6.2,560,alto=95,cerca=(.27,.145,.065),lejos=(.62,.36,.15),oro=(.55,.26,.07),az=AZ,abre=.30)
@@ -48,5 +48,5 @@ def construir(s,n):
     halo(.30,.7,1.0)
     cam=camara((0,-3,1.7),(0,8,1),35,foco=9.,f=5.0)
     def fn(f):
-        q=(f-1)/(n-1); y=yb(f)-8.3+.9*q; ym=y+12; return (rio(y+4)*.6-.55+.35*q,y,2.30+.25*q),(rio(ym)*.55+.55,ym,1.42+.28*q),35,8.6
+        q=(f-1)/(n-1); y=yb(f)-9.2-1.3*q; ym=y+13; return (rio(y+4)*.6-.75+.45*q,y,2.55+.35*q),(rio(ym)*.55+.45,ym,1.02+.42*q),35,9.4+1.3*q
     camina(cam,fn)
