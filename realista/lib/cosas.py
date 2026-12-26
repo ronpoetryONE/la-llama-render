@@ -1026,8 +1026,9 @@ def cursiva(rnd, x, y, largo, raya, alto=0.002, g=0.62):
         if len(P) > 3:
             raya(P, g)
         x += alto * rnd.uniform(0.9, 1.5)
+NOTAS = ('Cuero negro, de una sola pieza', 'La costura, siempre por dentro', 'Dejar sitio para la luz', 'Medido para ti')
 
-def patron(loc=(0, 0, 0), rot=(0, 0, 0), w=0.46, h=0.36, firma=True, entero=False, sitios=SITIOS, trasluz=0.0):
+def patron(loc=(0, 0, 0), rot=(0, 0, 0), w=0.46, h=0.36, firma=True, entero=False, sitios=SITIOS, trasluz=0.0, notas=NOTAS, xn=0.05):
     q = bpy.data.objects.new('Patron', None)
     bpy.context.scene.collection.objects.link(q)
     M = mat('Papel', (0.62, 0.49, 0.33), 0.85)
@@ -1111,8 +1112,21 @@ def patron(loc=(0, 0, 0), rot=(0, 0, 0), w=0.46, h=0.36, firma=True, entero=Fals
         [raya([(-0.139, y), (-0.131, y)], 0.6) for y in np.linspace(-0.146, 0.146, 13)]
     for i in range(24):
         raya([(-w / 2 + 0.012 + i * 0.0095, h / 2 - 0.008), (-w / 2 + 0.012 + i * 0.0095, h / 2 - (0.018 if i % 5 == 0 else 0.013))], 0.6)
-    for j in range(5):
-        cursiva(rnd, 0.045, -h / 2 + 0.056 - j * 0.0098, rnd.uniform(0.055, 0.088) if j < 4 else 0.036, raya)
+    for j, t_ in enumerate(notas):
+        x, y = (xn, -h / 2 + 0.06 - j * 0.0118) if j < len(notas) - 1 else (w / 2 - 0.083, -h / 2 + 0.0205)
+        k_ = bpy.data.curves.new('Nota', 'FONT')
+        k_.body = t_
+        k_.font = bpy.data.fonts.load(os.path.join(RAIZ, 'lib', 'datos', 'dehaviland.ttf'), check_existing=True)
+        k_.size = 0.015
+        k_.resolution_u = 6
+        k_.offset = 6e-05
+        k_.extrude = 4e-05
+        k_.materials.append(ti)
+        u_ = bpy.data.objects.new('Nota', k_)
+        bpy.context.scene.collection.objects.link(u_)
+        u_.location = (x, y, max((zp(x + 0.01 * i, y + 0.002) for i in range(8))) + 0.0001)
+        u_.rotation_euler = (0, 0, math.radians(rnd.uniform(-0.8, 1.2)))
+        u_.parent = q
     o = bpy.data.objects.new('Trazo', cu)
     bpy.context.scene.collection.objects.link(o)
     o.parent = q

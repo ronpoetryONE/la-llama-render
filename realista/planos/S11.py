@@ -103,7 +103,7 @@ def construir(s, n):
     fo = plano(3, tuple(G + Vector((0, 1.4, 0))), mat('FondoCal', (0.1, 0.05, 0.02), 1, emision=(1, 0.42, 0.14), fuerza=0.012))
     fo.rotation_euler = (math.pi / 2, 0, 0)
     visible(fo, [(F(109.62), F(110.8) - 1)])
-    pa = patron((-0.02, -0.05, 0.0004))
+    pa = patron((-0.02, -0.05, 0.0004), xn=0.084)
     L = moldes_guante()
     rd = random.Random(12)
     Q = Vector((-0.02, -0.05, 0))
