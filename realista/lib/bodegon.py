@@ -25,6 +25,32 @@ def pan(tam=(.115,.092,.062),corte=.015,sem=0,cortes=3,sub=7):
     o=malla('Pan',[tuple(p) for p in P],C,M,True)
     for n_,q in(('miga',miga),('greta',greta)): z=o.data.attributes.new(n_,'FLOAT','POINT'); z.data.foreach_set('value',q.astype('f'))
     return o
+def panecillo(k=0,corte=None,sem=0,esc=1.2,tinte=(.92,.70,.46)):
+    """Pan de verdad (escaneado). corte: si se da, el pan esta partido a mano en x=corte y muestra la miga, con sus alveolos, mirando a +X. Apoya en z=0."""
+    P=modelo('hamburger_buns','2k'); bpy.context.view_layer.update(); x=sorted(mallas(P),key=lambda o:o.name)[k]; me=x.data.copy(); me.transform(Matrix.Translation(-x.matrix_world.translation)@x.matrix_world); me.transform(Matrix.Scale(esc,4)); M0=me.materials[0]
+    for y in [P]+hijos(P): bpy.data.objects.remove(y)
+    o=bpy.data.objects.new('Panecillo',me); bpy.context.scene.collection.objects.link(o); su=o.modifiers.new('S','SUBSURF'); su.levels=su.render_levels=2 if corte is None else 4; dg=bpy.context.evaluated_depsgraph_get(); m2=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); bpy.data.objects.remove(o)
+    M=bpy.data.materials.get('PanReal')
+    if M is None:
+        M=M0.copy(); M.name='PanReal'; N=M.node_tree; K=N.links.new; b=next(q for q in N.nodes if q.type=='BSDF_PRINCIPLED'); s0=b.inputs['Base Color'].links[0].from_socket; b.inputs['Subsurface Weight'].default_value=.25; b.inputs['Subsurface Radius'].default_value=(1,.5,.2); b.inputs['Subsurface Scale'].default_value=.006
+        def at(n): q=N.nodes.new('ShaderNodeAttribute'); q.attribute_name=n; return q.outputs['Fac']
+        tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; f=_ruido(N,tc,300,4,.7); g=_ruido(N,tc,60,4,.6); mi=_color(N,(.80,.64,.42),(.93,.84,.66),_rango(N,g,.35,.65,0,1)); mi=_color(N,mi,(.50,.32,.15),_op(N,'MULTIPLY',at('hueco'),.75)); mi=_color(N,mi,(.62,.36,.14),_op(N,'MULTIPLY',at('orilla'),.8))
+        K(_color(N,_color(N,s0,tinte,1.0,'MULTIPLY'),mi,at('miga')),b.inputs['Base Color'])
+        r=b.inputs['Roughness']; r0=r.links[0].from_socket if r.links else .7; K(_color(N,r0,.92,at('miga')),r)
+        n0=b.inputs['Normal'].links[0].from_socket if b.inputs['Normal'].links else None; bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0007; K(_op(N,'MULTIPLY',at('miga'),.6),bu.inputs['Strength']); K(f,bu.inputs['Height'])
+        if n0: K(n0,bu.inputs['Normal'])
+        K(bu.outputs[0],b.inputs['Normal'])
+    m2.materials.clear(); m2.materials.append(M); m2.shade_smooth(); n=len(m2.vertices); V=np.empty(n*3); m2.vertices.foreach_get('co',V); V=V.reshape(-1,3); A={q:np.zeros(n,'f') for q in('miga','hueco','orilla')}
+    if corte is not None:
+        dy=np.abs(V[:,1])/np.abs(V[:,1]).max(); xc=np.zeros(n); hu=np.zeros(n)
+        for i in np.nonzero(V[:,0]>corte-.022)[0]:
+            y,z=V[i,1],V[i,2]; q=Vector((y,z,sem*.37)); w=noise.noise_vector(q*90)*.004
+            d1=noise.voronoi((q+w)*62)[0][0]; d2=noise.voronoi((q+w)*150+Vector((3,1,sem)))[0][0]; d3=noise.voronoi((q+w)*330+Vector((7,2,sem)))[0][0]; gr=noise.noise(q*22)
+            h1=max(0,1-d1/(.30+.22*gr)) if gr>-.25 else 0; h2=max(0,1-d2/.40); h3=max(0,1-d3/.45); xc[i]=corte+.0075*noise.noise(q*24+Vector((sem,0,0)))+.0022*noise.noise(q*75)-.0052*h1**.7-.0021*h2**.8-.0008*h3; hu[i]=min(1,h1*1.3+h2*.55)
+        k_=(V[:,0]>corte-.022)&(V[:,0]>xc); X0=V[:,0].copy(); V[k_,0]=xc[k_]; A['miga'][k_]=1; A['hueco'][k_]=hu[k_]; A['orilla'][k_]=np.clip(1-(X0[k_]-xc[k_])/.0035,0,1)
+    V[:,2]-=V[:,2].min(); m2.vertices.foreach_set('co',V.ravel()); m2.update()
+    for q,v in A.items(): a=m2.attributes.new(q,'FLOAT','POINT'); a.data.foreach_set('value',v)
+    o=bpy.data.objects.new('Panecillo',m2); bpy.context.scene.collection.objects.link(o); return o
 def migas(m,centro,n=90,sem=2,r=.09):
     V,C=ico(2); rnd=random.Random(sem)
     for i in range(n):

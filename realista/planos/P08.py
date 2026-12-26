@@ -26,9 +26,11 @@ def construir(s,n):
             for v in isla: v.co=piv+R@(v.co-piv)
     b.to_mesh(fa.data); b.free()
     l=lino((.46,.33),3,170,pbr('rough_linen','2k',5,1.0,tinte=(.80,.72,.62),caja=False)); l.location=(.075,-.015,.0004); l.rotation_euler=(0,0,.22)
-    a=pan((.105,.088,.060),.030,2.0); a.location=(.015,.050,.008); a.rotation_euler=(0,0,math.radians(-118))
-    b=pan((.088,.080,.056),.000,7.3,2); b.location=(.120,-.070,.034); b.rotation_euler=(math.radians(0),math.radians(-48),math.radians(205))
-    migas(a.data.materials[0],(.03,-.075,.0065),70,2,.085)
+    # pan de verdad: uno entero y otro partido a mano, con la miga hacia la llama
+    e=panecillo(1,esc=1.30); e.location=(.070,.085,.008); e.rotation_euler=(0,0,.5)
+    a=panecillo(0,.006,2.0,1.30); a.location=(-.004,.000,.007); a.rotation_euler=(0,math.radians(-6),math.radians(-112))
+    b=panecillo(0,-.004,7.3,1.30); b.location=(.128,-.052,.030); b.rotation_euler=(math.radians(8),math.radians(-46),math.radians(212))
+    migas(mat('MigaT',(.8,.6,.36),.85),(.03,-.075,.0065),70,2,.085)
     mm=mat('MigaM',(.78,.58,.34),.85); [x.data.materials.clear() or x.data.materials.append(mm) for x in bpy.data.objects if x.name.startswith('Miga')]
     v=vaso(); v.location=(-.110,-.070,0)
     # quienes me cuidaron: las cartas guardadas y unos lentes que nadie se quito
