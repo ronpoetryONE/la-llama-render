@@ -1,7 +1,8 @@
 from nucleo import *
 from nucleo import _img
 from bloqueg import *
-AJUSTES=dict(muestras=32,paso=3)
+import bata as BT
+AJUSTES=dict(muestras=40,paso=2)          # la cinta corre: 1,4 mm por cuadro
 def cinta(n,puntos,ancho,vel):
     """Tira de papel que sigue un recorrido (x,y,z) suavizado. Las letras avanzan por la cinta: 14,8 mm por letra."""
     # Catmull-Rom fino con longitud de arco
@@ -25,39 +26,6 @@ def cinta(n,puntos,ancho,vel):
     o=malla('Cinta',V,C,M,True); l=o.data.uv_layers.new(name='UV')
     for q in o.data.loops: l.data[q.index].uv=U[q.vertex_index]
     return o
-def bata(m,som):
-    """Bata blanca en su percha: hombros caidos, solapas abiertas sobre un interior oscuro, botones y bolsillos. Siempre desenfocada."""
-    g=vacio(); V=[];C=[]; nu,nv=120,80
-    for j in range(nv+1):
-        v=j/nv; h=min(1,v/.115); an=.050+.150*h**.9+.045*suave((v-.35)/.65); pr=.030+.045*suave(v/.18)+.03*v
-        for i in range(nu+1):
-            a=2*math.pi*i/nu; k=suave((v-.10)/.5); pl=k*(.13*noise.noise(Vector((math.cos(a)*2.2,math.sin(a)*2.2,v*.5)))+.07*math.sin(a*11+2.5*noise.noise(Vector((v*1.6,1,1)))))
-            sn=math.sin(a); V.append((an*(1+pl*.5)*math.copysign(abs(math.cos(a))**.85,math.cos(a)),pr*(1+pl*2.0)*math.copysign(abs(sn)**.8,sn),-v*.98+.010*math.sin(a*3+1)*v))
-    for j in range(nv):
-        for i in range(nu): a=j*(nu+1)+i; C.append((a,a+1,a+nu+2,a+nu+1))
-    B=malla('Bata',V,C,m,True); B.parent=g
-    for l in(-1,1):   # mangas: nacen del hombro y cuelgan pegadas al cuerpo
-        V=[];C=[]; nn=28
-        for j in range(51):
-            v=j/50; x=l*(.172+.058*suave(v/.16)-.014*v); z=-.085-.60*v; y=-.006-.03*math.sin(v*2.4); r0=(.056-.010*v)*min(1,math.sqrt(max(0,v)/.07))
-            for i in range(nn+1): a=2*math.pi*i/nn; r=r0*(1+.22*noise.noise(Vector((math.cos(a)*1.6,math.sin(a)*1.6,v*4+l*5)))); V.append((x+r*.80*math.cos(a),y+r*math.sin(a),z))
-        for j in range(50):
-            for i in range(nn): a=j*(nn+1)+i; C.append((a,a+1,a+nn+2,a+nn+1))
-        malla('Manga',V,C,m,True).parent=g
-    bpy.context.view_layer.update()
-    def pega(poli,mm,sale,nombre):   # recorte apoyado sobre el frente de la bata
-        A,Bb,Cc,D=[Vector(p) for p in poli]; V=[];C=[]; k=14
-        for i in range(k+1):
-            for j in range(k+1):
-                p=(A.lerp(Bb,i/k)).lerp(D.lerp(Cc,i/k),j/k); ok,q,_,_=B.ray_cast(Vector((p.x,-1,p.y)),Vector((0,1,0))); V.append((p.x,(q.y if ok else -.04)-sale,p.y))
-        for i in range(k):
-            for j in range(k): a=i*(k+1)+j; C.append((a,a+1,a+k+2,a+k+1))
-        o=malla(nombre,V,C,mm,True); o.parent=g; so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.003; return o
-    pega([(-.040,-.012),(.040,-.012),(.006,-.40),(-.006,-.40)],som,.002,'Interior')
-    for l in(-1,1): pega([(l*.034,-.004),(l*.092,-.060),(l*.060,-.215),(l*.004,-.40)],m,.012,'Solapa'); pega([(l*.075,-.60),(l*.175,-.60),(l*.175,-.76),(l*.075,-.76)],m,.009,'Bolsillo'); pega([(l*.075,-.60),(l*.175,-.60),(l*.175,-.606),(l*.075,-.606)],som,.013,'Boca')
-    pega([(-.002,-.40),(.003,-.40),(.006,-.97),(.001,-.97)],som,.004,'Cierre'); pega([(.080,-.235),(.150,-.235),(.150,-.32),(.080,-.32)],m,.008,'BolsilloAlto')
-    for z in(-.43,-.54,-.65,-.76): b=torno([(1e-6,.004),(.0095,.003),(.010,0)],som,20,'Boton',padre=g); ok,q,_,_=B.ray_cast(Vector((.02,-1,z)),Vector((0,1,0))); b.location=(.02,q.y-.006,z); b.rotation_euler=(math.radians(90),0,0)
-    return g
 def construir(s,n):
     # La maquina de leer: lee cada letra, sin fin, y no hay nadie que pregunte quien escribe.
     s.cycles.transmission_bounces=8
@@ -77,7 +45,7 @@ def construir(s,n):
     p=luz('POINT',tuple(ST+Vector((0,0,.004))),.22,tam=.003,color=(1.0,.80,.50)); p.visible_glossy=False
     # vidrieria y libros a media distancia
     q=modelo('chemistry_set','1k'); b=[o.matrix_world@Vector(c) for o in mallas(q) for c in o.bound_box]; bpy.context.view_layer.update(); print('quimica',[(round(min(v[i] for v in b),2),round(max(v[i] for v in b),2)) for i in range(3)])
-    q.location=(.50,.52,0); q.rotation_euler=(0,0,.25)
+    q.location=(.74,.50,0); q.rotation_euler=(0,0,.25)
     # fondo: muro verde botella, ventana con luna y la bata en su perchero
     muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((12,.1,3.4),(2,3.2,.9),muro,0)
     VN=bpy.data.materials.new('Noche'); VN.use_nodes=True; N,K,mt,mz,ruido=nodos(VN); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(0,0,0,1); b.inputs['Roughness'].default_value=.15
@@ -86,13 +54,16 @@ def construir(s,n):
         for j in range(3): o=plano(.30,(.18+i*.34,3.13,.02+j*.40),VN,1,.36); o.rotation_euler=(math.radians(90),0,0)
     caja((1.12,.05,1.30),(.52,3.17,.42),mat('Marco',(.05,.045,.035),.5),.01)
     luz('AREA',(.52,3.0,.6),16,(-.4,1.2,0),1.0,(.35,.55,1.0),tam_y=1.1)
-    bt=bata(mat('TelaBata',(.72,.74,.72),.9),mat('Sombra',(.045,.05,.055),.9)); bt.location=(1.92,2.75,.70); bt.rotation_euler=(0,0,-.42)
-    lat=metal('LatonPerchero',escala=20); poste=caja((.045,.045,2.4),(1.92,2.86,-.37),mat('Palo',(.05,.028,.016),.4),.012); curva([(1.92,2.86,.80),(1.92,2.80,.785),(1.92,2.75,.79),(1.92,2.74,.775),(1.92,2.75,.755),(1.92,2.75,.70)],.009,lat)
-    luz('SPOT',(.75,2.05,1.35),210,(2.0,2.85,.40),.25,(.42,.62,1.0),angulo=math.radians(75),mezcla=.8)
+    # la bata de quien no esta: colgada en su percha, medio cuerpo en la luz de la ventana y medio en la sombra
+    lat=metal('LatonPerchero',escala=20); bt=BT.bata(lat,mat('Percha',(.10,.045,.022),.35)); bt.location=(1.96,2.86,.865); bt.rotation_euler=(0,0,-.30); bt.scale=(.94,)*3
+    caja((.62,.035,.11),(2.0,3.13,.895),mat('Tabla',(.045,.024,.014),.4),.012)
+    for x in(1.76,1.96,2.20): curva([(x,3.12,.895),(x,2.98,.89),(x,2.90,.875),(x,2.86,.862),(x,2.835,.885)],.008,lat)
+    luz('SPOT',(.62,2.35,.95),92,(2.05,2.86,.36),.22,(.42,.62,1.0),angulo=math.radians(78),mezcla=1.0)
     # contraluz de laton y relleno minimo
     luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)
+    luz('AREA',(3.6,1.6,2.0),9,(2.4,3.1,.4),1.4,(.30,.62,.50))          # el muro no se hunde del todo
     polvo(160,(0,0,.22),(.5,.3,.3),.00022,(.01,.004,.012),(1,.9,.7),0,semilla=4)
-    c=camara((-.1,-.62,.2),tuple(ST),60,foco=tuple(ST),f=5.0)
+    c=camara((-.1,-.62,.2),tuple(ST),60,foco=tuple(ST),f=3.4)
     # empieza letra por letra y se aleja hasta mostrar el cuarto: la bata colgada, nadie
-    recorrido(c,[(1,(x0-.10,y0-.27,z+.135),(x0+.020,y0,z+.006),62),(n,(x0-.30,y0-.86,z+.135),(x0+.135,y0,z+.085),44)],.0008)
+    recorrido(c,[(1,(x0-.10,y0-.27,z+.135),(x0+.020,y0,z+.006),62),(n,(x0-.30,y0-.86,z+.135),(x0+.150,y0,z+.103),42)],.0008)
 import sys

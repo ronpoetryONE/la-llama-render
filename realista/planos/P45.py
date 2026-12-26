@@ -1,10 +1,10 @@
 from nucleo import *
 from bloqueg import *
 from cielo_g import via_lactea
-AJUSTES=dict(muestras=20,paso=4)
+AJUSTES=dict(muestras=26,paso=4)
 SONIDOS=[]          # el agua ya suena en el ambiente; el bote no golpea nada
 FOG=float(os.environ.get('FOG',.75))
-CIELO=(math.radians(-2*180*(.60-.5)),63,math.radians(35),6.5)     # azimut y altura del trozo de cielo que se refleja, su giro y su fuerza (el agua refleja poco)
+CIELO=(math.radians(-2*180*(.60-.5)),56,math.radians(35),6.5)     # azimut y altura del trozo de cielo que se refleja, su giro y su fuerza (el agua refleja poco)
 def construir(s,n):
     # Cenital: el bote da vueltas junto a la luz del centro. Nosotros vemos la luz; desde el agua, el muro la tapa.
     rnd=random.Random(5); ALT=2.0
@@ -62,6 +62,9 @@ def construir(s,n):
         for o in mallas(q):
             if 'LOD' in o.name and 'LOD0' not in o.name: continue
             src.append((o.data,max(o.dimensions)))
+        for m_ in {m for o in mallas(q) for m in o.data.materials if m and m.use_nodes}:      # verdes de noche, no de mediodia
+            b_=next((x for x in m_.node_tree.nodes if x.type=='BSDF_PRINCIPLED'),None)
+            if b_ and b_.inputs['Base Color'].is_linked: v_=m_.node_tree.nodes.new('ShaderNodeVectorMath'); v_.operation='MULTIPLY'; v_.inputs[1].default_value=(.20,.34,.26); m_.node_tree.links.new(b_.inputs['Base Color'].links[0].from_socket,v_.inputs[0]); m_.node_tree.links.new(v_.outputs[0],b_.inputs['Base Color'])
         for o in list(q.children_recursive)+[q]: bpy.data.objects.remove(o)
     for i in range(900):
         k=rv.choice((1,2,2,3,3,4,4,4)); r=r0+PASO*k+rv.choice((-1,1))*rv.uniform(.1,.62); a=rv.random()*6.283; z=ALT-.05
