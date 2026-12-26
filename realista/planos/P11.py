@@ -59,6 +59,14 @@ def rayo(x,y,r0,r1,alto,fuerza,color):
         v.co.z+=alto/2
         if v.co.z>alto*.5: v.co.x*=r0/r1; v.co.y*=r0/r1
     o.location.z=0; o.data.materials.append(M); o.visible_shadow=o.visible_diffuse=False; return o
+def orla(y,fuerza,color):
+    """Resplandor ancho del haz en el aire humedo: una lamina que cae con la distancia al eje (mas barata que un volumen)."""
+    M=bpy.data.materials.new('Orla'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); K=N.links.new; g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); a=sx.outputs[0]
+    for op,v in(('ABSOLUTE',None),('DIVIDE',-5.5),('EXPONENT',None),('MULTIPLY',fuerza)):
+        m=N.nodes.new('ShaderNodeMath'); m.operation=op; K(a,m.inputs[0]); a=m.outputs[0]
+        if v is not None: m.inputs[1].default_value=v
+    e=N.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(*color,1); K(a,e.inputs[1]); T=N.nodes.new('ShaderNodeBsdfTransparent'); A=N.nodes.new('ShaderNodeAddShader'); K(e.outputs[0],A.inputs[0]); K(T.outputs[0],A.inputs[1]); K(A.outputs[0],N.nodes['Material Output'].inputs['Surface'])
+    o=malla('Orla',[(-40,y,0),(40,y,0),(40,y,80),(-40,y,80)],[(0,1,2,3)],M); o.visible_shadow=o.visible_diffuse=False; return o
 def construir(s,n):
     # Simetria total. Una llama de tres centimetros ante una luz que cae desde donde no se ve.
     piedra=pbr('sandstone_blocks_08','2k',.13,1.3,tinte=(.62,.66,.74),rug=1.0)
@@ -88,7 +96,7 @@ def construir(s,n):
     B,F,fl,l=bote((0,30,0),rumbo=.50,energia=60,mece=.8)
     for f in(1,n): B.location=(-1.5+.9*(f/n),30.0+1.4*(f/n),0); B.keyframe_insert('location',frame=f)
     agua(700,onda=.016,escala=.55,vel=.35,color=(.003,.006,.010),estela=B)
-    c1=(.74,.86,1.0); rayo(0,LUZY,1.3,3.3,72,.55,c1); rayo(0,LUZY,6,15,72,.010,(.45,.68,1.0))
+    c1=(.74,.86,1.0); rayo(0,LUZY,1.3,3.3,72,.55,c1); orla(LUZY+3,.16,(.45,.68,1.0))
     # Luz real del haz: baja por el oculo, y una columna luminosa que dibuja el canto de cada pilar.
     luz('SPOT',(0,LUZY,69),90000,(0,LUZY,0),1.5,c1,angulo=.17,mezcla=.8)
     for ang in(0,math.pi*2/3,-math.pi*2/3):
@@ -106,4 +114,4 @@ def construir(s,n):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=24,ring_count=16); o=bpy.context.object; o.scale=(1.9,)*3; o.data.materials.append(M); o.parent=F; o.location=(0,0,LLAMA_Z); o.visible_shadow=False; o.visible_diffuse=False
     cam=camara((0,-3,2.1),(0,60,13),24,foco=(0,40,1),f=2.8)
     recorrido(cam,[(1,(.0,-4,1.6),(0,60,12.6)),(n,(0,3,2.6),(0,66,12.2))],.01)
-    s.cycles.adaptive_threshold=.035; s.cycles.max_bounces=6; s.cycles.volume_step_rate=3; s.cycles.volume_max_steps=110
+    s.cycles.adaptive_threshold=.035; s.cycles.max_bounces=6; s.cycles.volume_step_rate=4; s.cycles.volume_max_steps=80
