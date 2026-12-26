@@ -26,8 +26,8 @@ def puerta_abre(e, giro, energia, brillo=16, sol=None):
     sx = P.scale.x
     sy = P.scale.y
     P.visible_shadow = False
-    caja((0.94, 1.3, 0.035), (e.xp, e.yt + 0.86, e.zt - 0.0175), pbr('wood_planks', '2k', 0.9, 1, tinte=(1.0, 0.82, 0.66)), 0.004)
-    [(setattr(P, 'location', (P.location.x, y_, P.location.z)), setattr(P, 'scale', (sx * k_, sy * (1.5 if k_ > 1 else 1), 1)), P.keyframe_insert('location', frame=f_), P.keyframe_insert('scale', frame=f_)) for f_, y_, k_ in ((1, e.yt + 0.16, 1.0), (e.f(ab), e.yt + 0.16, 1.0), (e.f(ab) + 4, e.yt + 0.62, 1.8))]
+    caja((0.94, 1.5, 0.035), (e.xp, e.yt + 0.76, e.zt - 0.0181), pbr('wood_planks', '2k', 0.9, 1, tinte=(1.0, 0.82, 0.66)), 0.004)
+    [(setattr(P, 'location', (P.location.x, y_, P.location.z)), setattr(P, 'scale', (sx * k_, sy * (1.5 if k_ > 1 else 1), 1)), P.keyframe_insert('location', frame=f_), P.keyframe_insert('scale', frame=f_)) for f_, y_, k_ in (((1, e.yt + 0.16, 1.0), (e.f(ab), e.yt + 0.16, 1.0), (e.f(ab) + 4, e.yt + 0.62, 1.8)) if e.f(ab) > 1 else ((1, e.yt + 0.62, 1.8),))]
     for f in range(1, e.n + 1):
         e.puerta.rotation_euler = (0, 0, math.radians(e.curva(giro, f)))
         e.puerta.keyframe_insert('rotation_euler', frame=f)
@@ -89,6 +89,36 @@ def resplandor(e, cen=(PX, 1.45), r=0.95, colores=((1, 0.84, 0.58), (1, 0.56, 0.
     b.inputs['Base Color'].default_value = (0, 0, 0, 1)
     b.inputs['Specular IOR Level'].default_value = 0
     return b.inputs['Emission Strength']
+
+def luz_viva(e, cen=(PX, 1.45), fuerza=0.55):
+    M = next((m for m in bpy.data.materials if m.name.startswith('LuzPuerta')))
+    N = M.node_tree
+    R = Red(N)
+    b = N.nodes['Principled BSDF']
+    col = b.inputs['Emission Color'].links[0].from_socket
+    g = R.nodo('ShaderNodeNewGeometry')
+    x = R.nodo('ShaderNodeSeparateXYZ')
+    R.une(g.outputs['Position'], x.inputs[0])
+    dx, dz = (R.m('SUBTRACT', x.outputs[0], cen[0]), R.m('SUBTRACT', x.outputs[2], cen[1]))
+    d = R.m('SQRT', R.m('ADD', R.m('MULTIPLY', dx, dx), R.m('MULTIPLY', dz, dz)))
+    d1 = R.m('ADD', d, 0.05)
+    va = lambda v0, v1: (lambda q: (e.valor(q.outputs[0], 'default_value', [(e.ini, v0), (e.ini + e.n / 24, v1)]), q.outputs[0])[1])(R.nodo('ShaderNodeValue'))
+    T, U = (va(0, 0.55), va(0, -0.42))
+    c = R.nodo('ShaderNodeCombineXYZ')
+    R.une(R.m('DIVIDE', dx, d1), c.inputs[0])
+    R.une(R.m('DIVIDE', dz, d1), c.inputs[1])
+    R.une(T, c.inputs[2])
+    ra = R.rango(R.ruido(c.outputs[0], 3.4, 3), 0.34, 0.68)
+    k = R.nodo('ShaderNodeCombineXYZ')
+    R.une(x.outputs[0], k.inputs[0])
+    R.une(R.m('ADD', R.m('MULTIPLY', x.outputs[2], 1.7), U), k.inputs[1])
+    R.une(R.m('MULTIPLY', T, 0.6), k.inputs[2])
+    nb = R.rango(R.ruido(k.outputs[0], 2.6, 5), 0.33, 0.7)
+    q = R.m('ADD', 1 - fuerza * 0.62, R.m('ADD', R.m('MULTIPLY', R.m('MULTIPLY', ra, R.rango(d, 0.05, 0.35)), fuerza * 0.7), R.m('MULTIPLY', nb, fuerza * 0.62)))
+    mu = R.nodo('ShaderNodeVectorMath', operation='SCALE')
+    R.une(col, mu.inputs[0])
+    R.une(q, mu.inputs['Scale'])
+    R.une(mu.outputs[0], b.inputs['Emission Color'])
 
 def amanecer(e, sol=(-1.4, 0.8), fuerza=0.62):
     N = e.noche.node_tree

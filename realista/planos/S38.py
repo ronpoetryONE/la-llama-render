@@ -29,10 +29,10 @@ def construir(s, n):
     g.a(455.5, 'relajada', dobla=-10, y=y0 - 0.02)
     g.p(456.34, 'pecho', dobla=14, y=y0 - 0.035, ant=6)
     g.p(456.62, 'relajada', dobla=-6, rueda=6, y=y0 - 0.01, ant=4)
-    TH = 52
+    TH = 42
     dr = Vector((math.sin(math.radians(TH)), -math.cos(math.radians(TH)), 0))
-    BX, BY = (PX - 0.165, 4.2)
-    xb, yb = (PX - 0.16, 4.175)
+    BX, BY = (PX - 0.085, 4.2)
+    xb, yb = (PX - 0.082, 4.175)
     zb = S_ + 0.034
     g.p(456.86, 'relajada', y=y0 - 0.03, z=z0 - 0.012, dobla=20, rueda=0, ant=4, dur=0)
     g.a(457.04, 'relajada', y=(y0 + yb) / 2, x=(PX + xb) / 2, z=zb + 0.055, dobla=-10, ant=4, dur=0)
@@ -86,6 +86,7 @@ def construir(s, n):
     e.valor(lp['Emission Strength'], 'default_value', [(452.9, 1.5), (454.4, 1.0), (457.2, 1.0), (458.6, 1.35), (468, 1.5)])
     e.valor(e.luz_puerta.data, 'energy', [(452.9, 10), (468, 10)])
     resplandor(e, (PX - 0.08, 1.42), 0.8)
+    luz_viva(e, (PX - 0.08, 1.42))
     a = luz('AREA', (0.08, 3.25, 1.75), 2.2, (0.45, 4.0, 1.1), 0.35, (0.52, 0.68, 1))
     b = luz('AREA', (0.84, 3.35, 1.55), 1.6, (0.45, 4.0, 1.1), 0.22, (1, 0.74, 0.46))
     a.visible_camera = b.visible_camera = False
