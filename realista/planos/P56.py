@@ -21,6 +21,13 @@ def rocio(raices,n,sem,rmin,rmax,m,lim=None):
         if any((p-a).length<(r+c)*1.15 for a,c in puestos): continue
         puestos.append((p,r)); o=bpy.data.objects.new('Gota',b.data); bpy.context.scene.collection.objects.link(o); o.location=p+q*r*.42; o.rotation_mode='QUATERNION'; o.rotation_quaternion=q.to_track_quat('Z','Y'); o.scale=(r,r,r*.80); o.visible_shadow=False
     b.hide_render=True; return puestos
+def agua_gota():
+    """Gota chica sobre un petalo: deja ver lo que tiene debajo, destella donde mira al sol y junta la luz en el borde opuesto, como una lente."""
+    M=bpy.data.materials.new('Rocio'); M.use_nodes=True; k=_N(M.node_tree); M.node_tree.nodes.remove(M.node_tree.nodes['Principled BSDF']); g=k.n('ShaderNodeNewGeometry')
+    d=k.n('ShaderNodeVectorMath',operation='DOT_PRODUCT'); k.pon(d.inputs[0],g.outputs['Normal']); d.inputs[1].default_value=tuple(SOLD); d=d.outputs['Value']; lw=k.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.25
+    borde=k.m('POWER',lw.outputs['Facing'],2.5); som=k.mr(d,-.1,.8,1.,.70); t=k.n('ShaderNodeBsdfTransparent'); k.pon(t.inputs[0],k.mix(k.m('MULTIPLY',borde,.45),k.mix(som,(0,0,0),(1.,.99,.96)),(.45,.38,.32)))
+    e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(1.,.86,.62,1); k.pon(e.inputs[1],k.m('MULTIPLY',k.m('MULTIPLY',k.mr(k.m('MULTIPLY',d,-1.),.05,.85),k.m('SUBTRACT',1.,g.outputs['Backfacing'])),.42)); a=k.n('ShaderNodeAddShader'); k.pon(a.inputs[0],t.outputs[0]); k.pon(a.inputs[1],e.outputs[0])
+    gl=k.n('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.02; fr=k.n('ShaderNodeFresnel'); fr.inputs[0].default_value=1.33; ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],k.m('MULTIPLY',k.m('MULTIPLY',fr.outputs[0],1.8),k.m('SUBTRACT',1.,g.outputs['Backfacing']),sat=True)); k.pon(ms.inputs[1],a.outputs[0]); k.pon(ms.inputs[2],gl.outputs[0]); k.pon(M.node_tree.nodes['Material Output'].inputs[0],ms.outputs[0]); return M
 def construir(s,n):
     # La carta de la lupa, ahora al sol y sin lupa: junto a ella una flor con rocio. El foco pasa de lo creado a la letra de quien lo hizo.
     s.cycles.transmission_bounces=8; s.cycles.max_bounces=9; s.cycles.transparent_max_bounces=16; s.cycles.adaptive_threshold=.03
@@ -38,7 +45,7 @@ def construir(s,n):
     pe=[x for x in F.children if x.name.startswith('Petalo')]
     for (x,y,rz,rx) in((26,199,1.9,.05),(-22,196,.4,-.04)):
         o=pe[2].copy(); s.collection.objects.link(o); o.parent=None; p=W(x,y); o.matrix_world=Matrix.Identity(4); o.rotation_euler=(rx,.25,rz); o.location=(p.x,p.y,.0045); o.scale=(.8,.8,.55); pe.append(o)
-    ag=mat('Rocio',(1,1,1),0,trans=1,ior=1.333); bpy.context.view_layer.update(); rocio(pe,520,3,.00036,.00205,ag)
+    ag=agua_gota(); bpy.context.view_layer.update(); rocio(pe,460,3,.00034,.00175,ag)
     # unas gotas cayeron en la madera
     R=random.Random(9); bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=1,location=(0,0,-1)); bg_=bpy.context.object; bg_.data.shade_smooth(); bg_.data.materials.append(ag)
     for _ in range(16): 

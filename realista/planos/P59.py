@@ -39,7 +39,7 @@ def construir(s,n):
     # Una llama grande y serena, y una vela fina que nunca ardio. Un soplo inclina a la grande; la pequena recibe el fuego; detras, el sol.
     k,c,bg=cielo_oro('industrial_sunset_02_puresky',1.,az=1.0,res='4k',tinte=(.115,.071,.050),comprime=8.,gama=1.25,sat=1.15,alto=(.10,.19,.55),alto_r=(.005,.125))
     AZ=.082; alt=lambda f: mezcla(-.030,.022,suave((f+8)/(n+30)))
-    sol(k,c,alt,AZ,radio=.0125,fuerza=5.2,aura=1.9,color=(1.,.40,.085))
+    sol(k,c,alt,AZ,radio=.0125,fuerza=3.4,aura=2.1,color=(1.,.47,.10))
     for f in range(1,n+1): bg.inputs[1].default_value=mezcla(.55,1.30,suave((f-20)/(n-25))); bg.inputs[1].keyframe_insert('default_value',frame=f)     # amanece mientras prende
     s.cycles.adaptive_threshold=.02; s.cycles.max_bounces=10
     # repisa de piedra gastada junto al agua
