@@ -3,6 +3,7 @@ from nucleo import _img
 from bloqueg import *
 import bata as BT
 AJUSTES=dict(muestras=40,paso=2)          # la cinta corre: 1,4 mm por cuadro
+SONIDOS=[]          # nada golpea: solo el cuarto de noche, que ya esta en el ambiente
 def cinta(n,puntos,ancho,vel):
     """Tira de papel que sigue un recorrido (x,y,z) suavizado. Las letras avanzan por la cinta: 14,8 mm por letra."""
     # Catmull-Rom fino con longitud de arco
@@ -49,7 +50,8 @@ def construir(s,n):
     # fondo: muro verde botella, ventana con luna y la bata en su perchero
     muro=pbr('grey_plaster_02','1k',.5,1.0,tinte=(.13,.24,.19)); w=caja((12,.1,3.4),(2,3.2,.9),muro,0)
     VN=bpy.data.materials.new('Noche'); VN.use_nodes=True; N,K,mt,mz,ruido=nodos(VN); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(0,0,0,1); b.inputs['Roughness'].default_value=.15
-    d=N.nodes.new('ShaderNodeVectorMath'); d.operation='DISTANCE'; K(g,d.inputs[0]); d.inputs[1].default_value=(.42,3.12,.80); b.inputs['Emission Color'].default_value=(.24,.42,.85,1); K(mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d.outputs['Value'],-3.2)),1.5),mt('MULTIPLY',ruido(g,2.5,3),.22)),b.inputs['Emission Strength'])
+    d=N.nodes.new('ShaderNodeVectorMath'); d.operation='DISTANCE'; K(g,d.inputs[0]); d.inputs[1].default_value=(.42,3.12,.80); b.inputs['Emission Color'].default_value=(.24,.42,.85,1); ram=mt('ADD',.30,mt('MULTIPLY',.70,mt('MULTIPLY',mt('SUBTRACT',ruido(g,3.1,5,.62,(1,1,.7)),.40),6,sat=True)))      # follaje a contraluz de luna tras el vidrio
+    K(mt('MULTIPLY',ram,mt('ADD',mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d.outputs['Value'],-3.4)),1.9),.07)),b.inputs['Emission Strength'])
     for i in range(3):
         for j in range(3): o=plano(.30,(.18+i*.34,3.13,.02+j*.40),VN,1,.36); o.rotation_euler=(math.radians(90),0,0)
     caja((1.12,.05,1.30),(.52,3.17,.42),mat('Marco',(.05,.045,.035),.5),.01)
@@ -58,7 +60,7 @@ def construir(s,n):
     lat=metal('LatonPerchero',escala=20); bt=BT.bata(lat,mat('Percha',(.10,.045,.022),.35)); bt.location=(1.96,2.86,.865); bt.rotation_euler=(0,0,-.30); bt.scale=(.94,)*3
     caja((.62,.035,.11),(2.0,3.13,.895),mat('Tabla',(.045,.024,.014),.4),.012)
     for x in(1.76,1.96,2.20): curva([(x,3.12,.895),(x,2.98,.89),(x,2.90,.875),(x,2.86,.862),(x,2.835,.885)],.008,lat)
-    luz('SPOT',(.62,2.35,.95),92,(2.05,2.86,.36),.22,(.42,.62,1.0),angulo=math.radians(78),mezcla=1.0)
+    luz('SPOT',(.62,2.35,.95),125,(2.05,2.86,.36),.22,(.42,.62,1.0),angulo=math.radians(78),mezcla=1.0)
     # contraluz de laton y relleno minimo
     luz('AREA',(-.55,.62,.60),22,(0,0,.20),.22,(1.0,.72,.40)); luz('AREA',(-.15,-.95,.75),3.0,(0,0,.16),.5,FRIO)
     luz('AREA',(3.6,1.6,2.0),9,(2.4,3.1,.4),1.4,(.30,.62,.50))          # el muro no se hunde del todo
