@@ -15,9 +15,9 @@ def construir(s,n):
     plano(3,(0,.5,0),pbr('dark_wooden_planks','2k',.8,.9,tinte=(.30,.235,.20)))
     ENC=[(1,.62),(92,.62),(160,1),(n,1)]; VIE=[(1,0),(96,0),(150,1),(n,.7)]
     P,F,Lz=lampara((-.205,.05,0),energia=5.5,rot=1.25,semilla=5,encendida=ENC,viento=VIE,brillo=1.3)
-    luz('AREA',(.55,.70,.40),8.5,(CX,CY,.08),.22,FRIO)
-    k=luz('AREA',(-.30,.22,.22),0,(CX,CY,.10),.07,(1,.56,.24)); k.visible_glossy=False; anima(k.data,'energy',[(1,3.2),(92,2.6),(170,11),(n,12.5)])
-    vivo=luz('POINT',(CX,CY,.095),0,tam=.016,color=(1,.50,.18)); vivo.visible_camera=False; vivo.visible_glossy=False; anima(vivo.data,'energy',[(1,0),(150,0),(215,.22),(n,.26)])      # el polvo, al tomar la forma, guarda algo de su lumbre
+    luz('AREA',(.21,.85,.42),9.5,(CX,CY,.08),.22,FRIO)
+    k=luz('AREA',(-.30,.22,.22),0,(CX,CY,.10),.07,(1,.56,.24)); k.visible_glossy=False; anima(k.data,'energy',[(1,6.5),(88,5.0),(112,3.2),(175,7.2),(n,8)])
+    vivo=luz('POINT',(CX,CY,.095),0,tam=.016,color=(1,.50,.18)); vivo.visible_camera=False; vivo.visible_glossy=False; anima(vivo.data,'energy',[(1,0),(150,0),(215,.07),(n,.09)])      # el polvo, al tomar la forma, guarda algo de su lumbre
     # monton: superficie base y granos sueltos encima
     ar=mat('Arcilla',(.34,.17,.085),.95); m=150; V=[];C=[]
     for j in range(m+1):
@@ -34,7 +34,7 @@ def construir(s,n):
     ALZ=.104; d=Vector((-.86,-.51,0)).normalized(); lat=Vector((-d.y,d.x,0)); labio=Vector((.158,.034,ALZ+.004)); e=.44; med=math.atan((.128-.080)/.222)
     v=modelo('planter_pot_clay','2k'); ej=(d*math.cos(med)+Vector((0,0,math.sin(med)))); v.scale=(e,)*3; v.rotation_mode='QUATERNION'; v.rotation_quaternion=ej.to_track_quat('Z','Y'); bpy.context.view_layer.update()
     pts=[o.matrix_world@w.co for o in mallas(v) for w in o.data.vertices]; b=max(pts,key=lambda p:p.dot(d)-3*p.z); v.location=Vector((labio.x-b.x,labio.y-b.y,ALZ+.0005-min(p.z for p in pts)))
-    t=caja((.105,.110,ALZ),tuple(labio-d*.080)[:2]+(ALZ/2,),pbr('wood_table_worn','2k',2.2,1.2,tinte=(.42,.33,.27)),.004); t.rotation_euler=(0,0,math.atan2(d.y,d.x)+.10)
+    t=caja((.105,.110,ALZ),tuple(labio-d*.092)[:2]+(ALZ/2,),pbr('wood_table_worn','2k',2.2,1.2,tinte=(.34,.30,.27)),.004); t.rotation_euler=(0,0,math.atan2(d.y,d.x)+.10)
     # el polvo que queda dentro, en su talud
     V=[];C=[];U=22; RB=.128*e-.007
     def cama(l,u): h=.003+.44*l; w=math.sqrt(max(1e-8,RB*RB-(RB-min(h,RB))**2))*.97; return labio-d*l+lat*(w*u)+Vector((0,0,h-.004-.0015*abs(u)**2+.0012*noise.noise(Vector((l*90,u*3,4)))))
@@ -42,7 +42,7 @@ def construir(s,n):
     C=[(j*(U+1)+i,j*(U+1)+i+1,(j+1)*(U+1)+i+1,(j+1)*(U+1)+i) for j in range(U) for i in range(U)]; malla('Resto',V,C,ar,True)
     Q=9000; l=r.random(Q)**1.2*.072+.003; u=r.uniform(-1,1,Q)*.97; qd=np.array([cama(a_,b_) for a_,b_ in zip(l,u)]); rq=np.clip(r.lognormal(np.log(.00042),.4,Q),.0002,.0015); qd[:,2]+=rq*.5; o=nube('Dentro',rq,ma,lambda f:qd); tono(o,r.random(Q))
     # el hilo que cae: cada grano rueda hasta el borde, cae y resbala por la ladera
-    J=36000; te=np.sort(-26+(CAE+26)*r.random(J)**.86); an=r.normal(0,1,J); fin=np.clip((CAE+6-te)/60,.15,1); off=an*.0042*fin+.0016*np.sin(te*.21); vel=.150*r.uniform(.80,1.2,J); G=3.4; rj=np.clip(r.lognormal(np.log(.00030),.42,J),.00014,.0011); L0=np.array(labio); D,T=np.array(d),np.array(lat); vz=r.normal(0,.02,J); vl=r.normal(0,.012,J)
+    J=64000; te=np.sort(-26+(CAE+26)*r.random(J)**.86); an=r.normal(0,1,J); fin=np.clip((CAE+6-te)/60,.15,1); off=an*.0032*fin+.0016*np.sin(te*.21); vel=.200*r.uniform(.80,1.2,J); G=3.4; rj=np.clip(r.lognormal(np.log(.00036),.42,J),.00016,.0012); L0=np.array(labio); D,T=np.array(d),np.array(lat); vz=r.normal(0,.02,J); vl=r.normal(0,.012,J)
     xl=L0[0]+D[0]*vel*.17+T[0]*off; yl=L0[1]+D[1]*vel*.17+T[1]*off; hz=np.maximum(.004,L0[2]-alto(xl,yl)*.92); tc=np.sqrt(2*hz/G); ax=L0[0]+D[0]*vel*tc+T[0]*(off+vl*tc); ay=L0[1]+D[1]*vel*tc+T[1]*(off+vl*tc)
     ra_=np.stack((ax-CX,ay-CY),1)+r.normal(0,.016,(J,2)); ra_/=np.hypot(ra_[:,0],ra_[:,1])[:,None]+1e-6; des=.006+.055*r.random(J)**1.8; bo=r.random(J)
     def hilo(f):
@@ -52,7 +52,7 @@ def construir(s,n):
         return q,np.where(-s_*24>34,1e-6,rj)
     o=nube('Hilo',rj,ma,hilo); tono(o,r.random(J))
     # el polvo que despierta: el monton lo suelta en espiral, sube como sube el fuego y vuelve a nacer abajo, sin parar
-    M=125000; H=.152; R=.100*r.random(M)**.55; a=r.random(M)*6.283; px=CX+R*np.cos(a); py=CY+R*np.sin(a); pz=alto(px,py)+.0004; ra=np.clip(r.lognormal(np.log(.000165),.42,M),.00008,.0008)
+    M=105000; H=.152; R=.100*r.random(M)**.55; a=r.random(M)*6.283; px=CX+R*np.cos(a); py=CY+R*np.sin(a); pz=alto(px,py)+.0004; ra=np.clip(r.lognormal(np.log(.000185),.48,M),.00008,.0011)
     ini=SUBE-4+86*r.beta(1.15,1.9,M)+10*np.clip((px-CX)/.1,-1,1); spd=.50*r.uniform(.82,1.20,M); nuc=np.where(r.random(M)<.42,r.normal(.93,.07,M),r.random(M)**.55); fz=r.random((M,3))*6.28; brazo=np.round(a/2.094)*2.094; aa=a+(brazo-a)*np.where(r.random(M)<.6,.72,.1)
     perfil=lambda u: np.interp(u,[0,.07,.18,.32,.48,.66,.82,.93,1.0],[.30,.56,.86,1.0,.90,.63,.35,.16,.05])*.0385
     def pos(f):
@@ -64,7 +64,7 @@ def construir(s,n):
         tb=.0010+.0046*hu*r2; X=X+tb*np.sin(w*4+fz[:,1]+Z*70); Y=Y+tb*np.cos(w*3.7+fz[:,2]+Z*66); Z=Z+tb*np.sin(w*4.4+fz[:,0]); esc=np.clip((1.0-u)/.16,0,1)*np.where(ci>0,np.clip(u/.10,0,1),1)
         X=np.where(vivos,X,px); Y=np.where(vivos,Y,py); Z=np.where(vivos,Z,pz); return np.column_stack((X,Y,Z)),np.maximum(1e-6,ra*np.where(vivos,esc,1))
     r2=r.random(M)**2*1.6+.15
-    mb=mat_arena('PolvoVivo',((.50,.27,.13),(.66,.42,.23),(.80,.60,.38),(.92,.78,.56)),.7,.3); K=mb.node_tree; B=K.nodes['Principled BSDF']; tl=K.nodes.new('ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(1,.66,.36,1); mx=K.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.30; K.links.new(B.outputs[0],mx.inputs[1]); K.links.new(tl.outputs[0],mx.inputs[2]); K.links.new(mx.outputs[0],K.nodes['Material Output'].inputs[0])
+    mb=mat_arena('PolvoVivo',((.30,.145,.065),(.48,.27,.135),(.66,.44,.25),(.86,.68,.46)),.7,.3); K=mb.node_tree; B=K.nodes['Principled BSDF']; tl=K.nodes.new('ShaderNodeBsdfTranslucent'); tl.inputs[0].default_value=(1,.66,.36,1); mx=K.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value=.30; K.links.new(B.outputs[0],mx.inputs[1]); K.links.new(tl.outputs[0],mx.inputs[2]); K.links.new(mx.outputs[0],K.nodes['Material Output'].inputs[0])
     o=nube('Vivo',ra,mb,pos); tono(o,r.random(M))
     c=camara((.0,-.80,.17),(.0,0,.12),50,foco=(.06,.0,.1),f=3.2)
     recorrido(c,[(1,(-.045,-.90,.140),(-.018,.0,.103)),(n,(.040,-.82,.155),(-.004,.0,.113))],.0012)
