@@ -26,8 +26,34 @@ jobs:
           o=json.load(open('realista/orden.json'))
           for k in ('lotes','planos','version','maquinas'): print(k+'='+(o[k] if k=='version' else json.dumps(o[k])))
           F
-  dibujar:
+  simular:
     needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        plano: ${{ fromJson(needs.plan.outputs.planos) }}
+    name: cuero ${{ matrix.plano }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: 'blender-5.3.1-v1' }
+      - name: Preparar Blender
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libice6 >/dev/null
+          [ -d ~/blender/bpy ] || pip install -q --target ~/blender bpy==5.3.1 "numpy<3"
+      - name: Simular
+        env: { TURNOS: '1', PYTHONPATH: /home/runner/blender }
+        run: mkdir -p realista/salida/sim && python3 -u realista/render.py ${{ matrix.plano }} --simular && rm -f realista/salida/sim/*cosido*
+      - uses: actions/upload-artifact@v4
+        with: { name: 'sim ${{ matrix.plano }}', path: realista/salida/sim, retention-days: 5, compression-level: 1, if-no-files-found: ignore }
+  dibujar:
+    needs: [plan, simular]
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -47,6 +73,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libice6 >/dev/null
           [ -d ~/blender/bpy ] || pip install -q --target ~/blender bpy==5.3.1 "numpy<3"
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'sim ${{ matrix.lote.tareas[0].plano }}', path: realista/salida/sim, merge-multiple: true }
       - name: Dibujar
         env: { GH_TOKEN: '${{ github.token }}', TURNOS: '1', PYTHONPATH: /home/runner/blender }
         run: |

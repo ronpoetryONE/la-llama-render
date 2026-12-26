@@ -6,8 +6,8 @@ Un semaforo deja correr como maximo 2 pruebas a la vez en esta maquina."""
 import sys, os, argparse, time, importlib.util, fcntl, subprocess
 R=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(R,'lib'))
 a=argparse.ArgumentParser(); a.add_argument('plano'); a.add_argument('--cuadros'); a.add_argument('--todo',action='store_true'); a.add_argument('--prueba',action='store_true'); a.add_argument('--escala',type=int); a.add_argument('--muestras',type=int); a.add_argument('--salida'); a.add_argument('--guardar'); a.add_argument('--paso',type=int); a.add_argument('--parte',default='0/1'); a.add_argument('--hilos',type=int,default=0)
-a=a.parse_args()
-if not a.todo and not a.guardar and not os.environ.get('GITHUB_ACTIONS') and not os.environ.get('LOCAL'):   # LOCAL=1 obliga a dibujar en esta maquina
+a.add_argument('--simular',action='store_true'); a=a.parse_args(); os.environ['PLANO']=a.plano
+if not a.simular and not a.todo and not a.guardar and not os.environ.get('GITHUB_ACTIONS') and not os.environ.get('LOCAL'):   # LOCAL=1 obliga a dibujar en esta maquina
     sys.path.insert(0,os.path.join(R,'herramientas'))
     try:
         import remoto; v=sys.argv[1:]; sal=a.salida or f'/tmp/pruebas/{a.plano}'
@@ -28,6 +28,8 @@ import bpy, nucleo as K
 P=next(p for p in K.PLAN['planos'] if p['id']==a.plano); n=P['n']
 sp=importlib.util.spec_from_file_location(a.plano,os.path.join(R,'planos',a.plano+'.py')); M=importlib.util.module_from_spec(sp)
 s=K.nueva(n); sp.loader.exec_module(M); M.construir(s,n); s=bpy.context.scene
+
+if a.simular: print(f'{a.plano}: simulado en {time.time()-t0:.0f} s'); sys.exit()
 aj=getattr(M,'AJUSTES',{}); s.cycles.samples=a.muestras or (8 if a.prueba else aj.get('muestras',40)); s.render.resolution_percentage=a.escala or (45 if a.prueba else 100)
 if a.hilos: s.render.threads_mode='FIXED'; s.render.threads=a.hilos
 if a.guardar: bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(a.guardar))
