@@ -63,12 +63,12 @@ def construir(s,n):
             if 'LOD' in o.name and 'LOD0' not in o.name: continue
             src.append((o.data,max(o.dimensions)))
         for o in list(q.children_recursive)+[q]: bpy.data.objects.remove(o)
-    for i in range(330):
+    for i in range(900):
         k=rv.choice((1,2,2,3,3,4,4,4)); r=r0+PASO*k+rv.choice((-1,1))*rv.uniform(.1,.62); a=rv.random()*6.283; z=ALT-.05
-        if ruina(a,r0+PASO*k)<.05 and rv.random()<.8: continue
+        if ruina(a,r0+PASO*k)<.02 and rv.random()<.72: continue
         ok,pt,_,_=M.ray_cast(Vector((r*math.cos(a),r*math.sin(a),9)),Vector((0,0,-1)))
         if not ok or pt.z<-.05: continue
-        d,tam=src[rv.randrange(len(src))]; e=rv.uniform(.5,1.5)/max(tam,.05); o=bpy.data.objects.new('Mata',d); s.collection.objects.link(o); o.location=pt-Vector((0,0,.05)); o.scale=(e,e,e*rv.uniform(.6,1)); o.rotation_euler=(rv.gauss(0,.2),rv.gauss(0,.2),rv.random()*6.3)
+        d,tam=src[rv.randrange(len(src))]; e=rv.uniform(.6,2.1)/max(tam,.05); o=bpy.data.objects.new('Mata',d); s.collection.objects.link(o); o.location=pt-Vector((0,0,.05)); o.scale=(e,e,e*rv.uniform(.6,1)); o.rotation_euler=(rv.gauss(0,.2),rv.gauss(0,.2),rv.random()*6.3)
     # --- agua y bote
     P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=4.4,energia=2600,mece=0,semilla=3)
     # agua inmovil: refleja el cielo entero. El dibujo de piedra flota sobre las estrellas, y el que rema no las mira
