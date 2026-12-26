@@ -572,6 +572,28 @@ class Guante:
     def estado(g, f):
         return {c: g.valor(c, f) for c in CANALES}
 
+    def _vela(g, k=0.09, color=(1, 0.84, 0.68)):
+        L = getattr(getattr(g, 'e', None), 'vela_luz', None)
+        if L is None:
+            return
+        c = L.light_linking.receiver_collection
+        if c is None:
+            c = L.light_linking.receiver_collection = bpy.data.collections.new('VelaTodoMenosGuante')
+            d = bpy.data.collections.new('VelaGuante')
+            L2 = L.copy()
+            L2.data = L.data.copy()
+            g.s.collection.objects.link(L2)
+            L2.light_linking.receiver_collection = d
+            L2.data.color = color
+            L2.data.use_nodes = True
+            next((n for n in L2.data.node_tree.nodes if n.type == 'EMISSION')).inputs['Strength'].default_value = k
+            g.e._vela_g = d
+        for o in [g.o] + [q[0] for q in g.pegados]:
+            c.objects.link(o)
+            g.e._vela_g.objects.link(o)
+        for q in c.collection_objects:
+            q.light_linking.link_state = 'EXCLUDE'
+
     def hornea(g, vida=1.0, simula=True):
         for c in g.K:
             g.K[c].sort(key=lambda q: q[0])
@@ -688,6 +710,7 @@ class Guante:
             constante(ow, g.cortes)
         if simula:
             g._simula()
+        g._vela()
         return g
 
     def _simula(g):
