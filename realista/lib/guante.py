@@ -174,6 +174,8 @@ def forrar(M, vb, color=(0.04, 0.0055, 0.0025), luz_=(1, 0.27, 0.03), limite=0.0
     return M
 
 class Guante:
+    piso = True
+    'Canales en grados salvo x,y,z (m) y vacio, hincha, vida, brillo, cuenco (0..1). gira 0: la palma mira a +y; 180: mira a la camara de -y.\n    vuelca +: cae hacia atras. dobla +: se inclina hacia la palma. dedos +: se cierran. abre +: separa. vacio 1: el cuero queda suelto y cae de verdad.'
 
     def __init__(g, s, n, nombre='Guante', loc=(0, 0, 0), esc=1.0, tinte=(0.0085, 0.0076, 0.0074), rug=0.33, luz_e=0.2, cortes=(), vejez=None, aceite=None, semilla=1, color_luz=(1, 0.52, 0.18), mesa=None, firme=1.0, flexion=0.35, sobra=0.045, interior=0.6, memoria=0.2, aire=7, forro=None, puntadas=1.35):
         g.s, g.n, g.nombre, g.semilla, g.esc = (s, n, nombre, semilla, esc)
@@ -635,7 +637,40 @@ class Guante:
         for q in c.collection_objects:
             q.light_linking.link_state = 'EXCLUDE'
 
+    def _boca_z(g):
+        y = float(g.S[:, 1].min())
+        b = g.S[g.S[:, 1] < y + 0.004]
+        H = np.c_[b, np.ones(len(b))]
+        Z = np.empty(g.n)
+        C = np.empty((g.n, 3))
+        for f in range(1, g.n + 1):
+            P = (H @ np.array(g.mat[f]['base']).T)[:, :3]
+            Z[f - 1] = P[:, 2].min()
+            C[f - 1] = P.mean(0)
+        return (Z, C)
+
+    def _flota(g, alto=0.007, ventana=9):
+        Z, C = g._boca_z()
+        va = np.array([h['vacio'] for h in g.hist])
+        mesa = (np.abs(C[:, 0]) < 1.1) & (np.abs(C[:, 1]) < 0.62) & (Z > -0.08)
+        q = np.where(mesa, np.maximum(0, alto - Z), 0) * np.clip(1 - va * 3, 0, 1)
+        L = np.zeros(g.n)
+        co = [1] + sorted((c for c in g.cortes if 1 < c <= g.n)) + [g.n + 1]
+        for a, b in zip(co, co[1:]):
+            x = np.pad(q[a - 1:b - 1], ventana * 2, mode='edge')
+            m = np.array([x[max(0, i - ventana):i + ventana + 1].max() for i in range(len(x))])
+            k = np.hanning(2 * ventana + 1)
+            L[a - 1:b - 1] = np.convolve(m, k / k.sum(), 'same')[ventana * 2:len(x) - ventana * 2]
+        return L
+
     def hornea(g, vida=1.0, simula=True):
+        g._alza = None
+        if getattr(g, 'piso', False):
+            g._hornea(vida, False)
+            g._alza = g._flota()
+        return g._hornea(vida, simula)
+
+    def _hornea(g, vida=1.0, simula=True):
         for c in g.K:
             g.K[c].sort(key=lambda q: q[0])
         for c in g.K:
@@ -661,6 +696,8 @@ class Guante:
             e = g.estado(f)
             vi = vida * max(0, e['vida']) * (1 - e['vacio'])
             r = lambda k, v: noise.noise(Vector((f * v, g.semilla * 7.1 + k * 3.3, k))) * vi
+            if g._alza is not None:
+                e['z'] += float(g._alza[f - 1])
             e['z'] += 0.0075 * math.sin(f * 0.115 + fase) * vi + 0.005 * r(4, 0.035)
             e['x'] += 0.01 * r(5, 0.025)
             e['y'] += 0.008 * r(6, 0.022)
@@ -749,6 +786,8 @@ class Guante:
             g.hist.append(e)
         for ow in [g.arm, g.raiz, g.tum] + g.luces + g.estrella:
             constante(ow, g.cortes)
+        if simula is False and g._alza is None and getattr(g, 'piso', False):
+            return g
         if simula:
             g._simula()
         g._vela()
