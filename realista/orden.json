@@ -1,77 +1,105 @@
 {
- "numero": 1798285530,
+ "numero": 1798290842,
  "version": "parche",
  "maquinas": 18,
  "planos": [
-  "S14"
+  "S35"
  ],
  "lotes": [
   {
-   "nombre": "parche S12 51936195624",
+   "nombre": "parche S35 51935314579 0",
    "tareas": [
     {
-     "plano": "S12",
+     "plano": "S35",
      "parte": "0/1",
      "version": "parche",
      "escala": 75,
      "muestras": 14,
-     "lista": "50,85,116,154",
-     "base": 51936195624
+     "lista": "72,79,86,93,100,107,114,121,128,135,142,149",
+     "base": 51935314579
     }
    ]
   },
   {
-   "nombre": "parche S17 51935761792",
+   "nombre": "parche S35 51935314579 1",
    "tareas": [
     {
-     "plano": "S17",
+     "plano": "S35",
      "parte": "0/1",
      "version": "parche",
      "escala": 75,
      "muestras": 14,
-     "lista": "54,55,95,130,169",
-     "base": 51935761792
+     "lista": "73,80,87,94,101,108,115,122,129,136,143,150",
+     "base": 51935314579
     }
    ]
   },
   {
-   "nombre": "parche S19 51935761792",
+   "nombre": "parche S35 51935314579 2",
    "tareas": [
     {
-     "plano": "S19",
+     "plano": "S35",
      "parte": "0/1",
      "version": "parche",
      "escala": 75,
      "muestras": 14,
-     "lista": "52,88,160,161,191,234,345",
-     "base": 51935761792
+     "lista": "74,81,88,95,102,109,116,123,130,137,144,151",
+     "base": 51935314579
     }
    ]
   },
   {
-   "nombre": "parche S20 51936463051",
+   "nombre": "parche S35 51935314579 3",
    "tareas": [
     {
-     "plano": "S20",
+     "plano": "S35",
      "parte": "0/1",
      "version": "parche",
      "escala": 75,
      "muestras": 14,
-     "lista": "72,86,168,250,286,287",
-     "base": 51936463051
+     "lista": "75,82,89,96,103,110,117,124,131,138,145,152",
+     "base": 51935314579
     }
    ]
   },
   {
-   "nombre": "parche S25 51935314579",
+   "nombre": "parche S35 51935314579 4",
    "tareas": [
     {
-     "plano": "S25",
+     "plano": "S35",
      "parte": "0/1",
      "version": "parche",
      "escala": 75,
      "muestras": 14,
-     "lista": "18,19,87,88,141,205,206,290,291,336,369,370",
+     "lista": "76,83,90,97,104,111,118,125,132,139,146,153",
+     "base": 51935314579
+    }
+   ]
+  },
+  {
+   "nombre": "parche S35 51935314579 5",
+   "tareas": [
+    {
+     "plano": "S35",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "77,84,91,98,105,112,119,126,133,140,147,154",
+     "base": 51935314579
+    }
+   ]
+  },
+  {
+   "nombre": "parche S35 51935314579 6",
+   "tareas": [
+    {
+     "plano": "S35",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "78,85,92,99,106,113,120,127,134,141,148",
      "base": 51935314579
     }
    ]
