@@ -53,7 +53,7 @@ jobs:
         with: { name: 'sim ${{ matrix.plano }}', path: realista/salida/sim, retention-days: 5, compression-level: 1, if-no-files-found: ignore }
   dibujar:
     needs: [plan, simular]
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -87,7 +87,7 @@ jobs:
         with: { name: 'cuadros-${{ matrix.lote.nombre }}', path: /tmp/c, retention-days: 14, compression-level: 0, if-no-files-found: ignore }
   acabar:
     needs: [plan, dibujar]
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

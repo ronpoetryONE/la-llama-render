@@ -1,17 +1,17 @@
 {
- "numero": 1798282027,
+ "numero": 1798282100,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S01"
+  "S38"
  ],
  "lotes": [
   {
-   "nombre": "final S01 0de5",
+   "nombre": "final S38 0de9",
    "tareas": [
     {
-     "plano": "S01",
-     "parte": "0/5",
+     "plano": "S38",
+     "parte": "0/9",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -20,11 +20,11 @@
    ]
   },
   {
-   "nombre": "final S01 1de5",
+   "nombre": "final S38 1de9",
    "tareas": [
     {
-     "plano": "S01",
-     "parte": "1/5",
+     "plano": "S38",
+     "parte": "1/9",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -33,11 +33,11 @@
    ]
   },
   {
-   "nombre": "final S01 2de5",
+   "nombre": "final S38 2de9",
    "tareas": [
     {
-     "plano": "S01",
-     "parte": "2/5",
+     "plano": "S38",
+     "parte": "2/9",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -46,11 +46,11 @@
    ]
   },
   {
-   "nombre": "final S01 3de5",
+   "nombre": "final S38 3de9",
    "tareas": [
     {
-     "plano": "S01",
-     "parte": "3/5",
+     "plano": "S38",
+     "parte": "3/9",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -59,11 +59,63 @@
    ]
   },
   {
-   "nombre": "final S01 4de5",
+   "nombre": "final S38 4de9",
    "tareas": [
     {
-     "plano": "S01",
-     "parte": "4/5",
+     "plano": "S38",
+     "parte": "4/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S38 5de9",
+   "tareas": [
+    {
+     "plano": "S38",
+     "parte": "5/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S38 6de9",
+   "tareas": [
+    {
+     "plano": "S38",
+     "parte": "6/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S38 7de9",
+   "tareas": [
+    {
+     "plano": "S38",
+     "parte": "7/9",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S38 8de9",
+   "tareas": [
+    {
+     "plano": "S38",
+     "parte": "8/9",
      "version": "final",
      "paso": 1,
      "escala": 75,
