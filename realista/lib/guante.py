@@ -87,13 +87,13 @@ def cuero(tinte=(0.0085, 0.0076, 0.0074), rug=0.33, vejez=None, aceite=None):
         q2.inputs[7].default_value = (0.125, 0.1, 0.078, 1)
         base = q2.outputs[2]
     R.une(base, b.inputs['Base Color'])
-    ru = R.m('ADD', rug - 0.1, R.m('MULTIPLY', R.ruido(V, 55, 4), 0.22))
+    ru = R.m('ADD', rug - 0.01, R.m('MULTIPLY', R.ruido(V, 55, 4), 0.22))
     if vejez is not None:
         ru = R.m('ADD', ru, R.m('MULTIPLY', pasa, 0.13))
     if aceite is not None:
         ru = R.m('SUBTRACT', ru, R.m('MULTIPLY', aceite(R), 0.16), sat=True)
     R.une(ru, b.inputs['Roughness'])
-    b.inputs['Specular IOR Level'].default_value = 0.45
+    b.inputs['Specular IOR Level'].default_value = 0.3
     b.inputs['Sheen Weight'].default_value = 0.02
     return M
 
@@ -136,7 +136,7 @@ def forrar(M, vb, color=(0.04, 0.0055, 0.0025), luz_=(1, 0.27, 0.03), limite=0.0
 
 class Guante:
 
-    def __init__(g, s, n, nombre='Guante', loc=(0, 0, 0), esc=1.0, tinte=(0.0085, 0.0076, 0.0074), rug=0.33, luz_e=0.2, cortes=(), vejez=None, aceite=None, semilla=1, color_luz=(1, 0.52, 0.18), mesa=None, firme=1.0, flexion=0.35, sobra=0.045, interior=0.6, memoria=0.2, aire=7, forro=None, puntadas=1.0):
+    def __init__(g, s, n, nombre='Guante', loc=(0, 0, 0), esc=1.0, tinte=(0.0085, 0.0076, 0.0074), rug=0.33, luz_e=0.2, cortes=(), vejez=None, aceite=None, semilla=1, color_luz=(1, 0.52, 0.18), mesa=None, firme=1.0, flexion=0.35, sobra=0.045, interior=0.6, memoria=0.2, aire=7, forro=None, puntadas=1.35):
         g.s, g.n, g.nombre, g.semilla, g.esc = (s, n, nombre, semilla, esc)
         g.tinte, g.rug = (tinte, rug)
         g._vj = vejez
@@ -196,7 +196,7 @@ class Guante:
         g.luz_e = luz_e
         g.brillo_hilo = puntadas
         g.estrella = []
-        for off, en, tam, col in (((-0.5, -0.1, 0.26), 0.6, 0.085, (1, 0.93, 0.84)), ((0.44, 0.16, 0.28), 0.62, 0.085, (0.6, 0.75, 1)), ((0.16, -0.44, -0.02), 0.3, 0.24, (1, 0.74, 0.48))):
+        for off, en, tam, col in (((-0.5, -0.1, 0.26), 0.3, 0.085, (1, 0.93, 0.84)), ((0.44, 0.16, 0.28), 0.3, 0.085, (0.6, 0.75, 1)), ((0.16, -0.44, -0.02), 0.16, 0.24, (1, 0.74, 0.48))):
             L = luz('AREA', (0, 0, 0), en, (0, 0, 0), tam, col)
             L.visible_camera = False
             L['off'] = off
