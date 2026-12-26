@@ -12,7 +12,7 @@ def spline(P,s):
     a,b,c,d=g(i-1),g(i),g(i+1),g(i+2); return .5*((2*b)+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u**3)
 def construir(s,n):
     # Lo que parecia azar se ordena: miles de estorninos sobre el agua se recogen, por un instante, en la forma de la llama.
-    AZ=.155; cielo_oro('belfast_sunset_puresky',.115,az=.015,res='8k',tinte=(1.05,.86,.66),sat=1.20,gama=1.30,alto=(.55,.58,.90))
+    AZ=.155; cielo_oro('belfast_sunset_puresky',.165,comprime=7.0,az=.015,res='8k',tinte=(1.05,.86,.66),sat=1.32,gama=1.30,alto=(.55,.58,.90))
     s.cycles.adaptive_threshold=.04
     agua(6000,onda=.012,escala=.35,vel=.25,color=(.006,.008,.012))
     aire_=dict(cerca=(.030,.022,.026),lejos=(.17,.095,.052),oro=(.42,.17,.035),az=.06,abre=.25)

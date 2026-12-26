@@ -3,7 +3,7 @@ from nucleo import *
 from lago import _N, vacio
 import numpy as np
 SOLES=dict(belfast_sunset_puresky=(.6047,2.11),industrial_sunset_02_puresky=(.5996,2.29),kloppenheim_06_puresky=(.6118,4.66),qwantani_sunset_puresky=(.5999,6.15),qwantani_sunrise_puresky=(.6001,2.20),kloppenheim_01_puresky=(.5981,3.34),industrial_sunset_puresky=(.6011,4.04),scythian_tombs_puresky=(.5989,13.18))
-def cielo_oro(nombre,fuerza=1.0,az=0.0,res='4k',tinte=(1,1,1),sat=1.0,gama=1.0,alto=None,luz_f=None,baja=0.0,tope=None):
+def cielo_oro(nombre,fuerza=1.0,az=0.0,res='4k',tinte=(1,1,1),sat=1.0,gama=1.0,alto=None,luz_f=None,baja=0.0,tope=None,comprime=None):
     """HDRI de cielo girado para que su sol quede en el acimut az (radianes desde +Y hacia +X). baja: hunde (rad) el cielo. alto: color por el que se multiplica el cenit.
     luz_f: factor de la luz que da a la escena frente a lo que ve la camara. tope: recorta el sol (evita ruido). Devuelve (k, color final, bg)."""
     w=bpy.context.scene.world; k=_N(w.node_tree); bg=w.node_tree.nodes['Background']; u,_=SOLES[nombre]; g=-(u-.5)*2*math.pi-math.pi/2+az
@@ -14,6 +14,8 @@ def cielo_oro(nombre,fuerza=1.0,az=0.0,res='4k',tinte=(1,1,1),sat=1.0,gama=1.0,a
     e=k.n('ShaderNodeTexEnvironment',interpolation='Cubic'); e.image=bpy.data.images.load(hdri(nombre,res),check_existing=True); k.pon(e.inputs[0],m.outputs[0]); c=e.outputs[0]
     if tope:
         q=k.n('ShaderNodeVectorMath',operation='MINIMUM'); k.pon(q.inputs[0],c); q.inputs[1].default_value=(tope,)*3; c=q.outputs[0]
+    if comprime:      # rodilla suave: c/(1+c/comprime), para que el horizonte no se queme y las siluetas finas se lean
+        q=k.n('ShaderNodeVectorMath',operation='MULTIPLY_ADD'); k.pon(q.inputs[0],c); q.inputs[1].default_value=(1/comprime,)*3; q.inputs[2].default_value=(1,1,1); q2=k.n('ShaderNodeVectorMath',operation='DIVIDE'); k.pon(q2.inputs[0],c); k.pon(q2.inputs[1],q.outputs[0]); c=q2.outputs[0]
     if gama!=1: q=k.n('ShaderNodeGamma'); k.pon(q.inputs[0],c); q.inputs[1].default_value=gama; c=q.outputs[0]
     if sat!=1: q=k.n('ShaderNodeHueSaturation'); k.pon(q.inputs['Color'],c); q.inputs['Saturation'].default_value=sat; c=q.outputs[0]
     c=k.mix(1.,c,tinte,'MULTIPLY')

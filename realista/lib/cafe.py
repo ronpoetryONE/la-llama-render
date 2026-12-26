@@ -115,7 +115,7 @@ def sol_visible(cam,dist=60,tam=1.0,fuerza=260):
             if isinstance(v,(int,float)): m_.inputs[i].default_value=v
             else: N.links.new(v,m_.inputs[i])
         return m_.outputs[0]
-    d=ln.outputs['Value']; caida=mt('POWER',mt('SUBTRACT',1,d,True),2.2); nucleo_=mt('DIVIDE',1,mt('ADD',1,mt('POWER',mt('DIVIDE',d,.030),2))); ancho=mt('DIVIDE',.13,mt('ADD',1,mt('POWER',mt('DIVIDE',d,.22),2))); k_=mt('MULTIPLY',mt('ADD',nucleo_,ancho),caida)
+    d=ln.outputs['Value']; caida=mt('POWER',mt('SUBTRACT',1,d,True),2.2); nucleo_=mt('DIVIDE',1,mt('ADD',1,mt('POWER',mt('DIVIDE',d,.042),2))); ancho=mt('DIVIDE',.13,mt('ADD',1,mt('POWER',mt('DIVIDE',d,.22),2))); k_=mt('MULTIPLY',mt('ADD',nucleo_,ancho),caida)
     em=nodo(N,'ShaderNodeEmission'); em.inputs[0].default_value=(1,.62,.27,1); g_=nodo(N,'ShaderNodeMath',operation='MULTIPLY'); g_.inputs[1].default_value=1; N.links.new(k_,g_.inputs[0]); N.links.new(g_.outputs[0],em.inputs[1]); tr=nodo(N,'ShaderNodeBsdfTransparent'); ad=nodo(N,'ShaderNodeAddShader'); N.links.new(tr.outputs[0],ad.inputs[0]); N.links.new(em.outputs[0],ad.inputs[1]); N.links.new(ad.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     q=malla('Resplandor',[(-1,-1,0),(1,-1,0),(1,1,0),(-1,1,0)],[(0,1,2,3)],M)
     for a in('visible_diffuse','visible_glossy','visible_shadow','visible_transmission'): setattr(q,a,False)
