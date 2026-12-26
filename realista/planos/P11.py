@@ -1,5 +1,5 @@
 from nucleo import *
-AJUSTES=dict(muestras=32)
+AJUSTES=dict(muestras=26)
 ALTO=62; ANCHO=17; PASO=15; LUZY=118
 def curva(pts,r,m,ciclica=False,res=3):
     cv=bpy.data.curves.new('Moldura','CURVE'); cv.dimensions='3D'; cv.bevel_depth=r; cv.bevel_resolution=res; cv.materials.append(m); sp=cv.splines.new('POLY'); sp.points.add(len(pts)-1); sp.use_cyclic_u=ciclica
