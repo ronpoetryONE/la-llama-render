@@ -2,6 +2,8 @@
 from bloque_c import *
 from nucleo import *
 AJUSTES=dict(muestras=20,paso=2)
+ESCRIBE,LEVANTA=10,172   # la punta toca el papel y lo deja
+SONIDOS=[(ESCRIBE,'pen',.09,'largo'),(ESCRIBE+31,'pen',.08,'largo'),(ESCRIBE+62,'pen',.09,'largo'),(ESCRIBE+93,'pen',.08,'largo'),(ESCRIBE+124,'pen',.09,'largo')]   # la ultima termina al levantar la pluma
 MM=.001
 def trazo():
     """Puntos (mm) de la rubrica: espiral aurea que se abre, tres lazos que decrecen, y la rubrica que vuelve por debajo."""
@@ -82,7 +84,7 @@ def pluma():
     for o in O: o.parent=P
     return P
 def construir(s,n):
-    f0,f1=10,172; A=trazo(); T,ang=tiempos(A,f0,f1); ti,ahora=tinta(A,T,ang)
+    f0,f1=ESCRIBE,LEVANTA; A=trazo(); T,ang=tiempos(A,f0,f1); ti,ahora=tinta(A,T,ang)
     for f in(1,n): ahora.n.outputs[0].default_value=f; ahora.n.outputs[0].keyframe_insert('default_value',frame=f)
     for c in ahora.a.N.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
         for k in c.keyframe_points: k.interpolation='LINEAR'
@@ -106,7 +108,7 @@ def construir(s,n):
         ex=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el))); ez=Vector((0,0,1)); ez=(ez-ex*ez.dot(ex)).normalized(); ey=ez.cross(ex); M_=Matrix((ex,ey,ez)).transposed().to_4x4(); P.rotation_mode='QUATERNION'; P.rotation_quaternion=M_.to_quaternion()
         P.location=Vector((x,y,.00052))+Vector((.3,.25,1)).normalized()*(.012*baja)+ex*(.13*sube**1.3)+Vector((.02,.01,0))*sube
     cada_cuadro(mover)
-    luz('SPOT',(-.62,.46,.30),25,(.008,-.002,0),.020,(1.0,.76,.48),angulo=math.radians(9.5),mezcla=1.0); key=next(o for o in s.objects if o.type=='LIGHT' and o.data.type=='SPOT'); anima(key.data,'energy',[(1,25),(166,25),(212,10),(n,8.5)]); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.2,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06).visible_glossy=False; cielo('lythwood_room',.05,visible=False)
+    luz('SPOT',(-.62,.46,.30),25,(.008,-.002,0),.020,(1.0,.76,.48),angulo=math.radians(9.5),mezcla=1.0); key=next(o for o in s.objects if o.type=='LIGHT' and o.data.type=='SPOT'); anima(key.data,'energy',[(1,25),(166,25),(212,13),(n,12)]); anima(key.data,'spot_size',[(1,math.radians(9.5)),(166,math.radians(9.5)),(214,math.radians(11.5)),(n,math.radians(11.5))]); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.2,(0,0,0),.5,(.5,.66,1.0)); re=luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06); re.visible_glossy=False; anima(re.data,'energy',[(1,.9),(160,.9),(212,.22),(n,.22)]); cielo('lythwood_room',.05,visible=False)
     B=luz('AREA',(.02,.62,.60),1.5,(0,0,0),1.0,(1.0,.62,.24),tam_y=.10); B.visible_diffuse=False; anima(B.data,'energy',[(1,.04),(166,.04),(208,.85),(n,.85)])   # solo se ve reflejada en el oro y en la tinta humeda
     B2=luz('AREA',(0,.62,.60),0,(0,0,0),.17,(1.0,.80,.46),tam_y=.12); B2.visible_diffuse=False; anima(B2.data,'energy',[(1,0),(176,0),(194,1.9),(n,1.9)])   # destello que recorre la firma terminada
     for f in range(1,n+1): B2.location.x=-.44+.62*max(0,min(1,(f-182)/(n-182))); B2.keyframe_insert('location',frame=f)

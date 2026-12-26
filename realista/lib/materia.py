@@ -32,7 +32,7 @@ def _materiales():
     P,a=material('Pirita',Metallic=1.0); p=a.obj(); est=a.m('SINE',a.xyz(p)[2]*150); a.pon(Base_Color=a.mix(a.ruido(p,4),(.78,.60,.30),(.62,.40,.16)),Roughness=a.rango(a.ruido(p,9,5),.35,.7,.14,.42),Normal=a.bump(est*.15+a.ruido(p,20,4),.012,.6))
     Q,a=material('Cuarzo',IOR=1.54); p=a.obj(); t=a.ruido(p,3.2,5,.6); a.pon(Base_Color=a.rampa(t,((.3,(.42,.17,.04)),(.55,(.92,.56,.20)),(.75,(1,.86,.62)))),Transmission_Weight=a.rango(t,.35,.7,.95,.55),Roughness=a.rango(a.ruido(p,8,5),.4,.7,.05,.34),Subsurface_Weight=.0)
     a.pon(Normal=a.bump(a.ruido(a.vm('MULTIPLY',p,(2,2,16)),3,4),.02,.5)); return O,P,Q
-def construir_materia(s,n,desfase=0):
+def construir_materia(s,n,desfase=0,ordena=176):
     c=cielo('photo_studio_loft_hall',.035,giro=1.2,color=(.55,.68,1.0),visible=False)
     O,Pi,Q=_materiales(); bases=[]
     for k in range(3): bases.append(normaliza(poner(_oro(k),O)))
@@ -52,17 +52,19 @@ def construir_materia(s,n,desfase=0):
     tipo=np.empty(N,int); az=g.random(N)
     for k in range(N):
         b=brazo[k]%5   # cada brazo es de un solo mineral: oro, roca oscura, jaspe, cuarzo ahumado, marfil
-        if k<55: tipo[k]=g.integers(0,3)
-        elif b==0: tipo[k]=g.integers(0,3) if az[k]<.86 else 3+g.integers(0,2)
+        if k<55: tipo[k]=(0,1,13,15,8,2,10)[g.integers(0,7)]   # el corazon es piedra comun con algo de oro, no un broche
+        elif b==0: tipo[k]=g.integers(0,3) if az[k]<.40 else ((13,15,8)[g.integers(0,3)] if az[k]<.92 else 3+g.integers(0,2))
         else: tipo[k]={1:10,2:8,3:5+g.integers(0,3),4:(13,15)[g.integers(0,2)]}[b]
-    roca=tipo>=8; tam=paso*np.where(roca,1.22,np.where(tipo>=5,1.42,1.04))*(.90+.20*g.random(N)); tam[:34]*=.92
+    roca=tipo>=8; tam=paso*np.where(roca,1.22,np.where(tipo>=5,1.42,1.04))*(.74+.44*g.random(N)); tam[:34]*=.92
     Po=np.stack([r*np.cos(th),r*np.sin(th),dom+paso*.10*(g.random(N)-.5)],1); Po[:,:2]+=paso[:,None]*.055*g.normal(size=(N,2))
     # orientacion en el orden: eje largo radial y levemente levantado; cada una con su error humano
     Ro=np.stack([g.normal(0,.10,N),-.12+g.normal(0,.10,N),th],1); cz=(tipo>=5)&(tipo<8); Ro[cz,1]=math.radians(66)+g.normal(0,.10,cz.sum()); Ro[cz,0]=g.normal(0,.08,cz.sum())
+    Ro[roca,0]=g.uniform(-math.pi,math.pi,roca.sum())   # cada piedra apoya una cara distinta: no se ve el mismo escaneo en fila
+    suelta=np.clip((fr-.84)/.16,0,1)*g.random(N)**1.5; Po[:,:2]*=(1+.16*suelta)[:,None]; Po[:,2]+=.045*suelta*g.normal(size=N); Ro+=suelta[:,None]*g.normal(0,.9,(N,3))   # el borde sigue llegando
     # --- caos: nube a la deriva, cada grano gira a su ritmo
-    Pc=np.stack([g.uniform(-.50,.50,N),g.uniform(-.36,.46,N),g.uniform(-.24,.29,N)],1); cam0=np.array((.05,-.62,.14)); cerca=np.linalg.norm(Pc-cam0,axis=1)<.20; Pc[cerca,1]+=.45
+    Pc=np.stack([g.uniform(-.50,.50,N),g.uniform(-.36,.46,N),g.uniform(-.24,.29,N)],1); cam0=np.array((.05,-.62,.14)); cerca=np.linalg.norm(Pc-cam0,axis=1)<.25; Pc[cerca,1]+=.45
     Vc=g.normal(0,.010,(N,3)); Rc=g.uniform(0,6.28,(N,3)); W=g.normal(0,.55,(N,3)); Rc=Ro+((Rc-Ro+math.pi)%(2*math.pi)-math.pi)
-    ini=176+54*fr**1.1+g.random(N)*7; dur=30+g.random(N)*10; mult=np.clip(np.exp(g.normal(.16,.55,N)),.5,3.2); giro_c=-1.5*(.5+.5*g.random(N))
+    ini=ordena+54*fr**1.1+g.random(N)*7; dur=30+g.random(N)*10; mult=np.clip(np.exp(g.normal(.16,.55,N)),.5,3.2); giro_c=-1.5*(.5+.5*g.random(N))
     _,ponG=instancias('Materia',bases,Pc,tipo,tam,Rc,az)
     # --- polvo mineral: miles de motas; una parte cae en los huecos de la espiral, el resto queda en el aire
     M2=5200; bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.5); d0=bpy.context.object
@@ -82,12 +84,14 @@ def construir_materia(s,n,desfase=0):
     cada_cuadro(paso_)
     # --- luz: contraluz frio muy bajo (caos) y un unico haz calido que entra por la izquierda y ordena
     g1=lambda k:k-desfase
-    A=luz('AREA',(.75,.95,.30),22,(0,.1,0),.7,(.42,.58,1.0)); A.visible_volume_scatter=False
-    H=luz('SPOT',(-1.35,.95,.95),0,(0,0,0),.012,(1.0,.70,.38),angulo=math.radians(6.5),mezcla=.35)
+    A=luz('AREA',(.75,.95,.30),62,(0,.1,0),.7,(.42,.58,1.0)); A.visible_volume_scatter=False
+    F,a=material('Hondura'); q=a.vm('LENGTH',a.vec(a.xyz(a.obj())[0]*.8,a.xyz(a.obj())[1]*1.5,0),sal=1); nu=a.ruido(a.obj(),1.7,4,.6); pr=a.valor(1.0); a.sale(a.nodo('ShaderNodeEmission',{0:a.rampa(q+(nu-.5)*.5,((0,(.050,.088,.150)),(.45,(.018,.034,.066)),(1.15,(.0015,.003,.007)))),1:pr}))
+    fo=plano(6,(.1,2.4,.1),F); fo.rotation_euler=(math.radians(90),0,0); fo.visible_diffuse=False; fo.visible_glossy=False   # claridad fria detras: recorta las siluetas desde el primer cuadro
+    H=luz('SPOT',(-1.35,.95,.95),0,(0,0,0),.012,(1.0,.70,.38),angulo=math.radians(6.5),mezcla=.16)
     def haz(f):   # entra estrecho, cruza la nube, y al ordenar se abre hasta abrazar todo el disco
-        q=f+desfase; L=lambda a,b:float(liso(np.array((q-a)/(b-a)))); H.data.energy=(2300*L(50,112))*(1-.77*L(168,240)); H.data.spot_size=math.radians(6.5+25.5*L(160,235)); H.data.spot_blend=.35+.4*L(160,235)
-        m=mezcla((-.62,.10,-.05),(.02,.02,.0),L(56,150)); H.rotation_euler=(Vector(m)-H.location).to_track_quat('-Z','Y').to_euler(); D.outputs[0].default_value=.085-.075*L(165,240)
+        q=f+desfase; L=lambda a,b:float(liso(np.array((q-a)/(b-a)))); A.data.energy=62-40*L(40,130)-8*L(170,240); pr.n.outputs[0].default_value=1-.93*L(60,215); H.data.energy=(3000*L(24,84))*(1-.77*L(168,240)); H.data.spot_size=math.radians(6.5+25.5*L(160,235)); H.data.spot_blend=.16+.6*L(160,235)
+        m=mezcla((-.62,.10,-.05),(.02,.02,.0),L(26,130)); H.rotation_euler=(Vector(m)-H.location).to_track_quat('-Z','Y').to_euler(); D.outputs[0].default_value=.095-.085*L(165,240)
     V=niebla((2.6,2.2,1.3),(0,.1,.1),.055,.45,(1,.93,.84)); V.visible_shadow=False; D=V.active_material.node_tree.nodes.new('ShaderNodeValue'); V.active_material.node_tree.links.new(D.outputs[0],next(x for x in V.active_material.node_tree.nodes if x.type=='VOLUME_SCATTER').inputs['Density'])
     s.cycles.volume_max_steps=16; cada_cuadro(haz)
     cam=camara((.05,-.62,.14),(0,0,.02),46,foco=(0,0,0),f=4.0)
-    recorrido(cam,[(g1(1),(.10,-.70,.13),(.03,.05,.045)),(g1(170),(.05,-.60,.20),(0,.02,.01)),(g1(268),(.0,-.215,.655),(0,.004,0)),(g1(330),(.0,-.19,.635),(0,.004,0))],.002)
+    recorrido(cam,[(g1(1),(.10,-.70,.13),(.03,.05,.045)),(g1(170),(.05,-.60,.20),(0,.02,.01)),(g1(272),(.0,-.50,.60),(0,.0,-.012)),(g1(330),(.0,-.46,.56),(0,.0,-.012))],.002)
