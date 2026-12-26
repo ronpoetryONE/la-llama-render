@@ -20,9 +20,9 @@ def construir(s,n):
     arboleda(760,-560,560,17,5,alto=24,**aire_)
     arboleda(330,-260,-10,11,9,forma=lambda x:min(1,max(0,(-10-x)/75))**.8,alto=26,cerca=(.012,.010,.013),lejos=(.055,.034,.026),oro=(.16,.06,.012),az=AZ,abre=.2)
     # ---- el enjambre
-    def radio_b(q): return 13.6*np.interp(q,[0,.05,.16,.30,.45,.60,.75,.88,1],[.16,.42,.86,1.0,.88,.62,.36,.16,.03])
+    def radio_b(q): return 13.6*np.interp(q,[0,.05,.16,.30,.45,.60,.75,.88,1],[.10,.40,.84,1.0,.88,.62,.36,.16,.03])
     r=np.random.default_rng(12); D=155.; X=lambda q:q*D; C=en_az(AZ,D)      # plano del enjambre, a 155 m
-    qq=np.linspace(0,1,2000); w=radio_b(qq)**1.45+1.2; S=np.interp((np.arange(N)+.5)/N,np.cumsum(w)/w.sum(),qq); ro=np.sqrt(r.random(N))*.98; ro=np.where(r.random(N)<.07,ro*r.uniform(1.0,1.9,N),ro); ph=r.uniform(0,6.283,N); wo=r.uniform(.75,1.25,N)*(1-.35*ro); fase=r.uniform(0,6.283,N); ale=r.uniform(5.2,7.4,N); plan=r.random(N)
+    qq=np.linspace(0,1,2000); w=radio_b(qq)**1.45+1.2; S=np.interp((np.arange(N)+.5)/N,np.cumsum(w)/w.sum(),qq); ro=r.random(N)**.64*.98; ro=np.where(r.random(N)<.07,ro*r.uniform(1.0,1.9,N),ro); ph=r.uniform(0,6.283,N); wo=r.uniform(.75,1.25,N)*(1-.35*ro); fase=r.uniform(0,6.283,N); ale=r.uniform(5.2,7.4,N); plan=r.random(N)
     A=[(-92,10,17),(-66,0,33),(-44,-14,22),(-20,4,15),(4,14,30),(26,0,43),(50,-16,34),(74,6,24)]        # cinta suelta que cruza el cielo
     M=[(-40,0,12),(-22,-8,16),(-4,2,12),(8,10,20),(5,4,30),(-12,-6,36),(-12,0,46),(6,4,50)]             # se enrosca
     B=[(1.5,0,4.5),(1,0,10),(-.5,0,17),(0,0,24),(2.2,0,31),(1.6,0,38),(-1.6,0,45),(1.2,0,53)]          # la llama
