@@ -1,6 +1,8 @@
 from nucleo import *
-AJUSTES=dict(muestras=26)
-ALTO=62; ANCHO=17; PASO=15; LUZY=118
+import numpy as np
+AJUSTES=dict(muestras=24,paso=4)
+SONIDOS=[]     # nadie golpea nada: la nave respira en el ambiente
+ALTO=62; ANCHO=17; PASO=15; LUZY=112
 def curva(pts,r,m,ciclica=False,res=3):
     cv=bpy.data.curves.new('Moldura','CURVE'); cv.dimensions='3D'; cv.bevel_depth=r; cv.bevel_resolution=res; cv.materials.append(m); sp=cv.splines.new('POLY'); sp.points.add(len(pts)-1); sp.use_cyclic_u=ciclica
     for a,p in zip(sp.points,pts): a.co=(*p,1)
@@ -38,35 +40,40 @@ def velo(y,fuerza,alto,semilla,ancho=150,color=(.30,.50,1.0)):
     for b in(q.outputs[0],p.outputs[0]): m=N.nodes.new('ShaderNodeMath'); m.operation='MULTIPLY'; K(a,m.inputs[0]); K(b,m.inputs[1]); a=m.outputs[0]
     m=N.nodes.new('ShaderNodeMath'); m.operation='MULTIPLY'; m.inputs[1].default_value=fuerza; K(a,m.inputs[0]); e=N.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(*color,1); K(m.outputs[0],e.inputs[1]); T=N.nodes.new('ShaderNodeBsdfTransparent'); A=N.nodes.new('ShaderNodeAddShader'); K(e.outputs[0],A.inputs[0]); K(T.outputs[0],A.inputs[1]); K(A.outputs[0],N.nodes['Material Output'].inputs['Surface'])
     o=malla('Velo',[(-ancho/2,y,0),(ancho/2,y,0),(ancho/2,y,ALTO+15),(-ancho/2,y,ALTO+15)],[(0,1,2,3)],M); o.visible_shadow=o.visible_diffuse=False; return o
-def rayo(x,y,r0,r1,alto,fuerza,color):
-    """Columna de luz: emision en volumen (sin dispersion, no hace ruido), con nucleo, orla y polvo que cae."""
-    M=bpy.data.materials.new('Rayo'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); K=N.links.new
-    def mt(op,x,y=None,z=None,sat=False):
+def _aire(nombre,color,salida):
+    """Lamina que solo suma luz (aire iluminado): sin volumen, sin ruido y casi gratis. salida(N,mt,x,z) da la fuerza en coordenadas de objeto."""
+    M=bpy.data.materials.new(nombre); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); K=N.links.new
+    def mt(op,x,y=None,sat=False):
         m=N.nodes.new('ShaderNodeMath'); m.operation=op; m.use_clamp=sat
-        for j,v in enumerate((x,y,z)):
+        for j,v in enumerate((x,y)):
             if v is None: continue
             if isinstance(v,(int,float)): m.inputs[j].default_value=v
             else: K(v,m.inputs[j])
         return m.outputs[0]
-    tc=N.nodes.new('ShaderNodeTexCoord'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(tc.outputs['Object'],sx.inputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); h=mt('DIVIDE',sx.outputs[2],alto); R=mt('ADD',r1,mt('MULTIPLY',h,r0-r1)); q=mt('SUBTRACT',1,mt('DIVIDE',r,R),sat=True)
-    d=mt('ADD',mt('MULTIPLY',mt('POWER',q,3),1.0),mt('MULTIPLY',mt('POWER',q,1.4),.22))
-    mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.42,.42,.045); K(tc.outputs['Object'],mp.inputs[0]); F=bpy.context.scene.frame_end
-    for f in(1,F): mp.inputs['Location'].default_value=(0,0,f*.0032); mp.inputs['Location'].keyframe_insert('default_value',frame=f)
-    t=N.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=1; t.inputs['Detail'].default_value=4; K(mp.outputs[0],t.inputs['Vector']); nz=N.nodes.new('ShaderNodeMapRange'); nz.inputs[1].default_value=.3; nz.inputs[2].default_value=.7; nz.inputs[3].default_value=.35; nz.inputs[4].default_value=1.45; K(t.outputs[0],nz.inputs[0])
-    d=mt('MULTIPLY',mt('MULTIPLY',d,nz.outputs[0]),mt('ADD',.38,mt('MULTIPLY',mt('POWER',mt('MAXIMUM',h,0),1.2),1.0))); e=N.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(*color,1); K(mt('MULTIPLY',d,fuerza),e.inputs[1]); K(e.outputs[0],N.nodes['Material Output'].inputs['Volume'])
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=r1*1.02,depth=alto,location=(x,y,alto/2)); o=bpy.context.object; o.name='Rayo'
-    for v in o.data.vertices:
-        v.co.z+=alto/2
-        if v.co.z>alto*.5: v.co.x*=r0/r1; v.co.y*=r0/r1
-    o.location.z=0; o.data.materials.append(M); o.visible_shadow=o.visible_diffuse=False; return o
-def orla(y,fuerza,color):
-    """Resplandor ancho del haz en el aire humedo: una lamina que cae con la distancia al eje (mas barata que un volumen)."""
-    M=bpy.data.materials.new('Orla'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); K=N.links.new; g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); a=sx.outputs[0]
-    for op,v in(('ABSOLUTE',None),('DIVIDE',-5.5),('EXPONENT',None),('MULTIPLY',fuerza)):
-        m=N.nodes.new('ShaderNodeMath'); m.operation=op; K(a,m.inputs[0]); a=m.outputs[0]
-        if v is not None: m.inputs[1].default_value=v
-    e=N.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(*color,1); K(a,e.inputs[1]); T=N.nodes.new('ShaderNodeBsdfTransparent'); A=N.nodes.new('ShaderNodeAddShader'); K(e.outputs[0],A.inputs[0]); K(T.outputs[0],A.inputs[1]); K(A.outputs[0],N.nodes['Material Output'].inputs['Surface'])
-    o=malla('Orla',[(-40,y,0),(40,y,0),(40,y,80),(-40,y,80)],[(0,1,2,3)],M); o.visible_shadow=o.visible_diffuse=False; return o
+    tc=N.nodes.new('ShaderNodeTexCoord'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(tc.outputs['Object'],sx.inputs[0])
+    e=N.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(*color,1); K(salida(N,mt,sx.outputs[0],sx.outputs[2],tc.outputs['Object']),e.inputs[1]); T=N.nodes.new('ShaderNodeBsdfTransparent'); A=N.nodes.new('ShaderNodeAddShader'); K(e.outputs[0],A.inputs[0]); K(T.outputs[0],A.inputs[1]); K(A.outputs[0],N.nodes['Material Output'].inputs['Surface']); return M
+def lamina(m,ancho,alto,loc):
+    o=malla('Aire',[(-ancho/2,0,0),(ancho/2,0,0),(ancho/2,0,alto),(-ancho/2,0,alto)],[(0,1,2,3)],m); o.location=loc; o.visible_shadow=o.visible_diffuse=False; return o
+def haces(semilla,pesos,H=96):
+    """Dibuja con numpy la luz que entra por un oculo roto: varios rayos que se abren desde lo alto, nunca una barra recta."""
+    r=np.random.default_rng(semilla); nx,nz=384,512; x=np.linspace(-1,1,nx)[None]*30; z=np.linspace(0,1,nz)[:,None]*H; b=np.zeros((nz,nx)); u=1-z/H
+    for k,q in enumerate(pesos):
+        c=r.uniform(-2.0,2.0)*(.5+k*.12); ang=(c*.021+r.normal(0,.007)); w=(1.0+r.random()*1.2)*(1+2.0*u*(.7+.6*r.random())); b+=q*np.exp(-np.abs((x-c-ang*(H-z))/w)**2.3)*(.75+.25*np.cos(r.uniform(0,6)+z*r.uniform(.05,.12)))/(1+.8*u)
+    b+=.16*np.exp(-np.abs(x)/(3.2+6.5*u))+.09*np.exp(-np.abs(x)/13)*np.exp(-z/16)          # el aire de alrededor y la bruma donde la luz toca el agua
+    b*=np.clip((30-np.abs(x))/9,0,1)**1.5; im=bpy.data.images.new(f'Haces{semilla}',nx,nz,float_buffer=True,is_data=True); im.pixels.foreach_set(np.repeat(b[...,None],4,2).astype(np.float32).ravel()); im.pack(); return im
+def columna(y,semilla,pesos,fuerza,color,H=96):
+    """Una capa del haz: el dibujo de los rayos por un polvo en hebras que cae despacio. Dos o tres capas dan espesor."""
+    im=haces(semilla,pesos,H); F=bpy.context.scene.frame_end
+    def sal(N,mt,x,z,ob):
+        K=N.links.new; c=N.nodes.new('ShaderNodeCombineXYZ'); K(mt('ADD',mt('DIVIDE',x,60),.5),c.inputs[0]); K(mt('DIVIDE',z,H),c.inputs[1]); t=N.nodes.new('ShaderNodeTexImage'); t.image=im; t.extension='CLIP'; t.interpolation='Cubic'; K(c.outputs[0],t.inputs[0]); v=t.outputs[0]
+        for esc,vel,a,b_,lo,hi in(((.34,1,.040),.012,.30,.72,.45,1.45),((1.5,1,.22),.045,.35,.75,.72,1.30)):     # hebras largas, y polvo menudo que baja
+            mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=esc; K(ob,mp.inputs[0])
+            for f in(1,F): mp.inputs['Location'].default_value=(semilla*3.1+f*.0008,semilla*1.7+f*.0015,f*vel*.24); mp.inputs['Location'].keyframe_insert('default_value',frame=f)
+            for fc in N.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
+                for p in fc.keyframe_points: p.interpolation='LINEAR'
+            q=N.nodes.new('ShaderNodeTexNoise'); q.inputs['Scale'].default_value=1; q.inputs['Detail'].default_value=3; K(mp.outputs[0],q.inputs['Vector']); r=N.nodes.new('ShaderNodeMapRange'); r.inputs[1].default_value=a; r.inputs[2].default_value=b_; r.inputs[3].default_value=lo; r.inputs[4].default_value=hi; K(q.outputs[0],r.inputs[0]); v=mt('MULTIPLY',v,r.outputs[0])
+        return mt('MULTIPLY',v,fuerza)
+    return lamina(_aire('Haz',color,sal),60,H,(0,y,0))
 def construir(s,n):
     # Simetria total. Una llama de tres centimetros ante una luz que cae desde donde no se ve.
     piedra=pbr('sandstone_blocks_08','2k',.13,1.3,tinte=(.62,.66,.74),rug=1.0)
@@ -93,10 +100,11 @@ def construir(s,n):
     for q in range(len(a)-1): C.append((2*q,2*q+1,2*q+3,2*q+2))
     malla('Boveda',V,C,piedra,True)
     # El bote deriva hacia la luz sin acercarse nunca.
-    B,F,fl,l=bote((0,30,0),rumbo=.50,energia=60,mece=.8)
-    for f in(1,n): B.location=(-1.5+.9*(f/n),30.0+1.4*(f/n),0); B.keyframe_insert('location',frame=f)
-    agua(700,onda=.016,escala=.55,vel=.35,color=(.003,.006,.010),estela=B)
-    c1=(.74,.86,1.0); rayo(0,LUZY,1.3,3.3,72,.55,c1); orla(LUZY+3,.16,(.45,.68,1.0))
+    B,F,fl,l=bote((0,30,0),rumbo=.95,energia=260,mece=.8)
+    for f in(1,n): B.location=(-8.2+.9*(f/n),33.0+1.4*(f/n),0); B.keyframe_insert('location',frame=f)
+    agua(700,onda=.020,escala=.55,vel=.35,color=(.003,.006,.010),estela=B)
+    c1=(.74,.86,1.0)
+    columna(LUZY-5,1,(.30,.22,.20),.55,(.70,.84,1.0)); columna(LUZY,2,(.55,.40,.30,.22),.80,(.80,.90,1.0)); columna(LUZY+6,3,(.30,.25,.20),.50,(.45,.68,1.0))
     # Luz real del haz: baja por el oculo, y una columna luminosa que dibuja el canto de cada pilar.
     luz('SPOT',(0,LUZY,69),90000,(0,LUZY,0),1.5,c1,angulo=.17,mezcla=.8)
     for ang in(0,math.pi*2/3,-math.pi*2/3):
@@ -106,12 +114,12 @@ def construir(s,n):
         for l in(-1,1): o=luz('AREA',(l*(ANCHO-6),k*PASO*2-8,52),2600 if l<0 else 1500,(l*(ANCHO+5),k*PASO*2+4,8),9,(.36,.56,1.0),tam_y=3); o.visible_camera=False; o.visible_glossy=False
     cielo(None,1,color=(.0010,.0018,.0036))
     for k,(y,fu) in enumerate(((172,.040),(142,.040),(112,.034),(97,.026),(82,.018),(67,.013),(52,.009),(37,.005))): velo(y,fu,26,k)
-    r=random.Random(4)   # motas que caen dentro del haz, mas juntas hacia el eje
-    for k in range(3): polvo(130,(0,LUZY-1.5,17),(1.4+k*1.6,1.6,33),.016+.004*k,(.05,.02,-.35),c1,.8-.2*k,k)
+    polvo(420,(0,LUZY-9,26),(15,3,52),.055,(.05,.02,-.45),c1,2.2,4)     # motas que bajan por la luz
     # La llama, vista de lejos, se lee por su halo: brasa y aire tibio alrededor del farol.
     e=mat('Brasa',LLAMA,1,emision=(1,.36,.08),fuerza=95); bpy.ops.mesh.primitive_uv_sphere_add(radius=.032,segments=16,ring_count=10); o=bpy.context.object; o.scale=(1,1,1.9); o.data.materials.append(e); o.parent=F; o.location=(0,0,LLAMA_Z+.012); o.visible_shadow=False; o.visible_diffuse=False
-    M=bpy.data.materials.new('Aire'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); tc=N.nodes.new('ShaderNodeTexCoord'); ln=N.nodes.new('ShaderNodeVectorMath'); ln.operation='LENGTH'; N.links.new(tc.outputs['Object'],ln.inputs[0]); mr=N.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=0; mr.inputs[2].default_value=1; mr.inputs[3].default_value=1; mr.inputs[4].default_value=0; N.links.new(ln.outputs['Value'],mr.inputs[0]); pw=N.nodes.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=5; N.links.new(mr.outputs[0],pw.inputs[0]); mu=N.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=.55; N.links.new(pw.outputs[0],mu.inputs[0]); em=N.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(1,.33,.08,1); N.links.new(mu.outputs[0],em.inputs[1]); N.links.new(em.outputs[0],N.nodes['Material Output'].inputs['Volume'])
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=24,ring_count=16); o=bpy.context.object; o.scale=(1.9,)*3; o.data.materials.append(M); o.parent=F; o.location=(0,0,LLAMA_Z); o.visible_shadow=False; o.visible_diffuse=False
+    def tibio(N,mt,x,z,ob): d=mt('SQRT',mt('ADD',mt('MULTIPLY',x,x),mt('MULTIPLY',mt('SUBTRACT',z,2.4),mt('SUBTRACT',z,2.4)))); return mt('MULTIPLY',mt('POWER',mt('SUBTRACT',1,mt('DIVIDE',d,2.4),True),4),.42)
+    o=lamina(_aire('Tibio',(1,.36,.09),tibio),4.8,4.8,(0,0,0)); o.rotation_mode='XYZ'; o.parent=F; o.location=(0,0,LLAMA_Z-2.4); q=o.constraints.new('LIMIT_ROTATION'); q.use_limit_x=q.use_limit_y=q.use_limit_z=True; q.owner_space='WORLD'
     cam=camara((0,-3,2.1),(0,60,13),24,foco=(0,40,1),f=2.8)
     recorrido(cam,[(1,(.0,-4,1.6),(0,60,12.6)),(n,(0,3,2.6),(0,66,12.2))],.01)
-    s.cycles.adaptive_threshold=.035; s.cycles.max_bounces=6; s.cycles.volume_step_rate=4; s.cycles.volume_max_steps=80
+    s.cycles.adaptive_threshold=.05; s.cycles.max_bounces=4; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.transparent_max_bounces=20
+    import halo; halo.halo(.30,.6,1.0)
