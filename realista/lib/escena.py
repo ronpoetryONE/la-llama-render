@@ -101,6 +101,7 @@ class Escena:
                 t=(f-f0)/max(1,f1-f0); m=d.get('curva','s'); u=suave(t)*.6+t*.4 if m=='s' else 1-(1-t)**3 if m=='f' else t*t*t if m=='e' else t
                 if 'pausa' in d: u=max(0,min(1,(t-d['pausa'][0])/(d['pausa'][1]-d['pausa'][0]))); u=suave(u)
                 L_.append((Vector(mezcla(d['l'],d.get('l2',d['l']),u)),Vector(mezcla(d['m'],d.get('m2',d['m']),u)),mezcla(d.get('lente',40),d.get('lente2',d.get('lente',40)),u)))
+            if d.get('mira'): L_=[(a,Vector(b).lerp(sum((Vector(d['mira'](max(f0,min(f1,f0+k+j)))) for j in range(-3,4)),Vector())/7,d.get('atento',1.)),c) for k,(a,b,c) in enumerate(L_)]   # la mirada sigue a algo
             L_=e._encuadra(L_,d,f0)
             for f in range(f0,f1+1):
                 t=(f-f0)/max(1,f1-f0); m=d.get('curva','s'); u=suave(t)*.6+t*.4 if m=='s' else 1-(1-t)**3 if m=='f' else t*t*t if m=='e' else t
@@ -114,7 +115,7 @@ class Escena:
                 if d.get('rueda'): q=q@Quaternion((0,0,1),math.radians(d['rueda']))
                 if prev is not None: q.make_compatible(prev)
                 prev=q.copy(); c.rotation_quaternion=q; c.data.lens=le_; fo=d.get('foco'); fo2=d.get('foco2',fo); c.data.dof.aperture_fstop=d.get('f',2.8)
-                if fo is None: dist=(mi-l).length
+                if fo is None or d.get('mira'): dist=(mi-l).length
                 else:
                     a_=(Vector(fo)-l).length; b_=(Vector(fo2)-l).length; v=u if 'cambio' not in d else suave((f-e.f(d['cambio']))/7+.0); dist=a_+(b_-a_)*v
                 c.data.dof.focus_distance=max(.01,dist)
@@ -133,7 +134,7 @@ def escalera(e,x0=-.02,ancho=.94,y0=1.0,pasos=12,alza=.15,huella=.28,luz_puerta=
     for xx in(x0-.03,x0+ancho+.03): caja((.06,yt-y0+.9,4.6),(xx,(y0+yt)/2+.36,zs+2.3),mu,0)
     caja((ancho+.2,.1,4),(x0+ancho/2,yt+.55,zs+5.5),mu,0); ph=1.95
     # marco y hoja: la luz se escapa por debajo y un hilo por los bordes
-    lz=mat('LuzPuerta',(1,.7,.35),.5,emision=(1,.62,.30),fuerza=16*luz_puerta); pl=plano(1,(x0+ancho/2,yt+.16,zt+ph/2),lz,1); pl.dimensions if 0 else None; pl.scale=(ancho*.9,ph,1); pl.rotation_euler=(math.pi/2,0,0); pl.visible_diffuse=False
+    lz=mat('LuzPuerta',(1,.7,.35),.5,emision=(1,.62,.30),fuerza=16*luz_puerta); pl=plano(1,(x0+ancho/2,yt+.16,zt+ph/2),lz,1); pl.dimensions if 0 else None; pl.scale=(ancho*.904,ph,1); pl.rotation_euler=(math.pi/2,0,0); pl.visible_diffuse=False
     hoja=pbr('wood_table_worn','2k',.8,1,tinte=(.42,.30,.22)); piv=bpy.data.objects.new('Puerta',None); s.collection.objects.link(piv); piv.location=(x0+.05,yt+.06,zt); w=ancho-.10
     P=caja((w+.004,.035,ph-.075),(w/2,0,.062+(ph-.075)/2),hoja,.004); P.parent=piv
     for zz in(.55,1.42):
@@ -215,7 +216,7 @@ def torno(perfil,m,seg=40,nombre='Torno',liso=True):
     """perfil=[(r,z)] girado sobre z."""
     n=len(perfil); vs=[(r*math.cos(i*math.tau/seg),r*math.sin(i*math.tau/seg),z) for r,z in perfil for i in range(seg)]; fs=[(j*seg+i,j*seg+(i+1)%seg,(j+1)*seg+(i+1)%seg,(j+1)*seg+i) for j in range(n-1) for i in range(seg)]; return malla(nombre,vs,fs,m,liso)
 def _mat_hilo(col):
-    M=mat('HiloCarrete',col,.62); N=M.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; t=R.nodo('ShaderNodeTexCoord'); x=R.nodo('ShaderNodeSeparateXYZ'); R.une(t.outputs['Object'],x.inputs[0]); a=R.m('ARCTAN2',x.outputs[1],x.outputs[0]); w=R.m('ADD',R.m('MULTIPLY',x.outputs[2],9500),R.m('MULTIPLY',a,3)); h=R.m('ADD',R.m('SINE',w),R.m('MULTIPLY',R.ruido(t.outputs['Object'],420,2),1.4)); bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0004; bu.inputs['Strength'].default_value=.8; R.une(h,bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal']); b.inputs['Sheen Weight'].default_value=.4; return M
+    M=mat('HiloCarrete',col,.62); N=M.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; t=R.nodo('ShaderNodeTexCoord'); x=R.nodo('ShaderNodeSeparateXYZ'); R.une(t.outputs['Object'],x.inputs[0]); a=R.m('ARCTAN2',x.outputs[1],x.outputs[0]); w=R.m('ADD',R.m('MULTIPLY',x.outputs[2],4600),R.m('MULTIPLY',a,3)); h=R.m('ADD',R.m('SINE',w),R.m('MULTIPLY',R.ruido(t.outputs['Object'],420,2),1.4)); bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0004; bu.inputs['Strength'].default_value=.8; R.une(h,bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal']); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',R.rango(R.m('SINE',w),-1,.35),R.rango(R.ruido(t.outputs['Object'],70,3),.25,.7,.62,1)),mx.inputs[0]); mx.inputs[6].default_value=(*[c*.16 for c in col],1); mx.inputs[7].default_value=(*[c*.82 for c in col],1); R.une(mx.outputs[2],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.72; b.inputs['Sheen Weight'].default_value=.10; return M
 def carrete(loc=(0,0,0),alto=.062,color=(.75,.52,.18),rot=(0,0,0),lleno=1.0,simple=False):
     """Carrete de madera con hilo. Origen en la base."""
     k=(round(alto,4),tuple(color),lleno)
@@ -262,7 +263,7 @@ def nudo(e,loc=(0,0,0),r=.0045,rot=(0,0,0),brillo=1.2,padre=None):
     """La firma: un nudo dorado diminuto (trebol)."""
     pts=[]
     for i in range(72): t=i*math.tau/72; pts.append((r*.42*(math.sin(t)+2*math.sin(2*t)),r*.42*(math.cos(t)-2*math.cos(2*t)),-r*.30*math.sin(3*t)))
-    o=hilo(e,pts+pts[:1],r*.17,brillo=brillo,nombre='Nudo'); o.location=loc; o.rotation_euler=rot
+    o=hilo(e,pts+pts[:1],r*.105,(.80,.42,.10),brillo*.55,nombre='Nudo'); o.location=loc; o.rotation_euler=rot
     if padre: o.parent=padre
     return o
 def cuelga(a,b,largo,k=14):

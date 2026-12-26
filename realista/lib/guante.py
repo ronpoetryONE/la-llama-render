@@ -22,33 +22,37 @@ def cuero(tinte=(.0085,.0076,.0074),rug=.33,vejez=None,aceite=None):
         ve=vejez(R); fr=R.rango(ve,0,1,-.03,.30,False); pasa=R.rango(R.m('SUBTRACT',fr,R.m('ADD',y,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(V,28,2),.5),.05))),0,.018); gs=[]
         for es,an in((150,.030),(420,.05)):
             q=R.nodo('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE'); q.inputs['Scale'].default_value=es; R.une(de.outputs[0],q.inputs['Vector']); gs.append(R.rango(q.outputs['Distance'],0,an,1,0))
-        gr=R.m('MULTIPLY',R.m('MULTIPLY',R.m('MAXIMUM',gs[0],R.m('MULTIPLY',gs[1],.5)),R.rango(R.ruido(V,38,3),.42,.62,.08,1)),pasa); h=R.m('SUBTRACT',h,R.m('MULTIPLY',gr,3))
+        gr=R.m('MULTIPLY',R.m('MULTIPLY',R.m('MAXIMUM',gs[0],R.m('MULTIPLY',gs[1],.5)),R.rango(R.ruido(V,38,3),.46,.64,.0,1)),pasa); h=R.m('SUBTRACT',h,R.m('MULTIPLY',gr,3)); es_=R.nodo('ShaderNodeVectorMath',operation='MULTIPLY'); es_.inputs[1].default_value=(1,2.6,1); R.une(de.outputs[0],es_.inputs[0]); ar=R.m('ABSOLUTE',R.m('SUBTRACT',R.ruido(es_.outputs[0],62,5),.5)); h=R.m('ADD',h,R.m('MULTIPLY',R.m('MULTIPLY',R.rango(ar,0,.07),3.2),pasa))   # surcos de piel cansada
     bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.00030; bu.inputs['Strength'].default_value=.34; R.une(h,bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal'])
     ge=R.nodo('ShaderNodeNewGeometry'); gas=R.rango(ge.outputs['Pointiness'],.52,.62); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',gas,R.rango(R.ruido(V,40,4),.35,.7,.15,.9)),mx.inputs[0]); mx.inputs[6].default_value=(*tinte,1); mx.inputs[7].default_value=(tinte[0]*4.2,tinte[1]*3.6,tinte[2]*3.2,1); base=mx.outputs[2]
     if gr is not None:
-        q=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(pasa,q.inputs[0]); R.une(base,q.inputs[6]); q.inputs[7].default_value=(.030,.030,.032,1); q2=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',gr,.9),q2.inputs[0]); R.une(q.outputs[2],q2.inputs[6]); q2.inputs[7].default_value=(.075,.072,.070,1); base=q2.outputs[2]
+        q=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(pasa,q.inputs[0]); R.une(base,q.inputs[6]); q.inputs[7].default_value=(.0175,.0150,.0132,1); q2=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.m('MULTIPLY',gr,.9),q2.inputs[0]); R.une(q.outputs[2],q2.inputs[6]); q2.inputs[7].default_value=(.125,.100,.078,1); base=q2.outputs[2]
     R.une(base,b.inputs['Base Color']); ru=R.m('ADD',rug-.10,R.m('MULTIPLY',R.ruido(V,55,4),.22))
-    if vejez is not None: ru=R.m('ADD',ru,R.m('MULTIPLY',pasa,.28))
+    if vejez is not None: ru=R.m('ADD',ru,R.m('MULTIPLY',pasa,.13))
     if aceite is not None: ru=R.m('SUBTRACT',ru,R.m('MULTIPLY',aceite(R),.16),sat=True)
     R.une(ru,b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.45; b.inputs['Sheen Weight'].default_value=.02; return M
-def forrar(M,vb,color=(.13,.034,.004),luz_=(1,.27,.03),limite=.052):
-    """El reverso del cuero: seda que recibe la luz de adentro, mas viva cuanto mas hondo. Una sola piel de dos caras: nunca se atraviesa."""
-    N=M.node_tree; R=Red(N); fu=N.nodes['Principled BSDF']; sal=N.nodes['Material Output']; b=N.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value=(*color,1); b.inputs['Roughness'].default_value=.42; b.inputs['Sheen Weight'].default_value=.4; at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(at.outputs['Vector'],sx.inputs[0]); b.inputs['Emission Color'].default_value=(*luz_,1)
-    R.une(R.m('MULTIPLY',R.m('MULTIPLY',R.rango(sx.outputs[1],-.036,.060,.06,.95),R.rango(R.ruido(at.outputs['Vector'],45,3),.3,.7,.75,1.2)),vb(R)),b.inputs['Emission Strength'])
+def forrar(M,vb,color=(.040,.0055,.0025),luz_=(1,.27,.03),limite=.052):
+    """El reverso del cuero: seda vino, casi apagada en el borde y encendida solo en lo hondo, con pliegues a lo largo. Una sola piel de dos caras: nunca se atraviesa."""
+    N=M.node_tree; R=Red(N); fu=N.nodes['Principled BSDF']; sal=N.nodes['Material Output']; b=N.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Roughness'].default_value=.38; b.inputs['Sheen Weight'].default_value=.25; at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(at.outputs['Vector'],sx.inputs[0])
+    es=R.nodo('ShaderNodeVectorMath',operation='MULTIPLY'); es.inputs[1].default_value=(1,.10,1); R.une(at.outputs['Vector'],es.inputs[0]); pl=R.rango(R.ruido(es.outputs[0],150,3),.36,.64)   # pliegues de seda, a lo largo del puno
+    ho=R.rango(sx.outputs[1],-.036,.056); ho3=R.m('POWER',ho,2.4)
+    mc=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(pl,mc.inputs[0]); mc.inputs[6].default_value=(*[c*.35 for c in color],1); mc.inputs[7].default_value=(*color,1); R.une(mc.outputs[2],b.inputs['Base Color'])
+    bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0012; bu.inputs['Strength'].default_value=.7; R.une(pl,bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal'])
+    b.inputs['Emission Color'].default_value=(*luz_,1); R.une(R.m('MULTIPLY',R.m('MULTIPLY',R.m('ADD',R.m('MULTIPLY',ho3,1.5),.006),R.m('ADD',R.m('MULTIPLY',pl,.6),.55)),vb(R)),b.inputs['Emission Strength'])
     ge=R.nodo('ShaderNodeNewGeometry'); mx=N.nodes.new('ShaderNodeMixShader'); R.une(R.m('MULTIPLY',ge.outputs['Backfacing'],R.m('LESS_THAN',sx.outputs[1],limite)),mx.inputs[0]); R.une(fu.outputs[0],mx.inputs[1]); R.une(b.outputs[0],mx.inputs[2]); R.une(mx.outputs[0],sal.inputs['Surface']); return M
 class Guante:
     """Canales en grados salvo x,y,z (m) y vacio, hincha, vida, brillo, cuenco (0..1). gira 0: la palma mira a +y; 180: mira a la camara de -y.
     vuelca +: cae hacia atras. dobla +: se inclina hacia la palma. dedos +: se cierran. abre +: separa. vacio 1: el cuero queda suelto y cae de verdad."""
-    def __init__(g,s,n,nombre='Guante',loc=(0,0,0),esc=1.0,tinte=(.0085,.0076,.0074),rug=.33,luz_e=.34,cortes=(),vejez=None,aceite=None,semilla=1,color_luz=(1,.52,.18),mesa=None,firme=1.0,flexion=.35,sobra=.045,interior=.6,memoria=.20,aire=7,forro=None,puntadas=1.0):
+    def __init__(g,s,n,nombre='Guante',loc=(0,0,0),esc=1.0,tinte=(.0085,.0076,.0074),rug=.33,luz_e=.20,cortes=(),vejez=None,aceite=None,semilla=1,color_luz=(1,.52,.18),mesa=None,firme=1.0,flexion=.35,sobra=.045,interior=.6,memoria=.20,aire=7,forro=None,puntadas=1.0):
         g.s,g.n,g.nombre,g.semilla,g.esc=s,n,nombre,semilla,esc; g.tinte,g.rug=tinte,rug; g._vj=vejez; g.vo=[]; g.K={c:[(1,0.0,'s')] for c in CANALES}; g.K['x'][0]=(1,loc[0],'s'); g.K['y'][0]=(1,loc[1],'s'); g.K['z'][0]=(1,loc[2],'s'); g.K['dedos'][0]=(1,14.,'s'); g.K['vida'][0]=(1,1.,'s'); g.K['brillo'][0]=(1,1.,'s'); g.K['cuenco'][0]=(1,.5,'s'); g.cortes=set(cortes); g.par=[]; g.fis=dict(firme=firme,flexion=flexion,sobra=sobra,mesa=mesa,interior=interior,memoria=memoria,aire=aire)
-        g.S=_M['S'].astype('f8'); g.C=[tuple(int(i) for i in c if i>=0) for c in _M['C']]; g.vb=[]; g.pegados=[]; v=lambda cl:(None if cl is None else (lambda R:R.valor(cl) if isinstance(cl,list) else R.valor(None,cl)))
+        g.S=_M['S'].astype('f8'); g.C=[tuple(int(i) for i in c if i>=0) for c in _M['C']]; g.vb=[]; g.pegados=[]; g._ini={c:g.K[c][0] for c in CANALES}; v=lambda cl:(None if cl is None else (lambda R:R.valor(cl) if isinstance(cl,list) else R.valor(None,cl)))
         def vbr(R): q=R.nodo('ShaderNodeValue'); q.outputs[0].default_value=1; g.vb.append(q); return q.outputs[0]
         g.vbr=vbr; me=bpy.data.meshes.new(nombre); me.from_pydata(g.S.tolist(),[],g.C); me.update(); g._reposo(me,g.S); me.shade_smooth(); me.materials.append(forrar(cuero(tinte,rug,v(vejez),v(aceite)),vbr,*(forro or ()))); o=bpy.data.objects.new(nombre,me); s.collection.objects.link(o); g.o=o
         g.raiz=bpy.data.objects.new(nombre+'_raiz',None); g.tum=bpy.data.objects.new(nombre+'_tum',None); g.mundo=bpy.data.objects.new(nombre+'_mundo',None)
         for q in(g.raiz,g.tum,g.mundo): s.collection.objects.link(q)
         g.tum.parent=g.raiz; g.raiz.parent=g.mundo; g.raiz.scale=(esc,)*3; g._huesos(); g._pesos(); g.luces=[]
         for hu,loc_,k,tam in(('base',(0,-.012,0),1.0,.013),('palma',(0,-.050,0),.30,.008)):   # la luz vive en el hueco: baja por el puno y bana lo que tiene debajo
-            L=luz('POINT',(0,0,0),luz_e*k,tam=tam,color=color_luz); L.visible_camera=False; L.visible_glossy=False; L['k']=k; L['h']=hu; L['p']=(0,.030,0) if hu=='base' else (0,.075,0); g.luces.append(L)
+            L=luz('POINT',(0,0,0),luz_e*k,tam=tam,color=color_luz); L.visible_camera=False; L.visible_glossy=False; L['k']=k; L['h']=hu; L['p']=(0,.066,0) if hu=='base' else (0,.075,0); g.luces.append(L)
         g.luz_e=luz_e; g.brillo_hilo=puntadas; g.estrella=[]
         for off,en,tam,col in((( -.42,-.30,.34),.62,.11,(1,.95,.88)),((.34,.30,.30),.55,.09,(.62,.76,1)),((.10,-.42,-.02),.35,.30,(1,.74,.48))):
             L=luz('AREA',(0,0,0),en,(0,0,0),tam,col); L.visible_camera=False; L['off']=off; L.data.spread=math.radians(70); g.estrella.append(L)
@@ -210,6 +214,9 @@ class Guante:
     def hornea(g,vida=1.0,simula=True):
         """Huesos cuadro a cuadro (con arrastre y respiracion) y despues el cuero, simulado."""
         for c in g.K: g.K[c].sort(key=lambda q:q[0])
+        for c in g.K:   # si la primera pose llega enseguida, la escena ya empieza en ella (sin parpadeo de pose neutra)
+            k=g.K[c]; ya=[q for q in k if 1<q[0]<=10]
+            if ya and c not in 'xyz' and g._ini.get(c) in k: g.K[c]=[(1,ya[-1][1],'s')]+[q for q in k if q[0]>10]
         if hasattr(g,'e'): g.cortes|=g.e.cortes
         gr=math.pi/180; pb=g.arm.pose.bones; NM=6; vel=np.zeros(NM); pos=np.zeros(NM); prev=None; pv=None; g.hist=[]; g.mat={}; fase=g.semilla*1.7; W=np.array([.42,.36,.33,.38,.50,.24]); ori=None
         for f in range(1,g.n+1):
@@ -302,6 +309,10 @@ class Guante:
             if u>.98: p=np.array(pm); v=np.zeros(3); dirv=(qm@Vector(ejes)).normalized()
             d.location=P; d.rotation_quaternion=Q; d.keyframe_insert('location',frame=f); d.keyframe_insert('rotation_quaternion',frame=f); G.append(P.copy())
         constante(d,g.cortes); g.dedo=d; return d,so,lambda f:G[max(1,min(g.n,f))-1]
+    def solo(g,*tramos,mas=()):
+        """El guante (con su luz, sus puntadas y lo que se pase en mas) solo existe en esos tramos de segundos."""
+        t=[(max(1,g.e.f(a)),min(g.n,g.e.f(b)-1)) for a,b in tramos]
+        for q in[g.o]+[z[0] for z in g.pegados]+g.luces+g.estrella+list(mas): visible(q,t)
     def _cache(g,o,ruta,n):
         m=o.modifiers.new('Cache','MESH_CACHE'); m.cache_format='PC2'; m.filepath=ruta; m.frame_start=1; m.interpolation='LINEAR'; m.forward_axis='POS_Y'; m.up_axis='POS_Z'; m.deform_mode='OVERWRITE'
     def _fk(g,e,f):

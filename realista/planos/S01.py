@@ -18,7 +18,7 @@ def construir(s,n):
     e.titulo=[letras(e,'Conocer a Dios',.058,(0,-.38,.235),palabras=(.60,.95,1.30),sale=(3.40,3.98)),letras(e,'para conocerme a mí mismo',.036,(0,-.38,.178),palabras=(1.65,2.0,2.35,2.70,3.05),sale=(3.45,4.05))]
     for o in e.titulo: visible(o,[(1,e(4.1))])
     # de la ultima letra se suelta el hilo, cae y queda sobre la mesa hasta el puno
-    e.soga(lambda f:tuple(g.puno(f)),lambda f:(.20,-.20+.02,.18-min(.178,max(0,(f-e.f(3.5))/14)**2*.18)) if f<e.f(3.5)+20 else (.20,-.18,.002),.46,k=34,brillo=1.4)
+    e.soga(lambda f:tuple(g.puno(f)),lambda f:(.287,-.20+.02,.18-min(.178,max(0,(f-e.f(3.5))/14)**2*.18)) if f<e.f(3.5)+20 else (.287,-.18,.002),.46,k=34,brillo=1.4)
     cu=cuenco((.165,.02,0),.060); cu.rotation_mode='XYZ'
     for f in range(e(6.27),e(8.6)): t=(f-e(6.27))/24; cu.rotation_euler=(math.radians(1.6)*math.sin(t*34)*math.exp(-t*1.8),math.radians(1.2)*math.cos(t*31)*math.exp(-t*1.8),0); cu.keyframe_insert('rotation_euler',frame=f)
     P=[(-.31+.0,.02)]; a=math.pi*.5

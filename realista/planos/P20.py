@@ -79,7 +79,8 @@ def letras(P,sup):
     def mover(f):
         t=np.minimum(f,t0)/24; e=liso((f-t0)/dur)[:,None]; a=Ca+V*t[:,None]; r=Rc+W*t[:,None]; b=np.sin(math.pi*e[:,0]); q=a+(Fi-a)*e; q[:,2]+=sube*b; q[:,:2]+=lado*b[:,None]; pon(q,r+(Rf-r)*np.clip(e*1.12,0,1))
     return mover
-def construir(s,n):
+def libro(s):
+    """El libro abierto con sus letras. Devuelve (padre, mover(cuadro))."""
     D=os.path.join(os.path.dirname(REC),'lib','bloque_c_img'); iz=bpy.data.images.load(D+'/pagina_izq.png'); de=bpy.data.images.load(D+'/pagina_der.png')
     for i in(iz,de): i.colorspace_settings.name='Non-Color'
     pd,pi,pb,mc=papel(iz),papel(de),papel(),canto(); z0=.0045; n0=64
@@ -108,7 +109,9 @@ def construir(s,n):
     P=bpy.data.objects.new('Libro',None); s.collection.objects.link(P)
     for o in L: o.parent=P
     P.rotation_euler=(0,0,math.radians(-7))
-    cada_cuadro(letras(P,sup))
+    return P,letras(P,sup)
+def construir(s,n):
+    P,mv=libro(s); cada_cuadro(mv)
     # escritorio en penumbra: solo la madera y la ventana dibujada en ella
     plano(2.4,(0,.3,0),pbr('wood_table_worn','2k',1.1,1.0,tinte=(.34,.25,.20),rug=.75))
     # luz de ventana: sol bajo que cruza un cuarteron, rasante sobre el papel

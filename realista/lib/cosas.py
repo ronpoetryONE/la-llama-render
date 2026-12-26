@@ -196,9 +196,173 @@ def interior(e,centro=(0,40,0),k=16,luces_hilo=1.0):
         if any((p-u).length<.0034 for u in usados): continue
         usados.append(p); p=p-n*.0002; x=n.cross(Vector((0,0,1))).normalized() if abs(n.z)<.95 else Vector((1,0,0)); y=n.cross(x); n0=len(vs); vs+=[tuple(p-n*.0003+x*.00085*math.cos(w)+y*.00030*math.sin(w)) for w in[z*math.tau/8 for z in range(8)]]; fs.append(tuple(range(n0,n0+8)))
     h=malla('Agujeros',vs,fs,m); h.scale=(k,)*3; h.location=centro; return P,o
-def alma(e,camino,k=16,energia=12,radio=.0015,color=(1,.60,.26)):
-    """Su luz: una brasa pequena que alumbra lo que mira. camino(f)->punto del mundo."""
-    m=mat('Alma',color,1,emision=(1,.62,.28),fuerza=16); bpy.ops.mesh.primitive_uv_sphere_add(radius=radio*k,segments=24,ring_count=16); o=bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(m); o.visible_shadow=False; L=luz('POINT',(0,0,0),energia,tam=radio*k*1.6,color=color); L.visible_camera=False
+def alma(e,camino,k=16,energia=12,radio=.0015,color=(1,.60,.26),fuerza=lambda f:1.,cola=False,brillo=16):
+    """Su luz: una brasa pequena que alumbra lo que mira. camino(f)->punto del mundo. fuerza(f) 0..1. cola: polvo de luz que deja al moverse."""
+    m=mat('Alma',color,1,emision=(1,.62,.28),fuerza=brillo); bpy.ops.mesh.primitive_uv_sphere_add(radius=radio*k,segments=24,ring_count=16); o=bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(m); o.visible_shadow=False; L=luz('POINT',(0,0,0),energia,tam=radio*k*1.6,color=color); L.visible_camera=False; P=[]
     for f in range(1,e.n+1):
-        p=camino(f); z=1+.10*math.sin(f*.33)+.10*noise.noise(Vector((f*.22,3,1))); o.location=p; o.scale=(z,)*3; L.location=p; o.keyframe_insert('location',frame=f); o.keyframe_insert('scale',frame=f); L.keyframe_insert('location',frame=f); L.data.energy=energia*z; L.data.keyframe_insert('energy',frame=f)
-    e._lin(o); e._lin(L); return o,L
+        p=camino(f); z=fuerza(f)*(1+.10*math.sin(f*.33)+.10*noise.noise(Vector((f*.22,3,1)))); P.append(tuple(p)); o.location=p; o.scale=(max(.0001,z),)*3; L.location=p; o.keyframe_insert('location',frame=f); o.keyframe_insert('scale',frame=f); L.keyframe_insert('location',frame=f); L.data.energy=energia*z; L.data.keyframe_insert('energy',frame=f)
+    e._lin(o); e._lin(L)
+    if cola:
+        from types import SimpleNamespace as N_; estela(e,N_(boca=np.array(P),mat={f:{'base':Matrix.Identity(4)} for f in range(1,e.n+1)},hist=[dict(br=fuerza(f)*cola,vacio=0) for f in range(1,e.n+1)]),ritmo=2.2,radio=radio*k*.16,brillo=11)
+    return o,L
+def subida(e,desde=(.30,-.02,.002),x=None,pasos=12,alza=.15,huella=.28,y0=1.0):
+    """Camino real del hilo: por la mesa, cae del borde, se apoya en el filo de cada peldano y entra bajo la puerta."""
+    x=e.xp if x is None else x; a=Vector(desde); b=Vector((mezcla(a.x,x,.35),.576,.0012)); P=[a.lerp(b,t)+Vector((.012*math.sin(t*5.5)*math.sin(t*math.pi),0,0)) for t in np.linspace(0,1,26)]; F_=lambda i:Vector((x+.02*math.sin(i*1.7),y0+i*huella-.016,-.78+(i+1)*alza+.0008)); P+=[Vector(q) for q in cuelga(b,F_(5),(F_(5)-b).length*1.004,30)][1:]
+    for i in range(5,pasos-1): c,d=F_(i),F_(i+1); P+=[c.lerp(d,t)-Vector((0,0,.022*math.sin(math.pi*t))) for t in np.linspace(0,1,9)][1:]
+    c=F_(pasos-1); P+=[c+Vector((.0,.05*t,0)) for t in range(1,9)]; return [tuple(p) for p in P]
+def hilo_vivo(e,P,radio=.0007,brillo=.35,pulsos=(),ancho=.03,fuerza=14,color=(.86,.55,.20)):
+    """Hilo con latidos de luz que lo recorren. pulsos=[(seg0,u0,seg1,u1)], u de 0 a 1 a lo largo. Devuelve (objeto, punto(u))."""
+    o=hilo(e,P,radio,color,1.0,'HiloVivo'); M=o.data.materials[0]; R=Red(M.node_tree); t=R.nodo('ShaderNodeTexCoord'); x=R.nodo('ShaderNodeSeparateXYZ'); R.une(t.outputs['UV'],x.inputs[0]); tot=R.valor(None,brillo); L=np.linspace(0,1,len(P))
+    for t0,u0,t1,u1 in pulsos:
+        v=R.valor([(1,-1.),(max(1,e.f(t0)-1),-1.,'h'),(e.f(t0),u0,'h'),(e.f(t1),u1,'l'),(e.f(t1)+1,3.,'h')]); d=R.m('SUBTRACT',x.outputs[0],v); tot=R.m('ADD',tot,R.m('MULTIPLY',R.m('EXPONENT',R.m('MULTIPLY',R.m('MULTIPLY',d,d),-1/ancho**2)),fuerza))
+    R.une(tot,M.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']); A=np.array(P); return o,lambda u:Vector([float(np.interp(u,L,A[:,i])) for i in range(3)])
+def centrada(o,esc=1.0,girada=False):
+    """Aplica escala y deja el origen en el centro de la caja (centro de masa). Devuelve (objeto, medio alto)."""
+    if girada: o.data.transform(Matrix.Rotation(math.pi,4,'X'))
+    o.data.transform(Matrix.Scale(esc,4)); v=np.array([tuple(x.co) for x in o.data.vertices]); c=(v.min(0)+v.max(0))/2; o.data.transform(Matrix.Translation(Vector(-c))); o['h']=float(v[:,2].max()-v[:,2].min()); o['r']=float(max(v[:,0].max()-v[:,0].min(),v[:,1].max()-v[:,1].min())/2); return o
+def derrumbe(e,objs,suelta_en,desde,empuje=None,mesa=True,masa=.3,obst=(),rebote=.18,hasta=None):
+    """Fisica rigida de verdad. objs ya animados con claves; cada uno se suelta en su cuadro suelta_en[i] y hereda su velocidad. Deja claves y quita la fisica."""
+    s=e.s; n=hasta or e.n; vl=bpy.context.view_layer
+    if s.rigidbody_world is None: bpy.ops.rigidbody.world_add()
+    W=s.rigidbody_world; W.collection=bpy.data.collections.new('Rigidos'); W.substeps_per_frame=40; W.solver_iterations=40; W.point_cache.frame_start=1; W.point_cache.frame_end=max(n,2)
+    fijos=[]
+    if mesa: q=caja((2.3,1.15,.4),(0,0,-.2),None,0); fijos.append((q,'BOX')); q=caja((8,8,.4),(0,0,-.98),None,0); fijos.append((q,'BOX'))
+    fijos+=[(o,'MESH') for o in obst]
+    for o,sh in fijos+[(o,'CONVEX_HULL') for o in objs]:
+        W.collection.objects.link(o); vl.objects.active=o; b=o.rigid_body; b.collision_shape=sh; b.use_margin=True; b.collision_margin=.0004; b.friction=.55; b.restitution=rebote; b.type='PASSIVE' if (o,sh) in fijos else 'ACTIVE'
+    for o,f0 in zip(objs,suelta_en):
+        b=o.rigid_body; b.mass=masa; b.linear_damping=.04; b.angular_damping=.12; b.kinematic=True; b.keyframe_insert('kinematic',frame=1); b.keyframe_insert('kinematic',frame=max(1,f0-1)); b.kinematic=False; b.keyframe_insert('kinematic',frame=f0)
+    M={o:[] for o in objs}
+    for f in range(1,n+1):
+        s.frame_set(f); dg=bpy.context.evaluated_depsgraph_get()
+        for o in objs: M[o].append(o.evaluated_get(dg).matrix_world.copy())
+    for o,sh in fijos+[(o,0) for o in objs]: W.collection.objects.unlink(o)
+    bpy.ops.rigidbody.world_remove()
+    for o,sh in fijos:
+        if sh=='BOX': bpy.data.objects.remove(o)
+    for o in objs:
+        o.animation_data_clear(); o.rotation_mode='QUATERNION'; prev=None
+        for f,m in enumerate(M[o],1):
+            l,r,_=m.decompose(); 
+            if prev: r.make_compatible(prev)
+            prev=r; o.location=l; o.rotation_quaternion=r; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_quaternion',frame=f)
+        e._lin(o)
+    return M
+import json as _json
+SIL={k:np.array(v) for k,v in _json.load(open(os.path.join(RAIZ,'lib','datos','silueta.json'))).items()}   # contornos planos del guante (herramientas/silueta.py)
+def mat_hebra(color=(.86,.55,.20),luz_=.10,paso=.0045,largo=1.0,cabos=3,nombre='Hebra'):
+    """Hilo de verdad: cabos retorcidos, pelusa y brillo de seda. paso = metros por vuelta, largo = metros de la curva."""
+    M=mat(nombre,color,.42,emision=(1,.46,.13),fuerza=luz_); R=Red(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; t=R.nodo('ShaderNodeTexCoord'); x=R.nodo('ShaderNodeSeparateXYZ'); R.une(t.outputs['UV'],x.inputs[0])
+    w=R.m('ADD',R.m('MULTIPLY',x.outputs[0],largo/paso*math.tau),R.m('MULTIPLY',x.outputs[1],cabos*math.tau)); h=R.m('ABSOLUTE',R.m('SINE',R.m('MULTIPLY',w,.5))); fi=R.m('SINE',R.m('ADD',R.m('MULTIPLY',x.outputs[0],largo/paso*math.tau*1.0),R.m('MULTIPLY',x.outputs[1],cabos*9*math.tau))); hh=R.m('ADD',h,R.m('MULTIPLY',fi,.10)); bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0006; bu.inputs['Strength'].default_value=.9; R.une(hh,bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal'])
+    mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.rango(h,.05,.6),mx.inputs[0]); mx.inputs[6].default_value=(*[c*.16 for c in color],1); mx.inputs[7].default_value=(*color,1); R.une(mx.outputs[2],b.inputs['Base Color']); b.inputs['Sheen Weight'].default_value=.5; b.inputs['Sheen Roughness'].default_value=.35; return M
+def ovillo(R=.045,hebra=.0011,vueltas=210,color=(.86,.55,.20),luz_=.10,semilla=2,loc=(0,0,0)):
+    """Ovillo: el hilo da vueltas de verdad, en capas que cambian de rumbo. Devuelve (padre, curva). curva.bevel_factor_end lo hace crecer."""
+    rnd=random.Random(semilla); P=[]; N=44; eje=Vector((0,0,1)); u=Vector((1,0,0)); capas=9
+    for i in range(vueltas):
+        if i%(vueltas//capas)==0: eje=Vector((rnd.gauss(0,1),rnd.gauss(0,1),rnd.gauss(0,1))).normalized(); paso_=rnd.choice((-1,1))*rnd.uniform(.10,.16); giro=Vector((rnd.gauss(0,1),rnd.gauss(0,1),rnd.gauss(0,1))).cross(eje).normalized()
+        eje=(Quaternion(giro,paso_*.55)@eje).normalized(); a=eje.orthogonal().normalized(); 
+        if P: u=(P[-1]-eje*P[-1].dot(eje)).normalized() if (P[-1]-eje*P[-1].dot(eje)).length>1e-6 else a
+        else: u=a
+        v=eje.cross(u); r=R*(.93+.07*i/vueltas)+rnd.uniform(-.25,.25)*hebra
+        for k in range(N): w=k/N*math.tau; P.append((u*math.cos(w)+v*math.sin(w))*(r+hebra*.35*math.sin(w*3+i)))
+    cu=bpy.data.curves.new('Ovillo','CURVE'); cu.dimensions='3D'; cu.bevel_depth=hebra; cu.bevel_resolution=2; cu.resolution_u=1; sp=cu.splines.new('POLY'); sp.points.add(len(P)-1); sp.points.foreach_set('co',[x for p in P for x in(*p,1)]); cu.materials.append(mat_hebra(color,luz_,hebra*5.5,len(P)*math.tau*R/N)); o=bpy.data.objects.new('Ovillo',cu); bpy.context.scene.collection.objects.link(o)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=R*.925,segments=48,ring_count=24); n=bpy.context.object; n.data.materials.append(mat('Nucleo',(.20,.10,.03),.9)); bpy.ops.object.shade_smooth(); q=bpy.data.objects.new('OvilloEje',None); bpy.context.scene.collection.objects.link(q); q.location=loc; o.parent=n.parent=q; return q,o
+def pieza(poli,m,ondas=.0012,grosor=.0009,paso=.0035,semilla=1,nombre='Pieza',m2=None,riza=.0):
+    """Trozo plano de cuero, papel o tela con el contorno dado: malla con ondas suaves y bordes que se levantan un poco."""
+    from mathutils.geometry import delaunay_2d_cdt
+    P=np.asarray(poli,float); a,b=P.min(0),P.max(0); E=[(i,(i+1)%len(P)) for i in range(len(P))]; G=[(x+((j%2)*paso/2),y) for j,y in enumerate(np.arange(a[1]+paso/2,b[1],paso*.87)) for x in np.arange(a[0]+paso/2,b[0],paso)]; G=np.array(G); D=np.sqrt(((G[:,None]-P[None])**2).sum(2)).min(1); G=G[D>paso*.45]
+    v,_,f,_,_,_=delaunay_2d_cdt([Vector(p) for p in np.r_[P,G]],E,[list(range(len(P)))],1,1e-6); V=np.array([tuple(p) for p in v]); d=np.sqrt(((V[:,None]-P[None,::2])**2).sum(2)).min(1); s=semilla*7.3
+    Z=[ondas*(noise.noise(Vector((x*28+s,y*28,s)))+.5*noise.noise(Vector((x*75,y*75+s,s))))+riza*math.exp(-q/.006)*(.5+.5*noise.noise(Vector((x*30,s,y*30)))) for (x,y),q in zip(V,d)]; mi=min(Z); o=malla(nombre,[(x,y,z-mi) for (x,y),z in zip(V,Z)],[tuple(c) for c in f],m,True); at=o.data.attributes.new('reposo','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',np.c_[V,np.zeros(len(V))].astype('f4').ravel())
+    if m2: o.data.materials.append(m2)
+    q=o.modifiers.new('g','SOLIDIFY'); q.thickness=grosor; q.offset=1; q.material_offset=1 if m2 else 0; q.material_offset_rim=0; w=o.modifiers.new('b','BEVEL'); w.width=grosor*.3; w.segments=2; w.limit_method='ANGLE'; return o
+def moldes_guante(semilla=5,color=(.0085,.0076,.0074)):
+    """Las piezas con que se corta un guante, listas para ordenar en la mesa: palma, dorso, pulgar, tres horquillas y el puno. Centradas."""
+    from guante import cuero
+    m=cuero(color,.36); se=mat('SedaPlana',(.42,.17,.030),.42); c=lambda P:np.asarray(P)-(np.asarray(P).min(0)+np.asarray(P).max(0))/2; D=SIL['dorso']; ma=D[D[:,1]>-.05]; esp=ma.copy(); esp[:,0]*=-1; esp=esp[::-1]; L=[]
+    def tira(l,a): return [(x*a*(1-.45*abs(y/l*2)**2.2),y) for x,y in [(-.5,-l/2+l*i/14) for i in range(15)]+[(.5,l/2-l*i/14) for i in range(15)]]
+    L.append(pieza(c(ma),m,semilla=semilla,m2=se)); L.append(pieza(c(esp),m,semilla=semilla+1,m2=se)); L.append(pieza(c(SIL['pulgar'])*(1.25,1.0),m,semilla=semilla+2,m2=se)); L+=[pieza(tira(.062,.014),m,.0008,semilla=semilla+3+k,m2=se) for k in range(3)]; return L
+def polvo_mesa(centro=(0,0),giro=0,tam=(1.0,.6),huella=True,color=(.50,.44,.38),denso=.75,z=.0004):
+    """Capa de polvo fino sobre la mesa. Con huella, queda limpio el sitio exacto donde estuvo el guante."""
+    M=mat('PolvoFino',color,1); N=M.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; t=R.nodo('ShaderNodeTexCoord'); O=t.outputs['Object']; a=R.m('MULTIPLY',R.rango(R.ruido(O,9,5),.25,.75,.45,1),R.m('ADD',.55,R.m('MULTIPLY',R.ruido(O,1500,2),.9))); a=R.m('MULTIPLY',a,denso); x=R.nodo('ShaderNodeSeparateXYZ'); R.une(O,x.inputs[0]); q=R.m('MAXIMUM',R.m('ABSOLUTE',R.m('DIVIDE',x.outputs[0],tam[0]/2)),R.m('ABSOLUTE',R.m('DIVIDE',x.outputs[1],tam[1]/2))); a=R.m('MULTIPLY',a,R.rango(q,1,.7,0,1))
+    if huella:
+        ma=R.nodo('ShaderNodeMapping'); c,s=math.cos(-giro),math.sin(-giro); W,H=.13025,.29625; ma.inputs['Scale'].default_value=(1/W,1/H,1); ma.inputs['Location'].default_value=(.05403/W,.043/H,0); R.une(O,ma.inputs[0]); im=R.nodo('ShaderNodeTexImage'); im.image=bpy.data.images.load(os.path.join(RAIZ,'lib','datos','silueta.png'),check_existing=True); im.extension='CLIP'; im.image.colorspace_settings.name='Non-Color'; ru=R.nodo('ShaderNodeVectorMath',operation='ADD'); R.une(ma.outputs[0],ru.inputs[0]); nz=R.nodo('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=260; R.une(O,nz.inputs['Vector']); sc=R.nodo('ShaderNodeVectorMath',operation='SCALE'); sc.inputs['Scale'].default_value=.010; su=R.nodo('ShaderNodeVectorMath',operation='SUBTRACT'); su.inputs[1].default_value=(.5,.5,.5); R.une(nz.outputs[1],su.inputs[0]); R.une(su.outputs[0],sc.inputs[0]); R.une(sc.outputs[0],ru.inputs[1]); R.une(ru.outputs[0],im.inputs[0]); a=R.m('MULTIPLY',a,R.m('SUBTRACT',1,R.m('MULTIPLY',im.outputs[0],.97)))
+    R.une(a,b.inputs['Alpha']); n=2; o=malla('PolvoMesa',[(-tam[0]/2,-tam[1]/2,0),(tam[0]/2,-tam[1]/2,0),(tam[0]/2,tam[1]/2,0),(-tam[0]/2,tam[1]/2,0)],[(0,1,2,3)],M,False); o.location=(*centro,z); o.rotation_euler=(0,0,giro); o.visible_shadow=False; return o
+def gancho(loc,m=None):
+    """Armella de laton atornillada a la mesa: por ella pasa el hilo."""
+    a=m or bronce(.22,(.72,.50,.20)); P=[(0,0,-.002),(0,0,.010)]+[(.0075*math.sin(t),0,.0185-.0085*math.cos(t)) for t in np.linspace(.25,math.tau-.25,30)]; cu=bpy.data.curves.new('Gancho','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.0016; cu.bevel_resolution=4; cu.materials.append(a); s=cu.splines.new('POLY'); s.points.add(len(P)-1); [setattr(q,'co',(*p,1)) for q,p in zip(s.points,P)]; o=bpy.data.objects.new('Gancho',cu); bpy.context.scene.collection.objects.link(o); o.location=loc; b=torno([(0,0),(.0065,0),(.0065,.0012),(.004,.0022),(0,.0024)],a,24,'Base'); b.parent=o; return o
+def tubo(e,P,radio,m,nombre='Tubo',lados=7,R=None):
+    """Hilos animados sin costo: P[cuadro,punto,3] -> malla con cache. radio fijo o R[cuadro,punto]."""
+    P=np.asarray(P,'f8'); n,k,_=P.shape; T=np.gradient(P,axis=1); T/=np.linalg.norm(T,axis=2,keepdims=True)+1e-12; U=np.zeros_like(P); r=np.where(np.abs(T[:,0,2:3])>.9,np.array([[1.,0,0]]),np.array([[0,0,1.]])); u=r-T[:,0]*(r*T[:,0]).sum(1,keepdims=True); U[:,0]=u/(np.linalg.norm(u,axis=1,keepdims=True)+1e-12)
+    for i in range(1,k): u=U[:,i-1]-T[:,i]*(U[:,i-1]*T[:,i]).sum(1,keepdims=True); U[:,i]=u/(np.linalg.norm(u,axis=1,keepdims=True)+1e-12)
+    W=np.cross(T,U); a=np.arange(lados)*math.tau/lados; ra=(np.full((n,k),radio) if R is None else np.asarray(R))[:,:,None,None]; V=P[:,:,None]+ra*(U[:,:,None]*np.cos(a)[None,None,:,None]+W[:,:,None]*np.sin(a)[None,None,:,None]); V=V.reshape(n,-1,3).astype('f4'); fs=[(i*lados+j,i*lados+(j+1)%lados,(i+1)*lados+(j+1)%lados,(i+1)*lados+j) for i in range(k-1) for j in range(lados)]
+    from guante import _pc2
+    o=malla(nombre,V[0].tolist(),fs,m,True); uv=o.data.uv_layers.new(name='UVMap'); li=np.empty(len(o.data.loops),'i4'); o.data.loops.foreach_get('vertex_index',li); q=np.stack([(li//lados)/(k-1),(li%lados)/lados],1).astype('f4'); uv.data.foreach_set('uv',q.ravel()); d=os.path.join(RAIZ,'salida','sim'); os.makedirs(d,exist_ok=True); e._tub=getattr(e,'_tub',0)+1; ruta=f"{d}/tubo_{os.environ.get('PLANO','X')}_{e._tub}_{len(V[0])}.pc2"; _pc2(ruta,V); c=o.modifiers.new('Cache','MESH_CACHE'); c.cache_format='PC2'; c.filepath=ruta; c.frame_start=1; return o
+def suaviza(P,k=60):
+    """Curva suave (Catmull-Rom) por esos puntos."""
+    P=[Vector(p) for p in P]; n=len(P)-1; S=[]
+    for i in range(n):
+        a,b,c,d=P[max(0,i-1)],P[i],P[i+1],P[min(n,i+2)]
+        S+=[tuple(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3)) for t in np.linspace(0,1,max(2,k//n),endpoint=False)]
+    return S+[tuple(P[-1])]
+SITIOS=[((-.115,.0),4),((.030,.0),-4),((.145,.062),14),((.125,-.065),-4),((.152,-.065),2),((.179,-.065),7)]   # donde va cada pieza en el patron
+def cursiva(rnd,x,y,largo,raya,alto=.0020,g=.62):
+    """Letra ligada, ilegible pero de mano: palabras con bucles, astas altas y colas."""
+    fin=x+largo
+    while x<fin:
+        P=[]; n_=rnd.randint(2,7); 
+        for l in range(n_):
+            a=alto*rnd.uniform(.75,1.15); t_=rnd.random(); up=a*2.3 if t_<.22 else a; do=-a*1.5 if .22<=t_<.34 else 0; w=a*rnd.uniform(.75,1.15); ov=rnd.uniform(.25,.6)
+            for k in range(12): u=k/12*math.tau; P.append((x+w*(k/12)+ov*w*.55*math.sin(u)*(1 if t_<.7 else -1)+.30*(max(0,-math.cos(u)+0)*(up if up>a else a)*.5),y+(do if math.sin(u)<-.5 and do else 0)*(-math.sin(u))+(1-math.cos(u))/2*up))
+            x+=w
+        if len(P)>3: raya(P,g)
+        x+=alto*rnd.uniform(.9,1.5)
+def patron(loc=(0,0,0),rot=(0,0,0),w=.46,h=.36,firma=True,entero=False,sitios=SITIOS,trasluz=0.):
+    """Papel de sastre con las piezas del guante dibujadas a mano, medidas y, en la esquina, un nudo dorado. Devuelve el padre."""
+    q=bpy.data.objects.new('Patron',None); bpy.context.scene.collection.objects.link(q); M=mat('Papel',(.62,.49,.33),.85); R=Red(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; t=R.nodo('ShaderNodeTexCoord'); O=t.outputs['Object']; mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(R.rango(R.m('ADD',R.m('MULTIPLY',R.ruido(O,9,5),.7),R.m('MULTIPLY',R.ruido(O,260,3),.3)),.3,.7),mx.inputs[0]); mx.inputs[6].default_value=(.46,.33,.20,1); mx.inputs[7].default_value=(.72,.59,.42,1); R.une(mx.outputs[2],b.inputs['Base Color']); bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0005; bu.inputs['Strength'].default_value=.6; R.une(R.ruido(O,130,5),bu.inputs['Height']); R.une(bu.outputs[0],b.inputs['Normal']); b.inputs['Transmission Weight'].default_value=0
+    if trasluz:   # papel fino: la luz de atras lo enciende
+        N_=M.node_tree; tr=R.nodo('ShaderNodeBsdfTranslucent'); R.une(mx.outputs[2],tr.inputs[0]); ms=R.nodo('ShaderNodeMixShader'); ms.inputs[0].default_value=trasluz; sa=next(z for z in N_.nodes if z.type=='OUTPUT_MATERIAL'); R.une(b.outputs[0],ms.inputs[1]); R.une(tr.outputs[0],ms.inputs[2]); R.une(ms.outputs[0],sa.inputs[0])
+    rnd=random.Random(3); B=[]; Q=[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]
+    for i in range(4):
+        a_,c_=np.array(Q[i]),np.array(Q[(i+1)%4]); m_=int(np.linalg.norm(c_-a_)/.006); B+=[tuple(a_+(c_-a_)*k/m_+np.array((rnd.uniform(-.0005,.0005),rnd.uniform(-.0005,.0005)))) for k in range(m_)]
+    p=pieza(B,M,.0011,.00022,.009,semilla=9,nombre='Papel'); p.parent=q; ti=mat('Tinta',(.035,.020,.014),.8); D=SIL['dorso']; ma=D[D[:,1]>-.05]; esp=ma.copy(); esp[:,0]*=-1; ce=lambda P:np.asarray(P)-(np.asarray(P).min(0)+np.asarray(P).max(0))/2; tira=[(x*.014*(1-.45*abs(y/.031)**2.2),y) for x,y in [(-.5,-.031+.062*i/14) for i in range(15)]+[(.5,.031-.062*i/14) for i in range(15)]]; F=[ce(ma),ce(esp),ce(SIL['pulgar'])*(1.25,1.0),tira,tira,tira]; bv=BVHTree.FromObject(p,bpy.context.evaluated_depsgraph_get()); zp=lambda x,y:(lambda h_:h_[0].z if h_[0] else 0)(bv.ray_cast(Vector((x,y,.1)),Vector((0,0,-1))))
+    cu=bpy.data.curves.new('Trazo','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.00034; cu.bevel_resolution=1; cu.materials.append(ti)
+    def raya(P,g=1.0):
+        s=cu.splines.new('POLY'); s.points.add(len(P)-1)
+        for i,(k,(x,y)) in enumerate(zip(s.points,P)): k.co=(x,y,zp(x,y)+.00005,1); k.radius=g*(.75+.4*noise.noise(Vector((x*90,y*90,g))))
+    if entero: F=[ce(SIL['mano'])*1.0]; sitios=[((-.03,.0),0)]
+    for P,((x,y),a) in zip(F,sitios):
+        c,s_=math.cos(math.radians(a)),math.sin(math.radians(a)); P=[(x+u*c-v*s_,y+u*s_+v*c) for u,v in P]; P=P+P[:1]; raya(P)
+        o2=np.array(P); ce_=o2.mean(0); L=[tuple(ce_+(u-ce_)*(1+.0045/max(.01,np.linalg.norm(u-ce_)))) for u in o2]; [raya(L[i:i+4],.7) for i in range(0,len(L)-4,7)]
+        a_,b_=o2.min(0),o2.max(0); raya([(a_[0],a_[1]-.009),(b_[0],a_[1]-.009)],.6); [raya([(u,a_[1]-.012),(u,a_[1]-.006)],.6) for u in(a_[0],b_[0])]; raya([(ce_[0],a_[1]+.2*(b_[1]-a_[1])),(ce_[0],a_[1]+.8*(b_[1]-a_[1]))],.6)
+    if entero:   # los tres puntos, la enredadera apenas insinuada y las medidas
+        for x0,x1,y0,y1 in((.0165,.0205,.0,.05),(.0,.0,-.004,.055),(-.015,-.02,.0,.046)): [raya([(-.03+mezcla(x0,x1,t),mezcla(y0,y1,t)),(-.03+mezcla(x0,x1,t+.05),mezcla(y0,y1,t+.05))],.7) for t in np.linspace(0,.93,9)]
+        raya([(-.03+.005*math.sin(t*7.4),-.115+t*.10) for t in np.linspace(0,1,50)],.6); raya([(-.135,-.146),(-.135,.146)],.6); [raya([(-.139,y),(-.131,y)],.6) for y in np.linspace(-.146,.146,13)]
+    for i in range(24): raya([(-w/2+.012+i*.0095,h/2-.008),(-w/2+.012+i*.0095,h/2-(.018 if i%5==0 else .013))],.6)
+    for j in range(5): cursiva(rnd,.045,-h/2+.056-j*.0098,rnd.uniform(.055,.088) if j<4 else .036,raya)
+    o=bpy.data.objects.new('Trazo',cu); bpy.context.scene.collection.objects.link(o); o.parent=q
+    q.location=loc; q.rotation_euler=[math.radians(v) for v in rot]; q['fx'],q['fy']=w/2-.026,-h/2+.024; return q
+def traer_escena(e,mod,fn,centro,t0,t1,luz_=.68):
+    """Mete en esta escena algo construido por otra (modulo mod), entero y con sus luces, lejos y solo visible de t0 a t1. fn(cuadros) lo construye. Devuelve (centro, dict de camara original)."""
+    s=e.s; f0,f1=e(t0),e(t1)-1; ob=set(bpy.data.objects); ac=set(bpy.data.actions); cap={}; nada=lambda *a,**k:None
+    def cam(l,m,lente=50,**k): cap.update(l=l,m=m,lente=lente,**k); return None
+    def rec(c,K,t=.001): cap['claves']=K
+    viejo={k:getattr(mod,k) for k in('cielo','camara','recorrido','cada_cuadro') if hasattr(mod,k)}; cy=s.cycles; gu={k:getattr(cy,k) for k in('max_bounces','diffuse_bounces','glossy_bounces','transmission_bounces','adaptive_threshold','sample_clamp_indirect')}; w=s.world; hs=[]
+    for k,v in(('cielo',nada),('camara',cam),('recorrido',rec),('cada_cuadro',hs.append)):
+        if k in viejo: setattr(mod,k,v)
+    try: fn(f1-f0+1)
+    finally:
+        for k,v in viejo.items(): setattr(mod,k,v)
+        for k,v in gu.items(): setattr(cy,k,v)
+        s.world=w
+    for a in set(bpy.data.actions)-ac:
+        for fc in a.layers[0].strips[0].channelbags[0].fcurves:
+            for p in fc.keyframe_points: p.co.x+=f0-1; p.handle_left.x+=f0-1; p.handle_right.x+=f0-1
+    if hs:
+        def h(sc,*_):
+            f=max(1,min(f1-f0+1,sc.frame_current-f0+1)); [g(f) for g in hs]
+        bpy.app.handlers.frame_change_pre.append(h); [g(1) for g in hs]
+    q=bpy.data.objects.new('Mundo_'+mod.__name__,None); s.collection.objects.link(q); nu=[o for o in set(bpy.data.objects)-ob if o is not q and o.name in s.collection.all_objects]
+    for o in nu:
+        if o.parent is None: o.parent=q
+        if o.type=='LIGHT' and not (o.data.animation_data and o.data.animation_data.action): o.data.energy*=luz_
+    q.location=centro; visible(q,[(f0,f1)]); return Vector(centro),cap
