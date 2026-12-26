@@ -9,6 +9,7 @@
   "S28",
   "S29",
   "S30",
+  "S13",
   "S08",
   "S09",
   "S10",
@@ -619,6 +620,97 @@
     {
      "plano": "S23",
      "parte": "12/13",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S13 0de7",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "0/7",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S13 1de7",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "1/7",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S13 2de7",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "2/7",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S13 3de7",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "3/7",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S13 4de7",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "4/7",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S13 5de7",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "5/7",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S13 6de7",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "6/7",
      "version": "final",
      "paso": 1,
      "escala": 75,

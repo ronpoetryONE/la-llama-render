@@ -31,7 +31,7 @@ def construir(s, n):
             b = None
             for f in range(F(123.46), F(127.24)):
                 t = (f - F(125.24)) / 24
-                v = 0.0062 * (f - F(123.46)) + (0 if t < 0 else 1.5 * (1 - math.exp(-t * 2.2)))
+                v = 0.024 * (f - F(123.46)) + (0 if t < 0 else 2.2 * (1 - math.exp(-t * 2.2)))
                 o.rotation_euler = (0, 0, 0.4 + v * (1 if b is None else 1))
                 o.keyframe_insert('rotation_euler', frame=f)
     c2, _ = traer_escena(e, P23, lambda m: P23.nautilo_(), (0, 160, 0), 127.24, 128.56)
@@ -46,4 +46,4 @@ def construir(s, n):
         return V(c, math.cos(el) * math.cos(az) * d, math.cos(el) * math.sin(az) * d, math.sin(el) * d)
     h = P21.radio(0.1)
     hu = V(c3, 0.004, -h + 0.0025, 0.1)
-    e.camara([(121.8, dict(con=[(-0.17, -0.13, 0)], l=(-0.1, -0.56, 0.18), m=(-0.22, -0.06, 0.05), l2=(-0.16, -0.2, 0.085), m2=(-0.172, -0.115, 0.012), lente=36, f=4.0, foco=(-0.24, -0.08, 0.05), foco2=(-0.17, -0.115, 0.02), curva='e', ve=())), (123.46, dict(ve=(), l=V(c1, 0.02, -0.15, 0.02), m=V(c1, 0.002, 0, 0.001), l2=V(c1, -0.006, -0.172, 0.004), m2=V(c1, -0.002, 0, 0), lente=70, f=5.0, foco=V(c1, 0.0, -0.009, 0), tiembla=0.0008)), (127.24, dict(ve=(), l=orbita(c2, 0.33, 66, -84), m=V(c2, 0, 0, -0.004), l2=orbita(c2, 0.27, 66, -78), lente=85, f=8, foco=V(c2, 0, 0, -0.004), tiembla=0.0006, rueda=-4)), (128.56, dict(ve=(), l=V(c3, 0.05, -0.3, 0.135), m=V(c3, 0.004, -0.07, 0.1), l2=V(c3, 0.026, -0.25, 0.122), lente=90, f=8, foco=hu, tiembla=0.0006)), (129.74, dict(ve=(), l=orbita(c4, 0.15, 62, -90), m=tuple(c4), l2=orbita(c4, 0.122, 62, -84), lente=85, f=9, foco=tuple(c4), tiembla=0.0006)), (130.9, dict(ve=(), l=orbita(c5, 0.235, 64, -80), m=tuple(c5), l2=orbita(c5, 0.175, 64, -72), lente=85, f=9, foco=tuple(c5), tiembla=0.0006, rueda=4))])
+    e.camara([(121.8, dict(con=[(-0.17, -0.13, 0)], l=(-0.1, -0.56, 0.18), m=(-0.22, -0.06, 0.05), l2=(-0.16, -0.2, 0.085), m2=(-0.172, -0.115, 0.012), lente=36, f=4.0, foco=(-0.24, -0.08, 0.05), foco2=(-0.17, -0.115, 0.02), curva='e', ve=())), (123.46, dict(ve=(), l=V(c1, -0.05, -0.158, 0.034), m=V(c1, -0.018, 0, -0.004), l2=V(c1, 0.048, -0.112, -0.01), m2=V(c1, 0.016, 0, 0.004), lente=62, f=5.0, foco=V(c1, -0.012, -0.009, 0), foco2=V(c1, 0.014, -0.009, 0), cambio=125.24, curva='s', tiembla=0.0008)), (127.24, dict(ve=(), l=orbita(c2, 0.33, 66, -84), m=V(c2, 0, 0, -0.004), l2=orbita(c2, 0.27, 66, -78), lente=85, f=8, foco=V(c2, 0, 0, -0.004), tiembla=0.0006, rueda=-4)), (128.56, dict(ve=(), l=V(c3, 0.05, -0.3, 0.135), m=V(c3, 0.004, -0.07, 0.1), l2=V(c3, 0.026, -0.25, 0.122), lente=90, f=8, foco=hu, tiembla=0.0006)), (129.74, dict(ve=(), l=orbita(c4, 0.15, 62, -90), m=tuple(c4), l2=orbita(c4, 0.122, 62, -84), lente=85, f=9, foco=tuple(c4), tiembla=0.0006)), (130.9, dict(ve=(), l=orbita(c5, 0.29, 58, -92), m=tuple(c5), l2=orbita(c5, 0.13, 66, -62), lente=85, f=9, foco=tuple(c5), tiembla=0.0006, rueda=4))])

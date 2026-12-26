@@ -8,7 +8,7 @@ def construir(s, n):
     F = e.f
     po = polvo_mesa((-0.12, 0.0), math.radians(14), (1.3, 0.75), denso=0.5)
     O = Vector((0.34, 0.02, 0.045))
-    ov, cu = ovillo(0.045, 0.0011, 150, (0.7, 0.36, 0.1), 0.05, loc=tuple(O))
+    ov, cu = ovillo(0.045, 0.0011, 150, (0.62, 0.52, 0.38), 0.0, loc=tuple(O))
     ov.rotation_euler = (0.4, 0.2, 1.0)
     A = Vector((-0.143, 0.098, 0.0))
     B = Vector((0.185, -0.085, 0.0016))

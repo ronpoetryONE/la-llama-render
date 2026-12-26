@@ -44,7 +44,7 @@ def construir(s, n):
     e._lin(ag)
     e._lin(Lz)
     visible(ag, [(F(102.52), F(109.62) - 1)])
-    ov, cu = ovillo(0.045, 0.0011, 190, (0.7, 0.36, 0.1), 0.05, loc=tuple(O))
+    ov, cu = ovillo(0.045, 0.0011, 190, (0.62, 0.52, 0.38), 0.0, loc=tuple(O))
     for f in range(1, n + 1):
         t = e.ini + (f - 1) / 24
         k = max(0, t - 104.88)
