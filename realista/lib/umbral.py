@@ -89,3 +89,42 @@ def resplandor(e, cen=(PX, 1.45), r=0.95, colores=((1, 0.84, 0.58), (1, 0.56, 0.
     b.inputs['Base Color'].default_value = (0, 0, 0, 1)
     b.inputs['Specular IOR Level'].default_value = 0
     return b.inputs['Emission Strength']
+
+def amanecer(e, sol=(-1.4, 0.8), fuerza=0.62):
+    N = e.noche.node_tree
+    R = Red(N)
+    b = N.nodes['Principled BSDF']
+    for i in ('Emission Strength', 'Emission Color'):
+        for l in list(b.inputs[i].links):
+            N.links.remove(l)
+    b.inputs['Emission Strength'].default_value = fuerza
+    g = R.nodo('ShaderNodeNewGeometry')
+    P = g.outputs['Position']
+    x = R.nodo('ShaderNodeSeparateXYZ')
+    R.une(P, x.inputs[0])
+    X, Z = (x.outputs[0], x.outputs[2])
+
+    def mezcla(f, a, c):
+        q = R.nodo('ShaderNodeMix', data_type='RGBA')
+        for v, k in ((f, 0), (a, 6), (c, 7)):
+            if isinstance(v, tuple):
+                q.inputs[k].default_value = (*v, 1)
+            else:
+                R.une(v, q.inputs[k])
+        return q.outputs[2]
+    c = mezcla(R.rango(Z, 0.64, 1.0), (1.55, 0.62, 0.17), (0.92, 0.42, 0.27))
+    c = mezcla(R.rango(Z, 0.95, 1.55), c, (0.13, 0.21, 0.42))
+    mp = R.nodo('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1.5, 1, 6.5)
+    R.une(P, mp.inputs[0])
+    nu = R.ruido(mp.outputs[0], 2.1, 6)
+    c = mezcla(R.m('MULTIPLY', R.rango(nu, 0.5, 0.68), R.rango(Z, 0.78, 1.0, 0, 0.9)), c, (1.35, 0.5, 0.24))
+    dx, dz = (R.m('SUBTRACT', X, sol[0]), R.m('SUBTRACT', Z, sol[1]))
+    d = R.m('SQRT', R.m('ADD', R.m('MULTIPLY', dx, dx), R.m('MULTIPLY', dz, dz)))
+    c = mezcla(R.m('MULTIPLY', R.m('POWER', R.rango(d, 0.75, 0.0), 2.2), 0.85), c, (3.4, 1.75, 0.62))
+    c = mezcla(R.rango(d, 0.04, 0.028), c, (16, 10, 5))
+    ce = R.m('ADD', 0.6, R.m('MULTIPLY', R.ruido(P, 1.7, 3), 0.2))
+    c = mezcla(R.rango(R.m('SUBTRACT', Z, ce), 0.01, -0.01), c, (0.6, 0.24, 0.115))
+    co = R.m('ADD', 0.27, R.m('ADD', R.m('MULTIPLY', R.ruido(P, 2.6, 2), 0.42), R.m('MULTIPLY', R.ruido(P, 22, 4), 0.16)))
+    c = mezcla(R.rango(R.m('SUBTRACT', Z, co), 0.012, -0.012), c, (0.05, 0.021, 0.012))
+    R.une(c, b.inputs['Emission Color'])

@@ -94,19 +94,13 @@ def construir(s, n):
     objetos(e, dict(violin=(-0.1, 0.24, -62), busto=(-0.58, 0.26, 24), reloj=(0.52, 0.18, 40)))
     nudos_en_todo(e, dict(nd=nd), [(452.9, 0), (461.0, 0), (463.0, 0.9, 's'), (468, 1)], 0.05)
     e.luna.data.energy = 0
-    e.ventana.data.color = (1, 0.8, 0.62)
-    e.ventana.data.energy = 58
-    so = luz('SPOT', (-2.9, 3.2, 1.75), 1500, (0.05, -0.05, 0.05), 0.03, (1, 0.7, 0.42), angulo=math.radians(30), mezcla=0.3)
-    N = e.noche.node_tree
-    em = N.nodes['Principled BSDF'].inputs['Emission Strength']
-    li = em.links[0].from_socket
-    m = N.nodes.new('ShaderNodeMath')
-    m.operation = 'MULTIPLY_ADD'
-    m.inputs[1].default_value = 5
-    m.inputs[2].default_value = 0.05
-    N.links.new(li, m.inputs[0])
-    N.links.new(m.outputs[0], em)
-    N.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (1, 0.5, 0.27, 1)
+    e.ventana.data.color = (1, 0.72, 0.48)
+    e.ventana.data.energy = 70
+    so = luz('SPOT', (-2.9, 3.2, 1.75), 4200, (0.05, -0.05, 0.05), 0.03, (1, 0.7, 0.42), angulo=math.radians(30), mezcla=0.3)
+    amanecer(e)
+    hz = haz((-1.28, 1.1, 0.98), (0.1, -0.55, -0.05), 0.34, 0.62, (1, 0.62, 0.3), 0.036, exp=1.5)
+    hz.visible_shadow = False
+    visible(hz, [(F(459.3), n)])
     c = luz('AREA', (-0.9, -1.6, 1.4), 14, (0.1, 0, 0.1), 1.1, (1, 0.8, 0.62))
     c.visible_glossy = False
     c.visible_camera = False
