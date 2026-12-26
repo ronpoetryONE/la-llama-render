@@ -4,7 +4,7 @@ from efectos_a import flor,lupa,nunca_cero
 from halo import halo
 from lago import _N
 import numpy as np
-AJUSTES=dict(muestras=56,paso=3)
+AJUSTES=dict(muestras=28,paso=3)
 SONIDOS=[(1,'v2_amb_viento_olivos',.05,'largo')]
 MIRA=116         # «la letra de un amigo»: el foco deja la flor y encuentra la letra
 SOLD=Vector((-.62,1.0,.52)).normalized()

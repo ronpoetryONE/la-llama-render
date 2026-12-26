@@ -2,6 +2,7 @@ from nucleo import *
 from efectos_a import *
 from lago import *
 AJUSTES=dict(muestras=24,paso=3)
+SONIDOS=[]   # el agua ya suena en el ambiente
 def construir(s,n):
     # Buscabamos abajo: el bote invertido en el agua negra. La camara levanta la vista y en el horizonte nace una linea de oro.
     alba=[(1,.0),(62,.03),(n-8,.85),(n,.88)]
@@ -12,5 +13,5 @@ def construir(s,n):
     r.visible_glossy=False
     for q,e in(((-9,24,9),9000),((-7,1,5),230)): a=luz('AREA',q,e,(.4,9,.3),5,(.42,.62,1.0)); a.visible_glossy=False
     c=camara((-.6,.2,.95),(0,9,1),40,foco=(0,8.4,0),f=4.0)
-    recorrido(c,[(1,(-.55,.75,1.02),(.42,9,-1.30),54),(58,(-.55,.65,1.02),(.42,9,-1.25),53),(n-20,(-.55,-.1,1.12),(-.02,9,1.02),40.5),(n,(-.55,-.2,1.13),(-.03,9,1.06),40)],.006,foco=False)
+    recorrido(c,[(1,(-.55,.75,1.02),(.42,9,-1.44),54),(58,(-.55,.65,1.02),(.42,9,-1.40),53),(n-20,(-.55,-.1,1.12),(-.02,9,1.02),40.5),(n,(-.55,-.2,1.13),(-.03,9,1.06),40)],.006,foco=False)
     nunca_cero()

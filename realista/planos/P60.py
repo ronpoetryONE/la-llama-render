@@ -2,9 +2,9 @@ from nucleo import *
 from origen import *
 from halo import halo
 from lago import _N
-AJUSTES=dict(muestras=48,paso=3)
-SONIDOS=[(1,'v2_llamas',.06,'largo'),(126,'bloom',.12)]
+AJUSTES=dict(muestras=32,paso=3)
 UNA=132          # «...que yo tambien la conozca»: la llama y el sol ya son una sola luz
+SONIDOS=[(1,'v2_llamas',.06,'largo'),(UNA,'bloom',.12)]
 def construir(s,n):
     # Rima con el primer plano: la misma llama en macro. Vamos dentro del bote; al retroceder, el sol nace exactamente detras de ella.
     AZ=0.; ALT=.0215

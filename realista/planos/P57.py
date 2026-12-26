@@ -4,7 +4,7 @@ from lago import juncos,cerros,vacio
 from lago import _N
 from halo import halo
 AJUSTES=dict(muestras=28,paso=5)
-SONIDOS=[(1,'v2_amb_noche',.05,'largo'),(96,'v2_respiro',.10)]
+SONIDOS=[(1,'v2_amb_noche',.05,'largo')]
 BLANCO=172       # «...dejar de sufrir»: ya solo queda blanco
 def construir(s,n):
     # El lago del comienzo, el mismo encuadre, sin llama y sin nadie: un amanecer sin sol. La niebla se lleva primero los cerros, luego el agua, al final el farol.

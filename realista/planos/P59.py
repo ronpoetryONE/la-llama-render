@@ -2,7 +2,7 @@ from nucleo import *
 from origen import *
 from bloqueg import nodos
 from halo import halo
-AJUSTES=dict(muestras=48,paso=2)
+AJUSTES=dict(muestras=36,paso=2)
 PRENDE=64        # «soy un hijo»: la llama grande se inclina y la pequena nace
 SONIDOS=[(PRENDE,'v2_fosforo',.10),(PRENDE+14,'v2_llamas',.07,'largo')]
 def cera(nombre,color,brillo_z):
