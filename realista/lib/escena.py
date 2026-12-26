@@ -622,11 +622,37 @@ def hilo(e, puntos, radio=0.0006, color=(1, 0.62, 0.18), brillo=0.6, nombre='Hil
     return o
 
 def nudo(e, loc=(0, 0, 0), r=0.0045, rot=(0, 0, 0), brillo=1.2, padre=None):
-    pts = []
-    for i in range(72):
-        t = i * math.tau / 72
-        pts.append((r * 0.42 * (math.sin(t) + 2 * math.sin(2 * t)), r * 0.42 * (math.cos(t) - 2 * math.cos(2 * t)), -r * 0.3 * math.sin(3 * t)))
-    o = hilo(e, pts + pts[:1], r * 0.105, (0.8, 0.42, 0.1), brillo * 0.55, nombre='Nudo')
+    N = 480
+    T = np.linspace(0, math.tau, N, endpoint=False)
+    P = np.stack((r * 0.42 * (np.sin(T) + 2 * np.sin(2 * T)), r * 0.42 * (np.cos(T) - 2 * np.cos(2 * T)), -r * 0.24 * np.sin(3 * T)), 1)
+    d = np.roll(P, -1, 0) - np.roll(P, 1, 0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    a = np.cross(d, (0, 0, 1.0))
+    a /= np.linalg.norm(a, axis=1)[:, None]
+    b = np.cross(d, a)
+    o = hilo(e, [(0, 0, 0), (0, 0, 0)], r * 0.062, (0.88, 0.48, 0.11), brillo * 0.55, nombre='Nudo')
+    cu = o.data
+    cu.splines.clear()
+    for k in range(3):
+        f = T * 40 + k * math.tau / 3
+        Q = P + (a * np.cos(f)[:, None] + b * np.sin(f)[:, None]) * r * 0.056
+        sp = cu.splines.new('POLY')
+        sp.points.add(N - 1)
+        sp.points.foreach_set('co', np.c_[Q, np.ones(N)].astype('f4').ravel())
+        sp.use_cyclic_u = True
+    m = cu.materials[0] = cu.materials[0].copy()
+    Z = m.node_tree
+    q = Z.nodes['Principled BSDF']
+    q.inputs['Metallic'].default_value = 0.6
+    q.inputs['Roughness'].default_value = 0.32
+    l = Z.nodes.new('ShaderNodeLayerWeight')
+    l.inputs[0].default_value = 0.45
+    c = Z.nodes.new('ShaderNodeValToRGB')
+    c.color_ramp.elements[0].color = (0.26, 0.105, 0.017, 1)
+    c.color_ramp.elements[1].position = 0.75
+    c.color_ramp.elements[1].color = (0.035, 0.0065, 0.0006, 1)
+    Z.links.new(l.outputs['Facing'], c.inputs[0])
+    Z.links.new(c.outputs[0], q.inputs['Emission Color'])
     o.location = loc
     o.rotation_euler = rot
     if padre:

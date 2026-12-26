@@ -2,29 +2,6 @@ from cosas import *
 AJUSTES = dict(muestras=24)
 SONIDOS = [(133.28, 'papel', 0.5), (134.16, 'puntada', 0.6, 'A4'), (135.56, 'madera', 0.35), (137.3, 'orden', 0.6, 'D3'), (138.44, 'paso_arriba', 0.5), (138.82, 'paso_arriba', 0.45), (140.44, 'puntada', 0.5, 'F#4'), (141.78, 'hilo_corre', 0.5)]
 
-def nudo_bordado(e, loc, r, rot):
-    N = 720
-    T = np.linspace(0, math.tau, N, endpoint=False)
-    P = np.stack((r * 0.42 * (np.sin(T) + 2 * np.sin(2 * T)), r * 0.42 * (np.cos(T) - 2 * np.cos(2 * T)), -r * 0.17 * np.sin(3 * T)), 1)
-    d = np.roll(P, -1, 0) - np.roll(P, 1, 0)
-    d /= np.linalg.norm(d, axis=1)[:, None]
-    a = np.cross(d, (0, 0, 1.0))
-    a /= np.linalg.norm(a, axis=1)[:, None]
-    b = np.cross(d, a)
-    O = []
-    for k in range(3):
-        f = T * 46 + k * math.tau / 3
-        Q = P + (a * np.cos(f)[:, None] + b * np.sin(f)[:, None]) * r * 0.052
-        o = hilo(e, [tuple(v) for v in np.vstack((Q, Q[:1]))], r * 0.06, (0.86, 0.47, 0.1), 0.1, nombre='NudoBordado')
-        o.location = loc
-        o.rotation_euler = [math.radians(v) for v in rot]
-        O.append(o)
-    m = mat('OroBordado', (0.9, 0.5, 0.12), 0.3, 0.75, emision=(1, 0.45, 0.1), fuerza=0.1)
-    for o in O:
-        o.data.materials.clear()
-        o.data.materials.append(m)
-    return O
-
 def construir(s, n):
     e = Escena(s, n)
     taller(e, relleno=0.55, sombras=[(138.38, 139.75, 1)])
@@ -39,9 +16,8 @@ def construir(s, n):
         X.append(q)
     X.append(hilo(e, [(D.x - 1.0, D.y, D.z + 0.225), (D.x - 0.15, D.y, D.z + 0.19), (D.x + 0.15, D.y, D.z + 0.19), (D.x + 1.0, D.y, D.z + 0.225)], 0.0008, (0.86, 0.55, 0.2), 0.12))
     fx, fy = (pa['fx'], pa['fy'])
-    nu = nudo_bordado(e, (fx, fy, 0.0021), 0.0066, (0, 0, 0))
-    X += nu
-    [setattr(o, 'parent', pa) for o in nu]
+    nu = nudo(e, (fx, fy, 0.0021), 0.0066, (0, 0, 0), 0.35, pa)
+    X.append(nu)
     [visible(o, [T1]) for o in X]
     for f in range(1, n + 1):
         v = 1.6 * math.sin(f * 0.09) * math.exp(-f / 40) + 0.35 * math.sin(f * 0.05)

@@ -13,7 +13,7 @@ def bajo_puerta(e, g, F=None, cola=1.004, radio=0.0011, brillo=1.0, hasta=None):
     nu = nudo(e, (0, 0, 0), 0.0095, (90, 0, 0), 2.2)
     nu.data.materials[0] = nu.data.materials[0].copy()
     for f in range(1, e.n + 1):
-        nu.location = NU(f) + Vector((0, -0.004, 0))
+        nu.location = NU(f) + Vector((0, -0.013, 0))
         nu.keyframe_insert('location', frame=f)
     e._lin(nu)
     return (h, nu, NU)

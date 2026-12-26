@@ -7,7 +7,7 @@ SONIDOS = [(418.16, 'tela_roza', 0.35), (419.25, 'carrete', 0.4), (421.48, 'carr
 
 def costura(cam, **k):
     v, f = Guante.cose(None, cam, **k)
-    return malla('Puntada', v, f, mat('HiloP', (0.8, 0.46, 0.12), 0.38, 0.35, emision=(1, 0.5, 0.14), fuerza=0.55), True)
+    return malla('Puntada', v, f, retorcido(mat('HiloP', (0.86, 0.48, 0.11), 0.34, 0.55, emision=(1, 0.42, 0.08), fuerza=0.12), 0.0026, True), True)
 
 def construir(s, n):
     e = Escena(s, n)
@@ -87,12 +87,12 @@ def construir(s, n):
     visible(h, [(1, F(424.08) - 1)])
     nu = nudo(e, (0, 0, 0), 0.0095, (90, 0, 0), 2.2)
     m = nu.data.materials[0] = nu.data.materials[0].copy()
-    [(setattr(nu, 'location', NU(f) + Vector((0, -0.004 if f < F(426.8) else 0.005, 0))), nu.keyframe_insert('location', frame=f)) for f in range(1, n + 1)]
+    [(setattr(nu, 'location', NU(f) + Vector((0, -0.013 if f < F(426.8) else 0.014, 0))), nu.keyframe_insert('location', frame=f)) for f in range(1, n + 1)]
     e._lin(nu)
     e.valor(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], 'default_value', [(416.9, 1.2), (423.0, 1.2), (423.1, 6, 'e'), (424.0, 3), (428.9, 1.2), (429.06, 6, 'e'), (430.3, 4)])
     Y = [60.0, 70.0, 80.0, 90.0]
     X = np.linspace(-0.16, 0.16, 120)
-    kw = dict(paso=0.0118, largo=0.0082, r=0.00085, alto=0.0004)
+    kw = dict(paso=0.0118, largo=0.0082, r=0.00105, alto=0.0004)
 
     def paño(nm, y, fz, m, nx=150, ny=60, w=0.34, h=0.2):
         V = [(-w / 2 + w * i / nx, y + (-h / 2 + h * j / ny), fz(-w / 2 + w * i / nx, -h / 2 + h * j / ny)) for i in range(nx + 1) for j in range(ny + 1)]
@@ -104,22 +104,31 @@ def construir(s, n):
     f_g = lambda x, y: 0.002 * math.tanh(y / 0.0016) + 0.0035 * noise.noise(Vector((x * 16, y * 22, 8))) + ri(x, y) * 0.6
     TE = (tejido_('Terciopelo', (0.24, 0.022, 0.018)), mat('PaginaP', (0.62, 0.54, 0.4), 0.88), tejido_('LinoC', (0.4, 0.38, 0.33)), cuero_())
     for y, fz, m, nm in zip(Y, (f_c, f_l, f_t, f_g), TE, ('Cojin', 'Libro', 'Cortina', 'Cuero')):
-        paño(nm, y, fz, m)
-        costura([(Vector((x, y, fz(x, 0) + 0.0002)), Vector((0, 0, 1))) for x in X], **kw)
+        pn = paño(nm, y, fz, m)
+        at = pn.data.attributes.new('reposo', 'FLOAT_VECTOR', 'POINT')
+        at.data.foreach_set('vector', np.array([(v.co.x * 0.62, (v.co.y - y) * 0.62, 0) for v in pn.data.vertices], 'f4').ravel())
+        costura([(Vector((x, y, fz(x, 0) + (0.0034 if nm == 'Libro' else 0.0005))), Vector((0, 0, 1))) for x in X], **kw)
         a = luz('AREA', (-0.22, y + 0.1, 0.1), 0.55, (0, y, 0), 0.06, (1, 0.76, 0.48))
         b = luz('AREA', (0.25, y - 0.05, 0.22), 0.38, (0, y, 0), 0.16, (0.55, 0.68, 1))
         [setattr(q, 'visible_camera', False) for q in (a, b)]
-    rn = random.Random(4)
-    [None for _ in ()]
-    ti = mat('TintaL', (0.05, 0.04, 0.035), 0.9)
+    TX = ['oficio se aprende mirando. Primero la mano imita; después, sin darse cuenta, recuerda.', 'Quien cose no empuja la aguja: la acompaña, y deja que la tela diga por dónde.', 'Una puntada sola no sostiene nada. Es la siguiente la que le da sentido a la primera,', 'y así hasta el final de la costura, donde el hilo vuelve sobre sí mismo y se cierra.', 'Por eso el buen artesano mira siempre el revés: allí se ve lo que nadie iba a ver,', 'los nudos, las dudas, el lugar exacto en que cambió de idea y decidió empezar otra vez.', 'Cada taller tiene su manera de rematar, y quien la conoce no necesita preguntar', 'de quién es la prenda. La reconoce como se reconoce una voz en la habitación de al lado.', 'No hace falta que esté escrito. Está en la distancia entre un punto y el que sigue,', 'en la tensión del hilo, en la paciencia con que se dobla el borde antes de coserlo.', 'Un aprendiz preguntó una vez cuánto tarda en salir bien. El maestro no respondió;', 'le mostró un guante de su primer año, torcido, y el que llevaba puesto esa mañana.', 'La misma puntada, dijo. Solo que ahora sabe adónde va. Y siguió trabajando', 'hasta que la luz de la ventana cambió de lado y la mesa quedó otra vez en sombra.']
+    ti = mat('TintaL', (0.03, 0.024, 0.02), 0.9)
+    fu = bpy.data.fonts.load(os.path.join(RAIZ, 'lib', 'datos', 'cormorant.ttf'), check_existing=True)
     for sg in (1, -1):
         for j in range(7):
-            yy = sg * (0.024 + j * 0.0085)
-            x = -0.15
-            while x < 0.15:
-                w = rn.uniform(0.006, 0.02)
-                q = caja((w, 0.0022, 0.0002), (x + w / 2, Y[1] + yy, f_l(x + w / 2, yy) + 0.0003), ti, 0)
-                x += w + 0.0042
+            yy = sg * (0.022 + j * 0.0098) - 0.003
+            c = bpy.data.curves.new('Renglon', 'FONT')
+            c.body = TX[6 - j if sg > 0 else 7 + j]
+            c.font = fu
+            c.size = 0.0098
+            c.offset = 5e-05
+            c.extrude = 2e-05
+            c.materials.append(ti)
+            o = bpy.data.objects.new('Renglon', c)
+            s.collection.objects.link(o)
+            y0, y1 = (yy, yy + 0.004)
+            o.location = (-0.158, Y[1] + yy, max((f_l(x * 0.01, yy) for x in range(-15, 16, 3))) + 0.0004)
+            o.rotation_euler = (math.atan2(f_l(0, y1) - f_l(0, y0), y1 - y0), 0, 0)
     X_, G = pared_dibujos(e, cuantos=62)
     [visible(o, [(F(426.8), n)]) for o in X_]
     ca = carta((0, 0, 0), 0, 0.6, 0.006)

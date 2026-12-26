@@ -27,7 +27,14 @@ def cuero(tinte=(0.0085, 0.0076, 0.0074), rug=0.33, vejez=None, aceite=None):
     R = Red(N)
     b = N.nodes['Principled BSDF']
     at = R.nodo('ShaderNodeAttribute', attribute_name='reposo')
-    V = at.outputs['Vector']
+    oc = R.nodo('ShaderNodeTexCoord')
+    le = R.nodo('ShaderNodeVectorMath', operation='LENGTH')
+    R.une(at.outputs['Vector'], le.inputs[0])
+    mv = R.nodo('ShaderNodeMix', data_type='VECTOR')
+    R.une(R.m('LESS_THAN', le.outputs['Value'], 1e-07), mv.inputs[0])
+    R.une(at.outputs['Vector'], mv.inputs[4])
+    R.une(oc.outputs['Object'], mv.inputs[5])
+    V = mv.outputs[1]
     sx = R.nodo('ShaderNodeSeparateXYZ')
     R.une(V, sx.inputs[0])
     y = sx.outputs[1]
@@ -45,7 +52,16 @@ def cuero(tinte=(0.0085, 0.0076, 0.0074), rug=0.33, vejez=None, aceite=None):
     R.une(de.outputs[0], vo.inputs['Vector'])
     gra = R.rango(vo.outputs['Distance'], 0, 0.1)
     fino = R.ruido(V, 260, 5)
-    h = R.m('ADD', R.m('MULTIPLY', gra, 0.5), R.m('MULTIPLY', fino, 0.9))
+    v2 = R.nodo('ShaderNodeTexVoronoi', feature='SMOOTH_F1')
+    v2.inputs['Scale'].default_value = 620
+    v2.inputs['Smoothness'].default_value = 0.35
+    R.une(de.outputs[0], v2.inputs['Vector'])
+    gui = R.m('SUBTRACT', 1, R.rango(v2.outputs['Distance'], 0.05, 0.75))
+    ea = R.nodo('ShaderNodeVectorMath', operation='MULTIPLY')
+    ea.inputs[1].default_value = (1, 2.4, 1)
+    R.une(de.outputs[0], ea.inputs[0])
+    pli = R.m('MULTIPLY', R.rango(R.m('ABSOLUTE', R.m('SUBTRACT', R.ruido(ea.outputs[0], 105, 4), 0.5)), 0, 0.045), R.rango(R.ruido(V, 30, 2), 0.38, 0.62, 0.25, 1))
+    h = R.m('ADD', R.m('ADD', R.m('MULTIPLY', gra, 0.55), R.m('MULTIPLY', fino, 0.5)), R.m('ADD', R.m('MULTIPLY', gui, 0.8), R.m('MULTIPLY', pli, 0.9)))
     gr = None
     if vejez is not None:
         ve = vejez(R)
@@ -65,8 +81,8 @@ def cuero(tinte=(0.0085, 0.0076, 0.0074), rug=0.33, vejez=None, aceite=None):
         ar = R.m('ABSOLUTE', R.m('SUBTRACT', R.ruido(es_.outputs[0], 62, 5), 0.5))
         h = R.m('ADD', h, R.m('MULTIPLY', R.m('MULTIPLY', R.rango(ar, 0, 0.07), 3.2), pasa))
     bu = R.nodo('ShaderNodeBump')
-    bu.inputs['Distance'].default_value = 0.0003
-    bu.inputs['Strength'].default_value = 0.34
+    bu.inputs['Distance'].default_value = 0.0004
+    bu.inputs['Strength'].default_value = 0.46
     R.une(h, bu.inputs['Height'])
     R.une(bu.outputs[0], b.inputs['Normal'])
     ge = R.nodo('ShaderNodeNewGeometry')
@@ -87,7 +103,7 @@ def cuero(tinte=(0.0085, 0.0076, 0.0074), rug=0.33, vejez=None, aceite=None):
         q2.inputs[7].default_value = (0.125, 0.1, 0.078, 1)
         base = q2.outputs[2]
     R.une(base, b.inputs['Base Color'])
-    ru = R.m('ADD', rug - 0.01, R.m('MULTIPLY', R.ruido(V, 55, 4), 0.22))
+    ru = R.m('ADD', R.m('ADD', rug - 0.04, R.m('MULTIPLY', R.ruido(V, 55, 4), 0.22)), R.m('MULTIPLY', R.m('SUBTRACT', 1, gui), 0.12))
     if vejez is not None:
         ru = R.m('ADD', ru, R.m('MULTIPLY', pasa, 0.13))
     if aceite is not None:
@@ -95,6 +111,29 @@ def cuero(tinte=(0.0085, 0.0076, 0.0074), rug=0.33, vejez=None, aceite=None):
     R.une(ru, b.inputs['Roughness'])
     b.inputs['Specular IOR Level'].default_value = 0.3
     b.inputs['Sheen Weight'].default_value = 0.02
+    return M
+
+def retorcido(M, paso=0.00105, objeto=False):
+    N = M.node_tree
+    R = Red(N)
+    b = N.nodes['Principled BSDF']
+    at = R.nodo('ShaderNodeTexCoord') if objeto else R.nodo('ShaderNodeAttribute', attribute_name='reposo')
+    x = R.nodo('ShaderNodeSeparateXYZ')
+    R.une(at.outputs['Object' if objeto else 'Vector'], x.inputs[0])
+    t = R.m('ADD', R.m('ADD', x.outputs[0], R.m('MULTIPLY', x.outputs[1], 1.0)), R.m('MULTIPLY', x.outputs[2], 0.8))
+    w = R.m('ADD', 0.5, R.m('MULTIPLY', R.m('SINE', R.m('MULTIPLY', t, math.tau / paso)), 0.5))
+    w = R.m('POWER', w, 0.7)
+    bu = R.nodo('ShaderNodeBump')
+    bu.inputs['Distance'].default_value = paso / 3
+    bu.inputs['Strength'].default_value = 0.9
+    R.une(w, bu.inputs['Height'])
+    R.une(bu.outputs[0], b.inputs['Normal'])
+    i = b.inputs['Emission Strength']
+    if i.links:
+        o = i.links[0].from_socket
+        R.une(R.m('MULTIPLY', o, R.m('ADD', 0.22, R.m('MULTIPLY', w, 0.95))), i)
+    b.inputs['Metallic'].default_value = 0.55
+    b.inputs['Roughness'].default_value = 0.34
     return M
 
 def forrar(M, vb, color=(0.04, 0.0055, 0.0025), luz_=(1, 0.27, 0.03), limite=0.052):
@@ -354,16 +393,16 @@ class Guante:
         for i in range(k):
             s0 = (i + 0.5) * L[-1] / k - largo / 2
             n0 = len(vs)
-            A = 5
-            for u in (0, 0.12, 0.5, 0.88, 1):
+            A, U = (14, (0, 0.03, 0.08, 0.16, 0.26, 0.38, 0.5, 0.62, 0.74, 0.84, 0.92, 0.97, 1)) if largo > 0.005 else (5, (0, 0.12, 0.5, 0.88, 1))
+            for u in U:
                 p, n = en(s0 + u * largo)
                 q, _ = en(s0 + u * largo + 0.0004)
                 d = (q - p).normalized() if (q - p).length > 1e-07 else Vector((0, 1, 0))
                 l = d.cross(n).normalized()
-                rr = r * (0.35 if u in (0, 1) else 1)
+                rr = r * ((0.35 if u in (0, 1) else 1) if A == 5 else max(0.12, (1 - abs(2 * u - 1) ** 5) ** 0.5))
                 al = alto + r * 0.9 * math.sin(math.pi * u)
                 vs += [tuple(p + n * (al + rr * math.sin(w)) + l * rr * 1.15 * math.cos(w)) for w in [j * math.tau / A for j in range(A)]]
-            fs += [(n0 + a * A + j, n0 + a * A + (j + 1) % A, n0 + (a + 1) * A + (j + 1) % A, n0 + (a + 1) * A + j) for a in range(4) for j in range(A)]
+            fs += [(n0 + a * A + j, n0 + a * A + (j + 1) % A, n0 + (a + 1) * A + (j + 1) % A, n0 + (a + 1) * A + j) for a in range(len(U) - 1) for j in range(A)]
         return (vs, fs)
 
     def _bordado(g, brillo=1.0):
@@ -422,6 +461,7 @@ class Guante:
         d = R.m('SUBTRACT', at.outputs['Fac'], on.outputs[0])
         pul = R.m('EXPONENT', R.m('MULTIPLY', R.m('MULTIPLY', d, d), -70))
         R.une(R.m('MULTIPLY', g.vbr(R), R.m('MULTIPLY', R.m('ADD', 0.42, R.m('MULTIPLY', pul, 5.0)), brillo)), m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'])
+        retorcido(m)
         o = g.pega(vs, fs, m, 'Bordado')
         q = o.data.attributes.new('arco', 'FLOAT', 'POINT')
         q.data.foreach_set('value', np.array(ar, 'f4'))
@@ -498,6 +538,7 @@ class Guante:
             m = mat('HiloLuz', (0.8, 0.5, 0.2), 0.4, emision=(1, 0.42, 0.1), fuerza=1)
             R = Red(m.node_tree)
             R.une(R.m('MULTIPLY', g.vbr(R), fz * g.brillo_hilo), m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'])
+            retorcido(m)
             vs, fs = ([], [])
             for c in cs:
                 a, b = g.cose([q for q in c if q[0]], m=m)
