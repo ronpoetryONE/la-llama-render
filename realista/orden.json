@@ -1,18 +1,17 @@
 {
- "numero": 1798282232,
+ "numero": 1798282432,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S30",
-  "S18"
+  "S31"
  ],
  "lotes": [
   {
-   "nombre": "final S30 0de7",
+   "nombre": "final S31 0de5",
    "tareas": [
     {
-     "plano": "S30",
-     "parte": "0/7",
+     "plano": "S31",
+     "parte": "0/5",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -21,11 +20,11 @@
    ]
   },
   {
-   "nombre": "final S30 1de7",
+   "nombre": "final S31 1de5",
    "tareas": [
     {
-     "plano": "S30",
-     "parte": "1/7",
+     "plano": "S31",
+     "parte": "1/5",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -34,11 +33,11 @@
    ]
   },
   {
-   "nombre": "final S30 2de7",
+   "nombre": "final S31 2de5",
    "tareas": [
     {
-     "plano": "S30",
-     "parte": "2/7",
+     "plano": "S31",
+     "parte": "2/5",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -47,11 +46,11 @@
    ]
   },
   {
-   "nombre": "final S30 3de7",
+   "nombre": "final S31 3de5",
    "tareas": [
     {
-     "plano": "S30",
-     "parte": "3/7",
+     "plano": "S31",
+     "parte": "3/5",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -60,271 +59,11 @@
    ]
   },
   {
-   "nombre": "final S30 4de7",
+   "nombre": "final S31 4de5",
    "tareas": [
     {
-     "plano": "S30",
-     "parte": "4/7",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S30 5de7",
-   "tareas": [
-    {
-     "plano": "S30",
-     "parte": "5/7",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S30 6de7",
-   "tareas": [
-    {
-     "plano": "S30",
-     "parte": "6/7",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 0de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "0/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 1de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "1/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 2de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "2/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 3de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "3/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 4de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "4/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 5de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "5/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 6de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "6/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 7de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "7/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 8de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "8/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 9de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "9/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 10de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "10/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 11de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "11/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 12de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "12/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 13de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "13/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 14de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "14/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 15de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "15/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 16de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "16/18",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S18 17de18",
-   "tareas": [
-    {
-     "plano": "S18",
-     "parte": "17/18",
+     "plano": "S31",
+     "parte": "4/5",
      "version": "final",
      "paso": 1,
      "escala": 75,
