@@ -1,167 +1,17 @@
 {
  "version": "previa",
- "maquinas": 14,
+ "maquinas": 4,
  "planos": [
-  "P01",
-  "P06",
-  "P13",
-  "P14",
-  "P16",
-  "P17",
-  "P18",
-  "P19",
-  "P20",
-  "P21",
-  "P22",
-  "P23",
-  "P24",
-  "P30",
-  "P31",
-  "P50",
-  "P51",
-  "P52",
-  "P53",
-  "P54",
-  "P55",
-  "P57",
-  "P59"
+  "P37",
+  "P58",
+  "P60"
  ],
  "lotes": [
   {
-   "nombre": "previa P54 0de1",
+   "nombre": "previa P58 0de2",
    "tareas": [
     {
-     "plano": "P54",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 6,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P53 0de2",
-   "tareas": [
-    {
-     "plano": "P53",
-     "parte": "0/2",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P53 1de2",
-   "tareas": [
-    {
-     "plano": "P53",
-     "parte": "1/2",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P57 0de1",
-   "tareas": [
-    {
-     "plano": "P57",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 10,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P18 0de1",
-   "tareas": [
-    {
-     "plano": "P18",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P52 0de5",
-   "tareas": [
-    {
-     "plano": "P52",
-     "parte": "0/5",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P52 1de5",
-   "tareas": [
-    {
-     "plano": "P52",
-     "parte": "1/5",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P52 2de5",
-   "tareas": [
-    {
-     "plano": "P52",
-     "parte": "2/5",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P52 3de5",
-   "tareas": [
-    {
-     "plano": "P52",
-     "parte": "3/5",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P52 4de5",
-   "tareas": [
-    {
-     "plano": "P52",
-     "parte": "4/5",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P50 0de2",
-   "tareas": [
-    {
-     "plano": "P50",
+     "plano": "P58",
      "parte": "0/2",
      "version": "previa",
      "paso": 8,
@@ -171,10 +21,10 @@
    ]
   },
   {
-   "nombre": "previa P50 1de2",
+   "nombre": "previa P58 1de2",
    "tareas": [
     {
-     "plano": "P50",
+     "plano": "P58",
      "parte": "1/2",
      "version": "previa",
      "paso": 8,
@@ -184,88 +34,10 @@
    ]
   },
   {
-   "nombre": "previa P19 0de1",
+   "nombre": "previa P37 0de1",
    "tareas": [
     {
-     "plano": "P19",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P31 0de2",
-   "tareas": [
-    {
-     "plano": "P31",
-     "parte": "0/2",
-     "version": "previa",
-     "paso": 2,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P31 1de2",
-   "tareas": [
-    {
-     "plano": "P31",
-     "parte": "1/2",
-     "version": "previa",
-     "paso": 2,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P23 0de1",
-   "tareas": [
-    {
-     "plano": "P23",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P55 0de1",
-   "tareas": [
-    {
-     "plano": "P55",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 2,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P59 0de1",
-   "tareas": [
-    {
-     "plano": "P59",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P13 0de1",
-   "tareas": [
-    {
-     "plano": "P13",
+     "plano": "P37",
      "parte": "0/1",
      "version": "previa",
      "paso": 12,
@@ -275,156 +47,13 @@
    ]
   },
   {
-   "nombre": "previa P24 0de2",
+   "nombre": "previa P60 0de1",
    "tareas": [
     {
-     "plano": "P24",
-     "parte": "0/2",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P24 1de2",
-   "tareas": [
-    {
-     "plano": "P24",
-     "parte": "1/2",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P22 0de1",
-   "tareas": [
-    {
-     "plano": "P22",
+     "plano": "P60",
      "parte": "0/1",
      "version": "previa",
      "paso": 6,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P51 0de1",
-   "tareas": [
-    {
-     "plano": "P51",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 8,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P30 0de1",
-   "tareas": [
-    {
-     "plano": "P30",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 12,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P14 0de1",
-   "tareas": [
-    {
-     "plano": "P14",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 4,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P17 0de1",
-   "tareas": [
-    {
-     "plano": "P17",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 6,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P06 0de1",
-   "tareas": [
-    {
-     "plano": "P06",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 8,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P16 0de1",
-   "tareas": [
-    {
-     "plano": "P16",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 8,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P20 0de1",
-   "tareas": [
-    {
-     "plano": "P20",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 12,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P21 0de1",
-   "tareas": [
-    {
-     "plano": "P21",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 8,
-     "escala": 75,
-     "muestras": 18
-    }
-   ]
-  },
-  {
-   "nombre": "previa P01 0de1",
-   "tareas": [
-    {
-     "plano": "P01",
-     "parte": "0/1",
-     "version": "previa",
-     "paso": 4,
      "escala": 75,
      "muestras": 18
     }
