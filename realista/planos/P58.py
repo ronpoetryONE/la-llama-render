@@ -39,12 +39,12 @@ def construir(s,n):
     arboleda(230,-240,-14,12,4,forma=lambda x:min(1,max(0,(-14-x)/40)),alto=16,cerca=(.060,.034,.018),lejos=(.30,.16,.062),oro=(.45,.18,.04),az=AZ,abre=.26)
     for y,h,a,se in((330,20,.55,3.1),(170,10,.42,5.2),(95,5.5,.34,7.7),(58,3.4,.28,1.4),(36,2.3,.36,9.3),(24,1.7,.30,4.4),(17,1.2,.22,6.1)): bruma_oro(y,y*2.4+16,h,a,se,color=(.95,.52,.19),sombra=(.30,.19,.11),az=AZ,vel=.14,k0=(.30,.72))
     # ---- bote y camara, los dos llevados por la corriente
-    P,F,fl,l=bote((0,0,0),rumbo=math.pi/2,energia=14,mece=.8); P.animation_data_clear(); perfil_farol(P); nucleo_llama(fl,60.,.010); yb=lambda f:3.0+(f-1)/24*.62
+    P,F,fl,l=bote((0,0,0),rumbo=math.pi/2,energia=14,mece=.8); P.animation_data_clear(); fondo_bote(P); perfil_farol(P); nucleo_llama(fl,60.,.010); yb=lambda f:3.0+(f-1)/24*.62
     for f in range(1,n+1):
         y=yb(f); x=rio(y)*.75+.10; dx=(rio(y+1.6)-rio(y-1.2))*.75/2.8; P.location=(x,y,.004*math.sin(f*.06)); P.rotation_euler=(math.sin(f*.035)*.013,math.sin(f*.027+1)*.007,math.pi/2-math.atan(dx)*.9); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
     S=luz('SUN',(0,50,10),5.2,(0,0,0),.022,(1.,.56,.24)); al=math.radians(5.5); S.rotation_euler=Vector((-math.sin(AZ),-math.cos(AZ),-math.tan(al))).to_track_quat('-Z','Y').to_euler(); S.visible_glossy=False
     # semillas y mosquitos encendidos por el contraluz
-    polvo(420,(.5,9,1.3),(9,15,2.2),.0030,(.05,-.03,.012),(1.,.50,.14),1.0,5); polvo(130,(.2,1.5,1.5),(4,5,1.6),.0013,(.04,-.02,.010),(1.,.50,.14),1.0,9)
+    polvo(240,(.5,9,1.3),(9,15,2.2),.0030,(.05,-.03,.012),(1.,.50,.14),1.0,5); polvo(70,(.2,1.5,1.5),(4,5,1.6),.0013,(.04,-.02,.010),(1.,.50,.14),1.0,9)
     halo(.30,.7,1.0)
     cam=camara((0,-3,1.7),(0,8,1),35,foco=9.,f=5.0)
     def fn(f):

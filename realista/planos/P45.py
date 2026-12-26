@@ -1,11 +1,14 @@
 from nucleo import *
 from bloqueg import *
-AJUSTES=dict(muestras=20,paso=4)
+from cielo_g import via_lactea
+AJUSTES=dict(muestras=24,paso=4)
+SONIDOS=[]          # el agua ya suena en el ambiente; el bote no golpea nada
+CIELO=(math.radians(-2*180*(.60-.5)),61,0,22)     # azimut y altura del trozo de cielo que se refleja, su giro y su fuerza (el agua refleja poco)
 def construir(s,n):
     # Cenital: el bote da vueltas junto a la luz del centro. Nosotros vemos la luz; desde el agua, el muro la tapa.
     rnd=random.Random(5); ALT=2.0
     # --- muros: anillos de sillares, cada uno con su giro y su altura
-    piedra=pbr('rock_wall_08' if False else 'mossy_rock','2k',.55,1.0,tinte=(.85,.92,.98)); V=[];C=[]
+    piedra=pbr('mossy_rock','2k',.42,1.3,tinte=(.92,.90,.86)); V=[];C=[]
     def sillar(r0,r1,a0,a1,z0,z1,jz,inc):
         """bloque curvo con cantos rotos: 8 esquinas movidas al azar (el bisel lo pone el modificador)"""
         b=len(V); m=2
@@ -16,32 +19,54 @@ def construir(s,n):
         for i in range(m):
             x=b+i*4; y=x+4; C.extend([(x+1,x+3,y+3,y+1),(x,x+1,y+1,y),(x+3,x+2,y+2,y+3),(x+2,x,y,y+2)])
         x=b; C.append((x,x+2,x+3,x+1)); x=b+m*4; C.append((x,x+1,x+3,x+2))
-    def anillo(r,esp,huecos,alt=ALT):
+    def ruina(a,r): return noise.noise(Vector((math.cos(a)*r*.17+3.1,math.sin(a)*r*.17,r*.7)))      # donde el tiempo ha vencido al muro
+    CAIDOS=[]
+    def anillo(r_,esp_,huecos,alt=ALT,firme=False):
         a=0
         while a<2*math.pi-1e-3:
-            d=rnd.uniform(.85,1.7)/r; e=min(a+d,2*math.pi)
+            r=r_+(.0 if firme else .16*noise.noise(Vector((math.cos(a)*2.1,math.sin(a)*2.1,r_)))); esp=esp_*rnd.uniform(.90,1.13); q=-1 if firme else ruina(a,r_)
+            d=rnd.choice((.7,1.0,1.3,1.9))*rnd.uniform(.85,1.2)/r; e=min(a+d,2*math.pi)
             if 2*math.pi-e<.4/r: e=2*math.pi
             c=(a+e)/2; libre=any(abs((c-h+math.pi)%(2*math.pi)-math.pi)<w/2/r for h,w in huecos)
             if not libre:
-                g=.022/r; sillar(r-esp/2+.05,r+esp/2-.05,a+g*.6,e-g*.6,-1.2,alt-.30,0,0); sillar(r-esp/2-.035,r+esp/2+.035,a+g*.5,e-g*.5,alt-.29,alt,rnd.gauss(0,.022),rnd.gauss(0,.02))
+                g=.022/r
+                if q>.40 or (q>.18 and rnd.random()<.45):          # muro vencido: queda bajo y sus piedras estan en el agua
+                    h=rnd.uniform(.25,1.1) if q>.40 else alt-rnd.uniform(.3,.55); sillar(r-esp/2+.05,r+esp/2-.05,a+g,e-g,-1.2,h,rnd.gauss(0,.06),rnd.gauss(0,.10)); CAIDOS.append((r,c,2 if q>.40 else 1)); a=e; continue
+                sillar(r-esp/2+.05,r+esp/2-.05,a+g*.6,e-g*.6,-1.2,alt-.30,0,0); sillar(r-esp/2-.035,r+esp/2+.035,a+g*.5,e-g*.5,alt-.29,alt,rnd.gauss(0,.022),rnd.gauss(0,.02))
             a=e
     def radial(a,r0,r1,esp=.8,alt=ALT):
         r=r0+.02
         while r<r1-.05:
             e=min(r+rnd.uniform(.9,1.5),r1); w=esp/2/((r+e)/2)
             sillar(r+.01,e-.012,a-w,a+w,-1.2,alt-.30,0,0); sillar(r+.008,e-.01,a-w*1.08,a+w*1.08,alt-.29,alt,rnd.gauss(0,.022),0); r=e
-    PASO=4.3; r0=3.4; RB=r0+PASO*1.5       # RB: canal por donde va el bote
-    anillo(r0,.85,[(2.25,1.0)],ALT+.25)          # el muro del centro: su unica puerta mira hacia otro lado
+    PASO=4.3; r0=3.4; RB=r0+PASO*1.5; DESPEJA=1.15       # RB: canal por donde va el bote
+    anillo(r0,.85,[(2.25,1.0)],ALT+.25,True)          # el muro del centro: su unica puerta mira hacia otro lado
     anillo(r0+PASO,.85,[(5.35,2.6)]); anillo(r0+PASO*2,.85,[(1.15,2.6),(3.9,2.4)]); anillo(r0+PASO*3,.85,[(2.9,2.6),(.2,2.6)]); anillo(r0+PASO*4,.85,[(4.55,2.8)]); 
     for a,k in((3.0,0),(6.0,2),(2.2,2),(4.6,3),(1.7,3),(.65,3)): radial(a,r0+PASO*k+.43,r0+PASO*(k+1)-.43)
-    M=malla('Muros',V,C,piedra); b=M.modifiers.new('B','BEVEL'); b.width=.035; b.segments=2
+    for r,c,k in CAIDOS:                       # sillares caidos al pie
+        for _ in range(k+rnd.randrange(2)):
+            l=rnd.choice((-1,1)); rr=r+l*rnd.uniform(.65,1.45); q=c+rnd.gauss(0,.5)/r
+            if abs(rr-RB)<1.15: continue
+            b=len(V); R3=(Matrix.Rotation(rnd.random()*6.3,4,'Z')@Matrix.Rotation(rnd.gauss(0,.35),4,'X')@Matrix.Rotation(rnd.gauss(0,.35),4,'Y')).to_3x3(); hx,hy,hz=rnd.uniform(.25,.62),rnd.uniform(.22,.42),rnd.uniform(.18,.32); o0=Vector((rr*math.cos(q),rr*math.sin(q),rnd.uniform(-.12,.16)))
+            V.extend([tuple(o0+R3@Vector((sx_*hx+rnd.gauss(0,.04),sy_*hy+rnd.gauss(0,.04),sz_*hz))) for sx_ in(-1,1) for sy_ in(-1,1) for sz_ in(-1,1)]); C.extend([(b+i for i in f) for f in((0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3))])
+    C=[tuple(f) for f in C]; M=malla('Muros',V,C,piedra); b=M.modifiers.new('B','BEVEL'); b.width=.035; b.segments=2
     # la barca corre por el segundo canal: es un anillo cerrado, sin salida
     N,K,mt,mz,ruido=nodos(piedra); bs=N.nodes['Principled BSDF']; g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0])
     viejo=bs.inputs['Base Color'].links[0].from_socket; hum=mt('SUBTRACT',1,mt('DIVIDE',sx.outputs[2],.55),sat=True); mus=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],.9,5,.6),.50),5,sat=True)
-    x=mz(viejo,(.030,.055,.022),mt('MULTIPLY',mus,.55)); x=mz(x,(.008,.010,.012),mt('MULTIPLY',hum,.8)); K(x,bs.inputs['Base Color'])
+    m2=mt('MULTIPLY',mt('SUBTRACT',ruido(g.outputs['Position'],5.5,4,.6),.36),5,sat=True); x=mz(viejo,(.034,.062,.016),mt('MULTIPLY',mt('MULTIPLY',mus,m2),.88)); x=mz(x,(.008,.010,.012),mt('MULTIPLY',hum,.8)); K(x,bs.inputs['Base Color'])
     # --- agua y bote
     P,F,fl,l=bote((RB,0,0),rumbo=math.pi/2,largo=4.4,energia=1500,mece=0,semilla=3)
-    agua(120,(0,0,0),(.004,.009,.012),onda=.055,escala=.9,vel=.35,rug=.02,estela=P)
+    # agua inmovil: refleja el cielo entero. El dibujo de piedra flota sobre las estrellas, y el que rema no las mira
+    A=bpy.data.materials.new('Espejo'); A.use_nodes=True; N,K,mt,mz,ruido=nodos(A); b=N.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.0015,.004,.006,1); b.inputs['Roughness'].default_value=.0; b.inputs['IOR'].default_value=1.333; b.inputs['Specular IOR Level'].default_value=1.0
+    g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; tn=N.nodes.new('ShaderNodeTexNoise'); tn.noise_dimensions='4D'; tn.inputs['Scale'].default_value=.55; tn.inputs['Detail'].default_value=2; K(g,tn.inputs['Vector'])
+    for f in(1,n): tn.inputs['W'].default_value=f/24*.30; tn.inputs['W'].keyframe_insert('default_value',frame=f)
+    tb=N.nodes.new('ShaderNodeTexCoord'); tb.object=P; ln=N.nodes.new('ShaderNodeVectorMath'); ln.operation='LENGTH'; K(tb.outputs['Object'],ln.inputs[0]); d=ln.outputs['Value']; fa=N.nodes.new('ShaderNodeValue')
+    for f in(1,n): fa.outputs[0].default_value=-f/24*4.2; fa.outputs[0].keyframe_insert('default_value',frame=f)
+    on=mt('MULTIPLY',mt('SINE',mt('ADD',mt('MULTIPLY',d,7.5),fa.outputs[0])),mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',d,-.42)),3.2))       # ondas que salen del bote
+    bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=1; bu.inputs['Distance'].default_value=.0065; K(mt('ADD',tn.outputs[0],on),bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal']); plano(400,(0,0,0),A)
+    for ac in(N.animation_data.action,):
+        for fc in ac.layers[0].strips[0].channelbags[0].fcurves:
+            for p_ in fc.keyframe_points: p_.interpolation='LINEAR'
     br=luz('POINT',(0,0,0),260,tam=.10,color=LLAMA); br.parent=F; br.location=(0,0,.35); br.visible_camera=False      # destellos de la lampara en el agua
     A0,A1=-1.05,2.45
     for f in range(1,n+1):
@@ -63,8 +88,9 @@ def construir(s,n):
     for f in(1,n): tn.inputs['W'].default_value=f*.0012; tn.inputs['W'].keyframe_insert('default_value',frame=f)
     g=N.nodes.new('ShaderNodeNewGeometry'); sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sx.inputs[0]); r=mt('SQRT',mt('ADD',mt('MULTIPLY',sx.outputs[0],sx.outputs[0]),mt('MULTIPLY',sx.outputs[1],sx.outputs[1]))); q=mt('DIVIDE',mt('SUBTRACT',r,RB),1.25)
     K(mt('MULTIPLY',de,mt('SUBTRACT',1,mt('MULTIPLY',mt('EXPONENT',mt('MULTIPLY',mt('MULTIPLY',q,q),-1)),.55))),vs.inputs['Density'])
-    # noche: luna fria y rasante, casi nada
-    cielo(None,.13,color=(.22,.42,1.0)); luz('SUN',(-20,14,27),4.2,(0,0,0),.03,LUNA)
+    # noche: luna fria y rasante; en el agua, la Via Lactea del cenit
+    q=(Matrix.Rotation(CIELO[0],3,'Z')@Matrix.Rotation(math.radians(90-CIELO[1]),3,'Y')@Matrix.Rotation(CIELO[2],3,'Z')).to_euler()
+    via_lactea(CIELO[3],tuple(q),luz_=.16,sat=.6,suelo=0,contraste=1.25); luz('SUN',(-20,14,15),3.0,(0,0,0),.02,LUNA)
     s.cycles.volume_max_steps=40; s.cycles.adaptive_threshold=.035
     c=camara((0,0,44),(0,.01,0),42); c.data.sensor_width=36
     # baja despacio y gira apenas: comprender es ver el dibujo entero

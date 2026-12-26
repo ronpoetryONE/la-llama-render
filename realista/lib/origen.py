@@ -135,3 +135,20 @@ def nucleo_llama(fl,fuerza=36.,radio=.0062):
     M,k,out=vacio('Nucleo'); e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(1,.40,.085,1); e.inputs[1].default_value=fuerza; k.pon(out.inputs[0],e.outputs[0]); bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=radio); r=bpy.context.object; r.data.materials.append(M); r.parent=fl; r.location=(0,0,.0135); r.scale=(.75,.75,1.9)
     for a in('diffuse','volume_scatter','shadow'): setattr(r,'visible_'+a,False)
     return r
+def fondo_bote(P,L=3.4,z=.050):
+    """Piso de tablas y espejo de popa macizo: cuando el bote se ve desde arriba no puede asomar el agua por dentro."""
+    mi=pbr('weathered_brown_planks','2k',1.3,1.0,tinte=(.62,.52,.42)); mf=pbr('weathered_brown_planks','2k',.9,1.0,tinte=(.62,.52,.44)); W=.62; os_=mat('Sentina',(.010,.008,.006),.9)
+    def sec(u): m=(math.sin(math.pi*min(1,.30+u*.70))**.72) if u>.29 else .80+.20*math.sin(math.pi*.5*u/.29); return max(.004,W*m),-.17+.10*u**4+.03*(1-u)**3,.27+.17*u**2.4+.05*(1-u)**2
+    def an(u,zz): w,a,b=sec(u); q=max(0,min(1,(zz-a)/(b-a)))**(1/.85); return w*math.sin(math.acos(max(-1,1-q)))**.62
+    us=[.004+.92*i/40 for i in range(41)]
+    def hoja(f0,f1,zz,m,g):
+        V=[];C=[]
+        for u in us: y=an(u,zz)*.985; V+=[((u-.5)*L,f0*y,zz),((u-.5)*L,f1*y,zz)]
+        for i in range(40): C.append((2*i,2*i+2,2*i+3,2*i+1))
+        o=malla('Piso',V,C,m); o.parent=P
+        if g: so=o.modifiers.new('S','SOLIDIFY'); so.thickness=g; so.offset=0; b=o.modifiers.new('B','BEVEL'); b.width=.002; b.segments=2
+    hoja(-1.02,1.02,z-.020,os_,0)
+    for j in range(8): hoja(-1+2*j/8+.010,-1+2*(j+1)/8-.010,z,mi,.014)
+    w,a,b=sec(0); pt=[]
+    for i in range(25): q=(i/24)*math.pi/2; pt.append((w*math.sin(q)**.62+.010,a+(b-a)*(1-math.cos(q))**.85-(.012 if i<20 else 0)))
+    V=[(-L/2-.004,-y,zz) for y,zz in pt[::-1]]+[(-L/2-.004,y,zz) for y,zz in pt]; o=malla('Espejo',V,[tuple(range(len(V)))],mf); o.parent=P; so=o.modifiers.new('S','SOLIDIFY'); so.thickness=.034; so.offset=0; b=o.modifiers.new('B','BEVEL'); b.width=.004; b.segments=2

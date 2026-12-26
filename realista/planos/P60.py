@@ -19,7 +19,7 @@ def construir(s,n):
     arboleda(620,-520,520,15,14,alto=20,cerca=(.020,.017,.022),lejos=(.10,.062,.045),oro=(.30,.11,.022),az=AZ,abre=.16)
     for y,h,a,se in((420,16,.55,3.1),(190,9,.45,5.2),(90,4.6,.36,7.7),(44,2.4,.30,1.4),(22,1.2,.24,9.3)): bruma_oro(y,y*2.4+16,h,a,se,color=(.62,.31,.11),sombra=(.075,.070,.095),az=AZ,vel=.12)
     # ---- el bote: proa hacia +Y, hacia el sol
-    P=bote((0,0,0),rumbo=math.pi/2,farol=False,mece=.35)[0]
+    P=bote((0,0,0),rumbo=math.pi/2,farol=False,mece=.35)[0]; fondo_bote(P)
     mi=pbr('weathered_brown_planks','2k',1.6,1.0,tinte=(.70,.58,.47)); L=3.4; u0=.79
     def borda(u): w=.62*(math.sin(math.pi*min(1,.30+u*.70))**.72); return w,.27+.17*u**2.4+.05*(1-u)**2
     for j in range(5):      # cubierta de proa: cinco tablas que siguen la borda

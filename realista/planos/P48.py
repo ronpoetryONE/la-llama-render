@@ -8,7 +8,7 @@ SONIDOS=[(SUBE+6,'v2_perilla_sube',.09,'largo')]
 def construir(s,n):
     # Friedrich de noche: el cielo entero esperando arriba y el instrumento mirando el barro.
     # --- cielo: la Via Lactea nace en el horizonte, sube y se curva hacia donde el tubo acabara apuntando
-    via_lactea(1.05,(0,0,G_R),luz_=.42,sat=.45,suelo=.060,contraste=1.12)
+    via_lactea(1.05,(0,0,G_R),luz_=.42,sat=.45,suelo=.085,contraste=1.12)
     # --- loma embarrada con un charco
     def crudo(x,y):
         r=math.hypot(x,y); return -.020*r**1.55*(1 if y>0 else .55)+.30*noise.noise(Vector((x*.22,y*.22,3)))*min(1,r/4)+.05*noise.noise(Vector((x*.9,y*.9,7)))
@@ -64,8 +64,8 @@ def construir(s,n):
         for o in mallas(q): o.location.z-=50
     except Exception as e: print('pasto',e)
     # luna baja detras: canto frio sobre el laton y brillo en el barro mojado
-    luz('AREA',(-4.2,4.6,2.6),150,(.4,-.4,.6),.9,(.60,.76,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=46,rot=.7,semilla=6)      # la lampara espera en el suelo
-    kl=luz('SPOT',(-.62,-.62,.20),62,(.10,0,1.20),.03,LLAMA,angulo=math.radians(58),mezcla=1.0); parpadeo(kl,62,.10,.3,6)   # su luz sube por el laton
+    luz('SUN',(-6.5,6.5,2.9),.62,(0,0,0),.025,(.58,.74,1.0)); luz('AREA',(-1.9,1.5,2.7),26,(0,0,1.15),.5,(.60,.76,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=80,rot=.7,semilla=6)      # la lampara espera en el suelo
+    kl=luz('SPOT',(-.62,-.62,.20),95,(.10,0,1.25),.03,LLAMA,angulo=math.radians(66),mezcla=1.0); parpadeo(kl,95,.10,.3,6)   # su luz sube por el laton
     # la camara mira el barro con el instrumento y, cuando el tubo se levanta, levanta ella tambien la vista
     c=camara((.2,-4.2,1.3),(.3,0,.9),18,foco=(0,0,1.1),f=2.8)
     for f in range(1,n+1):
