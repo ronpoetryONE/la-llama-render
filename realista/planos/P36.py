@@ -1,9 +1,9 @@
 from nucleo import *
 from espejo import *
 AJUSTES=dict(muestras=22,paso=2)
-HUNDE=1; SUBE=112   # burbujas: mientras se hunde y cuando la luz lo levanta
+HUNDE=1; SUBE=108   # burbujas: mientras se hunde y cuando la luz lo levanta
 SONIDOS=[(HUNDE,'v2_burbujas',.12,'largo'),(SUBE,'v2_burbujas',.08,'largo')]
-BAJA=[(84,6.6),(128,-3.4)]   # frente del haz: cruza el farol hacia el cuadro 108 («Dios quien lo rescato»)
+BAJA=[(78,6.6),(122,-3.4)]   # frente del haz: cruza el farol hacia el cuadro 108 («Dios quien lo rescato»)
 SUP=5.2
 def haz(n,claves,r0,r1,z0,z1,color,semilla,vel,inclina=(0,0),baja=None,ancho=2.0):
     """Manto de luz que baja desde la superficie: conos de emision con bordes que se funden y vetas que se mueven."""
@@ -35,7 +35,7 @@ def superficie(n):
     h=None
     for e,k,v in((.55,.62,.6),(1.7,.36,1),(4.9,.125,1.4),(13,.026,1.8)):
         t=R.nodo('ShaderNodeTexNoise',noise_dimensions='4D'); t.inputs['Scale'].default_value=e; t.inputs['Detail'].default_value=0; R.une(pos,t.inputs['Vector']); R.une(R.m('MULTIPLY',w,v),t.inputs['W']); q=R.m('MULTIPLY',t.outputs[0],k); h=q if h is None else R.m('ADD',h,q)
-    bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.36; R.une(h,bu.inputs['Height']); gl=R.nodo('ShaderNodeBsdfGlass'); gl.inputs['IOR'].default_value=1.333; gl.inputs['Roughness'].default_value=.11; R.une(bu.outputs[0],gl.inputs['Normal'])
+    bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.36; R.une(h,bu.inputs['Height']); gl=R.nodo('ShaderNodeBsdfGlass'); gl.inputs['IOR'].default_value=1.333; gl.inputs['Roughness'].default_value=.20; R.une(bu.outputs[0],gl.inputs['Normal'])
     lp=R.nodo('ShaderNodeLightPath'); em=R.nodo('ShaderNodeEmission'); em.inputs[0].default_value=(.0055,.0275,.0375,1); em.inputs[1].default_value=1; mx=R.nodo('ShaderNodeMixShader'); R.une(R.rango(lp.outputs['Ray Length'],1.5,10.5,0,1),mx.inputs[0]); R.une(gl.outputs[0],mx.inputs[1]); R.une(em.outputs[0],mx.inputs[2]); R.une(mx.outputs[0],N.nodes['Material Output'].inputs['Surface']); o=plano(200,(0,0,SUP),M); o.visible_shadow=False; o.visible_diffuse=False; return o
 def construir(s,n):
     # El farol se hunde y casi se apaga; en «Dios» (cuadro 92) baja la luz, lo envuelve y lo sube hasta la superficie de oro.
@@ -60,9 +60,9 @@ def construir(s,n):
     ha=plano(1.3,(0,0,0),H); ha.visible_shadow=False; ha.visible_diffuse=False; ha.visible_glossy=False; ha.visible_transmission=False
     # mantos de luz
     haz(n,[(1,0),(84,0),(100,.80),(n,.95)],.20,.46,-3.0,SUP,(1,.50,.15),1,.35,(0,3.5),BAJA,1.5); haz(n,[(1,0),(84,0),(110,.17),(n,.26)],.42,1.05,-3.0,SUP,(1,.58,.22),2,.30,(0,3),BAJA,1.9); haz(n,[(1,.20),(84,.13),(150,.24),(n,.30)],1.0,2.4,-3.2,SUP,(.20,.60,.70),3,.22,(0,7),None,2.3)
-    so=luz('SPOT',(0,-.25,SUP-.1),0,(0,0,-2),.12,(1,.72,.40),angulo=math.radians(26),mezcla=1); so.visible_glossy=False; anima(so.data,'energy',[(1,14),(88,8),(132,900),(n,1000)])
+    so=luz('SPOT',(0,-.25,SUP-.1),0,(0,0,-2),.12,(1,.72,.40),angulo=math.radians(26),mezcla=1); so.visible_glossy=False; so.visible_transmission=False; anima(so.data,'energy',[(1,14),(88,8),(132,900),(n,1000)])
     for lo,en,ta,co in(((-1.1,.9,1.0),230,.9,(.25,.66,.90)),((.9,-1.5,.7),60,1.0,(.30,.60,.75))):   # la luz fria del agua acompana al farol
-        q=luz('AREA',lo,en,(0,0,0),ta,co); q.visible_glossy=False; sg=bpy.data.objects.new('Sigue',None); s.collection.objects.link(sg); q.parent=sg
+        q=luz('AREA',lo,en,(0,0,0),ta,co); q.visible_glossy=False; q.visible_transmission=False; sg=bpy.data.objects.new('Sigue',None); s.collection.objects.link(sg); q.parent=sg
         for f in range(1,n+1,2): sg.location=(0,0,zb(f)); sg.keyframe_insert('location',frame=f)
     polvo(1100,(0,.5,1.2),(3.2,3.2,6.5),.0016,(.012,.006,-.03),(.75,.85,.8),.03,3); polvo(150,(0,-.7,1.2),(1.2,.6,6.5),.0016,(.02,.0,-.02),(.75,.85,.8),.03,9)
     vid=mat('Burbuja',(1,1,1),.0,trans=1,ior=.75); rnd=random.Random(8); bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=1); bm=bpy.context.object.data; bm.shade_smooth(); bm.materials.append(vid); bpy.data.objects.remove(bpy.context.object)
