@@ -29,15 +29,16 @@ class Red:
         n=s.N.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=escala; n.inputs['Detail'].default_value=detalle; s.N.links.new(vec,n.inputs['Vector'])
         if w is not None: n.noise_dimensions='4D'; n.inputs['W'].default_value=w
         return n.outputs[0]
-def material_vaho(M,n,despeje=None,goteras=(),minimo=.86):
-    """Vaho sobre el espejo escaneado. despeje: [(cuadro,radio en m)] abre un claro desde el centro. goteras: [(x,z0,z1,c0,c1,ancho)]: gota que baja y deja su surco."""
+def material_vaho(M,n,despeje=None,goteras=(),minimo=.86,centro=(0,-.06),tono=(.46,.50,.53)):
+    """Vaho sobre el espejo escaneado. despeje: [(cuadro,radio en m)] abre un claro desde 'centro' (x,z en m respecto al centro del espejo). goteras: [(x,z0,z1,c0,c1,ancho)]: gota que baja y deja su surco."""
     N=M.node_tree; R=Red(N); P=N.nodes['Principled BSDF']; out=next(x for x in N.nodes if x.type=='OUTPUT_MATERIAL')
     tc=R.nodo('ShaderNodeTexCoord'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(tc.outputs['Object'],sx.inputs[0]); x=R.m('MULTIPLY',sx.outputs[0],ESC); z=R.m('MULTIPLY',sx.outputs[2],ESC); v=tc.outputs['Object']
     nub=R.ruido(v,5,4); fino=R.ruido(v,42,3); vaho=R.rango(R.m('ADD',R.m('MULTIPLY',nub,.8),R.m('MULTIPLY',fino,.2)),.25,.62,minimo,1)
-    # el borde conserva siempre un hilo sin empanar, como en los espejos de verdad
+    # el borde conserva siempre un hilo sin empanar, como en los espejos de verdad (arco de medio punto: radio .36, centro a z=.20, base a z=-.575)
+    zar=R.m('MAXIMUM',R.m('SUBTRACT',z,.20),0); dbor=R.m('SUBTRACT',.362,R.m('SQRT',R.m('ADD',R.m('MULTIPLY',x,x),R.m('MULTIPLY',zar,zar)))); dbor=R.m('MINIMUM',dbor,R.m('ADD',z,.578)); dbor=R.m('SUBTRACT',dbor,R.m('MULTIPLY',R.rango(R.ruido(v,9,4),.35,.70),.030)); vaho=R.m('MULTIPLY',vaho,R.rango(dbor,-.004,.016,.25,1))
     if despeje:
-        r=R.m('SQRT',R.m('ADD',R.m('POWER',R.m('MULTIPLY',x,1.35),2),R.m('POWER',R.m('ADD',z,.06),2))); r=R.m('ADD',r,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(v,7,3),.5),.26)); r=R.m('ADD',r,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(v,60,2),.5),.035))
-        q=R.valor(despeje); queda=R.rango(R.m('SUBTRACT',r,q),-.05,.06); vaho=R.m('MULTIPLY',vaho,queda)
+        r=R.m('SQRT',R.m('ADD',R.m('POWER',R.m('MULTIPLY',R.m('SUBTRACT',x,centro[0]),1.35),2),R.m('POWER',R.m('SUBTRACT',z,centro[1]),2))); r=R.m('ADD',r,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(v,7,3),.5),.26)); r=R.m('ADD',r,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(v,60,2),.5),.035))
+        q=R.valor(despeje); queda=R.rango(R.m('SUBTRACT',r,q),-.07,.08); vaho=R.m('MULTIPLY',vaho,queda)
     surco=None; cab=None
     for k,(gx,z0,z1,c0,c1,an) in enumerate(goteras):
         p=[]
@@ -59,8 +60,13 @@ def material_vaho(M,n,despeje=None,goteras=(),minimo=.86):
     vaho=R.m('MULTIPLY',vaho,R.m('SUBTRACT',1,R.m('MULTIPLY',gotas,.85)))
     bu=R.nodo('ShaderNodeBump'); bu.inputs['Strength'].default_value=1; bu.inputs['Distance'].default_value=.0022; R.une(gotas,bu.inputs['Height'])
     # capa: reflejo muy difuso + un velo lechoso que recoge la luz del cuarto
-    gl=R.nodo('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value=(.80,.84,.86,1); gl.inputs['Roughness'].default_value=.40; di=R.nodo('ShaderNodeBsdfDiffuse'); di.inputs['Color'].default_value=(.46,.50,.53,1)
-    mx=R.nodo('ShaderNodeMixShader'); mx.inputs[0].default_value=.42; R.une(gl.outputs[0],mx.inputs[1]); R.une(di.outputs[0],mx.inputs[2])
+    gl=R.nodo('ShaderNodeBsdfGlossy'); gl.inputs['Color'].default_value=(.80,.84,.86,1); gl.inputs['Roughness'].default_value=.40; di=R.nodo('ShaderNodeBsdfDiffuse'); di.inputs['Color'].default_value=(*tono,1)
+    mx=R.nodo('ShaderNodeMixShader')
+    # el vaho no es parejo: nubes de aliento, velos que escurrieron y grano de microgotas
+    cv=R.nodo('ShaderNodeCombineXYZ'); R.une(R.m('MULTIPLY',x,16),cv.inputs[0]); R.une(R.m('MULTIPLY',z,1.6),cv.inputs[2]); velo=R.rango(R.ruido(cv.outputs[0],1,3),.35,.68); nube=R.rango(R.ruido(v,3.4,5),.34,.66); grano=R.rango(R.ruido(v,260,2),.36,.64); R.une(R.m('MULTIPLY',R.m('ADD',.12,R.m('ADD',R.m('MULTIPLY',nube,.30),R.m('MULTIPLY',velo,.16))),R.m('ADD',.62,R.m('MULTIPLY',grano,.62))),mx.inputs[0])
+    gc=R.nodo('ShaderNodeCombineColor'); lz=R.m('MULTIPLY',R.m('ADD',.70,R.m('MULTIPLY',nube,.30)),R.m('ADD',.78,R.m('MULTIPLY',grano,.30)))
+    for i,cc in enumerate((.86,.86,.86)): R.une(R.m('MULTIPLY',lz,cc),gc.inputs[i])
+    R.une(gc.outputs[0],gl.inputs['Color']); R.une(gl.outputs[0],mx.inputs[1]); R.une(di.outputs[0],mx.inputs[2])
     lim=R.nodo('ShaderNodeBsdfGlossy'); lim.inputs['Color'].default_value=(.90,.91,.89,1); lim.inputs['Roughness'].default_value=0; R.une(bu.outputs[0],lim.inputs['Normal'])
     f=R.nodo('ShaderNodeMixShader'); R.une(vaho,f.inputs[0]); R.une(lim.outputs[0],f.inputs[1]); R.une(mx.outputs[0],f.inputs[2]); R.une(f.outputs[0],out.inputs['Surface']); return M
 def _sep(s,c):
@@ -96,7 +102,7 @@ def afuera(frio):
     e[0].color=(*cs[0][1],1); e[1].color=(*cs[-1][1],1)
     for p,c in cs[1:-1]: q=e.new(p); q.color=(*c,1)
     R.une(cr.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1; return M
-def cuarto(n,frio=True):
+def cuarto(n,frio=True,hojas_v=2):
     """La habitacion. El muro del espejo es y=0; la ventana, en el muro izquierdo; al fondo (solo en el reflejo) otra ventana, un sillon y la lampara."""
     muro=pbr('clay_plaster','2k',.55,1.0,tinte=(.95,1.22,1.5) if frio else (.86,.80,.70)); mad=pbr('dark_wood','2k',.9,.6,tinte=(.55,.5,.46)); blanco=mat('Marco',(.55,.54,.50),.45)
     piso=pbr('herringbone_parquet','2k',.55,.8,tinte=(.75,.68,.6)); W=2.6; D=5.4; H=3.1
@@ -104,7 +110,7 @@ def cuarto(n,frio=True):
     caja((2*W+.4,.2,H),(0,.10,H/2),muro,0); caja((.2,D,H),(W+.1,-D/2,H/2),muro,0); te=caja((2*W,D,.1),(0,-D/2,H+.05),mat('Techo',(.5,.49,.46),.9),0)
     y0,y1,z0,z1=-2.5,-.85,.75,2.6       # hueco de la ventana lateral
     for t,l in(((.2,D+y0,H),(-W-.1,-(D-y0)/2-0,H/2)),((.2,-y1,H),(-W-.1,y1/2,H/2)),((.2,y1-y0,z0),(-W-.1,(y0+y1)/2,z0/2)),((.2,y1-y0,H-z1),(-W-.1,(y0+y1)/2,(H+z1)/2))): caja(t,l,muro,0)
-    ventana(-W-.08,y0,y1,z0,z1,blanco)
+    ventana(-W-.08,y0,y1,z0,z1,blanco,hojas_v)
     # fondo: puerta ventana a la izquierda del reflejo, boiserie baja
     a0,a1,b0,b1=-1.20,-.46,.55,2.62
     for t,l in(((W+a0,.2,H),((-W+a0)/2,-D-.1,H/2)),((W-a1,.2,H),((W+a1)/2,-D-.1,H/2)),((a1-a0,.2,b0),((a0+a1)/2,-D-.1,b0/2)),((a1-a0,.2,H-b1),((a0+a1)/2,-D-.1,(H+b1)/2))): caja(t,l,muro,0)

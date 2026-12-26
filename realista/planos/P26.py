@@ -1,7 +1,9 @@
 from nucleo import *
 from espejo import *
 from vapor import vapor
-AJUSTES=dict(muestras=40)
+AJUSTES=dict(muestras=40,paso=2)
+DESLIZA=1   # el cuadernillo ya viene deslizandose cuando entra el plano
+SONIDOS=[(DESLIZA,'v2_pagina',.10,'largo')]
 def papel(nombre,img=None,color=(.80,.74,.62)):
     M=mat(nombre,color,.62); N=M.node_tree; b=N.nodes['Principled BSDF']; b.inputs['Specular IOR Level'].default_value=.35; R=Red(N)
     if img:
@@ -34,10 +36,10 @@ def construir(s,n):
     q=malla('Fondo',[(-2.6,0,-1.6),(2.6,0,-1.6),(2.6,0,1.6),(-2.6,0,1.6)],[(0,1,2,3)],F); q.location=(0,3.0,0); q.visible_diffuse=False; osc=mat('Montante',(.035,.022,.014),.6)
     for x,w in((-1.75,.10),(-.92,.06),(-.12,.10),(.70,.06),(1.35,.62)): caja((w,.08,3.4),(x,2.85,.0),osc,.01)
     caja((5.4,.12,.07),(0,2.8,-.46),osc,.01)
-    P=cuadernillo(); c0,c1=1,74
+    P=cuadernillo(); c0,c1=DESLIZA,74
     for f in range(1,n+1):
         t=min(1,(f+16)/(c1+16)); e=1-(1-t)**3.2; P.location=mezcla((.27,.60,0),(.012,.0,0),e); P.rotation_euler=(0,0,mezcla(-.62,-.085,e)); P.keyframe_insert('location',frame=f); P.keyframe_insert('rotation_euler',frame=f)
-    cafe=mat('Cafe',(.030,.012,.005),.04,ior=1.34); porc=None
+    cafe=mat('Chocolate',(.125,.050,.022),.16,ior=1.36,sss=.3,radio=(1,.5,.25),sesc=.004); porc=None
     for k,(x,y,g,na) in enumerate(((-.185,.12,2.5,'circular_03|small_01'),(.385,.335,.7,'circular_04|small_02'))):
         j=modelo('tea_set_01','2k')
         for o in list(mallas(j)):
@@ -55,7 +57,7 @@ def construir(s,n):
     hojas(tuple(Vector((.05,.05,0))-d*1.6),tuple(d),n,170,(1.5,1.3),11,.075,.05)
     luz('AREA',(-1.4,1.3,.9),7,(0,.1,0),.9,(1,.78,.52)); luz('AREA',(1.2,-.7,1.1),1.1,(0,0,0),1.2,(.62,.74,1))
     polvo(150,(0,.25,.22),(.9,.8,.35),.00045,(.012,.004,.006))
-    c=camara((.05,-.52,.40),(.02,.045,.018),50,foco=(.012,.0,.004),f=2.8); recorrido(c,[(1,(.075,-.66,.275),(.045,.10,.030)),(n,(.016,-.51,.245),(.016,.018,.016))],.0015,foco=False)
+    c=camara((.05,-.52,.40),(.02,.045,.018),50,foco=(.012,.0,.004),f=2.8); recorrido(c,[(1,(.075,-.66,.275),(.045,.10,.030)),(n,(.006,-.575,.280),(.006,.038,.018))],.0015,foco=False)
     for f in range(1,n+1):
         s.frame_set(f); c.data.dof.focus_distance=(c.matrix_world.inverted()@P.matrix_world@Vector((0,.045,.004))).z*-1; c.data.dof.keyframe_insert('focus_distance',frame=f)
 def poner_vidrio(g):

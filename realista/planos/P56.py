@@ -33,7 +33,7 @@ def construir(s,n):
     q=F.location
     for b,c in zip(sp.bezier_points,((q.x,q.y+.002,q.z),(q.x-.016,q.y+.034,.007),(q.x-.055,q.y+.085,.0016))): b.co=c; b.handle_left_type=b.handle_right_type='AUTO'
     s.collection.objects.link(bpy.data.objects.new('Tallo',cv))
-    M=F.children[0].data.materials[0]; k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; tr=k.n('ShaderNodeBsdfTranslucent'); k.pon(tr.inputs[0],k.mix(1.,b.inputs['Base Color'].links[0].from_socket,(1.35,1.18,.98),'MULTIPLY')); ms=k.n('ShaderNodeMixShader'); ms.inputs[0].default_value=.48; k.pon(ms.inputs[1],b.outputs[0]); k.pon(ms.inputs[2],tr.outputs[0]); k.pon(M.node_tree.nodes['Material Output'].inputs[0],ms.outputs[0])   # a contraluz el petalo se enciende
+    M=next(x for x in F.children if x.name.startswith('Petalo')).data.materials[0]; k=_N(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; tr=k.n('ShaderNodeBsdfTranslucent'); k.pon(tr.inputs[0],k.mix(1.,b.inputs['Base Color'].links[0].from_socket,(1.35,1.18,.98),'MULTIPLY')); ms=k.n('ShaderNodeMixShader'); ms.inputs[0].default_value=.48; k.pon(ms.inputs[1],b.outputs[0]); k.pon(ms.inputs[2],tr.outputs[0]); k.pon(M.node_tree.nodes['Material Output'].inputs[0],ms.outputs[0])   # a contraluz el petalo se enciende
     # dos petalos caidos
     pe=[x for x in F.children if x.name.startswith('Petalo')]
     for (x,y,rz,rx) in((26,199,1.9,.05),(-22,196,.4,-.04)):

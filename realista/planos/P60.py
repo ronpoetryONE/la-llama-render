@@ -1,6 +1,7 @@
 from nucleo import *
 from origen import *
 from halo import halo
+from lago import _N
 AJUSTES=dict(muestras=48,paso=3)
 SONIDOS=[(1,'v2_llamas',.06,'largo'),(126,'bloom',.12)]
 UNA=132          # «...que yo tambien la conozca»: la llama y el sol ya son una sola luz
@@ -9,7 +10,7 @@ def construir(s,n):
     AZ=0.; ALT=.0215
     alt=lambda f: mezcla(-.012,ALT,suave((f-1)/(UNA-1))**.9)
     k,c,bg=cielo_oro('industrial_sunset_02_puresky',.34,az=.55,res='8k',tinte=(.98,.76,.62),comprime=14.,alto_r=(.015,.20),sat=1.05,gama=1.25,tope=3.,alto=(.20,.36,.95))
-    sol(k,c,alt,AZ,radio=.0100,fuerza=90,aura=9.0)
+    sol(k,c,alt,AZ,radio=.0100,fuerza=90,aura=16.0)
     for f in range(1,n+1): bg.inputs[1].default_value=mezcla(.13,.36,suave((f-10)/(UNA-5))); bg.inputs[1].keyframe_insert('default_value',frame=f)
     s.cycles.adaptive_threshold=.03; s.cycles.transparent_max_bounces=32
     agua(6000,onda=.010,escala=.55,vel=.28,color=(.006,.009,.014))

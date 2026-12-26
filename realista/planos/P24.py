@@ -107,7 +107,9 @@ def construir(s,n):
         P.location=Vector((x,y,.00052))+Vector((.3,.25,1)).normalized()*(.012*baja)+ex*(.13*sube**1.3)+Vector((.02,.01,0))*sube
     cada_cuadro(mover)
     luz('SPOT',(-.62,.46,.30),25,(.008,-.002,0),.020,(1.0,.76,.48),angulo=math.radians(9.5),mezcla=1.0); key=next(o for o in s.objects if o.type=='LIGHT' and o.data.type=='SPOT'); anima(key.data,'energy',[(1,25),(166,25),(212,12),(n,11)]); mm=mat('Marco',(.02,.02,.02),.9); b=caja((.010,.010,.9),(-.42,.312,.3),mm,0); b.visible_camera=False; b.location.x+=.045; b.location.y+=.06; luz('AREA',(.5,-.1,.5),.2,(0,0,0),.5,(.5,.66,1.0)); luz('AREA',(-.1,.55,.34),.9,(0,0,.02),.30,(1.0,.80,.55),tam_y=.06).visible_glossy=False; cielo('lythwood_room',.05,visible=False)
-    B=luz('AREA',(.02,.62,.60),1.5,(0,0,0),1.0,(1.0,.62,.24),tam_y=.10); B.visible_diffuse=False; anima(B.data,'energy',[(1,.04),(166,.04),(208,2.4),(n,2.2)])   # solo se ve reflejada en el oro y en la tinta humeda
+    B=luz('AREA',(.02,.62,.60),1.5,(0,0,0),1.0,(1.0,.62,.24),tam_y=.10); B.visible_diffuse=False; anima(B.data,'energy',[(1,.04),(166,.04),(208,.85),(n,.85)])   # solo se ve reflejada en el oro y en la tinta humeda
+    B2=luz('AREA',(0,.62,.60),0,(0,0,0),.17,(1.0,.80,.46),tam_y=.12); B2.visible_diffuse=False; anima(B2.data,'energy',[(1,0),(176,0),(194,1.9),(n,1.9)])   # destello que recorre la firma terminada
+    for f in range(1,n+1): B2.location.x=-.44+.62*max(0,min(1,(f-182)/(n-182))); B2.keyframe_insert('location',frame=f)
     # la camara persigue la punta con retraso de mano; al final sube y abarca la firma
     c=camara((0,-.17,.08),(0,0,0),85,foco=.18,f=5.6); sx=[tip(f) for f in range(1,n+40)]; k=np.hanning(47); k/=k.sum(); S=np.array([[np.convolve(np.pad([q[i] for q in sx],23,'edge'),k,'valid')[f] for f in range(n)] for i in(0,1)]).T; prev=None
     for f in range(1,n+1):

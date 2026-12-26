@@ -16,9 +16,6 @@ def hoja_():
     limbo=a.mix(a.rango(man,.35,.68),(.085,.19,.012),(.27,.27,.018)); cen=a.rango(a.vm('LENGTH',p,sal=1),.0,.030,.55,0); limbo=a.mix(cen,limbo,(.46,.36,.05)); limbo=a.mix(cel*.45,limbo,(.10,.17,.012)); c=a.mix(ner,limbo,(.90,.74,.26)); h=ner*-1+cel*.12
     nb=a.bump(h,.00035,.9); a.pon(Base_Color=a.mix(.35,c,(.05,.09,.02)),Roughness=.36,Normal=nb,Specular_IOR_Level=.4); tr=a.nodo('ShaderNodeBsdfTranslucent',{'Color':c,'Normal':nb}); ms=a.nodo('ShaderNodeMixShader',{0:.74}); a.N.links.new(a.b.outputs[0],ms.inputs[1]); a.N.links.new(tr.outputs[0],ms.inputs[2]); a.sale(ms)
     o=disco(.075,60,240,lambda r,t:.0075*r**1.6+.0030*r*r*math.sin(3*t+.6)+.0016*r*math.sin(9*t*.5),M); O=[o]
-    W=mat('Rocio',(1,1,1),.0,trans=1,ior=1.333); rnd=random.Random(21)   # rocio
-    for k in range(30):
-        ang=rnd.random()*6.28; d=.006+.030*rnd.random()**.7; r=.0005+.0019*rnd.random()**2.6; bpy.ops.mesh.primitive_uv_sphere_add(radius=r,segments=32,ring_count=16); g=bpy.context.object; g.data.shade_smooth(); q=d/.075; z=.0075*q**1.6+.0030*q*q*math.sin(3*ang+.6)+.0016*q*math.sin(4.5*ang); g.scale=(1+.1*rnd.random(),1,.62); g.location=(d*math.cos(ang),d*math.sin(ang),z+r*.30); poner(g,W); g.visible_shadow=False; O.append(g)
     neg=mat('Sombra',(.02,.03,.01),.9)   # otra hoja detras: su sombra blanda se adivina a traves del limbo y se mece
     for k,(x,y,rr,g0) in enumerate(((-.034,-.014,.022,.5),(.043,.012,.016,2.3))):
         V=[(rr*(1.5*math.cos(t)),rr*.62*math.sin(t)*(1-.35*math.cos(t)),0) for t in [2*math.pi*j/48 for j in range(48)]]; h=malla('Otra',V,[tuple(range(48))],neg); h.location=(x,y,-.030)

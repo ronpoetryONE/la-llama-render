@@ -1,6 +1,7 @@
 from nucleo import *
 from espejo import *
 AJUSTES=dict(muestras=32,paso=4)
+SONIDOS=[]
 def cielo_doble():
     """A un lado (x<0) la noche azul; al otro (x>0) el amanecer. El limite pasa por la llama."""
     w=bpy.context.scene.world; N=w.node_tree; R=Red(N); bg=N.nodes['Background']; tc=R.nodo('ShaderNodeTexCoord'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(tc.outputs['Generated'],sx.inputs[0]); c=[]
@@ -20,7 +21,7 @@ def construir(s,n):
     for i in range(7):   # tablero de tablas gastadas sobre el agua
         o=caja((.142,1.5,.04),((i-3)*.1445,0,-.02+rnd.uniform(-.0008,.0008)),md,.0045); o.rotation_euler=(rnd.uniform(-.001,.001),rnd.uniform(-.003,.003),rnd.uniform(-.002,.002)); o.data.transform(Matrix.Identity(4))
     caja((1.0,1.46,.03),(0,0,-.058),mat('Travesano',(.02,.015,.012),.8),.004)
-    P,F,l=lampara((0,0,0),1.0,1.5,rot=math.radians(20),semilla=5,brillo=1.9)
+    P,F,l=lampara((0,0,0),1.0,2.1,rot=math.radians(20),semilla=5,brillo=3.4)
     agua(500,(0,0,-1.1),onda=.03,escala=.6,vel=.3)
     for i,(az,dist,h,an) in enumerate(((-78,150,15,95),(-48,190,24,120),(-20,230,17,110),(20,240,8,150),(52,200,22,120),(-110,170,20,120))):
         a=math.radians(az); q=Vector((math.sin(a),math.cos(a),0))*dist; tg=Vector((math.cos(a),-math.sin(a),0)); V=[];C=[];m=70; g=az>0

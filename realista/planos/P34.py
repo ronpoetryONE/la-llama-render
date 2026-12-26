@@ -1,7 +1,9 @@
 from nucleo import *
 from espejo import *
 import numpy as np
-AJUSTES=dict(muestras=40,paso=2)
+AJUSTES=dict(muestras=34,paso=2)
+LLENA=14   # cuadro en que el puno empieza a abrirse
+SONIDOS=[(LLENA,'cloth',.13,'largo')]
 # Guante de cuero modelado en reposo: dedos hacia +y, dorso hacia +z, pulgar hacia +x. Es guante: costuras, boca abierta y vacio por dentro.
 DED=[(.0345,.152,.075,.0100,.10),(.0115,.157,.083,.0103,.025),(-.0115,.153,.076,.0099,-.05),(-.0335,.143,.060,.0088,-.13)]   # x, y del nudillo, largo, radio, apertura
 def ss(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
@@ -74,13 +76,32 @@ def pose(p,y_llena,muneca,dedos,pulgar,aire):
         zz=zz-esp*ss(.0,.05,(y-.10))*.016*pulgar
     out[:,0]=x; out[:,1]=y00+Y-np.sin(a)*zz; out[:,2]=Z+eje+np.cos(a)*zz; b=out[:,1]<.045; out[:,2]-=np.percentile(out[b,2],.5); 
     out[:,2]=np.where(out[:,2]<.0012,.0012+.0006*np.tanh((out[:,2]-.0012)/.004),out[:,2]); return out
+def chispas(s,n):
+    """Brasas finas: suben con el aire caliente del farol, se dispersan, y la boca del guante las va llamando. Unas pocas se pierden y se apagan."""
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); base=bpy.context.object.data; bpy.data.objects.remove(bpy.context.object); tipos=[]
+    for col,fz in(((1,.22,.035),5),((1,.30,.06),12),((1,.42,.11),30)): b=base.copy(); b.materials.append(mat('Chispa',col,.5,emision=col,fuerza=fz)); tipos.append(b)
+    rnd=random.Random(6); boca=Vector((.034,-.022,.022)); ga=rnd.gauss
+    for i in range(150):
+        tam=rnd.random()**3.2; r=.00016+.00072*tam; q=bpy.data.objects.new('Chispa',tipos[0 if tam<.05 else 1 if tam<.35 else 2]); s.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False
+        pierde=rnd.random()<.24; f0=rnd.uniform(-44,38); dur=rnd.uniform(34,62)*(1.15-.3*tam); a=Vector((-.085+ga(0,.016),-.205+ga(0,.016),.128+rnd.uniform(-.006,.03)))
+        p1=a+Vector((ga(.01,.030),ga(.022,.026),rnd.uniform(.012,.085))); fin=boca+Vector((ga(0,.006),ga(0,.004),ga(0,.005))); p2=fin+Vector((ga(.0,.030),ga(-.055,.022),abs(ga(.030,.030))))
+        if pierde: p2=p1+Vector((ga(0,.05),ga(.05,.05),rnd.uniform(-.02,.06))); fin=p2+Vector((ga(0,.04),ga(.04,.05),rnd.uniform(-.04,.05)))
+        am=rnd.uniform(.006,.020); se=rnd.random()*90; fase=rnd.random()*6.28; ti=rnd.uniform(.25,.7)
+        for f in range(1,n+1):
+            t=(f-f0)/dur
+            if 0<=t<=1:
+                e=.55*t+.45*t**2.4; u=1-e; b=a*u**3+p1*(3*u*u*e)+p2*(3*u*e*e)+fin*e**3; b=b+noise.noise_vector(Vector((f*.035,se,t*1.5)))*am*2*math.sin(math.pi*min(1,t*1.02))**.8
+                k=r*min(1,t*7)*min(1,(1-t)*(2.2 if pierde else 12))*(.80+.32*math.sin(f*ti+fase)); b.z=max(b.z,.002)
+                q.location=b; q.keyframe_insert('location',frame=f)
+            else: k=0
+            q.scale=(max(k,0),)*3; q.keyframe_insert('scale',frame=f)
 def construir(s,n):
     # «Era su mano, pero no era el»: del farol sale una luz, entra en el guante vacio, lo llena y lo incorpora.
     me=molde(); p=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',p); p=p.reshape(-1,3); o=bpy.data.objects.new('Guante',me); s.collection.objects.link(o); me.shade_smooth(); at=me.attributes.new('reposo','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',p.ravel())
     M=cuero(n,[(1,-.06),(10,-.05),(48,.24),(n,.27)]); me.materials.clear(); me.materials.append(M); forro=mat('Forro',(.20,.095,.045),.9); me.materials.append(forro)
     cl=list(range(1,n,5))+[n]; o.shape_key_add(name='Base'); g=[]
     for f in cl:
-        yl=mezcla(-.03,.34,suave((f-8)/40)); q=suave((f-20)/(n-22)); g.append(pose(p,yl,mezcla(0,47,q),mezcla(.10,1.0,suave((f-26)/(n-28))),suave((f-24)/40),math.sin(f*.25)))
+        yl=mezcla(-.03,.34,suave((f-LLENA+6)/40)); q=suave((f-20)/(n-22)); g.append(pose(p,yl,mezcla(0,47,q),mezcla(.10,1.0,suave((f-26)/(n-28))),suave((f-24)/40),math.sin(f*.25)))
     for f,v in zip(cl,g): k=o.shape_key_add(name=f'c{f}'); k.data.foreach_set('co',v.astype(np.float32).ravel())
     ks=o.data.shape_keys.key_blocks
     for i,f in enumerate(cl):
@@ -93,14 +114,7 @@ def construir(s,n):
     # el farol: de el sale la vida que entra
     P,F,l=lampara((-.085,-.205,0),1.0,2.6,rot=.9,semilla=2,brillo=1.3)
     en=luz('POINT',(0,-.12,.02),0,tam=.012,color=(1,.42,.12)); en.visible_camera=False; en.visible_glossy=False; anima(en,'location',[(1,(-.03,-.13,.045)),(16,(.050,-.045,.022)),(40,(-.002,.052,.026)),(n,(-.006,.064,.030))]); anima(en.data,'energy',[(1,.0),(12,.07),(40,.26),(n,.34)])
-    ch=mat('Chispa',(1,.5,.15),.5,emision=(1,.42,.10),fuerza=26); rnd=random.Random(6); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); bm=bpy.context.object.data; bm.materials.append(ch); bpy.data.objects.remove(bpy.context.object)
-    for i in range(46):
-        q=bpy.data.objects.new('Chispa',bm); s.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False; r=rnd.uniform(.00035,.0010); f0=int(-26+i*1.25); dur=rnd.uniform(24,36); fa=rnd.random()*6.28; ra=rnd.uniform(.006,.024)
-        for f in range(1,n+1,2):
-            t=(f-f0)/dur
-            if 0<=t<=1: e=t*t*(3-2*t); b=Vector(mezcla((-.078,-.175,.115),(.034,-.022,.022),e)); w=ra*math.sin(math.pi*t); q.location=b+Vector((w*math.cos(fa+t*7),w*.6*math.sin(t*5+fa),w*math.sin(fa+t*7)+.018*math.sin(math.pi*t))); k=r*min(1,t*6)*min(1,(1-t)*9)
-            else: k=0
-            q.scale=(k,)*3; q.keyframe_insert('location',frame=f); q.keyframe_insert('scale',frame=f)
+    chispas(s,n)
     luz('AREA',(-.9,.75,.62),15,(0,.08,.04),.45,(.50,.66,1)); luz('AREA',(.75,.35,.70),3.4,(0,.10,.04),.5,(1,.80,.60)); cielo(None,.02,color=(.4,.45,.6)); polvo(90,(-.05,.05,.12),(.35,.5,.2),.00035,(.006,.01,.004))
     pa=plano(5,(-1.3,0,0),pbr('clay_plaster','2k',.6,1,tinte=(.35,.30,.27))); pa.rotation_euler=(0,math.radians(90),0)
     c=camara((.60,-.03,.15),(0,.045,.06),52,foco=(.02,.07,.05),f=2.8); recorrido(c,[(1,(.70,-.03,.155),(0,.045,.045)),(n,(.64,.035,.120),(0,.060,.062))],.0008)
