@@ -35,7 +35,7 @@ def construir(s,n):
     c=camara((-.6,-5.5,.85),(.25,9,1.15),40,foco=(1.2,8.2,.6),f=2.8)
     M,k,out=vacio('Final'); e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(k.valor([(1,0.),(112,0.),(BLANCO+8,1.),(n,1.)]),(.72,.75,.775),(2.5,2.42,2.28)))
     tc=k.n('ShaderNodeTexCoord').outputs['Object']; q=k.n('ShaderNodeVectorMath',operation='DISTANCE'); k.pon(q.inputs[0],tc); q.inputs[1].default_value=(.043,-.010,-.35); d=k.m('MULTIPLY',q.outputs['Value'],1/.17); rz=k.ruido(k.mapa(tc,(14,22,1)).outputs[0],1,4,w=k.tiempo(.10))
-    u=k.valor([(1,0.),(100,0.),(194,1.)]); al=k.mr(k.m('ADD',k.m('ADD',k.m('MULTIPLY',u,2.75),d),k.m('MULTIPLY',k.m('SUBTRACT',rz,.5),.55)),1.45,2.45)      # la blancura se cierra en torno al farol, que es lo ultimo que queda
+    u=k.valor([(1,0.),(108,0.),(205,1.)]); al=k.mr(k.m('ADD',k.m('ADD',k.m('MULTIPLY',u,2.75),d),k.m('MULTIPLY',k.m('SUBTRACT',rz,.5),.55)),1.45,2.45)      # la blancura se cierra en torno al farol, que es lo ultimo que queda
     tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],al); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
     o=malla('Final',[(-.5,-.3,-.35),(.5,-.3,-.35),(.5,.3,-.35),(-.5,.3,-.35)],[(0,1,2,3)],M); o.parent=c; o.visible_shadow=False; o.visible_diffuse=False; o.visible_glossy=False
     juncos((-1.55,-3.3,0),30,.34,(.55,1.15),3,mat('JuncoGris',(.050,.055,.050),.8))

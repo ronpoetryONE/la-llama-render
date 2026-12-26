@@ -44,7 +44,7 @@ def construir(s,n):
     o=bpy.data.objects.new('Cabo',cv); s.collection.objects.link(o); o.parent=P; o.location=(xl-.215,-.115,borda(.82)[1]+.006)
     FA,fl,l=lampara((xl,0,zb+.075),energia=2.6,rot=-math.pi/2+.22,semilla=2); FA.parent=P
     # un cabo enrollado y un remo descansan dentro: alguien viaja aqui
-    so_=luz('SUN',(0,50,2),0,(0,0,0),.02,(1.,.50,.20)); so_.rotation_euler=(Vector((0,-1,-math.tan(.06)))).to_track_quat('-Z','Y').to_euler(); anima(so_.data,'energy',[(20,0),(UNA,7.0)])
+    so_=luz('SUN',(0,50,2),0,(0,0,0),.02,(1.,.50,.20)); so_.rotation_euler=(Vector((0,-1,-math.tan(.06)))).to_track_quat('-Z','Y').to_euler(); anima(so_.data,'energy',[(20,0),(UNA,7.0)]); so_.visible_glossy=False
     luz('AREA',(0,-2.8,2.6),7.0,(0,.6,.3),2.2,(.42,.58,1.0)).visible_glossy=False
     g=halo(.42,.75,.9,.5); I=g.inputs['Strength']
     for f in range(1,n+1): I.default_value=mezcla(.34,.80,suave((f-70)/(UNA-60))); I.keyframe_insert('default_value',frame=f)

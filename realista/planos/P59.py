@@ -7,7 +7,7 @@ PRENDE=64        # «soy un hijo»: la llama grande se inclina y la pequena nace
 SONIDOS=[(PRENDE,'v2_fosforo',.10),(PRENDE+14,'v2_llamas',.07,'largo')]
 def cera(nombre,color,brillo_z):
     """Cera de abeja: translucida, mas encendida cerca de la llama, con vetas y polvo."""
-    M=mat(nombre,color,.42,sss=1.0,radio=(1.,.62,.30),sesc=.007); N,K,mt,mz,ruido=nodos(M); b=N.nodes['Principled BSDF']; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']
+    M=mat(nombre,color,.42,sss=1.0,radio=(1.,.74,.42),sesc=.006); N,K,mt,mz,ruido=nodos(M); b=N.nodes['Principled BSDF']; tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']
     r=ruido(tc,60,5,.6); K(mz(color,tuple(x*y for x,y in zip(color,(.80,.66,.45))),mt('MULTIPLY',mt('SUBTRACT',r,.42),2.2,sat=True)),b.inputs['Base Color'])
     K(mt('ADD',.30,mt('MULTIPLY',ruido(tc,180,3),.35)),b.inputs['Roughness']); bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.35; bu.inputs['Distance'].default_value=.0009; K(mt('ADD',ruido(tc,45,4,estira=(1,1,.35)),mt('MULTIPLY',ruido(tc,420,3),.22)),bu.inputs['Height']); K(bu.outputs[0],b.inputs['Normal']); return M,b,N,K,mt,mz
 def vela(loc,r,h,sem,m,usada=1.0):
@@ -38,9 +38,9 @@ def vela(loc,r,h,sem,m,usada=1.0):
 def construir(s,n):
     # Una llama grande y serena, y una vela fina que nunca ardio. Un soplo inclina a la grande; la pequena recibe el fuego; detras, el sol.
     k,c,bg=cielo_oro('industrial_sunset_02_puresky',1.,az=1.0,res='4k',tinte=(.115,.071,.050),comprime=8.,gama=1.25,sat=1.15,alto=(.10,.19,.55),alto_r=(.005,.125))
-    AZ=-.006; alt=lambda f: mezcla(-.030,.022,suave((f+8)/(n+30)))
-    sol(k,c,alt,AZ,radio=.0125,fuerza=20.,aura=2.2,color=(1.,.36,.075))
-    for f in range(1,n+1): bg.inputs[1].default_value=mezcla(.55,1.75,suave((f-20)/(n-25))); bg.inputs[1].keyframe_insert('default_value',frame=f)     # amanece mientras prende
+    AZ=.082; alt=lambda f: mezcla(-.030,.022,suave((f+8)/(n+30)))
+    sol(k,c,alt,AZ,radio=.0125,fuerza=9.,aura=1.7,color=(1.,.36,.075))
+    for f in range(1,n+1): bg.inputs[1].default_value=mezcla(.55,1.30,suave((f-20)/(n-25))); bg.inputs[1].keyframe_insert('default_value',frame=f)     # amanece mientras prende
     s.cycles.adaptive_threshold=.02; s.cycles.max_bounces=10
     # repisa de piedra gastada junto al agua
     pi=pbr('rock_ground_02','2k',2.6,1.0,tinte=(.50,.42,.38),rug=.8); V=[];C=[]; nx,ny=190,90; GX,PX=-.038,.0125
@@ -53,8 +53,8 @@ def construir(s,n):
     malla('Repisa',V,C,pi,True)
     agua(6000,loc=(0,0,-3),onda=.02,escala=.4,vel=.4,color=(.010,.009,.010))
     cerro(1500,-1500,1500,60,4.2,520,alto=60,cerca=(.020,.013,.020),lejos=(.060,.028,.020),oro=(.16,.05,.010),az=AZ,abre=.10)
-    m1=cera('CeraGrande',(.66,.42,.17),.0)[0]; m2=cera('CeraPequena',(.70,.46,.20),.0)[0]
-    pg=vela((GX,0,0),.0255,.066,3,m1); pp=vela((PX,-.004,0),.0095,.0715,8,m2,usada=.30)
+    m1=cera('CeraGrande',(.70,.49,.19),.0)[0]; m2=cera('CeraPequena',(.70,.46,.20),.0)[0]
+    pg=vela((GX,0,0),.0255,.066,3,m1); pp=vela((PX,-.004,0),.0095,.0742,8,m2,usada=.30)
     # la llama grande se inclina hacia la pequena, la toca, y se endereza
     HG=.052; HP=.034; G,LG=llama(tuple(pg-Vector((0,0,.0045))),HG,.30,semilla=1,viento=[(1,0),(26,0),(PRENDE-6,.55),(PRENDE+6,.5),(PRENDE+40,0),(n,0)],brillo=1.25)
     cl=[(1,0),(20,.0),(PRENDE-7,1.0),(PRENDE+5,1.03),(PRENDE+42,0),(n,0)]
