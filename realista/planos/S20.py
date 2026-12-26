@@ -26,9 +26,14 @@ def construir(s, n):
     g.a(215.3, vuelca=-80, z=0.085, ant=8, dur=0)
     g.a(218.3, 'relajada', gira=380, dobla=0, z=0.05, x=-0.12, ant=1, dur=0, brillo=0.8)
     g.p(218.96, 'abierta', gira=364, dobla=-16, z=0.095, vuelca=-6, brillo=0.8, ant=4, dur=2)
-    for t, b in ((219.24, 2.2), (220.4, 2.3), (221.28, 2.2)):
-        g.p(t, brillo=b, z=0.1, ant=2, dur=1)
-        g.a(t + 0.36, brillo=0.8, z=0.092, ant=6, dur=0)
+    g.p(219.28, 'pecho', dobla=14, brillo=2.3, z=0.075, ant=2, dur=1)
+    g.p(219.62, 'abierta', dobla=-8, brillo=1.0, z=0.095, ant=4, dur=0)
+    g.p(220.22, 'uno', dobla=-4, brillo=2.3, z=0.1, ant=2, dur=0)
+    g.p(220.38, 'dos', ant=2, dur=0)
+    g.p(220.54, 'tres', ant=2, dur=0)
+    g.p(220.74, 'abierta', dobla=-10, brillo=1.1, ant=3, dur=0)
+    g.p(221.16, 'susto', dobla=-18, brillo=2.6, z=0.125, ant=2, dur=2)
+    g.a(221.44, 'abierta', dobla=-6, brillo=1.1, z=0.095, ant=5, dur=0)
     g.a(221.7, 'relajada', gira=340, dobla=8, z=0.07, vuelca=0)
     g.a(221.98, 'abierta', x=-0.1, z=0.045, gira=330, dobla=16, vuelca=0, ant=1, dur=0, brillo=1)
     g.p(222.16, 'abierta', gira=182, dobla=22, ant=5, dur=1)
@@ -72,6 +77,17 @@ def construir(s, n):
         m += Vector((-0.012 * baja, 0, -0.052 * baja))
         return tuple(m + Vector((0.003 * math.sin(t * 5), 0, 0.004 * math.sin(t * 3.6))))
     alma(e, fu, 2.6, energia=0.55, fuerza=lambda f: 1.0 + 1.2 * math.exp(-(f - F(223.56)) / 4) if f >= F(223.56) else 0.0, cola=1.6, brillo=10)
+    PU = Vector((0.475, 3.8, 1.03))
+    LL = ((218.92, 219.26), (219.86, 220.2), (220.8, 221.14))
+
+    def baja(f):
+        t = e.ini + (f - 1) / 24
+        i = 0 if t < 219.5 else 1 if t < 220.5 else 2
+        a_, b_ = LL[i]
+        u = min(1, max(0, (t - a_) / (b_ - a_)))
+        q = Vector(g.mat[min(n, f)]['base'] @ Vector((0, 0.09, 0.02)))
+        return tuple(PU.lerp(q, u) + Vector((0.1 * math.sin(math.pi * u) * (1, -1, 1)[i], 0, 0.16 * math.sin(math.pi * u))))
+    alma(e, baja, 8, energia=0.9, fuerza=lambda f: 1.2 if any((F(a_) <= f <= F(b_) for a_, b_ in LL)) else 0.0, cola=2.0, brillo=10)
     P = [(211.5, 60), (218.84, 60), (218.92, 210, 'e'), (219.18, 120)]
     for t in (219.88, 220.82):
         P += [(t - 0.04, 95), (t + 0.06, 220, 'e'), (t + 0.38, 100)]
