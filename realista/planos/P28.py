@@ -1,6 +1,6 @@
 from nucleo import *
 from oficina import *
-AJUSTES=dict(muestras=40,paso=2)
+AJUSTES=dict(muestras=32,paso=2)
 # Londres, 1930: desde la calle, bajo la lluvia. El foco pasa de las gotas al despacho encendido y sin nadie.
 def construir(s,n):
     q=materiales(); cuarto(q); ventana(q,.30,7600,60,vel=1.0,rmin=.0012,rmax=.0062)

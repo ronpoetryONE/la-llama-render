@@ -1,7 +1,7 @@
 from nucleo import *
 from granos import *
 from oficina import torno
-AJUSTES=dict(muestras=40,paso=1)
+AJUSTES=dict(muestras=32,paso=1)
 # Inteligencia que actua (la llama) y elemento que recibe la accion (polvo y arcilla).
 # La llama se inclina hacia el polvo; el polvo despierta, se levanta, gira... y toma la forma de la llama.
 CX,CY=.088,-.02                                   # centro del monton

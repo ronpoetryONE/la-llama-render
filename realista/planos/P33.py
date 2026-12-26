@@ -1,7 +1,7 @@
 from nucleo import *
 from oficina import *
 from nucleo import _img
-AJUSTES=dict(muestras=36,paso=3)
+AJUSTES=dict(muestras=32,paso=3)
 # «Un pequeño Yo Soy»: la Biblia abierta en Éxodo 3, las gafas encima. Nace la llama y aparece, viva y diminuta, en cada cristal.
 def pagina(q,lado,a=.158,l=.232,alto=.021,img=None):
     """Mitad del libro abierto: el lomo de hojas sube desde el pliegue y baja al borde. lado=-1 izquierda, 1 derecha."""

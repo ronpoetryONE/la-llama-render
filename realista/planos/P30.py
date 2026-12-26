@@ -91,7 +91,7 @@ def construir(s,n):
     sol=luz('SUN',(0,0,5),22,(0,0,0),math.radians(.7),(1,.66,.34)); d=Vector((.50,-1,-.185)); sol.rotation_euler=d.to_track_quat('-Z','Y').to_euler()
     a=luz('AREA',(-.05,2.75,.75),14,(.2,0,.5),.9,(1,.78,.56),tam_y=1.0); a.visible_camera=False; a.visible_glossy=False
     luz('AREA',(-.6,-1.6,1.5),5.5,(.3,1,.5),.8,(.40,.56,1.0))
-    N=niebla((2.9,5.2,1.9),(0,.55,.98),.045,.62,(1,.9,.78),variacion=.45); s.cycles.volume_step_rate=2; s.cycles.volume_max_steps=64
-    polvo(420,(.2,.9,.8),(1.6,2.4,1.2),.0010,(.03,-.02,.02),(1,.93,.8))
+    N=niebla((2.9,5.2,1.9),(0,.55,.98),.045,.62,(1,.9,.78)); s.cycles.volume_step_rate=2; s.cycles.volume_max_steps=64
+    polvo(260,(.2,.9,.8),(1.6,2.4,1.2),.0006,(.03,-.02,.02),(1,.93,.8))
     c=camara((-.5,-1.75,1.12),(0,2,.8),25,foco=(.65,.8,.6),f=4)
     recorrido(c,[(1,(-.56,-1.74,.84),(.24,2.0,.70)),(n,(-.26,-.55,.90),(.12,2.2,.76))],.006)

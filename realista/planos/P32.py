@@ -1,6 +1,6 @@
 from nucleo import *
 from granos import *
-AJUSTES=dict(muestras=40,paso=1)
+AJUSTES=dict(muestras=32,paso=1)
 # Figuras de Chladni en una placa cuadrada de bordes libres, sujeta por el centro:
 #   w(x,y)=cos(m pi x)cos(n pi y)+cos(n pi x)cos(m pi y),  x,y en [0,1].  Los granos saltan donde |w| es grande y descansan donde w=0.
 L=.26
