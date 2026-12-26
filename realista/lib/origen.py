@@ -31,12 +31,12 @@ def aire(nombre,verts,caras,cerca,lejos,alto,oro=None,az=0.,abre=.35):
     if oro:
         a=k.m('SUBTRACT',k.m('ARCTAN2',sx.outputs[0],sx.outputs[1]),az); g=k.m('EXPONENT',k.m('MULTIPLY',k.m('MULTIPLY',a,a),-1/abre**2)); c=k.mix(1.,c,k.mix(k.m('MULTIPLY',g,k.mr(sx.outputs[2],0,alto*1.6,1,.35)),(0,0,0),oro),'ADD')
     e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],c); k.pon(out.inputs[0],e.outputs[0]); o=malla(nombre,verts,caras,M); o.visible_shadow=False; o.visible_diffuse=False; return o
-def arboleda(y,x0,x1,h,sem,**kw):
+def arboleda(y,x0,x1,h,sem,forma=None,**kw):
     """Linea de arboles lejanos: copas redondas de distinto porte con borde de follaje, claros entre grupos."""
     R=random.Random(sem); m=int((x1-x0)/ (h*.028)); xs=np.linspace(x0,x1,m); z=np.zeros(m); x=x0
     while x<x1:
         gr=.5+.5*noise.noise(Vector((x*.9/h*.12,sem*3.3,0)))*1.7; an=h*R.uniform(.22,.62); al=h*max(.10,gr)*R.uniform(.55,1.05); q=np.clip(1-((xs-x)/an)**2,0,1)**.55*al; z=np.maximum(z,q); x+=an*R.uniform(.35,1.15)
-    for i in range(m): z[i]=max(h*.05,z[i])*(1+.10*noise.noise(Vector((xs[i]/h*9,sem,1)))+.07*noise.noise(Vector((xs[i]/h*26,sem,2)))+.05*noise.noise(Vector((xs[i]/h*60,sem,3))))
+    for i in range(m): z[i]=max(h*.05,z[i])*(forma(xs[i]) if forma else 1)*(1+.16*noise.noise(Vector((xs[i]/h*9,sem,1)))+.12*noise.noise(Vector((xs[i]/h*26,sem,2)))+.05*noise.noise(Vector((xs[i]/h*60,sem,3))))
     V=[];C=[]
     for i in range(m): V+=[(xs[i],y,-1),(xs[i],y,z[i])]
     for i in range(m-1): C.append((2*i,2*i+2,2*i+3,2*i+1))

@@ -1,7 +1,7 @@
 from nucleo import *
 from oficina import cargar, pano, nodo
 import numpy as np
-AJUSTES=dict(muestras=32,paso=6)
+AJUSTES=dict(muestras=24,paso=6)
 # La tumba vacia: sepulcro excavado en la roca, visto desde dentro. Lienzos en su sitio, el sudario doblado aparte (Juan 20:7),
 # la piedra corrida y el sol naciente que entra hasta el banco. La camara camina hacia la luz.
 YF=2.2                                            # cara interior del muro de la puerta

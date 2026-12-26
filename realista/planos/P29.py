@@ -1,6 +1,6 @@
 from nucleo import *
 from oficina import *
-AJUSTES=dict(muestras=32,paso=3)
+AJUSTES=dict(muestras=24,paso=4)
 # El otro lado del escritorio: el sillon vacio del apostol contra la ventana lluviosa. La luz se abre paso y descubre el libro cerrado.
 def construir(s,n):
     q=materiales(); cuarto(q,estante=False); ventana(q,.25,2600,22,vel=.8,rmin=.0013,rmax=.0065); londres(4.2)

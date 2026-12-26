@@ -54,7 +54,7 @@ def construir(s,n):
     P=esfera(R,MP,C0); base=np.empty(len(P.data.vertices)*3,np.float32); P.data.vertices.foreach_get('co',base); base=base.reshape(-1,3)
     # pompas pequenas, delante y detras: profundidad (no revientan)
     M2=MP.copy(); M2.node_tree.animation_data_clear(); M2.node_tree.nodes['Frente'].outputs[0].default_value=-1; chicas=[]
-    for r,x,y,z,k in((.050,-.50,-.75,1.36,1),(.030,.36,-1.05,1.66,2),(.085,.62,1.1,1.80,3),(.045,-.78,.9,1.72,4),(.022,-.30,-.35,1.80,5),(.030,.86,.4,1.30,6)):
+    for r,x,y,z,k in((.050,-.50,-.75,1.36,1),(.030,.47,-1.05,1.37,2),(.085,.62,1.1,1.80,3),(.045,-.78,.9,1.72,4),(.022,-.30,-.35,1.80,5),(.030,.86,.4,1.30,6)):
         o=esfera(r,M2,(x,y,z),40); chicas.append((o,Vector((x,y,z)),k))
     # gotas: nacen cuando pasa el frente de la pelicula, salen tangentes, se frenan y caen
     rng=np.random.default_rng(5); ng=2600; v=rng.normal(size=(ng,3)); v/=np.linalg.norm(v,axis=1)[:,None]; o3=np.array(O); an=np.arccos(np.clip(v@o3,-1,1))

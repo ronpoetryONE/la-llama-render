@@ -120,6 +120,6 @@ def construir(s,n):
     polvo(500,(D,.2,1.35),(5,1.2,1.2),.0006,(.01,.0,-.02),(.7,.82,1.0))
     cl=[]
     for f in range(1,n+1):
-        u=(f-22)/36 if f<94 else 2+4.5/36*(1-math.exp(-(f-94)/4.5)); xx=D*(u-.72*math.sin(2*math.pi*u)/(2*math.pi)); cl.append((f,(xx-.03,mezcla(-1.95,-1.02,suave((f-62)/46)),mezcla(1.24,1.20,suave((f-62)/46))),(xx,0,mezcla(1.165,1.075,suave((f-62)/46)))))
+        u=(f-16)/38 if f<92 else 2+4.5/38*(1-math.exp(-(f-92)/4.5)); xx=D*(u-.72*math.sin(2*math.pi*u)/(2*math.pi)); cl.append((f,(xx-.03,mezcla(-1.95,-1.02,suave((f-62)/46)),mezcla(1.24,1.20,suave((f-62)/46))),(xx,0,mezcla(1.165,1.075,suave((f-62)/46)))))
     c=camara(cl[0][1],cl[0][2],50,foco=(cl[0][2][0],-.03,1.13),f=2.4); recorrido(c,cl,0,foco=False)
     for f,l,_ in cl: c.data.dof.focus_distance=abs(l[1])-mezcla(.04,.09,suave((f-62)/46)); c.data.dof.keyframe_insert('focus_distance',frame=f)
