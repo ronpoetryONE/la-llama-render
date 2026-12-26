@@ -180,6 +180,7 @@ def construir(s, n):
     grupo = [o for o in hijos(Q) + hijos(rb) if o.type in ('MESH', 'CURVE')]
     [visible(o, [(F(T1), F(296.0) - 1)]) for o in grupo + mundo]
     g = e.guante(loc=(-0.12, -0.05, 0.0), semilla=121)
+    g.parche()
     g.K['gira'] = [(1, -60.0, 's')]
     g.a(282.14, 'triste', dobla=36, ant=1, dur=0)
     g.p(282.4, 'relajada', dobla=10, ant=3)

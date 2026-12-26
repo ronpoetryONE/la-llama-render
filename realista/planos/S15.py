@@ -30,6 +30,7 @@ def construir(s, n):
     lc = luz('SPOT', (0.1, -0.1, 0.34), 0, (0.02, 0.17, 0.02), 0.02, (1, 0.7, 0.38), angulo=math.radians(34), mezcla=0.6)
     e.valor(lc.data, 'energy', [(142, 0.8), (143.78, 0.8), (143.86, 4.2, 'e'), (145.3, 2.0), (147, 0.8), (147.4, 0.1)])
     g = e.guante(loc=(-0.16, 0.06, 0.02), semilla=41)
+    g.parche()
     g.K['gira'] = [(1, 150.0, 's')]
     g.a(142.5, 'relajada', x=-0.125, y=-0.04, z=0.035, gira=20, dobla=10)
     g.p(143.14, 'pinza', dobla=22, rueda=10, gira=8, ant=5)

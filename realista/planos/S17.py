@@ -8,6 +8,7 @@ def construir(s, n):
     taller(e, relleno=0.6)
     F = e.f
     g = e.guante(loc=(-0.21, 0.02, 0.02), semilla=61)
+    g.parche()
     a = amiga(e, loc=(0.24, 0.0, 0.02), semilla=62)
     H = 0.125
     g.K['gira'] = [(1, -52.0, 's')]

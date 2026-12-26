@@ -12,6 +12,7 @@ def construir(s, n):
     w_ = caja((5.4, 0.05, 4.2), (0, -2.7, 1.3), mu)
     visible(w_, [(fe, n)])
     g = e.guante(loc=(-0.19, 0.03, 0.04), semilla=51)
+    g.parche()
     a = amiga(e, loc=(0.62, 0.05, 0.1), semilla=52)
     g.K['gira'] = [(1, -20.0, 's')]
     a.K['gira'] = [(1, 82.0, 's')]

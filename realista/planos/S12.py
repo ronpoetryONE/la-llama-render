@@ -34,6 +34,7 @@ def construir(s, n):
     hh = e.soga(lambda f: tuple(ag.matrix_basis @ Vector((0, 0, 0.105)) if 0 else Vector(e.curva(K, f)) + Vector((0.075, 0, 0.085))), lambda f: (0.55, 0.25, 0.55), 0.62, k=24, radio=0.0007, nombre='HiloAguja')
     visible(hh, [(F(116.16), F(117.62) - 1)])
     g = e.guante(loc=(-0.06, -0.03, 0.26), semilla=15)
+    g.parche()
     g.K['gira'] = [(1, 20.0, 's')]
     g.K['dedos'] = [(1, 50.0, 's')]
     g.p(119.12, 'puno', brillo=2.4, gira=150, z=0.25, ant=8, dur=1)

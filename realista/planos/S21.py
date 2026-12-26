@@ -9,6 +9,7 @@ def construir(s, n):
     F = e.f
     pose0 = dict(vacio=1.0, vida=0.0, brillo=0.0, gira=196.0, vuelca=84.0, z=-0.088, dedos=8.0, abre=6.0, pulgar=4.0)
     g = e.guante(loc=(-0.1, -0.02, -0.088), semilla=91)
+    g.parche()
     g.fis['baja'] = [(1, 0.0), (F(231.6), 0.0), (F(231.6) + 1, -9.0)]
     for c, v in pose0.items():
         g.K[c] = [(1, v, 's')]

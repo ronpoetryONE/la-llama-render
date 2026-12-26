@@ -10,6 +10,7 @@ def construir(s, n):
     taller(e, relleno=0.55)
     F = e.f
     g = e.guante(loc=tuple(PG), semilla=93)
+    g.parche()
     g.K['gira'] = [(1, 150.0, 's')]
     g.p(242.22, 'abierta', gira=186, dobla=-6, brillo=1.9, ant=3)
     g.a(242.8, 'relajada', dobla=10, brillo=1.2)

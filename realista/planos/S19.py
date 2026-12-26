@@ -158,6 +158,7 @@ def construir(s, n):
     e._lin(M)
     ar, pos = granos_(e)
     g = e.guante(loc=(-0.27, 0.02, 0.02), semilla=81)
+    g.parche()
     a = amiga(e, loc=(0.29, 0.03, 0.16), semilla=82)
     g.K['gira'] = [(1, -58.0, 's')]
     a.K['gira'] = [(1, 84.0, 's')]

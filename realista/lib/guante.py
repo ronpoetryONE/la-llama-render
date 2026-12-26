@@ -617,12 +617,19 @@ class Guante:
                 vel[:] = 0
                 pos[:] = 0
             v = q3 - prev
+            if abs(g.K['y'][0][1]) > 1.5 or abs(g.K['x'][0][1]) > 1.5:
+                if hasattr(g, '_xy') and (not np.allclose(v, 0)):
+                    dx, dy = (e['x'] - g._xy[0], e['y'] - g._xy[1])
+                    ang = ((e['dobla'] - e['vuelca']) * gr * 0.12, (e['ladea'] + e['rueda']) * gr * 0.1)
+                    v = np.array([ang[0] - g._xy[2] + dy * c_ - dx * s_, v[1], ang[1] - g._xy[3] + dx * c_ + dy * s_])
+                g._xy = (e['x'], e['y'], (e['dobla'] - e['vuelca']) * gr * 0.12, (e['ladea'] + e['rueda']) * gr * 0.1)
             ac = v - pv
             prev = q3
             pv = v
             F = np.empty(NM)
             F[:5] = -ac[0] * 2300 - ac[1] * 900
             F[5] = -v[2] * 1500
+            F *= g.soltura(f) if hasattr(g, 'soltura') else 1.0
             for _ in range(4):
                 vel += (-W * W * pos - 2 * 0.3 * W * vel + F * W * 0.55) / 4
                 pos += vel / 4
@@ -696,7 +703,20 @@ class Guante:
         ruta = f'{dr}/{cl}.pc2'
         g.ruta_sim = ruta
         n = len(g.S)
-        if not os.path.exists(ruta):
+        solo = int(os.environ.get('GUANTE_K', '0'))
+        if solo and solo != g.s['_k'] and (not os.path.exists(ruta)):
+            V = np.empty((g.n, n, 3), 'f4')
+            N = list(g.W)
+            W = np.stack([g.W[k] for k in N], 1)
+            W /= W.sum(1, keepdims=True) + 1e-09
+            H = np.c_[g.S, np.ones(n)]
+            for f in range(1, g.n + 1):
+                T_ = (W @ np.array([np.array(g.mat[f][k])[:3].ravel() for k in N])).reshape(-1, 3, 4)
+                V[f - 1] = np.einsum('vab,vb->va', T_, H)
+            ruta = f'{dr}/provisional_cosido_{solo}_{pre}.pc2'
+            _pc2(ruta, V)
+            cl = f'provisional_{solo}_{pre}'
+        elif not os.path.exists(ruta):
             import time
             t0 = time.time()
             me = bpy.data.meshes.new('Sim')
@@ -783,6 +803,8 @@ class Guante:
             _pc2(ruta + '.t', V)
             os.replace(ruta + '.t', ruta)
             print(f'cuero simulado: {g.n} cuadros en {time.time() - t0:.0f} s', flush=True)
+            if solo:
+                os._exit(0)
         else:
             V = np.fromfile(ruta, '<f4', offset=32).reshape(g.n, n, 3)
         for L, (ya, yb) in zip(g.luces, ((-0.03, -0.012), (0.022, 0.04))):

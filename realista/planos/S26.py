@@ -10,6 +10,7 @@ def construir(s, n):
     taller(e, relleno=0.5, sombras=[(305.3, 307.0, 1)])
     F = e.f
     g = e.guante(loc=(0.0, -0.02, 0.02), semilla=131)
+    g.parche()
     g.K['gira'] = [(1, -20.0, 's')]
     J = jardinero(e, loc=(0.27, 0.1, 0.0), semilla=132)
     Bq = blanco(e, loc=(-0.27, 0.08, 0.0), semilla=133)

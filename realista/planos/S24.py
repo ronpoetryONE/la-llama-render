@@ -135,6 +135,7 @@ def construir(s, n):
         A.keyframe_insert('rotation_euler', frame=f)
     e._lin(A)
     g = e.guante(loc=(-0.24, -0.02, 0.03), semilla=111)
+    g.parche()
     g.K['gira'] = [(1, -40.0, 's')]
     g.p(270.36, 'relajada', gira=-52, dobla=8, ant=3)
     g.p(271.0, 'uno', gira=-30, z=0.075, dobla=-8, ant=7)

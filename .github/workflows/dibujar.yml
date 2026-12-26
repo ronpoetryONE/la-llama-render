@@ -48,7 +48,7 @@ jobs:
           [ -d ~/blender/bpy ] || pip install -q --target ~/blender bpy==5.3.1 "numpy<3"
       - name: Simular
         env: { TURNOS: '1', PYTHONPATH: /home/runner/blender }
-        run: mkdir -p realista/salida/sim && python3 -u realista/render.py ${{ matrix.plano }} --simular && rm -f realista/salida/sim/*cosido*
+        run: bash realista/herramientas/simular.sh ${{ matrix.plano }} && rm -f realista/salida/sim/*cosido*
       - uses: actions/upload-artifact@v4
         with: { name: 'sim ${{ matrix.plano }}', path: realista/salida/sim, retention-days: 5, compression-level: 1, if-no-files-found: ignore }
   dibujar:

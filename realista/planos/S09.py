@@ -10,6 +10,7 @@ def construir(s, n):
     gancho(hk)
     H = Vector(hk) + Vector((0, 0, 0.0185))
     g = e.guante(loc=(-0.22, 0.0, 0.05), semilla=6)
+    g.parche()
     g.K['gira'] = [(1, 196.0, 's')]
     g.K['dobla'] = [(1, 34.0, 's')]
     g.p(77.95, 'triste', ant=1, dur=2, dobla=30)

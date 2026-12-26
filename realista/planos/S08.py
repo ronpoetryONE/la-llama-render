@@ -69,6 +69,7 @@ def construir(s, n):
     visible(cr, [(F(76.56), n)])
     [visible(o, [(1, F(76.55))]) for o in T if o not in (b,)]
     g = e.guante(loc=(-0.1, 0.04, 0.3), semilla=9, mesa=0)
+    g.parche()
     g.K['vuelca'] = [(1, 40.0, 's')]
     g.K['vacio'] = [(1, 0.25, 's')]
     g.K['gira'] = [(1, 175.0, 's')]

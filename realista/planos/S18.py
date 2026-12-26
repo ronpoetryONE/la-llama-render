@@ -20,6 +20,7 @@ def construir(s, n):
         P.keyframe_insert('location', frame=f)
     e._lin(P)
     g = e.guante(loc=(-0.27, 0.02, 0.02), semilla=71)
+    g.parche()
     a = amiga(e, loc=(0.27, 0.03, 0.02), semilla=72)
     g.K['gira'] = [(1, -60.0, 's')]
     a.K['gira'] = [(1, 60.0, 's')]

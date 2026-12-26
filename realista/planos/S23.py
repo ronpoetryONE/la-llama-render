@@ -11,6 +11,7 @@ def construir(s, n):
     taller(e, relleno=0.5)
     F = e.f
     g = e.guante(loc=(-0.1, -0.16, 0.02), semilla=101)
+    g.parche()
     g.K['gira'] = [(1, 150.0, 's')]
     g.p(249.36, 'uno', gira=178, dobla=-2, z=0.05, ant=2)
     g.a(249.9, 'uno', rueda=-8)
