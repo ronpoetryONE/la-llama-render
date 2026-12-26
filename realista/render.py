@@ -14,6 +14,7 @@ a.add_argument('--paso', type=int)
 a.add_argument('--parte', default='0/1')
 a.add_argument('--hilos', type=int, default=0)
 a.add_argument('--simular', action='store_true')
+a.add_argument('--lista')
 a = a.parse_args()
 os.environ['PLANO'] = a.plano
 if not a.simular and (not a.todo) and (not a.guardar) and (not os.environ.get('GITHUB_ACTIONS')) and (not os.environ.get('LOCAL')):
@@ -72,6 +73,8 @@ if a.todo:
     cs = cs[i::k]
 else:
     cs = [int(x) for x in (a.cuadros or f'1,{n // 2},{n}').split(',')]
+if a.lista:
+    cs = [int(x) for x in a.lista.split(',')]
 sal = a.salida or f'/tmp/pruebas/{a.plano}'
 os.makedirs(sal, exist_ok=True)
 print(f'{a.plano}: escena lista en {time.time() - t0:.1f} s, {len(cs)} cuadros', flush=True)
@@ -82,6 +85,7 @@ for c in cs:
     if a.todo and os.path.exists(f) and (os.path.getsize(f) > 1000):
         continue
     t = time.time()
+    s.render.motion_blur_position = 'END' if c + 1 in list(s.get('cortes', ())) else 'START'
     s.frame_set(c)
     tmp = f[:-4] + '.tmp.png'
     s.render.filepath = tmp

@@ -38,7 +38,7 @@ def construir(s, n):
     c3, k3 = traer_escena(e, P21, lambda m: P21.construir(s, m), (0, 200, 0), 128.56, 129.74)
     P23.CORTES = (60, 91)
     c4, _ = traer_escena(e, P23, lambda m: P23.hoja_(), (0, 240, 0), 129.74, 130.9, 0.4)
-    c5, _ = traer_escena(e, P23, lambda m: P23.tronco_(), (0, 280, 0), 130.9, 132.95)
+    c5, _ = traer_escena(e, P23, lambda m: P23.tronco_(), (0, 280, 0), 130.9, 133.1)
     V = lambda c, x, y, z: tuple(c + Vector((x, y, z)))
 
     def orbita(c, d, el, az):

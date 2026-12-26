@@ -1,73 +1,218 @@
 {
- "numero": 1798282432,
- "version": "final",
+ "numero": 1798284038,
+ "version": "parche",
  "maquinas": 18,
  "planos": [
-  "S31"
+  "S14"
  ],
  "lotes": [
   {
-   "nombre": "final S31 0de5",
+   "nombre": "parche S02 51918100199",
    "tareas": [
     {
-     "plano": "S31",
-     "parte": "0/5",
-     "version": "final",
-     "paso": 1,
+     "plano": "S02",
+     "parte": "0/1",
+     "version": "parche",
      "escala": 75,
-     "muestras": 14
+     "muestras": 14,
+     "lista": "57,58,108",
+     "base": 51918100199,
+     "sin_piso": 1
     }
    ]
   },
   {
-   "nombre": "final S31 1de5",
+   "nombre": "parche S03 51922189641",
    "tareas": [
     {
-     "plano": "S31",
-     "parte": "1/5",
-     "version": "final",
-     "paso": 1,
+     "plano": "S03",
+     "parte": "0/1",
+     "version": "parche",
      "escala": 75,
-     "muestras": 14
+     "muestras": 14,
+     "lista": "48,113,173,209,249,276,277,278",
+     "base": 51922189641,
+     "sin_piso": 1
     }
    ]
   },
   {
-   "nombre": "final S31 2de5",
+   "nombre": "parche S05 51918100199",
    "tareas": [
     {
-     "plano": "S31",
-     "parte": "2/5",
-     "version": "final",
-     "paso": 1,
+     "plano": "S05",
+     "parte": "0/1",
+     "version": "parche",
      "escala": 75,
-     "muestras": 14
+     "muestras": 14,
+     "lista": "48,106",
+     "base": 51918100199,
+     "sin_piso": 1
     }
    ]
   },
   {
-   "nombre": "final S31 3de5",
+   "nombre": "parche S06 51918100199",
    "tareas": [
     {
-     "plano": "S31",
-     "parte": "3/5",
-     "version": "final",
-     "paso": 1,
+     "plano": "S06",
+     "parte": "0/1",
+     "version": "parche",
      "escala": 75,
-     "muestras": 14
+     "muestras": 14,
+     "lista": "66,99,129,168",
+     "base": 51918100199,
+     "sin_piso": 1
     }
    ]
   },
   {
-   "nombre": "final S31 4de5",
+   "nombre": "parche S07 51918100199",
    "tareas": [
     {
-     "plano": "S31",
-     "parte": "4/5",
-     "version": "final",
-     "paso": 1,
+     "plano": "S07",
+     "parte": "0/1",
+     "version": "parche",
      "escala": 75,
-     "muestras": 14
+     "muestras": 14,
+     "lista": "22,74,93,160,161,211",
+     "base": 51918100199,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S09 51918100199",
+   "tareas": [
+    {
+     "plano": "S09",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "49,123,211,268,304",
+     "base": 51918100199,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S10 51918100199",
+   "tareas": [
+    {
+     "plano": "S10",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "43,86,130",
+     "base": 51918100199,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S11 51922291704",
+   "tareas": [
+    {
+     "plano": "S11",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "28,60,123,176,204",
+     "base": 51922291704,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S13 51918100199",
+   "tareas": [
+    {
+     "plano": "S13",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "40,131,162,191,219,267",
+     "base": 51918100199,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S14 51918105595",
+   "tareas": [
+    {
+     "plano": "S14",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "27,62,129,174",
+     "base": 51918105595,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S15 51922025662",
+   "tareas": [
+    {
+     "plano": "S15",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "42,81,163",
+     "base": 51922025662,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S23 51918105595",
+   "tareas": [
+    {
+     "plano": "S23",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "56,57,146,147,197,221,243,269,270,361,439,440",
+     "base": 51918105595,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S27 51918110813",
+   "tareas": [
+    {
+     "plano": "S27",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "1,80,143,144,185,186,281",
+     "base": 51918110813,
+     "sin_piso": 1
+    }
+   ]
+  },
+  {
+   "nombre": "parche S34 51918110813",
+   "tareas": [
+    {
+     "plano": "S34",
+     "parte": "0/1",
+     "version": "parche",
+     "escala": 75,
+     "muestras": 14,
+     "lista": "51,52,106,144,145,146,170,189,199,217,237,238,285",
+     "base": 51918110813,
+     "sin_piso": 1
     }
    ]
   }

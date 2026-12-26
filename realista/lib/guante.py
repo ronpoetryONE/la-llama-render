@@ -174,7 +174,7 @@ def forrar(M, vb, color=(0.04, 0.0055, 0.0025), luz_=(1, 0.27, 0.03), limite=0.0
     return M
 
 class Guante:
-    piso = True
+    piso = os.environ.get('SIN_PISO') != '1'
     'Canales en grados salvo x,y,z (m) y vacio, hincha, vida, brillo, cuenco (0..1). gira 0: la palma mira a +y; 180: mira a la camara de -y.\n    vuelca +: cae hacia atras. dobla +: se inclina hacia la palma. dedos +: se cierran. abre +: separa. vacio 1: el cuero queda suelto y cae de verdad.'
 
     def __init__(g, s, n, nombre='Guante', loc=(0, 0, 0), esc=1.0, tinte=(0.0085, 0.0076, 0.0074), rug=0.33, luz_e=0.2, cortes=(), vejez=None, aceite=None, semilla=1, color_luz=(1, 0.52, 0.18), mesa=None, firme=1.0, flexion=0.35, sobra=0.045, interior=0.6, memoria=0.2, aire=7, forro=None, puntadas=1.35):
@@ -672,6 +672,53 @@ class Guante:
             g._alza = g._flota()
         return g._hornea(vida, simula)
 
+    def _asienta(g, ventana=3):
+        P = dict(x=0.05, y=0.05, z=0.05, gira=45, vuelca=35, rueda=35, dobla=45, dedos=60)
+        E = [[g.valor(c, f) / P[c] for c in P] for f in range(1, g.n + 1)]
+        D = [0, 0] + [sum((abs(a - b) for a, b in zip(E[f - 1], E[f - 2]))) for f in range(2, g.n + 1)] + [0, 0]
+        ya = {}
+        T = {1} | set(g.e.tomas)
+        g.saltos = {}
+        for c in sorted(T):
+            for j in range(c + 1, min(g.n, c + ventana) + 1):
+                if j in T:
+                    break
+                if D[j] > (0, 0.8, 2.5, 5.0)[j - c] and D[j] > 2 * max(D[j - 1] * (j - 1 > c), D[j + 1]):
+                    ya.update({f: j for f in range(c, j)})
+                    g.saltos[c] = j
+                    break
+        if not ya or not hasattr(g, 'V'):
+            return
+        for f, j in ya.items():
+            g.mat[f] = g.mat[j]
+            g.hist[f - 1] = g.hist[j - 1]
+        for o in [g.arm, g.raiz, g.tum] + g.luces + g.estrella + [L.data for L in g.luces]:
+            ad = o.animation_data
+            if not ad or not ad.action:
+                continue
+            for fc in ad.action.layers[0].strips[0].channelbag(ad.action_slot).fcurves:
+                v = {f: fc.evaluate(j) for f, j in ya.items()}
+                for kp in fc.keyframe_points:
+                    f = int(round(kp.co.x))
+                    if f in v:
+                        kp.co.y = v[f]
+                fc.update()
+        V = g.V.copy()
+        for f, j in ya.items():
+            V[f - 1] = g.V[j - 1]
+        g.V = V
+        g.boca = V[:, g.S[:, 1] < -0.024].mean(1)
+        for o in [g.o] + [q[0] for q in g.pegados]:
+            m = o.modifiers['Cache']
+            nv = len(o.data.vertices)
+            U = np.fromfile(m.filepath, '<f4', offset=32).reshape(g.n, nv, 3).copy()
+            for f, j in ya.items():
+                U[f - 1] = U[j - 1]
+            r = m.filepath[:-4] + '_ya.pc2'
+            _pc2(r, U)
+            m.filepath = r
+        g.ruta_sim = g.o.modifiers['Cache'].filepath
+
     def _hornea(g, vida=1.0, simula=True):
         for c in g.K:
             g.K[c].sort(key=lambda q: q[0])
@@ -792,6 +839,8 @@ class Guante:
             return g
         if simula:
             g._simula()
+        if simula and getattr(g, 'e', None) and g.e.tomas:
+            g._asienta()
         g._vela()
         return g
 
@@ -1096,7 +1145,9 @@ _F = dict(indice=0, medio=0, anular=0, menique=0, yema=0, saluda=0)
 POSES = dict(relajada=dict(_F, dedos=14, medio=4, anular=10, menique=15, abre=3, pulgar=12), abierta=dict(_F, dedos=-5, abre=11, pulgar=-6), puno=dict(_F, dedos=86, pulgar=64, abre=0), senala=dict(_F, dedos=80, indice=-80, pulgar=52, abre=0), uno=dict(_F, dedos=84, indice=-86, pulgar=60, abre=0), dos=dict(_F, dedos=84, indice=-86, medio=-86, pulgar=66, abre=7), tres=dict(_F, dedos=-4, menique=96, pulgar=88, abre=8), pinza=dict(_F, dedos=34, indice=8, medio=14, anular=26, menique=30, pulgar=44, abre=1), toma=dict(_F, dedos=44, pulgar=34, abre=5), susto=dict(_F, dedos=-9, abre=15, pulgar=-14, yema=-4), triste=dict(_F, dedos=30, medio=6, anular=10, menique=12, pulgar=26, abre=1), pecho=dict(_F, dedos=22, medio=4, anular=8, menique=10, pulgar=92, abre=3), llama=dict(_F, dedos=62, pulgar=8, abre=2), plana=dict(_F, dedos=4, abre=2, pulgar=4))
 
 def constante(o, cortes):
-    for fc in o.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
+    ad = o.animation_data
+    b = ad.action.layers[0].strips[0].channelbag(ad.action_slot)
+    for fc in b.fcurves:
         for kp in fc.keyframe_points:
             kp.interpolation = 'CONSTANT' if int(kp.co.x) + 1 in cortes else 'LINEAR'
 

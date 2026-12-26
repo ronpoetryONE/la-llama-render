@@ -1,4 +1,5 @@
 from guante import *
+import json
 from guante import _pc2 as g_pc2
 
 def _prop(nombre, loc, rot=0, esc=1.0, res='1k', rx=0):
@@ -11,10 +12,13 @@ class Escena:
         e.s, e.n = (s, n)
         e.ini = ini
         e.cortes = set()
+        e.tomas = []
         if ini is None:
             import inspect
             idn = os.path.basename(inspect.stack()[1].filename)[:-3]
             e.ini = next((p['ini'] for p in PLAN['planos'] if p['id'] == idn))
+            rc = os.path.join(RAIZ, 'cortes.json')
+            e.tomas = json.load(open(rc)).get(idn, []) if os.path.exists(rc) else []
 
     def f(e, seg):
         return int(round((seg - e.ini) * 24)) + 1
@@ -273,6 +277,9 @@ class Escena:
                 c.data.dof.keyframe_insert('aperture_fstop', frame=f)
         constante(c, e.cortes)
         constante(c.data, e.cortes)
+        e.s['cortes'] = sorted(e.cortes)
+        if e.tomas and e.tomas != sorted(e.cortes):
+            print('AVISO cortes.json no coincide', e.tomas, sorted(e.cortes), flush=True)
         if borroso:
             r = e.s.render
             r.use_motion_blur = True

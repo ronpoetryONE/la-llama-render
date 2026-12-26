@@ -1334,7 +1334,7 @@ def ondas(e, cen, golpes, r0=0.006, r1=0.215, giro=(0, 0, 0), mota=0.0062, fuerz
 
 def traer_escena(e, mod, fn, centro, t0, t1, luz_=0.68):
     s = e.s
-    f0, f1 = (e(t0), e(t1) - 1)
+    f0, f1 = (e(t0), min(e.n, e.f(t1) - 1))
     ob = set(bpy.data.objects)
     ac = set(bpy.data.actions)
     cap = {}
