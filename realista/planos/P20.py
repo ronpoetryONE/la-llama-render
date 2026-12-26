@@ -1,7 +1,7 @@
 """Las Escrituras. Libro antiguo abierto en Abraham 4: el foco cae sobre «organizaron y formaron los cielos y la tierra»."""
 from bloque_c import *
 from nucleo import *
-AJUSTES=dict(muestras=24)
+AJUSTES=dict(muestras=20)
 LAR,ALT=.130,.195
 def perfil(ang0,cae,largo,n,alza=0,curva=1.6):
     """Hoja que nace en el lomo casi vertical y se tiende: devuelve n+1 puntos (x,z) por longitud de arco."""

@@ -2,7 +2,7 @@
 los anillos del tronco riman con la huella de P21. Cortes en los cuadros 47 y 91 (alineados con el paso 2)."""
 from bloque_c import *
 from nucleo import *
-CORTES=(47,91); AJUSTES=dict(muestras=28,paso=2,cortes=CORTES)
+CORTES=(47,91); AJUSTES=dict(muestras=20,paso=2,cortes=CORTES)
 IMG=os.path.join(os.path.dirname(REC),'lib','bloque_c_img')
 def disco(rad,nr,na,fz,m,uv=True):
     V=[(0,0,fz(0,0))]; U=[(.5,.5)]

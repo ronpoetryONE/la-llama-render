@@ -1,7 +1,7 @@
 """Huellas. El vientre de una vasija recien torneada gira despacio; la luz rasante descubre las huellas del alfarero en el barro humedo."""
 from bloque_c import *
 from nucleo import *
-AJUSTES=dict(muestras=24)
+AJUSTES=dict(muestras=16)
 R0=.075; ALTO=.17
 # huellas: (angulo del torno en rad, altura, inclinacion, largo, ancho, hondura, imagen)
 HUE=[(-.215,.0950,.42,.0265,.0205,.0013,0),(.075,.1045,.30,.0275,.0210,.0015,1),(.365,.1010,.16,.0250,.0195,.0012,2),(-1.02,.080,.7,.026,.020,.0024,1),(1.05,.070,-.2,.026,.02,.002,0)]

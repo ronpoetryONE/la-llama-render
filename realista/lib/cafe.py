@@ -64,8 +64,8 @@ def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,dorado=.96
     """muros umbra, zocalo de madera, ventanal con visillo de cafe, sol bajo. Devuelve la luz del sol"""
     bg=cielo(fondo,fuerza,giro=giro,color=(1,1,1)); N=C2.scene.world.node_tree; s0=bg.inputs[0].links[0].from_socket; bw=nodo(N,'ShaderNodeRGBToBW'); N.links.new(s0,bw.inputs[0]); r=nodo(N,'ShaderNodeValToRGB'); N.links.new(bw.outputs[0],r.inputs[0]); e=r.color_ramp.elements
     # hora dorada: el jardin de afuera se reduce a umbra, miel y crema
-    e[0].position=0; e[0].color=(.010,.008,.003,1); e[1].position=1; e[1].color=(1.0,.62,.25,1)
-    for p_,c_ in((.12,(.115,.062,.015,1)),(.40,(.54,.26,.062,1))): x=e.new(p_); x.color=c_
+    e[0].position=0; e[0].color=(.010,.008,.003,1); e[1].position=1; e[1].color=(1.0,.50,.145,1)
+    for p_,c_ in((.12,(.115,.062,.015,1)),(.40,(.52,.235,.045,1))): x=e.new(p_); x.color=c_
     mz=nodo(N,'ShaderNodeMix',data_type='RGBA'); mz.inputs[0].default_value=dorado; N.links.new(s0,mz.inputs[6]); N.links.new(r.outputs[0],mz.inputs[7]); N.links.new(mz.outputs[2],bg.inputs[0]); osc=pbr('dark_wood','2k',.8,.7,tinte=(1.0,.68,.50),rug=.8); par=pbr('plastered_wall','2k',.6,.8,tinte=(.62,.44,.27)); pi=pbr('old_wooden_floor_02','1k',.5,1,tinte=(.8,.7,.6)); mr=pintura_oscura()
     X0,X1=-3.2,3.2; e=.22
     plano(8,(0,-.6,0),pi); caja((8,6,.1),(0,-.8,3.15),par,0)
@@ -92,7 +92,7 @@ def local(fondo='pretoria_gardens',fuerza=5,giro=0,sol=8,visillo=True,dorado=.96
         for a,b,s in((VX[0]+.02,VX[0]+.98,1),(VX[1]-.98,VX[1]-.02,2)):
             c=HB.cortina(-b,-a,VZ[0]+.035,zv+.012,0,vi,9,.020,s,mueve=.010); c.rotation_euler=(0,0,-math.pi/2); c.location=(0,YV-.045,0)
             for i in range(10): xx=a+(b-a)*(i+.5)/10; tubo([(xx,YV-.045+.0105*math.cos(t),zv+.0105*math.sin(t)) for t in [2*math.pi*j/10 for j in range(10)]],.0016,la,ciclo=True,res=2)
-    L=luz('SUN',(0,0,0),sol,(0,0,0),ang,(1,.70,.40)); L.rotation_euler=SOL_DIR.to_track_quat('Z','Y').to_euler(); return L
+    L=luz('SUN',(0,0,0),sol,(0,0,0),ang,(1,.61,.29)); L.rotation_euler=SOL_DIR.to_track_quat('Z','Y').to_euler(); return L
 def pintura_oscura():
     from habitacion import pintura
     return pintura((.060,.075,.055),.32,.35)
