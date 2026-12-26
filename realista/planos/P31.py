@@ -29,10 +29,10 @@ def construir(s,n):
     # el polvo que despierta: del monton a una columna que gira con perfil de llama
     M=80000; H=.150; R=.105*r.random(M)**.6; a=r.random(M)*6.283; px=CX+R*np.cos(a); py=CY+R*np.sin(a); pz=alto(px,py)+.0004; ra=np.clip(r.lognormal(np.log(.00019),.40,M),.00010,.0009)
     h0=r.beta(1.10,1.75,M)*1.12; capa=np.where(r.random(M)<.80,r.normal(.92,.08,M),r.random(M)**.5); brazo=r.integers(0,3,M)*2.094+r.normal(0,.17,M)*(1+1.6*(r.random(M)<.18))+.16*np.sin(h0*19); giro=r.normal(1,.012,M)
-    ini=126+46*np.clip((px-CX)/.115*.5+.5,0,1)*.8+r.gamma(2,8,M); dur=r.uniform(38,70,M); fz=r.random((M,3))*6.28
+    ini=108+46*np.clip((px-CX)/.115*.5+.5,0,1)*.8+r.gamma(2,8,M); dur=r.uniform(38,70,M); fz=r.random((M,3))*6.28
     perfil=lambda u: np.interp(u,[0,.08,.20,.34,.52,.72,.90,1.05,1.25],[.26,.50,.82,1.0,.88,.58,.34,.17,.05])*.046
     def pos(f):
-        t=np.clip((f-ini)/dur,0,1); e=t*t*(3-2*t); u=np.clip(h0*(.55+.45*e)+.05*np.sin(f*.035+fz[:,0]),0,1.30); w=max(0,f-120)/24*np.ones(M)
+        t=np.clip((f-ini)/dur,0,1); e=t*t*(3-2*t); u=np.clip(h0*(.55+.45*e)+.05*np.sin(f*.035+fz[:,0]),0,1.30); w=max(0,f-104)/24*np.ones(M)
         an=brazo+u*5.2+w*giro*(2.5-1.0*u); rr=perfil(u)*capa*(1+.35*(1-e)); osc=.024*np.sin(f*.055+u*3.4)*u**1.6; oy=.014*np.sin(f*.047+u*2.8+1)*u**1.6
         cx=CX+rr*np.cos(an)+osc; cy=CY+rr*np.sin(an)+oy; cz=.030+u*H
         sub=np.clip(e*1.35,0,1); lat=e**1.6; X=px+(cx-px)*lat; Y=py+(cy-py)*lat; Z=pz+(cz-pz)*sub**1.3
