@@ -1,17 +1,17 @@
 {
- "numero": 1798281798,
+ "numero": 1798281871,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S08"
+  "S20"
  ],
  "lotes": [
   {
-   "nombre": "final S08 0de5",
+   "nombre": "final S20 0de8",
    "tareas": [
     {
-     "plano": "S08",
-     "parte": "0/5",
+     "plano": "S20",
+     "parte": "0/8",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -20,11 +20,11 @@
    ]
   },
   {
-   "nombre": "final S08 1de5",
+   "nombre": "final S20 1de8",
    "tareas": [
     {
-     "plano": "S08",
-     "parte": "1/5",
+     "plano": "S20",
+     "parte": "1/8",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -33,11 +33,11 @@
    ]
   },
   {
-   "nombre": "final S08 2de5",
+   "nombre": "final S20 2de8",
    "tareas": [
     {
-     "plano": "S08",
-     "parte": "2/5",
+     "plano": "S20",
+     "parte": "2/8",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -46,11 +46,11 @@
    ]
   },
   {
-   "nombre": "final S08 3de5",
+   "nombre": "final S20 3de8",
    "tareas": [
     {
-     "plano": "S08",
-     "parte": "3/5",
+     "plano": "S20",
+     "parte": "3/8",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -59,11 +59,50 @@
    ]
   },
   {
-   "nombre": "final S08 4de5",
+   "nombre": "final S20 4de8",
    "tareas": [
     {
-     "plano": "S08",
-     "parte": "4/5",
+     "plano": "S20",
+     "parte": "4/8",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S20 5de8",
+   "tareas": [
+    {
+     "plano": "S20",
+     "parte": "5/8",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S20 6de8",
+   "tareas": [
+    {
+     "plano": "S20",
+     "parte": "6/8",
+     "version": "final",
+     "paso": 1,
+     "escala": 75,
+     "muestras": 14
+    }
+   ]
+  },
+  {
+   "nombre": "final S20 7de8",
+   "tareas": [
+    {
+     "plano": "S20",
+     "parte": "7/8",
      "version": "final",
      "paso": 1,
      "escala": 75,
