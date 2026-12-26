@@ -13,7 +13,7 @@ ALTO=.105   # altura de la palma sobre el origen: centro de giro
 def _pc2(ruta,V):
     import struct
     with open(ruta,'wb') as f: f.write(struct.pack('<12siiffi',b'POINTCACHE2\0',1,V.shape[1],1.0,1.0,V.shape[0])); f.write(V.astype('<f4').tobytes())
-def cuero(tinte=(.0135,.0120,.0115),rug=.38,vejez=None,aceite=None):
+def cuero(tinte=(.0085,.0076,.0074),rug=.33,vejez=None,aceite=None):
     """Cabritilla: grano finisimo, brillo de seda, cantos apenas gastados."""
     M=mat('Cuero',tinte,rug); N=M.node_tree; R=Red(N); b=N.nodes['Principled BSDF']; at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); V=at.outputs['Vector']; sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(V,sx.inputs[0]); y=sx.outputs[1]
     vo=R.nodo('ShaderNodeTexVoronoi',feature='DISTANCE_TO_EDGE'); vo.inputs['Scale'].default_value=1150; de=R.nodo('ShaderNodeVectorMath',operation='ADD'); nz=R.nodo('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=300; R.une(V,nz.inputs['Vector']); sc=R.nodo('ShaderNodeVectorMath',operation='SCALE'); sc.inputs['Scale'].default_value=.0012; R.une(nz.outputs['Color'],sc.inputs[0]); R.une(V,de.inputs[0]); R.une(sc.outputs[0],de.inputs[1]); R.une(de.outputs[0],vo.inputs['Vector'])
@@ -30,27 +30,29 @@ def cuero(tinte=(.0135,.0120,.0115),rug=.38,vejez=None,aceite=None):
     R.une(base,b.inputs['Base Color']); ru=R.m('ADD',rug-.10,R.m('MULTIPLY',R.ruido(V,55,4),.22))
     if vejez is not None: ru=R.m('ADD',ru,R.m('MULTIPLY',pasa,.28))
     if aceite is not None: ru=R.m('SUBTRACT',ru,R.m('MULTIPLY',aceite(R),.16),sat=True)
-    R.une(ru,b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.55; b.inputs['Sheen Weight'].default_value=.10; b.inputs['Sheen Roughness'].default_value=.35; return M
-def seda(vb,color=(.55,.24,.07),luz_=(1,.52,.17)):
-    """El forro: seda que recibe la luz de adentro, mas viva cuanto mas hondo."""
-    M=mat('Seda',color,.42); R=Red(M.node_tree); b=M.node_tree.nodes['Principled BSDF']; at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(at.outputs['Vector'],sx.inputs[0]); y=sx.outputs[1]; b.inputs['Emission Color'].default_value=(*luz_,1); q=R.rango(y,-.035,.070,.02,.75); R.une(R.m('MULTIPLY',R.m('MULTIPLY',q,R.rango(R.ruido(at.outputs['Vector'],45,3),.3,.7,.75,1.2)),vb(R)),b.inputs['Emission Strength']); b.inputs['Sheen Weight'].default_value=.5; return M
+    R.une(ru,b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=.55; b.inputs['Sheen Weight'].default_value=.02; return M
+def forrar(M,vb,color=(.30,.10,.025),luz_=(1,.36,.07)):
+    """El reverso del cuero: seda que recibe la luz de adentro, mas viva cuanto mas hondo. Una sola piel de dos caras: nunca se atraviesa."""
+    N=M.node_tree; R=Red(N); fu=N.nodes['Principled BSDF']; sal=N.nodes['Material Output']; b=N.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value=(*color,1); b.inputs['Roughness'].default_value=.42; b.inputs['Sheen Weight'].default_value=.4; at=R.nodo('ShaderNodeAttribute',attribute_name='reposo'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(at.outputs['Vector'],sx.inputs[0]); b.inputs['Emission Color'].default_value=(*luz_,1)
+    R.une(R.m('MULTIPLY',R.m('MULTIPLY',R.rango(sx.outputs[1],-.036,.060,.10,1.5),R.rango(R.ruido(at.outputs['Vector'],45,3),.3,.7,.75,1.2)),vb(R)),b.inputs['Emission Strength'])
+    ge=R.nodo('ShaderNodeNewGeometry'); mx=N.nodes.new('ShaderNodeMixShader'); R.une(ge.outputs['Backfacing'],mx.inputs[0]); R.une(fu.outputs[0],mx.inputs[1]); R.une(b.outputs[0],mx.inputs[2]); R.une(mx.outputs[0],sal.inputs['Surface']); return M
 class Guante:
     """Canales en grados salvo x,y,z (m) y vacio, hincha, vida, brillo, cuenco (0..1). gira 0: la palma mira a +y; 180: mira a la camara de -y.
     vuelca +: cae hacia atras. dobla +: se inclina hacia la palma. dedos +: se cierran. abre +: separa. vacio 1: el cuero queda suelto y cae de verdad."""
-    def __init__(g,s,n,nombre='Guante',loc=(0,0,0),esc=1.0,tinte=(.0135,.0120,.0115),rug=.38,luz_e=.85,cortes=(),vejez=None,aceite=None,semilla=1,color_luz=(1,.58,.24),mesa=None,firme=1.0,flexion=.35,sobra=.045,interior=.6,memoria=.17,aire=7,forro=None,puntadas=1.0):
-        g.s,g.n,g.nombre,g.semilla,g.esc=s,n,nombre,semilla,esc; g.K={c:[(1,0.0,'s')] for c in CANALES}; g.K['x'][0]=(1,loc[0],'s'); g.K['y'][0]=(1,loc[1],'s'); g.K['z'][0]=(1,loc[2],'s'); g.K['dedos'][0]=(1,14.,'s'); g.K['vida'][0]=(1,1.,'s'); g.K['brillo'][0]=(1,1.,'s'); g.K['cuenco'][0]=(1,.5,'s'); g.cortes=set(cortes); g.par=[]; g.fis=dict(firme=firme,flexion=flexion,sobra=sobra,mesa=mesa,interior=interior,memoria=memoria,aire=aire)
+    def __init__(g,s,n,nombre='Guante',loc=(0,0,0),esc=1.0,tinte=(.0085,.0076,.0074),rug=.33,luz_e=.60,cortes=(),vejez=None,aceite=None,semilla=1,color_luz=(1,.58,.24),mesa=None,firme=1.0,flexion=.35,sobra=.045,interior=.6,memoria=.17,aire=7,forro=None,puntadas=1.0):
+        g.s,g.n,g.nombre,g.semilla,g.esc=s,n,nombre,semilla,esc; g.tinte,g.rug=tinte,rug; g.vo=[]; g.K={c:[(1,0.0,'s')] for c in CANALES}; g.K['x'][0]=(1,loc[0],'s'); g.K['y'][0]=(1,loc[1],'s'); g.K['z'][0]=(1,loc[2],'s'); g.K['dedos'][0]=(1,14.,'s'); g.K['vida'][0]=(1,1.,'s'); g.K['brillo'][0]=(1,1.,'s'); g.K['cuenco'][0]=(1,.5,'s'); g.cortes=set(cortes); g.par=[]; g.fis=dict(firme=firme,flexion=flexion,sobra=sobra,mesa=mesa,interior=interior,memoria=memoria,aire=aire)
         g.S=_M['S'].astype('f8'); g.C=[tuple(int(i) for i in c if i>=0) for c in _M['C']]; g.vb=[]; g.pegados=[]; v=lambda cl:(None if cl is None else (lambda R:R.valor(cl) if isinstance(cl,list) else R.valor(None,cl)))
         def vbr(R): q=R.nodo('ShaderNodeValue'); q.outputs[0].default_value=1; g.vb.append(q); return q.outputs[0]
-        g.vbr=vbr; me=bpy.data.meshes.new(nombre); me.from_pydata(g.S.tolist(),[],g.C); me.update(); g._reposo(me,g.S); me.shade_smooth(); me.materials.append(cuero(tinte,rug,v(vejez),v(aceite))); me.materials.append(seda(vbr,*(forro or ()))); o=bpy.data.objects.new(nombre,me); s.collection.objects.link(o); g.o=o
+        g.vbr=vbr; me=bpy.data.meshes.new(nombre); me.from_pydata(g.S.tolist(),[],g.C); me.update(); g._reposo(me,g.S); me.shade_smooth(); me.materials.append(forrar(cuero(tinte,rug,v(vejez),v(aceite)),vbr,*(forro or ()))); o=bpy.data.objects.new(nombre,me); s.collection.objects.link(o); g.o=o
         g.raiz=bpy.data.objects.new(nombre+'_raiz',None); g.tum=bpy.data.objects.new(nombre+'_tum',None); g.mundo=bpy.data.objects.new(nombre+'_mundo',None)
         for q in(g.raiz,g.tum,g.mundo): s.collection.objects.link(q)
         g.tum.parent=g.raiz; g.raiz.parent=g.mundo; g.raiz.scale=(esc,)*3; g._huesos(); g._pesos(); g.luces=[]
         for hu,loc_,k,tam in(('base',(0,-.012,0),1.0,.013),('palma',(0,-.050,0),.30,.008)):   # la luz vive en el hueco: baja por el puno y bana lo que tiene debajo
             L=luz('POINT',(0,0,0),luz_e*k,tam=tam,color=color_luz); L.visible_camera=False; L.visible_glossy=False; L['k']=k; L['h']=hu; L['p']=(0,.030,0) if hu=='base' else (0,.075,0); g.luces.append(L)
         g.luz_e=luz_e; g.brillo_hilo=puntadas; g.estrella=[]
-        for off,en,tam,col in((( -.42,-.30,.34),1.0,.16,(1,.96,.90)),((.34,.30,.30),1.0,.14,(.62,.76,1)),((.10,-.42,-.02),.35,.30,(1,.74,.48))):
+        for off,en,tam,col in((( -.42,-.30,.34),1.0,.11,(1,.96,.90)),((.34,.30,.30),1.0,.09,(.62,.76,1)),((.10,-.42,-.02),.35,.30,(1,.74,.48))):
             L=luz('AREA',(0,0,0),en,(0,0,0),tam,col); L.visible_camera=False; L['off']=off; L.data.spread=math.radians(70); g.estrella.append(L)
-        if puntadas: g._puntadas()
+        if puntadas: g._puntadas(); g._bordado()
     def _reposo(g,me,P): at=me.attributes.new('reposo','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',np.asarray(P,'f4').ravel())
     def _huesos(g):
         ad=bpy.data.armatures.new(g.nombre+'_h'); A=bpy.data.objects.new(g.nombre+'_h',ad); g.s.collection.objects.link(A); g.arm=A; A.parent=g.tum; A.rotation_euler=(math.pi/2,0,0); A.location=(0,0,-ALTO); vl=bpy.context.view_layer; vl.update()
@@ -101,7 +103,7 @@ class Guante:
         for a,b in zip(P,P[1:]): L.append(L[-1]+(b-a).length)
         def en(s_):
             s_=max(0,min(L[-1],s_)); k=min(len(P)-2,max(0,int(np.searchsorted(L,s_))-1)); t=(s_-L[k])/max(1e-9,L[k+1]-L[k]); return P[k].lerp(P[k+1],t),N[k].lerp(N[k+1],t).normalized()
-        k=int(L[-1]/paso)
+        k=max(1,round(L[-1]/paso))
         for i in range(k):
             s0=(i+.5)*L[-1]/k-largo/2; n0=len(vs); A=5
             for u in(0,.12,.5,.88,1):
@@ -109,6 +111,26 @@ class Guante:
                 vs+=[tuple(p+n*(al+rr*math.sin(w))+l*rr*1.15*math.cos(w)) for w in[j*math.tau/A for j in range(A)]]
             fs+=[(n0+a*A+j,n0+a*A+(j+1)%A,n0+(a+1)*A+(j+1)%A,n0+(a+1)*A+j) for a in range(4) for j in range(A)]
         return vs,fs
+    def _bordado(g,brillo=1.0):
+        """Enredadera de hilo de oro en el dorso: nace en el puno, sube y se abre en volutas. Un pulso de luz la recorre y sigue por los tres puntos."""
+        T=[]; tallo=lambda t:(.0050*math.sin(t*7.4+.2)*(1-.5*t),mezcla(-.026,.078,t)); T.append(([tallo(t) for t in np.linspace(0,1,80)],0.,.70,.00050))
+        def voluta(t0,lado,largo,cierre,g_=.00036):   # sale tangente al tallo, se separa y se enrosca sobre si misma
+            x,y=tallo(t0); x1,y1=tallo(t0+.01); a=math.atan2(y1-y,x1-x); P=[(x,y)]; N=90
+            for i in range(N): u=i/(N-1); a+=-lado*(.055*math.exp(-u*7)+cierre*(u**1.5)*15.5/N); d=largo/N*(1-.35*u); P.append((P[-1][0]+d*math.cos(a),P[-1][1]+d*math.sin(a)))
+            T.append((P,t0*.70,t0*.70+.25,g_)); return P
+        def hoja(p,a,h,a0):
+            c,q=math.cos(a),math.sin(a); H=[]
+            for i in range(31): w=i/30*math.tau; u=(1-math.cos(w))/2; v=.27*math.sin(w)*math.sin(math.pi*min(1,.12+u*.88))**.7; H.append((p[0]+h*(u*c-v*q),p[1]+h*(u*q+v*c)))
+            T.append((H,a0,a0+.08,.00030)); T.append(([(p[0]+h*.80*t*c,p[1]+h*.80*t*q) for t in np.linspace(0,1,9)],a0,a0+.06,.00022))
+        for t0,l,L,c in((.06,1,.052,1.0),(.20,-1,.050,1.0),(.36,1,.046,1.0),(.52,-1,.046,1.0),(.68,1,.040,1.0),(.80,-1,.036,1.0)):
+            P=voluta(t0,l,L,c); k=26; b_=math.atan2(P[k+1][1]-P[k][1],P[k+1][0]-P[k][0]); hoja(P[k],b_+l*.75,.0085,t0*.70+.08)
+        for t0,l in((.13,1),(.28,-1),(.44,1),(.60,-1),(.75,1)): p_=tallo(t0); q_=tallo(t0+.01); hoja(p_,math.atan2(q_[1]-p_[1],q_[0]-p_[0])+l*.62,.0095,t0*.70)
+        p_=tallo(1); [hoja(p_,math.pi/2+d,h,.70) for d,h in((0,.0110),(.62,.0085),(-.62,.0085))]
+        vs,fs,ar=[],[],[]
+        for P,a0,a1,gr_ in T:
+            c=[g._sobre(p,1) for p in P]; c=[q for q in c if q[0]]; v,f=g.cose(c,paso=.0021,largo=.00235,r=gr_,alto=.00008); fs+=[tuple(i+len(vs) for i in q) for q in f]; vs+=v; ar+=[mezcla(a0,a1,(i//25)/max(1,len(v)//25-1)) for i in range(len(v))]
+        m=mat('Bordado',(.78,.46,.15),.32,.35,emision=(1,.40,.09),fuerza=1); R=Red(m.node_tree); at=R.nodo('ShaderNodeAttribute',attribute_name='arco'); on=R.nodo('ShaderNodeValue'); g.vo.append(on); d=R.m('SUBTRACT',at.outputs['Fac'],on.outputs[0]); pul=R.m('EXPONENT',R.m('MULTIPLY',R.m('MULTIPLY',d,d),-70)); R.une(R.m('MULTIPLY',g.vbr(R),R.m('MULTIPLY',R.m('ADD',.42,R.m('MULTIPLY',pul,5.0)),brillo)),m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'])
+        o=g.pega(vs,fs,m,'Bordado'); q=o.data.attributes.new('arco','FLOAT','POINT'); q.data.foreach_set('value',np.array(ar,'f4'))
     def _puntadas(g):
         """Tres puntos del dorso, costado de los dedos, pulgar y ruedo del puno."""
         cam=[]
@@ -128,16 +150,43 @@ class Guante:
                 c.append(q[0]); vis.add(q[0])
             if len(c)>20: cam.append([(v.co.copy(),v.normal.copy()) for v in c if v.co.y>yb+.010])
         bor=[v for v in bm.verts if v.is_boundary]; cen=Vector((0,yb,0)); bm.free()
-        for dy in(.0045,):   # ruedo
-            q=[]
-            for a in np.linspace(0,math.tau,90): h=g._bvh.ray_cast(Vector((.2*math.cos(a),yb+dy+.0009*math.cos(a),.2*math.sin(a))),Vector((-math.cos(a),0,-math.sin(a)))); q+= [(h[0],h[1])] if h[0] else []
-            cam.append(q)
+        # el borde real del puno, en orden
+        e_={}
+        for c in g.C:
+            for a,b in zip(c,c[1:]+c[:1]): k=(min(a,b),max(a,b)); e_[k]=e_.get(k,0)+1
+        ad={}
+        for (a,b),n_ in e_.items():
+            if n_==1: ad.setdefault(a,[]).append(b); ad.setdefault(b,[]).append(a)
+        lz=[next(iter(ad))]; lz.append(ad[lz[0]][0])
+        while True:
+            q=[v for v in ad[lz[-1]] if v!=lz[-2]][0]
+            if q==lz[0]: break
+            lz.append(q)
+        B=g.S[lz]; B=sum(np.roll(B,k,0) for k in range(-3,4))/7; q=[]
+        for p in np.r_[B,B[:1]]: h,nr,_,_=g._bvh.find_nearest(Vector((p[0]*.985,p[1]+.0048,p[2]*.985))); q.append((h,nr))
+        cam.append(q); V_=[];F_=[]; A=7; T=np.roll(B,-1,0)-np.roll(B,1,0)
+        for i,(p,t) in enumerate(zip(B,T)):
+            t=Vector(t).normalized(); u=Vector((0,1,0)); u=(u-t*u.dot(t)).normalized(); w=t.cross(u); V_+=[tuple(Vector(p)+(u*math.cos(k)+w*math.sin(k))*.00105) for k in[z*math.tau/A for z in range(A)]]
+        F_=[(i*A+k,i*A+(k+1)%A,((i+1)%len(B))*A+(k+1)%A,((i+1)%len(B))*A+k) for i in range(len(B)) for k in range(A)]
+        g.pega(V_,F_,cuero(g.tinte,g.rug),'Dobladillo')
         for nom,cs,fz in(('Puntadas',cam[:3]+cam[-1:],1.7),('Canto',cam[3:-1],.42)):
-            m=mat('HiloLuz',(.80,.50,.20),.4,emision=(1,.52,.17),fuerza=1); R=Red(m.node_tree); R.une(R.m('MULTIPLY',g.vbr(R),fz*g.brillo_hilo),m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']); vs,fs=[],[]
+            m=mat('HiloLuz',(.80,.50,.20),.4,emision=(1,.42,.10),fuerza=1); R=Red(m.node_tree); R.une(R.m('MULTIPLY',g.vbr(R),fz*g.brillo_hilo),m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']); vs,fs=[],[]
             for c in cs:
                 a,b=g.cose([q for q in c if q[0]],m=m); fs+=[tuple(i+len(vs) for i in f) for f in b]; vs+=a
             g.pega(vs,fs,m,nom)
-    def salto(g,f0,f1,dst,alto,caida=6): raise NotImplementedError
+    def parche(g,c=(.001,.104),w=.021,h=.018,giro=.30,lado=-1,color=(.16,.045,.020),brillo=.9):
+        """Remiendo antiguo, cosido a mano sobre el cuero."""
+        N=14; ca,sa=math.cos(giro),math.sin(giro); vs=[]
+        def pt(u,v,al): q,nr=g._sobre((c[0]+u*w*ca-v*h*sa,c[1]+u*w*sa+v*h*ca),lado); return q+nr*al,nr
+        for j in range(N+1):
+            for i in range(N+1): u,v=i/N-.5,j/N-.5; e=max(abs(u),abs(v)); k=1-.10*max(0,abs(u)+abs(v)-.8); vs.append(tuple(pt(u*k,v*k,.0011 if e<.46 else .0001)[0]))
+        fs=[(j*(N+1)+i,j*(N+1)+i+1,(j+1)*(N+1)+i+1,(j+1)*(N+1)+i) for j in range(N) for i in range(N)]
+        if lado<0: fs=[tuple(reversed(f)) for f in fs]
+        g.pega(vs,fs,cuero(color,.55),'Parche'); m=mat('HiloParche',(.85,.58,.25),.45,emision=(1,.55,.2),fuerza=brillo); vs,fs=[],[]
+        for (a,b),(x,y) in zip((((-.5,-.42),(.5,-.42)),((.42,-.5),(.42,.5)),((.5,.42),(-.5,.42)),((-.42,.5),(-.42,-.5))),((0,1),(1,0),(0,1),(1,0))):
+            for k in range(7):   # puntadas atravesadas, desiguales, de mano
+                t=(k+.5)/7+.02*math.sin(k*5+a[0]*9 if 0 else k*5); u,v=mezcla(a,b,t); L=[pt(u+x*d*(1 if u>=0 or not x else 1),v+y*d,.0013) for d in(-.075,-.03,.02,.085)]; q,f_=g.cose([(p_,n_) for p_,n_ in L],paso=.0034,largo=.0033,r=.00030); fs+=[tuple(i+len(vs) for i in z) for z in f_]; vs+=q
+        g.pega(vs,fs,m,'PuntadasParche')
     def clave(g,c,f,v,m='s'): g.K[c].append((f,float(v),m)); return g
     def claves(g,**kw):
         for c,l in kw.items():
@@ -188,6 +237,7 @@ class Guante:
                 for ru in rs: o.keyframe_insert(ru,frame=f)
             br=max(0,e['brillo'])*(1+.13*math.sin(f*.115+fase)*vi+.12*r(40,.14)); e['br']=br
             for n_ in g.vb: n_.outputs[0].default_value=br; n_.outputs[0].keyframe_insert('default_value',frame=f)
+            for n_ in g.vo: n_.outputs[0].default_value=((f+g.semilla*11)%58)/58*1.7-.3; n_.outputs[0].keyframe_insert('default_value',frame=f)
             g._fk(e,f)
             for L in g.luces: L.data.energy=g.luz_e*L['k']*br; L.data.keyframe_insert('energy',frame=f); L.location=g.punto(f,L['h'],L['p']); L.keyframe_insert('location',frame=f)
             ce=Vector((e['x'],e['y'],e['z']+ALTO*.9)); cs=ce if f in g.cortes or f==1 else cs.lerp(ce,.35)
@@ -199,14 +249,14 @@ class Guante:
     def _simula(g):
         s=g.s; cl=hashlib.sha1(repr((g.n,sorted(g.fis.items(),key=str),g.esc,[[round(v,5) for v in h.values()] for h in g.hist],len(g.S),inspect.getsource(Guante._simula),inspect.getsource(Guante._pesos))).encode()).hexdigest()[:16]; dr=os.path.join(RAIZ,'salida','sim'); os.makedirs(dr,exist_ok=True); g.s['_k']=g.s.get('_k',0)+1; pre=f"{os.environ.get('PLANO','X')}_{g.s['_k']}"; import glob as _g; ya=_g.glob(f'{dr}/{pre}_*.pc2') if os.environ.get('GITHUB_ACTIONS') else []; cl=sorted(ya,key=len)[0].split('/')[-1][:-4] if ya else f'{pre}_{cl}'; ruta=f'{dr}/{cl}.pc2'; g.ruta_sim=ruta; n=len(g.S)
         if not os.path.exists(ruta):
-            import time; t0=time.time(); me=bpy.data.meshes.new('Sim'); me.from_pydata(g.S.tolist(),[],g.C); me.update(); q=bpy.data.objects.new('Sim',me); s.collection.objects.link(q); g._da_pesos(q,dict(g.W,meta=g.meta)); g.mundo.scale=(10,)*3; q.parent=g.arm; gv=tuple(s.gravity); s.gravity=(0,0,-98.1)
-            a=q.modifiers.new('A','ARMATURE'); a.object=g.arm; a.use_deform_preserve_volume=True; m=q.modifiers.new('Tela','CLOTH'); t=m.settings; t.quality=7; t.mass=.3; t.tension_stiffness=t.shear_stiffness=t.compression_stiffness=45; t.bending_model='ANGULAR'; t.bending_stiffness=g.fis['flexion']; t.tension_damping=t.compression_damping=t.shear_damping=4; t.bending_damping=.5; t.air_damping=1.2; t.vertex_group_mass='meta'; t.pin_stiffness=g.fis['firme']; t.shrink_min=t.shrink_max=-g.fis['sobra']; t.effector_weights.gravity=.35; c=m.collision_settings; c.use_collision=False; c.distance_min=.012
+            import time; t0=time.time(); me=bpy.data.meshes.new('Sim'); me.from_pydata(g.S.tolist(),[],g.C); me.update(); q=bpy.data.objects.new('Sim',me); s.collection.objects.link(q); g._da_pesos(q,dict(g.W,meta=g.meta,holgura=np.clip(1-ss(.125,.155,g.S[:,1])*.72-sum(g.W[f'pulgar{k}'] for k in range(3))*.5,.02,1))); g.mundo.scale=(10,)*3; q.parent=g.arm; gv=tuple(s.gravity); s.gravity=(0,0,-98.1)
+            a=q.modifiers.new('A','ARMATURE'); a.object=g.arm; a.use_deform_preserve_volume=True; m=q.modifiers.new('Tela','CLOTH'); t=m.settings; t.quality=7; t.mass=.3; t.tension_stiffness=t.shear_stiffness=t.compression_stiffness=45; t.bending_model='ANGULAR'; t.bending_stiffness=g.fis['flexion']; t.tension_damping=t.compression_damping=t.shear_damping=4; t.bending_damping=.5; t.air_damping=1.2; t.vertex_group_mass='meta'; t.pin_stiffness=g.fis['firme']; t.vertex_group_shrink='holgura'; t.shrink_min=0; t.shrink_max=-g.fis['sobra']; t.effector_weights.gravity=.35; c=m.collision_settings; c.use_collision=False; c.distance_min=.012
             if any(h['vacio']>0 for h in g.hist) or g.fis['mesa'] is not None:
                 c.use_collision=True; c.distance_min=.012; c.collision_quality=3; mm=plano(30,(0,0,(g.fis['mesa'] or 0)*10)); mm.modifiers.new('C','COLLISION'); mm.collision.thickness_outer=.01; mm.collision.cloth_friction=20
             else: mm=None
             aire0=g.fis.get('interior',1.0); t.use_pressure=True
             for f,h in enumerate(g.hist,1):
-                t.pin_stiffness=g.fis['firme']*(1-min(1,h['vacio']))**2; t.keyframe_insert('pin_stiffness',frame=f)
+                t.effector_weights.gravity=.35+.75*min(1,h['vacio']); t.effector_weights.keyframe_insert('gravity',frame=f); t.pin_stiffness=g.fis['firme']*(1-min(1,h['vacio']))**2; t.keyframe_insert('pin_stiffness',frame=f)
                 t.uniform_pressure_force=aire0*(1-min(1,h['vacio']))+h['hincha']*6; t.keyframe_insert('uniform_pressure_force',frame=f)
             # aire que mueve el puno
             bpy.ops.object.effector_add(type='TURBULENCE',location=(0,0,0)); tu=bpy.context.object; tu.field.strength=g.fis.get('aire',7); tu.field.size=2.2; tu.field.flow=.0; tu.field.noise=.6
@@ -225,7 +275,7 @@ class Guante:
             k=(g.S[:,1]>ya)&(g.S[:,1]<yb); ce=V[:,k].mean(1)
             for f in range(1,g.n+1): L.location=ce[f-1].tolist(); L.keyframe_insert('location',frame=f)
             constante(L,g.cortes)
-        g.boca=V[:,(g.S[:,1]<-.024)].mean(1); g.V=V; g._cache(g.o,ruta,n); g.o.modifiers.new('sb','SUBSURF').render_levels=1; g.o.modifiers['sb'].levels=0; w=g.o.modifiers.new('S','SOLIDIFY'); w.thickness=.0010*g.esc; w.offset=-1; w.material_offset=1; w.material_offset_rim=0
+        g.boca=V[:,(g.S[:,1]<-.024)].mean(1); g.V=V; g._cache(g.o,ruta,n); g.o.modifiers.new('sb','SUBSURF').render_levels=1; g.o.modifiers['sb'].levels=0;
         for i,(o,I,B,H) in enumerate(g.pegados):
             r2=f'{dr}/{cl}_cosido{i}_{len(H)}.pc2'; U=np.stack([g._viaja(V[k],I,B,H) for k in range(g.n)]); _pc2(r2,U); g._cache(o,r2,len(H))
     def _cache(g,o,ruta,n):

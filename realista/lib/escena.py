@@ -142,7 +142,10 @@ def taller(e,luna=1.0,relleno=1.0,luz_puerta=1.0,sombras=(),abre=None,muebles=Tr
     caja((7,6,.05),(0,-1.2,-.805),pbr('wood_planks','2k',.6,1,tinte=(.7,.52,.4)),0); mad=pbr('wood_table_worn','2k',1.05,1,tinte=(.8,.62,.5))
     for x in(-1.05,1.05): caja((.07,.07,.74),(x,.48,-.42),mad,.005)
     # ventana: cielo de noche, cuarterones y marco
-    ci=mat('Noche',noche,1,emision=noche,fuerza=1.6*luna); N=ci.node_tree; R=Red(N); g=R.nodo('ShaderNodeNewGeometry'); x=R.nodo('ShaderNodeSeparateXYZ'); R.une(g.outputs['Position'],x.inputs[0]); R.une(R.m('MULTIPLY',R.m('ADD',R.rango(x.outputs[2],.2,1.9,1.5,.5),R.m('MULTIPLY',R.ruido(g.outputs['Position'],1.6,4),.7)),luna*.62),N.nodes['Principled BSDF'].inputs['Emission Strength']); e.noche=ci
+    ci=mat('Noche',(0,0,0),1,emision=noche,fuerza=1); N=ci.node_tree; R=Red(N); b_=N.nodes['Principled BSDF']; b_.inputs['Specular IOR Level'].default_value=0; g=R.nodo('ShaderNodeNewGeometry'); x=R.nodo('ShaderNodeSeparateXYZ'); P_=g.outputs['Position']; R.une(P_,x.inputs[0])
+    es=R.nodo('ShaderNodeTexVoronoi'); es.inputs['Scale'].default_value=26; R.une(P_,es.inputs['Vector']); est=R.m('MULTIPLY',R.rango(es.outputs['Distance'],.0,.07,1,0),R.rango(R.ruido(P_,9,2),.45,.7))   # estrellas
+    cop=R.m('ADD',.50,R.m('ADD',R.m('MULTIPLY',R.ruido(P_,2.6,2),.42),R.m('MULTIPLY',R.ruido(P_,22,4),.16))); ar=R.rango(R.m('SUBTRACT',x.outputs[2],cop),-.012,.012)      # copas de los arboles
+    cl_=R.m('MULTIPLY',R.rango(x.outputs[2],.5,1.9,.34,.13),R.rango(R.ruido(P_,1.4,4),.3,.75,.7,1.35)); R.une(R.m('MULTIPLY',R.m('ADD',R.m('MULTIPLY',ar,R.m('ADD',cl_,R.m('MULTIPLY',est,3.0))),.012),luna),b_.inputs['Emission Strength']); e.noche=ci
     c=plano(2.2,((vh[0]+vh[1])/2,1.9,1.0),ci); c.rotation_euler=(math.pi/2,0,0); c.visible_diffuse=False; c.visible_shadow=False; cx=(vh[0]+vh[1])/2; cz=(vh[2]+vh[3])/2; w=vh[1]-vh[0]; h=vh[3]-vh[2]
     for k in(-1,0,1): caja((.026 if k else .034,.03,h),(cx+k*w/4,1.05,cz),mad,.003)
     for k in(-1,1): caja((w,.028,.024),(cx,1.05,cz+k*h/6),mad,.003)
