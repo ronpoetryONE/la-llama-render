@@ -1,7 +1,7 @@
 from nucleo import *
 from bloqueg import *
 from cielo_g import via_lactea
-G_R=math.radians(-79)
+G_R=math.radians(-67)
 SUBE=134        # cuadro en que el tubo empieza a levantarse (la voz: «esta apuntando»)
 AJUSTES=dict(muestras=40,paso=4)
 SONIDOS=[(SUBE+6,'v2_perilla_sube',.09,'largo')]
@@ -64,8 +64,11 @@ def construir(s,n):
         for o in mallas(q): o.location.z-=50
     except Exception as e: print('pasto',e)
     # luna baja detras: canto frio sobre el laton y brillo en el barro mojado
-    luz('AREA',(-3.6,3.4,2.4),34,(.2,0,1.0),.7,(.60,.76,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=46,rot=.7,semilla=6)      # la lampara espera en el suelo
+    luz('AREA',(-4.2,4.6,2.6),150,(.4,-.4,.6),.9,(.60,.76,1.0)); lampara((-.62,-.50,alto(-.62,-.50)-.006),energia=46,rot=.7,semilla=6)      # la lampara espera en el suelo
     kl=luz('SPOT',(-.62,-.62,.20),62,(.10,0,1.20),.03,LLAMA,angulo=math.radians(58),mezcla=1.0); parpadeo(kl,62,.10,.3,6)   # su luz sube por el laton
     # la camara mira el barro con el instrumento y, cuando el tubo se levanta, levanta ella tambien la vista
     c=camara((.2,-4.2,1.3),(.3,0,.9),18,foco=(0,0,1.1),f=2.8)
-    recorrido(c,[(1,(.62,-3.45,1.30),(.52,0,.86)),(84,(.58,-3.28,1.16),(.52,0,.98)),(n,(.50,-2.95,.62),(.62,0,1.62))],.006)
+    for f in range(1,n+1):
+        q=(f-1)/(n-1); q=.45*q+.55*suave(q); v=suave((f-SUBE+66)/(n-SUBE+84)); z=noise.noise_vector(Vector((f*.012,7.3,0)))*.006
+        p=Vector(mezcla((.74,-3.50,1.34),(.60,-2.95,.62),q))+z; m=Vector((mezcla(.66,.76,v),0,mezcla(.86,1.78,v))); c.location=p; r=(m-p).to_track_quat('-Z','Y')
+        c.rotation_quaternion=r; c.keyframe_insert('location',frame=f); c.keyframe_insert('rotation_quaternion',frame=f); c.data.dof.focus_distance=(Vector((0,0,1.1))-p).length; c.data.dof.keyframe_insert('focus_distance',frame=f)

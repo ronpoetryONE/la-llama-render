@@ -3,7 +3,7 @@ from nucleo import *
 from nucleo import _img
 from bloqueg import nodos
 import bloqueg
-U0,U1,E0=.3798828,.8399658,-13.14      # tramo del panorama que cubre el recorte: u de U0 a U1, elevacion de E0 a 90 grados
+U0,U1,E0=0.2799072,0.7999268,-13.14      # tramo del panorama que cubre el recorte: u de U0 a U1, elevacion de E0 a 90 grados
 def via_lactea(fuerza=1.0,rot=(0,0,0),luz_=.6,sat=.4,suelo=.05,contraste=1.0,tinte=(1,1,1)):
     """La camara y los reflejos ven la Via Lactea; la luz difusa sale del panorama entero, mas gris y tenue. rot: giro del cielo (rad). Devuelve el nodo cuyo inputs[1] es la fuerza."""
     w=bpy.context.scene.world; N,K,mt,mz,ruido=nodos(w); bg=N.nodes['Background']; tc=N.nodes.new('ShaderNodeTexCoord'); mp=N.nodes.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=rot; K(tc.outputs['Generated'],mp.inputs[0])

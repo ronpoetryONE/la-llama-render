@@ -25,7 +25,7 @@ def hilos(cuadro,fuentes,ancho,alto,W=360,vida=108,puntos=170,sube=.155,turb=.08
         for sb in range(S):
             T=(t+sb/S)*dt
             for q,(x,y,ra) in enumerate(fuentes):
-                a=base[q]; rr=ra*(.30+.32*np.sin(a*2+T*1.1+q*2)+.30*np.sin(a*3-T*.7+q)); cx=x+ra*.25*math.sin(T*.9+q*2); az=r.random(len(a))*sube*h; pp=np.stack([cx+rr*np.cos(a+T*.35),y+rr*np.sin(a+T*.35),az],-1).astype(np.float32); P=np.concatenate([P,pp]); E=np.concatenate([E,np.full(len(a),T,np.float32)]); Q=np.concatenate([Q,np.full(len(a),q,np.int32)]); K=np.concatenate([K,peso[q]*(.55+.45*math.sin(T*1.7+q*1.9)*math.sin(T*.63+q))])
+                a=base[q]; rr=ra*(.30+.32*np.sin(a*2+T*1.1+q*2)+.30*np.sin(a*3-T*.7+q)); cx=x+ra*.25*math.sin(T*.9+q*2); az=np.random.default_rng((semilla,t*S+sb+100000,q)).random(len(a))*sube*h; pp=np.stack([cx+rr*np.cos(a+T*.35),y+rr*np.sin(a+T*.35),az],-1).astype(np.float32); P=np.concatenate([P,pp]); E=np.concatenate([E,np.full(len(a),T,np.float32)]); Q=np.concatenate([Q,np.full(len(a),q,np.int32)]); K=np.concatenate([K,peso[q]*(.55+.45*math.sin(T*1.7+q*1.9)*math.sin(T*.63+q))])
         z=P[:,2]; s=np.clip(z/alto,0,1.2); v=_lee(F,P/escala*15+np.array([3+T*1.1,7+T*.7,11-T*2.2],np.float32)); v2=_lee(F,P/(escala*2.6)*15+np.array([13+T*.5,21,5-T*.8],np.float32)); am=turb*np.clip(z/.05,.05,1)*(.55+.75*s); d=(v*.55*np.clip(z/.09,.15,1)[:,None]+v2*.75)*am[:,None]*abre; d[:,2]=d[:,2]*.35+sube*(.75+.5*np.clip(z/.10,0,1))
         if trenza and len(fuentes)==2:
             def eje(q):   # linea central de cada hilo; se usa su pendiente para no comprimir el vapor
@@ -60,5 +60,5 @@ def tarjeta(loc,ancho,alto,fuentes,cam=None,color=(1,.80,.55),fuerza=1.0,densida
 if __name__=='__main__':
     import sys,time; from PIL import Image
     t=time.time(); L=[]
-    for f in(60,66,150): d=1-np.exp(-hilos(f,[(-.062,0,.026),(.062,.0,.026)],.30,.26,W=640,trenza=.030)); L.append(d[::-1])
+    for f in(100,104,108): d=1-np.exp(-hilos(f,[(-.086,0,.023),(.086,.0,.023)],.34,.27,W=620,trenza=.030,semilla=3)); L.append(d[::-1])
     print(time.time()-t); Image.fromarray((np.concatenate(L,1)**.7*255).clip(0,255).astype(np.uint8)).save(sys.argv[1])
