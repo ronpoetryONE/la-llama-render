@@ -53,7 +53,7 @@ def construir(s,n):
     for f in range(1,n+1): s.frame_set(f); pos[f]=(fl.matrix_world@Vector((0,0,.0135))).copy()
     s.frame_set(1)
     def fn(f):
-        p=pos[f]; q=(f-1)/(n-1); d=mezcla(.43,3.02,(1-(1-q)**1.9)*suave(min(1,(f+26)/(UNA*1.05)))); j=1-suave((f-6)/(UNA-6))
-        a=alt(f); lat=.105*j; h=.030*j; cp=p+Vector((lat,-d*math.cos(a),-d*math.sin(a)+h)); ang=math.radians(2.05); mz=mezcla(ang,.0,j)
+        p=pos[f]; q=(f-1)/(n-1); d=mezcla(.43,3.35,(1-(1-q)**3.4)*suave(min(1,(f+26)/(UNA*1.05)))); j=1-suave((f-6)/(UNA-6))
+        a=alt(f); lat=.105*j; h=.030*j; cp=p+Vector((lat,-d*math.cos(a),-d*math.sin(a)+h)); ang=math.radians(2.9); mz=mezcla(ang,.0,j)
         return cp,p+Vector((mezcla(0,.088,j),0,math.tan(mz)*d)),45,(cp-p).length
     camina(cam,fn)
