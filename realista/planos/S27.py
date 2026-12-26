@@ -1,6 +1,6 @@
 from taller_vivo import *
 AJUSTES = dict(muestras=26)
-SONIDOS = [(317.78, 'cuenco_canta', 0.6), (320.72, 'cuenco_calla', 0.4), (324.26, 'cuenco_apaga', 0.4), (326.26, 'campanita', 0.3, 'D5'), (327.04, 'campanita', 0.3, 'E5'), (327.5, 'campanita', 0.3, 'F#5'), (328.1, 'campanita', 0.35, 'A5')]
+SONIDOS = [(317.78, 'cuenco_canta', 0.6), (320.72, 'cuenco_calla', 0.4), (324.26, 'cuenco_apaga', 0.4), (326.26, 'campanita', 0.3, 'D5'), (326.42, 'cuero', 0.3), (327.04, 'campanita', 0.3, 'E5'), (327.5, 'campanita', 0.3, 'F#5'), (328.1, 'campanita', 0.35, 'A5'), (328.24, 'cuero', 0.35), (330.4, 'cuero_resbala', 0.25)]
 
 def construir(s, n):
     e = Escena(s, n)
