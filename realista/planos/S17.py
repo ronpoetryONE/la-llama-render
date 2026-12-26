@@ -11,6 +11,7 @@ def construir(s, n):
     g.parche()
     a = amiga(e, loc=(0.24, 0.0, 0.02), semilla=62)
     H = 0.125
+    g.suelo = [(169.5, H)]
     g.K['gira'] = [(1, -52.0, 's')]
     a.K['gira'] = [(1, 52.0, 's')]
     a.p(166.14, 'abierta', dobla=-6, rueda=-10, ant=3)

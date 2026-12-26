@@ -653,7 +653,9 @@ class Guante:
         Z, C = g._boca_z()
         va = np.array([h['vacio'] for h in g.hist])
         mesa = (np.abs(C[:, 0]) < 1.1) & (np.abs(C[:, 1]) < 0.62) & (Z > -0.08)
-        q = np.where(mesa, np.maximum(0, alto - Z), 0) * np.clip(1 - va * 3, 0, 1)
+        su = np.zeros(g.n)
+        [su.__setitem__(slice(max(0, g.e.f(t) - 1), None), z_) for t, z_ in getattr(g, 'suelo', ())]
+        q = np.where(mesa, np.maximum(0, alto + su - Z), 0) * np.clip(1 - va * 3, 0, 1)
         L = np.zeros(g.n)
         co = [1] + sorted((c for c in g.cortes if 1 < c <= g.n)) + [g.n + 1]
         for a, b in zip(co, co[1:]):

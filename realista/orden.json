@@ -1,19 +1,18 @@
 {
- "numero": 1798281221,
+ "numero": 1798281471,
  "version": "final",
  "maquinas": 18,
  "planos": [
-  "S32",
-  "S35",
-  "S25"
+  "S17",
+  "S19"
  ],
  "lotes": [
   {
-   "nombre": "final S25 0de11",
+   "nombre": "final S19 0de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "0/11",
+     "plano": "S19",
+     "parte": "0/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -22,11 +21,11 @@
    ]
   },
   {
-   "nombre": "final S25 1de11",
+   "nombre": "final S19 1de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "1/11",
+     "plano": "S19",
+     "parte": "1/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -35,11 +34,11 @@
    ]
   },
   {
-   "nombre": "final S25 2de11",
+   "nombre": "final S19 2de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "2/11",
+     "plano": "S19",
+     "parte": "2/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -48,11 +47,11 @@
    ]
   },
   {
-   "nombre": "final S25 3de11",
+   "nombre": "final S19 3de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "3/11",
+     "plano": "S19",
+     "parte": "3/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -61,11 +60,11 @@
    ]
   },
   {
-   "nombre": "final S25 4de11",
+   "nombre": "final S19 4de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "4/11",
+     "plano": "S19",
+     "parte": "4/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -74,11 +73,11 @@
    ]
   },
   {
-   "nombre": "final S25 5de11",
+   "nombre": "final S19 5de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "5/11",
+     "plano": "S19",
+     "parte": "5/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -87,11 +86,11 @@
    ]
   },
   {
-   "nombre": "final S25 6de11",
+   "nombre": "final S19 6de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "6/11",
+     "plano": "S19",
+     "parte": "6/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -100,11 +99,11 @@
    ]
   },
   {
-   "nombre": "final S25 7de11",
+   "nombre": "final S19 7de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "7/11",
+     "plano": "S19",
+     "parte": "7/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -113,11 +112,11 @@
    ]
   },
   {
-   "nombre": "final S25 8de11",
+   "nombre": "final S19 8de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "8/11",
+     "plano": "S19",
+     "parte": "8/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -126,11 +125,11 @@
    ]
   },
   {
-   "nombre": "final S25 9de11",
+   "nombre": "final S19 9de10",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "9/11",
+     "plano": "S19",
+     "parte": "9/10",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -139,11 +138,11 @@
    ]
   },
   {
-   "nombre": "final S25 10de11",
+   "nombre": "final S17 0de7",
    "tareas": [
     {
-     "plano": "S25",
-     "parte": "10/11",
+     "plano": "S17",
+     "parte": "0/7",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -152,11 +151,11 @@
    ]
   },
   {
-   "nombre": "final S32 0de8",
+   "nombre": "final S17 1de7",
    "tareas": [
     {
-     "plano": "S32",
-     "parte": "0/8",
+     "plano": "S17",
+     "parte": "1/7",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -165,11 +164,11 @@
    ]
   },
   {
-   "nombre": "final S32 1de8",
+   "nombre": "final S17 2de7",
    "tareas": [
     {
-     "plano": "S32",
-     "parte": "1/8",
+     "plano": "S17",
+     "parte": "2/7",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -178,11 +177,11 @@
    ]
   },
   {
-   "nombre": "final S32 2de8",
+   "nombre": "final S17 3de7",
    "tareas": [
     {
-     "plano": "S32",
-     "parte": "2/8",
+     "plano": "S17",
+     "parte": "3/7",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -191,11 +190,11 @@
    ]
   },
   {
-   "nombre": "final S32 3de8",
+   "nombre": "final S17 4de7",
    "tareas": [
     {
-     "plano": "S32",
-     "parte": "3/8",
+     "plano": "S17",
+     "parte": "4/7",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -204,11 +203,11 @@
    ]
   },
   {
-   "nombre": "final S32 4de8",
+   "nombre": "final S17 5de7",
    "tareas": [
     {
-     "plano": "S32",
-     "parte": "4/8",
+     "plano": "S17",
+     "parte": "5/7",
      "version": "final",
      "paso": 1,
      "escala": 75,
@@ -217,102 +216,11 @@
    ]
   },
   {
-   "nombre": "final S32 5de8",
+   "nombre": "final S17 6de7",
    "tareas": [
     {
-     "plano": "S32",
-     "parte": "5/8",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S32 6de8",
-   "tareas": [
-    {
-     "plano": "S32",
-     "parte": "6/8",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S32 7de8",
-   "tareas": [
-    {
-     "plano": "S32",
-     "parte": "7/8",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S35 0de5",
-   "tareas": [
-    {
-     "plano": "S35",
-     "parte": "0/5",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S35 1de5",
-   "tareas": [
-    {
-     "plano": "S35",
-     "parte": "1/5",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S35 2de5",
-   "tareas": [
-    {
-     "plano": "S35",
-     "parte": "2/5",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S35 3de5",
-   "tareas": [
-    {
-     "plano": "S35",
-     "parte": "3/5",
-     "version": "final",
-     "paso": 1,
-     "escala": 75,
-     "muestras": 14
-    }
-   ]
-  },
-  {
-   "nombre": "final S35 4de5",
-   "tareas": [
-    {
-     "plano": "S35",
-     "parte": "4/5",
+     "plano": "S17",
+     "parte": "6/7",
      "version": "final",
      "paso": 1,
      "escala": 75,
