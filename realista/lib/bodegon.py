@@ -36,7 +36,7 @@ def panecillo(k=0,corte=None,sem=0,esc=1.2,tinte=(.92,.70,.46)):
         def at(n): q=N.nodes.new('ShaderNodeAttribute'); q.attribute_name=n; return q.outputs['Fac']
         tc=N.nodes.new('ShaderNodeTexCoord').outputs['Object']; f=_ruido(N,tc,300,4,.7); g=_ruido(N,tc,60,4,.6); mi=_color(N,(.80,.64,.42),(.93,.84,.66),_rango(N,g,.35,.65,0,1)); mi=_color(N,mi,(.50,.32,.15),_op(N,'MULTIPLY',at('hueco'),.75)); mi=_color(N,mi,(.62,.36,.14),_op(N,'MULTIPLY',at('orilla'),.8))
         K(_color(N,_color(N,s0,tinte,1.0,'MULTIPLY'),mi,at('miga')),b.inputs['Base Color'])
-        r=b.inputs['Roughness']; r0=r.links[0].from_socket if r.links else .7; K(_color(N,r0,.92,at('miga')),r)
+        r=b.inputs['Roughness']; r0=r.links[0].from_socket if r.links else .7; K(_rango(N,at('miga'),0,1,r0,.92) if isinstance(r0,float) else _color(N,r0,(.92,.92,.92),at('miga')),r)
         n0=b.inputs['Normal'].links[0].from_socket if b.inputs['Normal'].links else None; bu=N.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.0007; K(_op(N,'MULTIPLY',at('miga'),.6),bu.inputs['Strength']); K(f,bu.inputs['Height'])
         if n0: K(n0,bu.inputs['Normal'])
         K(bu.outputs[0],b.inputs['Normal'])

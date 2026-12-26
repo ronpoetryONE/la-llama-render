@@ -1,7 +1,7 @@
 from nucleo import *
 from espejo import *
 import numpy as np
-AJUSTES=dict(muestras=34,paso=2)
+AJUSTES=dict(muestras=34,paso=1)
 LLENA=14   # cuadro en que el puno empieza a abrirse
 SONIDOS=[(LLENA,'cloth',.13,'largo')]
 # Guante de cuero modelado en reposo: dedos hacia +y, dorso hacia +z, pulgar hacia +x. Es guante: costuras, boca abierta y vacio por dentro.

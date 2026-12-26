@@ -21,5 +21,5 @@ def construir(s,n):
     for f in range(1,n+1):
         u=.37+1.27*(f-1)/(n-1); h=u%1; e=math.sin(math.pi*h); az=mezcla(-1.02,.98,h); el=math.radians(10+27*e); d=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),-math.sin(el)))
         S.rotation_euler=d.to_track_quat('-Z','Y').to_euler(); S.keyframe_insert('rotation_euler',frame=f); q=suave(min(1,min(h,1-h)/.13)); S.data.energy=8.0*q; S.data.keyframe_insert('energy',frame=f); S.data.color=mezcla((1,.60,.36),(1,.90,.76),e); S.data.keyframe_insert('color',frame=f)
-        bg.inputs[1].default_value=.42-.33*q; bg.inputs[1].keyframe_insert('default_value',frame=f); L.data.energy=46-35*q; L.data.keyframe_insert('energy',frame=f)
+        w=suave(min(1,h/.36,(1-h)/.13)); bg.inputs[1].default_value=.42-.33*w; bg.inputs[1].keyframe_insert('default_value',frame=f); L.data.energy=46-35*w; L.data.keyframe_insert('energy',frame=f)
     c=camara((.0,-1.05,.30),(0,.04,.085),63,foco=(0,.0,.09),f=4); recorrido(c,[(1,(.05,-1.12,.31),(.0,.04,.088)),(n,(.03,-1.02,.29),(.0,.04,.082))])
