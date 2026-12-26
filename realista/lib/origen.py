@@ -87,3 +87,40 @@ def bruma_oro(y,ancho,alto,alfa,sem,color=(.55,.30,.13),az=0.,vel=.12,x=0,rizo=1
     a=k.m('SUBTRACT',k.m('ARCTAN2',sx.outputs[0],sx.outputs[1]),az); w=k.m('EXPONENT',k.m('MULTIPLY',k.m('MULTIPLY',a,a),-1/.30**2))
     e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(w,sombra,color)); tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],k.m('MULTIPLY',d,alfa)); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
     o=malla('BrumaOro',[(x-ancho/2,y,0),(x+ancho/2,y,0),(x+ancho/2,y,alto),(x-ancho/2,y,alto)],[(0,1,2,3)],M); o.visible_shadow=False; o.visible_diffuse=False; return o
+def mat_hierba(tono=(.52,.33,.115),seca=.6):
+    """Hierba alta seca: refleja poco y deja pasar mucho la luz (a contraluz se enciende). El tono cambia por mata y de la raiz a la punta."""
+    M=bpy.data.materials.new('Hierba'); M.use_nodes=True; k=_N(M.node_tree); M.node_tree.nodes.remove(M.node_tree.nodes['Principled BSDF']); out=M.node_tree.nodes['Material Output']
+    oi=k.n('ShaderNodeObjectInfo').outputs['Random']; at=k.n('ShaderNodeAttribute',attribute_name='tono'); sx=k.n('ShaderNodeSeparateColor'); k.pon(sx.inputs[0],at.outputs['Color'])
+    alto,az_,esp=sx.outputs[0],sx.outputs[1],sx.outputs[2]
+    c=k.mix(k.m('MULTIPLY',az_,.75),tono,(.40,.36,.12)); c=k.mix(k.m('MULTIPLY',oi,.55),c,(.60,.30,.10)); c=k.mix(k.mr(alto,0,.55,1,0),c,(.075,.062,.026)); c=k.mix(k.m('MULTIPLY',esp,.8),c,(.74,.52,.28))
+    d=k.n('ShaderNodeBsdfDiffuse'); k.pon(d.inputs[0],c); t=k.n('ShaderNodeBsdfTranslucent'); k.pon(t.inputs[0],k.mix(1.,c,(1.25,1.0,.62),'MULTIPLY')); m=k.n('ShaderNodeMixShader'); m.inputs[0].default_value=.62; k.pon(m.inputs[1],d.outputs[0]); k.pon(m.inputs[2],t.outputs[0])
+    g=k.n('ShaderNodeBsdfGlossy'); g.inputs['Roughness'].default_value=.42; g.inputs[0].default_value=(1,.9,.7,1); m2=k.n('ShaderNodeMixShader'); m2.inputs[0].default_value=.06; k.pon(m2.inputs[1],m.outputs[0]); k.pon(m2.inputs[2],g.outputs[0]); k.pon(out.inputs[0],m2.outputs[0]); return M
+def mata(sem,m,hojas=70,espigas=16,alto=1.05,radio=.20,ancho=.0052):
+    """Una mata de hierba alta con espigas plumosas. Devuelve la malla (datos) para instanciar."""
+    R=random.Random(sem); V=[];C=[];T=[]
+    def cinta(base,dirx,h,cae,an,a,seg=6,esp=0):
+        b=len(V); lat=Vector((-math.sin(a),math.cos(a),0)); g=R.random()
+        for i in range(seg+1):
+            t=i/seg; p=base+Vector((dirx.x*cae*t**2.1,dirx.y*cae*t**2.1,h*t-cae*.42*t**3.2)); w=an*(1-t**2.4)*(.55+.45*min(1,t*4))+.0003
+            V.extend((p-lat*w,p+lat*w)); T.extend([(t,g,esp)]*2)
+        for i in range(seg): C.append((b+2*i,b+2*i+1,b+2*i+3,b+2*i+2))
+        return V[-1]
+    for i in range(hojas):
+        a=R.uniform(0,6.283); r=radio*R.random()**.7; q=a+R.uniform(-.9,.9); h=alto*R.uniform(.38,.86); cinta(Vector((r*math.cos(a),r*math.sin(a),-.05)),Vector((math.cos(q),math.sin(q))),h,h*R.uniform(.10,.62),ancho*R.uniform(.7,1.3),R.uniform(0,6.283))
+    for i in range(espigas):
+        a=R.uniform(0,6.283); r=radio*R.random(); q=a+R.uniform(-.8,.8); h=alto*R.uniform(.88,1.28); ca=h*R.uniform(.05,.26); d=Vector((math.cos(q),math.sin(q))); B=Vector((r*math.cos(a),r*math.sin(a),-.05)); cinta(B,d,h,ca,ancho*.34,R.uniform(0,6.283),7)
+        L=alto*R.uniform(.13,.22)
+        for j in range(26):      # espiguillas
+            t=1-(j/26)*L/h; p=B+Vector((d.x*ca*t**2.1,d.y*ca*t**2.1,h*t-ca*.42*t**3.2)); w=R.uniform(0,6.283); l=(.007+.020*math.sin(math.pi*min(1,(j+2)/24)))*R.uniform(.7,1.2)*alto; u=Vector((math.cos(w)*.62,math.sin(w)*.62,.78))*l; n=Vector((-math.sin(w),math.cos(w),0))*.0017*alto; b=len(V); V.extend((p,p+u*.5+n,p+u,p+u*.5-n)); T.extend([(1,R.random(),1)]*4); C.append((b,b+1,b+2,b+3))
+    me=bpy.data.meshes.new('Mata'); me.from_pydata(V,[],C); me.update(); at=me.color_attributes.new('tono','FLOAT_COLOR','POINT'); at.data.foreach_set('color',[x for q in T for x in(*q,1)]); me.materials.append(m); return me
+def pradera(puntos,mallas_,sem=1,viento=.055,dirv=(1,.25)):
+    """puntos=[(x,y,z,escala)]. Instancia matas y las mece con una racha que recorre el campo."""
+    R=random.Random(sem); obs=[]; col=bpy.data.collections.new('Pradera'); bpy.context.scene.collection.children.link(col); dv=Vector((*dirv,0)).normalized(); P=[]
+    for x,y,z,e in puntos:
+        o=bpy.data.objects.new('M',R.choice(mallas_)); col.objects.link(o); rz=R.uniform(0,6.283); o.rotation_mode='QUATERNION'; o.scale=(e*R.uniform(.85,1.15),)*2+(e*R.uniform(.8,1.2),); o.location=(x,y,z); obs.append(o); P.append((x,y,rz,R.uniform(0,6.28),Euler((R.uniform(-.08,.08),R.uniform(-.08,.08),rz)).to_quaternion()))
+    ax=Vector((-dv.y,dv.x,0)); from mathutils import Quaternion as Q
+    def cuadro(f):
+        t=f/24
+        for o,(x,y,rz,fa,q) in zip(obs,P):
+            u=x*dv.x+y*dv.y; w=viento*(.55+.55*math.sin(u*.42-t*1.15)+.30*math.sin(u*1.3-t*2.0+fa*.4)+.16*math.sin(t*3.1+fa)); o.rotation_quaternion=Q(ax,w)@q
+    al_cuadro(cuadro); return obs
