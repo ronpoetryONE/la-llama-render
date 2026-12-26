@@ -221,6 +221,172 @@ def letras(e, texto, alto=0.05, loc=(0, 0, 0), rot=(90, 0, 0), fuente=os.path.jo
         R.une(al, b.inputs['Alpha'])
     return raiz
 
+def bordar(e, texto, alto, loc, palabras, sale=None, rot=(90, 0, 0), fuente=os.path.join(RAIZ, 'lib', 'datos', 'cormorant.ttf'), paso=0.0019, grosor=0.00104, angulo=28, dura=0.3, brillo=0.1, semilla=3, engorda=0.0006, peso=0.0011):
+    from mathutils.geometry import interpolate_bezier
+    rn = random.Random(semilla)
+    vl = bpy.context.view_layer
+    ft = bpy.data.fonts.load(fuente, check_existing=True)
+    W = texto.split()
+
+    def curvas(t):
+        c = bpy.data.curves.new('Letras', 'FONT')
+        c.body = t
+        c.size = alto
+        c.align_x = 'LEFT'
+        c.resolution_u = 6
+        c.offset = peso
+        c.font = ft
+        o = bpy.data.objects.new('Letras', c)
+        e.s.collection.objects.link(o)
+        vl.update()
+        [x.select_set(False) for x in list(vl.objects) if x]
+        vl.objects.active = o
+        o.select_set(True)
+        bpy.ops.object.convert(target='CURVE')
+        o = bpy.context.object
+        L = []
+        for sp in o.data.splines:
+            if sp.type == 'BEZIER':
+                B = sp.bezier_points
+                k = len(B)
+                P = []
+                [P.extend(interpolate_bezier(B[i].co, B[i].handle_right, B[(i + 1) % k].handle_left, B[(i + 1) % k].co, 9)[:-1]) for i in range(k)]
+            else:
+                P = [Vector(q.co[:3]) for q in sp.points]
+            L.append([(q.x, q.y) for q in P])
+        bpy.data.objects.remove(o)
+        return L
+    T = curvas(texto)
+    x0 = min((q[0] for P in T for q in P))
+    x1 = max((q[0] for P in T for q in P))
+    cx = (x0 + x1) / 2
+    cnt = [len(curvas(' '.join(W[:i + 1]))) for i in range(len(W))]
+    ini = [0] + cnt[:-1]
+    ca, sa = (math.cos(math.radians(angulo)), math.sin(math.radians(angulo)))
+    vs, fs, tu, ts, lo = ([], [], [], [], [])
+    cam = []
+    for k, t0 in enumerate(palabras):
+        E = []
+        for P in T[ini[k]:cnt[k]]:
+            R_ = [(x * ca + y * sa, -x * sa + y * ca) for x, y in P]
+            E += list(zip(R_, R_[1:] + R_[:1]))
+        v0 = min((a[1] for a, _ in E))
+        v1 = max((a[1] for a, _ in E))
+        S = []
+        v = v0 + paso * 0.5
+        while v < v1:
+            X = sorted((a[0] + (v - a[1]) / (b[1] - a[1]) * (b[0] - a[0]) for a, b in E if (a[1] <= v) != (b[1] <= v)))
+            for a, b in zip(X[::2], X[1::2]):
+                if b - a > 0.00025:
+                    S.append((a - engorda, b + engorda, v))
+            v += paso
+        C = [((a + b) / 2 * ca - v * sa, (a + b) / 2 * sa + v * ca) for a, b, v in S]
+        wx0 = min((c[0] for c in C))
+        wx1 = max((c[0] for c in C))
+        for (a, b, v), (px, py) in zip(S, C):
+            u = (px - wx0) / max(1e-06, wx1 - wx0)
+            f0 = e.f(t0) - 2 + dura * 24 * (u * 0.86 + 0.14 * (1 - py / alto) * 0.5 + 0.03 * rn.random())
+            f1 = 1000000.0
+            if sale:
+                q = (px - x0) / (x1 - x0)
+                f1 = e.f(sale[0]) + (sale[1] - sale[0]) * 24 * ((1 - q) * 0.85 + 0.12 * rn.random())
+            n0 = len(vs)
+            m_ = max(4, min(10, int((b - a) / 0.0011) + 4))
+            al = min(0.0021, 0.0005 + (b - a) * 0.2)
+            g = grosor * rn.uniform(0.9, 1.08)
+            z0 = rn.uniform(-8e-05, 8e-05)
+            v += rn.uniform(-6e-05, 6e-05)
+            for i in range(m_):
+                w = i / (m_ - 1)
+                x = a + (b - a) * w
+                z = al * math.sin(math.pi * w) ** 0.6 + z0
+                r = g * (0.55 + 0.45 * math.sin(math.pi * w) ** 0.4)
+                for j in range(7):
+                    an = j / 7 * math.tau
+                    y = v + r * math.cos(an)
+                    vs.append((x * ca - y * sa - cx, x * sa + y * ca, z + r * math.sin(an)))
+                    tu.append(f0)
+                    ts.append(f1)
+                    lo.append(x)
+            for i in range(m_ - 1):
+                for j in range(7):
+                    fs.append((n0 + i * 7 + j, n0 + i * 7 + (j + 1) % 7, n0 + (i + 1) * 7 + (j + 1) % 7, n0 + (i + 1) * 7 + j))
+        for P in T[ini[k]:cnt[k]]:
+            Q = [Vector(q) for q in P]
+            Q = [q for i, q in enumerate(Q) if (q - Q[i - 1]).length > 1e-06]
+            D_ = [(b - a).length for a, b in zip(Q, Q[1:] + Q[:1])]
+            tot = sum(D_)
+            m_ = max(12, int(tot / 0.0011))
+            ac = [0]
+            [ac.append(ac[-1] + d) for d in D_]
+            X = Q + [Q[0]]
+            pts = []
+            for i in range(m_):
+                d = tot * i / m_
+                j = next((j for j in range(len(D_)) if ac[j + 1] >= d))
+                pts.append(X[j].lerp(X[j + 1], (d - ac[j]) / max(1e-09, D_[j])))
+            n0 = len(vs)
+            g = grosor * 0.62
+            for i, q in enumerate(pts):
+                tg = (pts[(i + 1) % m_] - pts[i - 1]).normalized()
+                nr = Vector((-tg.y, tg.x))
+                u = (q.x - wx0) / max(1e-06, wx1 - wx0)
+                f0 = e.f(t0) - 3 + dura * 24 * (u * 0.88 + 0.12 * (1 - q.y / alto) * 0.5)
+                f1 = 1000000.0
+                if sale:
+                    w = (q.x - x0) / (x1 - x0)
+                    f1 = e.f(sale[0]) + (sale[1] - sale[0]) * 24 * ((1 - w) * 0.85 + 0.12)
+                for j in range(6):
+                    an = j / 6 * math.tau
+                    y = q + nr * (g * math.cos(an))
+                    vs.append((y.x - cx, y.y, g * 0.5 + g * math.sin(an)))
+                    tu.append(f0)
+                    ts.append(f1)
+                    lo.append(tot * i / m_)
+            for i in range(m_):
+                a = n0 + i * 6
+                b = n0 + (i + 1) % m_ * 6
+                for j in range(6):
+                    fs.append((a + j, a + (j + 1) % 6, b + (j + 1) % 6, b + j))
+        cam.append((t0 - 2 / 24, t0 - 2 / 24 + dura, wx0 - cx, wx1 - cx))
+    m = mat('OroCosido', (0.86, 0.5, 0.15), 0.3, 0.75, emision=(1, 0.4, 0.08), fuerza=1)
+    N = m.node_tree
+    R = Red(N)
+    b = N.nodes['Principled BSDF']
+    A = lambda q: R.nodo('ShaderNodeAttribute', attribute_name=q).outputs['Fac']
+    ah = R.nodo('ShaderNodeValue').outputs[0]
+    for f in range(1, e.n + 1):
+        ah.default_value = f
+        ah.keyframe_insert('default_value', frame=f)
+    ed = R.m('SUBTRACT', ah, A('turno'))
+    fin = R.m('SUBTRACT', A('suelta'), ah)
+    al = R.m('MULTIPLY', R.m('GREATER_THAN', ed, 0), R.m('GREATER_THAN', fin, 0))
+    R.une(al, b.inputs['Alpha'])
+    ch = R.m('EXPONENT', R.m('MULTIPLY', R.m('MAXIMUM', ed, 0), -0.24))
+    cf = R.m('EXPONENT', R.m('MULTIPLY', R.m('MAXIMUM', fin, 0), -0.6))
+    h = R.m('ADD', 0.5, R.m('MULTIPLY', R.m('SINE', R.m('MULTIPLY', A('largo'), math.tau / 0.0021)), 0.5))
+    R.une(R.m('MULTIPLY', R.m('ADD', 0.45, R.m('MULTIPLY', h, 0.8)), R.m('ADD', brillo, R.m('ADD', R.m('MULTIPLY', ch, 5.5), R.m('MULTIPLY', cf, 4)))), b.inputs['Emission Strength'])
+    bu = R.nodo('ShaderNodeBump')
+    bu.inputs['Distance'].default_value = 0.0006
+    bu.inputs['Strength'].default_value = 0.9
+    R.une(h, bu.inputs['Height'])
+    R.une(bu.outputs[0], b.inputs['Normal'])
+    o = malla('Bordada', vs, fs, m, True)
+    for q, v in (('turno', tu), ('suelta', ts), ('largo', lo)):
+        at = o.data.attributes.new(q, 'FLOAT', 'POINT')
+        at.data.foreach_set('value', np.array(v, 'f4'))
+    o.location = loc
+    o.rotation_euler = [math.radians(a) for a in rot]
+    o.visible_shadow = False
+
+    def chispa(t):
+        for a, b_, p, q in cam:
+            if a <= t <= b_:
+                u = (t - a) / (b_ - a)
+                return Vector(loc) + Vector((p + (q - p) * u, -0.006, alto * (0.26 + 0.15 * math.sin(u * (q - p) / alto * 6))))
+        return None
+    return (o, chispa)
+
 def enjambre(e, objs, estados, nombre='Enjambre'):
     import atexit
     dr = os.path.join(RAIZ, 'salida', 'sim')

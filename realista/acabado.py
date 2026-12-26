@@ -70,19 +70,23 @@ sal = a.salida or f'{R}/salida/planos/{a.plano}.mov'
 os.makedirs(os.path.dirname(sal), exist_ok=True)
 tmp = sal.replace('.mov', '.tmp.mov')
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr48le', '-s', f'{W}x{H}', '-r', '24', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '11', '-pix_fmt', 'yuv420p10le', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', tmp], stdin=subprocess.PIPE)
+sys.path.insert(0, f'{R}/lib')
+import tiempos, calma
+from functools import lru_cache
+crudo = lru_cache(12)(lambda i: leer(fs[i]))
+seguidos = all((y - x == 1 for x, y in zip(nums, nums[1:])))
+listo = lru_cache(3)(lambda i: calma.calma(crudo, i, len(fs)) if seguidos else crudo(i))
 t0 = time.time()
 k = 0
-A = leer(fs[0])
-B = leer(fs[1]) if len(fs) > 1 else A
-sys.path.insert(0, f'{R}/lib')
-import tiempos
+A = listo(0)
+B = listo(1) if len(fs) > 1 else A
 hi, ho = (0, 0) if a.sin_margen or a.limite else tiempos.margenes(PLAN, a.plano)
 tot = n + hi + ho
 for j in range(tot):
     f = min(max(tiempos.cuadro(j, n, hi, ho), 1), n)
     while k < len(nums) - 2 and f >= nums[k + 1]:
         k += 1
-        A, B = (B, leer(fs[k + 1]))
+        A, B = (B, listo(k + 1))
     im = A if abs(f - nums[k]) < 0.04 else B if abs(f - nums[min(k + 1, len(nums) - 1)]) < 0.04 else entre(A, B, (f - nums[k]) / (nums[k + 1] - nums[k]))
     ff.stdin.write(terminar(im).tobytes())
 ff.stdin.close()
