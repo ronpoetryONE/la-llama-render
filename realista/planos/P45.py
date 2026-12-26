@@ -1,6 +1,6 @@
 from nucleo import *
 from bloqueg import *
-AJUSTES=dict(muestras=28,paso=4)
+AJUSTES=dict(muestras=20,paso=4)
 def construir(s,n):
     # Cenital: el bote da vueltas junto a la luz del centro. Nosotros vemos la luz; desde el agua, el muro la tapa.
     rnd=random.Random(5); ALT=2.0

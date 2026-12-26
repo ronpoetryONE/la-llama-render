@@ -36,13 +36,13 @@ def construir(s,n):
     ba=b.inputs['Base Color'].links[0].from_socket; k.pon(b.inputs['Base Color'],k.mix(h,ba,k.mix(1.,ba,(.30,.33,.38),'MULTIPLY'))); plano(120,(0,40,0),F)
     for i in range(6): caja((13-i*.9,1.1*(6-i)*2,.34),(0,ys,.17+i*.34),pie,.05)   # gradas vacias bajo la esfera
     R=2.35; C0=(0,ys,9.2)
-    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,.8),(1.,.27,.035),(1.,.55,.16))); q.pon(e.inputs[1],q.m('ADD',.75,q.m('MULTIPLY',q.m('POWER',f,1.7),1.9))); q.pon(out.inputs[0],e.outputs[0])
+    M,q,out=vacio('Ser'); lw=q.n('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; f=q.m('SUBTRACT',1.,lw.outputs['Facing'],sat=True); e=q.n('ShaderNodeEmission'); q.pon(e.inputs[0],q.mix(q.m('POWER',f,.8),(1.,.38,.035),(1.,.68,.15))); q.pon(e.inputs[1],q.m('ADD',.75,q.m('MULTIPLY',q.m('POWER',f,1.7),1.9))); q.pon(out.inputs[0],e.outputs[0])
     bpy.ops.mesh.primitive_uv_sphere_add(segments=128,ring_count=64,radius=R,location=C0); e=bpy.context.object; e.data.materials.append(M); e.data.shade_smooth(); e.visible_diffuse=False; e.visible_shadow=False
-    l=luz('POINT',C0,30000,tam=R,color=(1,.60,.27)); l.visible_glossy=False; l.visible_camera=False
+    l=luz('POINT',C0,30000,tam=R,color=(1,.66,.27)); l.visible_glossy=False; l.visible_camera=False
     # aire: la esfera enciende la bruma en capas (1/distancia)
     for y,al in((ys+3,1.0),(ys-9,.42),(ys-20,.22),(ys-30,.12)):
         M,q,out=vacio('Aire'); g=q.n('ShaderNodeNewGeometry').outputs['Position']; sx=q.n('ShaderNodeSeparateXYZ'); q.pon(sx.inputs[0],g); dx=sx.outputs[0]; dz=q.m('SUBTRACT',sx.outputs[2],C0[2]); r=q.m('SQRT',q.m('ADD',q.m('MULTIPLY',dx,dx),q.m('MULTIPLY',dz,dz)))
-        nn=q.ruido(q.mapa(g,(.11,1,.16)).outputs[0],1,5,w=q.tiempo(.05)); f=q.m('MULTIPLY',q.m('DIVIDE',al*.34,q.m('ADD',r,1.6)),q.m('EXPONENT',q.m('MULTIPLY',r,-.075))); f=q.m('MULTIPLY',f,q.mr(nn,.25,.75,.45,1.5)); em=q.n('ShaderNodeEmission'); em.inputs[0].default_value=(1,.52,.20,1); q.pon(em.inputs[1],f); tr=q.n('ShaderNodeBsdfTransparent'); ad=q.n('ShaderNodeAddShader'); q.pon(ad.inputs[0],em.outputs[0]); q.pon(ad.inputs[1],tr.outputs[0]); q.pon(out.inputs[0],ad.outputs[0])
+        nn=q.ruido(q.mapa(g,(.11,1,.16)).outputs[0],1,5,w=q.tiempo(.05)); f=q.m('MULTIPLY',q.m('DIVIDE',al*.34,q.m('ADD',r,1.6)),q.m('EXPONENT',q.m('MULTIPLY',r,-.075))); f=q.m('MULTIPLY',f,q.mr(nn,.25,.75,.45,1.5)); em=q.n('ShaderNodeEmission'); em.inputs[0].default_value=(1,.58,.18,1); q.pon(em.inputs[1],f); tr=q.n('ShaderNodeBsdfTransparent'); ad=q.n('ShaderNodeAddShader'); q.pon(ad.inputs[0],em.outputs[0]); q.pon(ad.inputs[1],tr.outputs[0]); q.pon(out.inputs[0],ad.outputs[0])
         o=plano(18,(0,y,14),M,1,28); o.rotation_euler=(math.pi/2,0,0); o.visible_shadow=False; o.visible_diffuse=False
     # resto de noche azul por la entrada, detras de camara
     luz('AREA',(0,-7,16),1500,(0,22,4),14,(.32,.52,1.0))

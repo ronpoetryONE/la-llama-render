@@ -1,6 +1,6 @@
 from nucleo import *
 from bloqueg import *
-AJUSTES=dict(muestras=32,paso=3)
+AJUSTES=dict(muestras=20,paso=3)
 def construir(s,n):
     # Un ojo de metal: se abre y se cierra, busca, y en su vidrio solo pasan formas grises.
     s.cycles.glossy_bounces=4; s.cycles.transmission_bounces=10; s.cycles.transparent_max_bounces=8; s.cycles.adaptive_threshold=.03

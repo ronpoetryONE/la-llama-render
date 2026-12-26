@@ -1,7 +1,7 @@
 """ADN. Una doble helice de materia blanda, no de tubos: superficie molecular fundida, translucida, con la luz naciendo en las bases."""
 from bloque_c import *
 from nucleo import *
-AJUSTES=dict(muestras=32)
+AJUSTES=dict(muestras=16)
 A=.001   # 1 angstrom = 1 mm
 def helice(nbp,sem=0,fino=.00045):
     rnd=random.Random(sem); g=np.random.default_rng(sem); h=3.32; paso=math.radians(34.3); men=math.radians(148); L=nbp*h
@@ -36,6 +36,7 @@ def helice(nbp,sem=0,fino=.00045):
     m=un.modifiers.new('Funde','REMESH'); m.mode='VOXEL'; m.voxel_size=fino; m.use_smooth_shade=True; m=un.modifiers.new('Alisa','SMOOTH'); m.factor=.5; m.iterations=7
     return un
 def construir(s,n):
+    s.cycles.transmission_bounces=5; s.cycles.max_bounces=6; s.cycles.diffuse_bounces=1; s.cycles.glossy_bounces=2; s.cycles.adaptive_threshold=.05; s.cycles.sample_clamp_indirect=3
     # piel unica: transparente y fria por fuera, brasa hacia el eje (la luz nace en la informacion)
     def piel(k):
         M,a=material('Piel'); p=a.obj('Object'); x,y,z=a.xyz(p); t=z/(A*3.32*N[k])+.5; sm=SEM[k]

@@ -1,6 +1,6 @@
 from nucleo import *
 from bloqueg import *
-AJUSTES=dict(muestras=28,paso=6)
+AJUSTES=dict(muestras=22,paso=6)
 def libro_abierto(mp,mt_,semilla):
     """Libro abierto con lomo hundido y hojas que se curvan; el papel lleva renglones grises, no palabras."""
     r=random.Random(semilla); g=vacio(); W,H=.125,.185; ap=r.uniform(.35,.65)

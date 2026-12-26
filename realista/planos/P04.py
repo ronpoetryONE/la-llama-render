@@ -1,6 +1,6 @@
 from nucleo import *
 from efectos_a import *
-AJUSTES=dict(muestras=30,paso=3)
+AJUSTES=dict(muestras=20,paso=3)
 def construir(s,n):
     # Una lente de laton cuelga de su cadena y pasa como un pendulo lento ante lo que hay en el mundo: piedra, flor, fruto, caracola. Refraccion real.
     s.cycles.transmission_bounces=8; s.cycles.max_bounces=9; s.cycles.diffuse_bounces=2; s.cycles.adaptive_threshold=.06; s.cycles.blur_glossy=0

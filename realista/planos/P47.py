@@ -1,7 +1,7 @@
 from nucleo import *
 from bloqueg import *
 from carta import *
-AJUSTES=dict(muestras=40)
+AJUSTES=dict(muestras=36)
 def construir(s,n):
     # La lupa lee letra por letra y se detiene donde deberia estar la firma: solo papel.
     s.cycles.transmission_bounces=10
