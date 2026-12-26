@@ -53,13 +53,13 @@ def tronco_():
     on=(a.ruido(a.vm('ADD',a.vm('SCALE',de,.75),a.vec(0,0,r*9)),1,3,.55)-.5)*.0085+(a.ruido(p,28,3)-.5)*.0024+(a.ruido(p,150,3)-.5)*.0009; rr=r*(1+(a.ruido(a.vm('SCALE',de,.8),1,2)-.5)*.22)+on*a.rango(r,0,.02)
     lento=a.ruido(a.vec(rr*70,0,0),1,4,.75); an_=(rr+(lento-.5)*.0085)*760; fa=a.m('FRACT',an_); an_i=a.m('FLOOR',an_); inten=E(a,a.nodo('ShaderNodeTexWhiteNoise',{'W':an_i},noise_dimensions='1D').outputs[0])
     tar=a.m('POWER',a.rango(fa,.10,.93),1.35)*a.rango(fa,.94,1,1,0); tar=tar*(inten*.5+.5); ra=a.ruido(a.vec(an*95,r*26,0),1,3,.7); rad=a.rango(ra,.58,.74)
-    gri=a.voro(a.vec(an*2.1,r*5,0),1,'DISTANCE_TO_EDGE',dim='2D'); fib=a.ruido(p,2600,4,.7); poro=a.rango(a.voro(p,1700,'F1',dim='2D'),.10,.26,1,0)*(1-tar)
+    gri=a.voro(a.vec(an*2.1,r*5,0),1,'DISTANCE_TO_EDGE',dim='2D'); fib=a.ruido(p,2600,4,.7); poro=a.rango(a.voro(p,3100,'F1',dim='2D'),.08,.22,1,0)*(1-tar)
     # grietas radiales de secado: cunas que se abren hacia afuera
     G=None
     for ang,r0,w in((.72,.004,.028),(2.55,.012,.018),(4.05,.003,.022),(5.35,.020,.016),(3.3,.026,.012)):
         d=a.m('ABSOLUTE',a.m('SUBTRACT',a.m('WRAP',an-ang+(a.ruido(a.vec(r*70,ang,0),1,4)-.5)*.16,math.pi,-math.pi),0)); g=a.rango(d-a.rango(r,r0,r0+.055,0,w*1.0,'LINEAR'),-.004,.004,1,0)*a.rango(r,r0,r0+.004); G=g if G is None else a.m('MAXIMUM',G,g)
-    alb=a.rango(r+on,.030,.050); cl=a.mix(alb,(.50,.25,.095),(.66,.40,.17)); os=a.mix(alb,(.035,.011,.004),(.105,.040,.012)); c=a.mix(tar,cl,os); c=a.mix(rad*.28,c,(.80,.55,.29)); c=a.mix(a.ruido(p,40,5,.65)*.35,c,(.20,.095,.04)); c=a.mix(a.rango(r,.0008,.0022,.85,0),c,(.09,.035,.014)); c=a.mix(poro*.45,c,(.12,.05,.02)); c=a.mix(G,c,(.008,.004,.002))
-    sie=a.m('SINE',(x*.8+y*.6+(a.ruido(p,9,2)-.5)*.01)*2600); a.pon(Base_Color=c,Roughness=.62-tar*.18+fib*.12,Normal=a.bump(tar*.35+fib*.5-poro*.5-G*7+sie*.10+rad*.2,.00026,.9),Coat_Weight=.10,Coat_Roughness=.35)
+    alb=a.rango(r+on,.030,.050); cl=a.mix(alb,(.50,.25,.095),(.66,.40,.17)); os=a.mix(alb,(.035,.011,.004),(.105,.040,.012)); c=a.mix(tar,cl,os); c=a.mix(rad*.28,c,(.80,.55,.29)); c=a.mix(a.ruido(p,40,5,.65)*.35,c,(.20,.095,.04)); c=a.mix(a.rango(r,.0008,.0022,.85,0),c,(.09,.035,.014)); c=a.mix(poro*.30,c,(.12,.05,.02)); c=a.mix(G,c,(.008,.004,.002))
+    sie=a.m('SINE',(x*.8+y*.6+(a.ruido(p,9,2)-.5)*.01)*2600); a.pon(Base_Color=c,Roughness=.62-tar*.18+fib*.12,Normal=a.bump(tar*.35+fib*.5-poro*.12-G*7+sie*.10+rad*.2,.00026,.9),Coat_Weight=.10,Coat_Roughness=.35)
     o=disco(.13,40,200,lambda r,t:.0006*math.sin(t*2+1)*r,M); L=[luz('SPOT',(-.40,.22,.090),29,(-.004,.002,0),.014,(1.0,.72,.42),angulo=math.radians(13),mezcla=1.0),luz('AREA',(.24,-.05,.16),.28,(0,0,0),.12,(.48,.66,1.0))]; return [o]+L
 def construir(s,n):
     G=[hoja_(),nautilo_(),tronco_()]; cielo('lythwood_room',.05,visible=False); w=s.world
