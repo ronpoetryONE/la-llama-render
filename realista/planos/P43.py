@@ -1,7 +1,7 @@
 from nucleo import *
 from bloqueg import *
 import taller as TL
-AJUSTES=dict(muestras=22,paso=4)
+AJUSTES=dict(muestras=20,paso=4)
 SONIDOS=[]          # nadie se mueve: el silencio de la sala es la accion
 def libro_abierto(mp,mt_,semilla):
     """Libro abierto con lomo hundido y hojas que se curvan; el papel lleva renglones grises, no palabras."""
@@ -66,7 +66,6 @@ def construir(s,n):
     for j in range(7): z=j*1.2; o=caja((A,.075,.05 if j%3 else .10),(0,F-.004,z),hi,.006)
     # --- sala: muros en penumbra con pilastras, piso de piedra pulida
     pared=pbr('grey_plaster_02','2k',.35,1.0,tinte=(.42,.46,.42)); piso=pbr('herringbone_parquet','2k',.62,.8,tinte=(.44,.40,.36),rug=.60)
-    N,K,mt,mz,ruido=nodos(piso); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; K(mt('ADD',.12,mt('MULTIPLY',ruido(g,.9,6,.62),.32)),N.nodes['Principled BSDF'].inputs['Roughness'])      # cera gastada por los pasos, sin cortes de textura
     plano(30,(0,-3,0),piso,1)
     for l in(-1,1):
         caja((.3,26,9),(l*(A/2+.15),-4,4.5),pared,.01)
@@ -112,7 +111,7 @@ def construir(s,n):
     polvo(500,(0,3.0,2.4),(8,9,3.8),.0032,(.10,-.05,.05),(1,.9,.7),0,semilla=5)
     niebla((A+.1,16,8),(0,1,3.0),.0062,.72,(.90,.96,1.0))
     s.cycles.volume_max_steps=16; s.cycles.adaptive_threshold=.04
-    luz('AREA',(0,-7,6.0),44,(0,0,.5),5,FRIO)
+    luz('AREA',(0,-7,6.0),66,(0,0,.5),5,FRIO)
     y0=6.1-6*1.42                             # primera fila, la que se lee
     luz('AREA',(0,6.4,5.6),520,(0,y0-.3,.4),3.2,(1.0,.76,.50))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
     c=camara((.38,y0-2.2,1.12),(.05,8.5,.4),30,foco=(.86,y0-.05,.50),f=2.0)
