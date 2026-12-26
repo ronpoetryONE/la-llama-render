@@ -1,7 +1,7 @@
 from nucleo import *
 from espejo import *
 AJUSTES=dict(muestras=22,paso=2)
-HUNDE=1; SUBE=108   # burbujas: mientras se hunde y cuando la luz lo levanta
+HUNDE=1; SUBE=92   # burbujas: mientras se hunde y cuando la luz lo levanta
 SONIDOS=[(HUNDE,'v2_burbujas',.12,'largo'),(SUBE,'v2_burbujas',.08,'largo')]
 BAJA=[(78,6.6),(122,-3.4)]   # frente del haz: cruza el farol hacia el cuadro 108 («Dios quien lo rescato»)
 SUP=5.2
@@ -67,7 +67,7 @@ def construir(s,n):
     polvo(1100,(0,.5,1.2),(3.2,3.2,6.5),.0016,(.012,.006,-.03),(.75,.85,.8),.03,3); polvo(150,(0,-.7,1.2),(1.2,.6,6.5),.0016,(.02,.0,-.02),(.75,.85,.8),.03,9)
     vid=mat('Burbuja',(1,1,1),.0,trans=1,ior=.75); rnd=random.Random(8); bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=1); bm=bpy.context.object.data; bm.shade_smooth(); bm.materials.append(vid); bpy.data.objects.remove(bpy.context.object)
     for i in range(90):
-        o=bpy.data.objects.new('Burbuja',bm); s.collection.objects.link(o); o.visible_shadow=False; f0=int(-14+i*1.5) if i<66 else rnd.randint(92,150); r=.0016+.0085*rnd.random()**2.4; o.scale=(r,r,r*.84); vz=.20+r*30; x0,y0=rnd.gauss(0,.022),rnd.gauss(0,.022); z0=zb(max(1,f0)); fa=rnd.random()*6
+        o=bpy.data.objects.new('Burbuja',bm); s.collection.objects.link(o); o.visible_shadow=False; f0=int(-14+i*1.5) if i<66 else rnd.randint(SUBE,SUBE+58); r=.0016+.0085*rnd.random()**2.4; o.scale=(r,r,r*.84); vz=.20+r*30; x0,y0=rnd.gauss(0,.022),rnd.gauss(0,.022); z0=zb(max(1,f0)); fa=rnd.random()*6
         for f in range(max(1,f0),n+1,3):
             t=(f-f0)/24; o.location=(x0+.07*math.sin(f0*.040)+.022*math.sin(t*5+fa)*min(1,t*2)+x0*t*1.3,y0+.020*math.cos(t*4.3+fa)*min(1,t*2)+y0*t*1.3,z0+.10+vz*t); o.keyframe_insert('location',frame=f)
         if f0>1: o.hide_render=True; o.keyframe_insert('hide_render',frame=f0-1); o.hide_render=False; o.keyframe_insert('hide_render',frame=f0)

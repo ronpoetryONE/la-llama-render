@@ -44,7 +44,7 @@ def une(g,nombre):
     return ob
 def construir(s,n):
     # Hammershoi: una sala llena de lectores que no estan. Detras del vidrio hay una luz; las sillas le dan la espalda y nadie se volvio a mirar.
-    s.cycles.diffuse_bounces=4
+    s.cycles.diffuse_bounces=3
     A,Hs,F=13.0,7.2,9.0                      # ancho, alto, y del vidrio
     # --- vidrio esmerilado con luz detras: el centro respira
     M=bpy.data.materials.new('Esmerilado'); M.use_nodes=True; N,K,mt,mz,ruido=nodos(M); N.nodes.remove(N.nodes['Principled BSDF']); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; sx=N.nodes.new('ShaderNodeSeparateXYZ'); K(g,sx.inputs[0])
@@ -66,6 +66,7 @@ def construir(s,n):
     for j in range(7): z=j*1.2; o=caja((A,.075,.05 if j%3 else .10),(0,F-.004,z),hi,.006)
     # --- sala: muros en penumbra con pilastras, piso de piedra pulida
     pared=pbr('grey_plaster_02','2k',.35,1.0,tinte=(.42,.46,.42)); piso=pbr('herringbone_parquet','2k',.62,.8,tinte=(.44,.40,.36),rug=.60)
+    N,K,mt,mz,ruido=nodos(piso); g=N.nodes.new('ShaderNodeNewGeometry').outputs['Position']; K(mt('ADD',.20,mt('MULTIPLY',ruido(g,.9,6,.62),.34)),N.nodes['Principled BSDF'].inputs['Roughness'])      # cera gastada por los pasos, sin cortes de textura
     plano(30,(0,-3,0),piso,1)
     for l in(-1,1):
         caja((.3,26,9),(l*(A/2+.15),-4,4.5),pared,.01)
@@ -109,10 +110,10 @@ def construir(s,n):
     l=bpy.data.objects.new('Libro',libros[2].data); col.link(l); l.location=(-.52,-.28,.001); l.rotation_euler=(0,0,.75)
     for o in [silla,silla2,gaf]+libros: o.hide_render=True; o.location.z=-20
     polvo(500,(0,3.0,2.4),(8,9,3.8),.0032,(.10,-.05,.05),(1,.9,.7),0,semilla=5)
-    niebla((A,16,7),(0,1,3.5),.013,.72,(.90,.96,1.0))
-    s.cycles.volume_max_steps=24; s.cycles.adaptive_threshold=.035
+    niebla((A,16,7),(0,1,3.5),.0062,.72,(.90,.96,1.0))
+    s.cycles.volume_max_steps=16; s.cycles.adaptive_threshold=.04
     luz('AREA',(0,-7,6.0),44,(0,0,.5),5,FRIO)
     y0=6.1-6*1.42                             # primera fila, la que se lee
-    luz('AREA',(0,6.4,5.6),440,(0,y0-.3,.4),3.2,(1.0,.76,.50))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
+    luz('AREA',(0,6.4,5.6),520,(0,y0-.3,.4),3.2,(1.0,.76,.50))   # el resplandor del vidrio, que pasa sobre los respaldos y cae en las paginas
     c=camara((.38,y0-2.2,1.12),(.05,8.5,.4),30,foco=(.86,y0-.05,.50),f=2.0)
     recorrido(c,[(1,(.18,y0-3.25,1.42),(.02,8.5,.22)),(n,(.30,y0-2.75,1.38),(.09,8.5,-.12))],.004)
