@@ -30,10 +30,13 @@ def construir(s,n):
         e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(k.valor([(1,0.),(n-20,1.),(n,1.)]),tono,(.80,.81,.815))); tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],d); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
         w=y*2.8+26; o=malla('Velo',[(-w/2,y,0),(w/2,y,0),(w/2,y,alto*6.2),(-w/2,y,alto*6.2)],[(0,1,2,3)],M); o.visible_shadow=False; o.visible_diffuse=False; return o
     for y,h,se,a,b in((900,60,1.1,1,70),(420,34,2.7,1,80),(150,15,4.9,8,92),(70,7.5,6.1,22,104),(34,4.0,8.3,38,116),(19,2.4,3.9,52,130),(12.2,1.7,5.5,66,142)): velo(y,h,se,a,b,vel=.10+.12*R.random())
-    velo(9.9,1.5,7.7,80,150,v0=.12); velo(8.0,1.35,2.3,92,158,v0=.10); velo(6.0,1.1,9.1,104,164,v0=.06); velo(3.4,.8,4.4,118,BLANCO,v0=.0); velo(1.4,.6,6.8,126,BLANCO,v0=.0)
+    velo(10.7,1.5,7.7,84,156,v0=.12); velo(7.3,1.2,2.3,104,166,v0=.10,k0=(.30,.72)); velo(5.4,.95,9.1,112,170,v0=.10,k0=(.34,.74)); velo(3.0,.7,4.4,122,BLANCO+6,v0=.10,k0=(.38,.76))
     # el ultimo velo va pegado a la lente: el blanco final es completo y uniforme
     c=camara((-.6,-5.5,.85),(.25,9,1.15),40,foco=(1.2,8.2,.6),f=2.8)
-    M,k,out=vacio('Final'); e=k.n('ShaderNodeEmission'); e.inputs[0].default_value=(.86,.862,.858,1); tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],k.valor([(1,0.),(96,0.),(BLANCO,1.),(n,1.)])); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
+    M,k,out=vacio('Final'); e=k.n('ShaderNodeEmission'); k.pon(e.inputs[0],k.mix(k.valor([(1,0.),(100,0.),(BLANCO,1.),(n,1.)]),(.72,.75,.775),(2.5,2.42,2.28)))
+    tc=k.n('ShaderNodeTexCoord').outputs['Object']; q=k.n('ShaderNodeVectorMath',operation='DISTANCE'); k.pon(q.inputs[0],tc); q.inputs[1].default_value=(.043,-.010,-.35); d=k.m('MULTIPLY',q.outputs['Value'],1/.17); rz=k.ruido(k.mapa(tc,(14,22,1)).outputs[0],1,4,w=k.tiempo(.10))
+    u=k.valor([(1,0.),(84,0.),(BLANCO,1.),(n,1.)]); al=k.mr(k.m('ADD',k.m('ADD',k.m('MULTIPLY',u,2.75),d),k.m('MULTIPLY',k.m('SUBTRACT',rz,.5),.55)),1.45,2.45)      # la blancura se cierra en torno al farol, que es lo ultimo que queda
+    tr=k.n('ShaderNodeBsdfTransparent'); ms=k.n('ShaderNodeMixShader'); k.pon(ms.inputs[0],al); k.pon(ms.inputs[1],tr.outputs[0]); k.pon(ms.inputs[2],e.outputs[0]); k.pon(out.inputs[0],ms.outputs[0])
     o=malla('Final',[(-.5,-.3,-.35),(.5,-.3,-.35),(.5,.3,-.35),(-.5,.3,-.35)],[(0,1,2,3)],M); o.parent=c; o.visible_shadow=False; o.visible_diffuse=False; o.visible_glossy=False
     juncos((-1.55,-3.3,0),30,.34,(.55,1.15),3,mat('JuncoGris',(.050,.055,.050),.8))
     recorrido(c,[(1,(-.9,-6.2,1.12),(-.2,9,1.12)),(n,(-.62,-4.6,1.02),(-.1,9,1.05))],.008)

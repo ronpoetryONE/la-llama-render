@@ -3,7 +3,7 @@ from nucleo import *
 from lago import _N, vacio
 import numpy as np
 SOLES=dict(belfast_sunset_puresky=(.6047,2.11),industrial_sunset_02_puresky=(.5996,2.29),kloppenheim_06_puresky=(.6118,4.66),qwantani_sunset_puresky=(.5999,6.15),qwantani_sunrise_puresky=(.6001,2.20),kloppenheim_01_puresky=(.5981,3.34),industrial_sunset_puresky=(.6011,4.04),scythian_tombs_puresky=(.5989,13.18))
-def cielo_oro(nombre,fuerza=1.0,az=0.0,res='4k',tinte=(1,1,1),sat=1.0,gama=1.0,alto=None,luz_f=None,baja=0.0,tope=None,comprime=None):
+def cielo_oro(nombre,fuerza=1.0,az=0.0,res='4k',tinte=(1,1,1),sat=1.0,gama=1.0,alto=None,luz_f=None,baja=0.0,tope=None,comprime=None,alto_r=(.02,.36)):
     """HDRI de cielo girado para que su sol quede en el acimut az (radianes desde +Y hacia +X). baja: hunde (rad) el cielo. alto: color por el que se multiplica el cenit.
     luz_f: factor de la luz que da a la escena frente a lo que ve la camara. tope: recorta el sol (evita ruido). Devuelve (k, color final, bg)."""
     w=bpy.context.scene.world; k=_N(w.node_tree); bg=w.node_tree.nodes['Background']; u,_=SOLES[nombre]; g=-(u-.5)*2*math.pi-math.pi/2+az
@@ -20,7 +20,7 @@ def cielo_oro(nombre,fuerza=1.0,az=0.0,res='4k',tinte=(1,1,1),sat=1.0,gama=1.0,a
     if sat!=1: q=k.n('ShaderNodeHueSaturation'); k.pon(q.inputs['Color'],c); q.inputs['Saturation'].default_value=sat; c=q.outputs[0]
     c=k.mix(1.,c,tinte,'MULTIPLY')
     if alto:
-        sx=k.n('ShaderNodeSeparateXYZ'); k.pon(sx.inputs[0],tc); c=k.mix(k.mr(sx.outputs[2],.02,.36),c,k.mix(1.,c,alto,'MULTIPLY'))
+        sx=k.n('ShaderNodeSeparateXYZ'); k.pon(sx.inputs[0],tc); c=k.mix(k.mr(sx.outputs[2],*alto_r),c,k.mix(1.,c,alto,'MULTIPLY'))
     k.pon(bg.inputs[0],c); bg.inputs[1].default_value=fuerza
     if luz_f is not None:
         lp=k.n('ShaderNodeLightPath'); vis=k.m('MAXIMUM',lp.outputs['Is Camera Ray'],k.m('MAXIMUM',lp.outputs['Is Glossy Ray'],lp.outputs['Is Transmission Ray'])); k.pon(bg.inputs[1],k.m('MULTIPLY',fuerza,k.mr(vis,0,1,luz_f,1,'LINEAR')))
