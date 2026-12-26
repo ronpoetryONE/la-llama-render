@@ -18,7 +18,7 @@ def haz(n,claves,r0,r1,z0,z1,color,semilla,vel,inclina=(0,0),baja=None,ancho=2.0
     grupo=R.rango(ru(cx.outputs[0],ancho,1,.8),.40,.66); rayo=R.rango(ru(cx.outputs[0],ancho*3.7,2,1.3),.36,.70,.18,1); largo=R.rango(ru(tc.outputs['Object'],.55,2,1.6),.32,.66,.30,1); vet=R.m('ADD',.05,R.m('MULTIPLY',R.m('MULTIPLY',grupo,rayo),largo))
     lejos=R.rango(R.m('DIVIDE',sx.outputs[1],rr),-.75,.55,.16,1)   # casi todo el haz queda detras del farol: delante solo un velo
     lw=R.nodo('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; bor=R.m('POWER',R.m('SUBTRACT',1,lw.outputs['Facing']),1.7)
-    zz=R.m('DIVIDE',R.m('SUBTRACT',sx.outputs[2],z0),z1-z0); lar=R.m('MULTIPLY',R.rango(zz,0,.42),R.m('ADD',.35,R.m('MULTIPLY',zz,.9))); lar=R.m('MULTIPLY',lar,R.rango(zz,.93,1,1,0))
+    zz=R.m('DIVIDE',R.m('SUBTRACT',sx.outputs[2],z0),z1-z0); lar=R.m('MULTIPLY',R.rango(zz,0,.42),R.m('ADD',.35,R.m('MULTIPLY',zz,.9))); ge=R.nodo('ShaderNodeNewGeometry'); sg=R.nodo('ShaderNodeSeparateXYZ'); R.une(ge.outputs['Position'],sg.inputs[0]); lar=R.m('MULTIPLY',lar,R.rango(sg.outputs[2],SUP-1.1,SUP-.12,1,0))
     fu=R.valor(claves); q=R.m('MULTIPLY',R.m('MULTIPLY',R.m('MULTIPLY',R.m('MULTIPLY',vet,lejos),bor),lar),fu)
     if baja: fr=R.valor(baja); q=R.m('MULTIPLY',q,R.rango(R.m('SUBTRACT',sx.outputs[2],fr),0,2.2))
     e=R.nodo('ShaderNodeEmission'); e.inputs[0].default_value=(*color,1); R.une(q,e.inputs[1]); tr=R.nodo('ShaderNodeBsdfTransparent'); ad=R.nodo('ShaderNodeAddShader'); R.une(e.outputs[0],ad.inputs[0]); R.une(tr.outputs[0],ad.inputs[1]); R.une(ad.outputs[0],N.nodes['Material Output'].inputs['Surface'])
@@ -33,7 +33,7 @@ def superficie(n):
     for f in(1,n): w.default_value=f/24*.55; w.keyframe_insert('default_value',frame=f)
     mp=R.nodo('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.80,1.35,1); mp.inputs['Rotation'].default_value=(0,0,.5); R.une(g.outputs['Position'],mp.inputs[0]); pos=mp.outputs[0]   # olas con rumbo, de borde liso: no nubes
     h=None
-    for e,k,v in((.55,.70,.6),(1.55,.40,1),(4.6,.085,1.5)):
+    for e,k,v in((.55,.62,.6),(1.7,.36,1),(4.9,.125,1.4),(13,.026,1.8)):
         t=R.nodo('ShaderNodeTexNoise',noise_dimensions='4D'); t.inputs['Scale'].default_value=e; t.inputs['Detail'].default_value=0; R.une(pos,t.inputs['Vector']); R.une(R.m('MULTIPLY',w,v),t.inputs['W']); q=R.m('MULTIPLY',t.outputs[0],k); h=q if h is None else R.m('ADD',h,q)
     bu=R.nodo('ShaderNodeBump'); bu.inputs['Distance'].default_value=.62; R.une(h,bu.inputs['Height']); gl=R.nodo('ShaderNodeBsdfGlass'); gl.inputs['IOR'].default_value=1.333; gl.inputs['Roughness'].default_value=0; R.une(bu.outputs[0],gl.inputs['Normal'])
     lp=R.nodo('ShaderNodeLightPath'); em=R.nodo('ShaderNodeEmission'); em.inputs[0].default_value=(.0055,.0275,.0375,1); em.inputs[1].default_value=1; mx=R.nodo('ShaderNodeMixShader'); R.une(R.rango(lp.outputs['Ray Length'],1.5,10.5,0,1),mx.inputs[0]); R.une(gl.outputs[0],mx.inputs[1]); R.une(em.outputs[0],mx.inputs[2]); R.une(mx.outputs[0],N.nodes['Material Output'].inputs['Surface']); o=plano(200,(0,0,SUP),M); o.visible_shadow=False; o.visible_diffuse=False; return o
@@ -45,8 +45,8 @@ def construir(s,n):
         for p,q in cs[1:-1]: k=e.new(p); k.color=(*q,1)
         return c.outputs[0]
     hondo=rampa(R.rango(z,-.85,.0,0,1,False),[(0,(.0005,.0020,.0046)),(.55,(.0024,.0115,.0200)),(1,(.0055,.0275,.0375))])
-    zs_=R.m('ADD',R.m('MULTIPLY',z,.905),R.m('MULTIPLY',sx.outputs[1],.425)); cie=rampa(R.rango(zs_,0,1,0,1,False),[(0,(.01,.03,.045)),(.55,(.012,.036,.042)),(.80,(.42,.17,.03)),(.93,(1.15,.56,.16)),(.982,(2.6,1.35,.42)),(1,(7,4.4,1.8))])
-    su=R.valor([(1,.10),(80,.08),(140,1.2),(n,4.4)]); es=R.nodo('ShaderNodeVectorMath',operation='SCALE'); R.une(cie,es.inputs[0]); R.une(su,es.inputs['Scale']); lp=R.nodo('ShaderNodeLightPath'); arr=R.m('MULTIPLY',R.m('GREATER_THAN',z,0),R.m('GREATER_THAN',lp.outputs['Transmission Depth'],.5)); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(arr,mx.inputs[0]); R.une(hondo,mx.inputs[6]); R.une(es.outputs[0],mx.inputs[7]); R.une(mx.outputs[2],N.nodes['Background'].inputs[0]); N.nodes['Background'].inputs[1].default_value=1
+    zs_=R.m('ADD',R.m('MULTIPLY',z,.905),R.m('MULTIPLY',sx.outputs[1],.425)); cie=rampa(R.rango(zs_,0,1,0,1,False),[(0,(.01,.03,.045)),(.55,(.012,.036,.042)),(.78,(.10,.055,.03)),(.90,(.34,.15,.04)),(.965,(1.1,.52,.15)),(.99,(3.2,1.8,.62)),(1,(11,7.4,3.2))])
+    su=R.valor([(1,.10),(80,.08),(140,1.0),(n,2.9)]); es=R.nodo('ShaderNodeVectorMath',operation='SCALE'); R.une(cie,es.inputs[0]); R.une(su,es.inputs['Scale']); lp=R.nodo('ShaderNodeLightPath'); arr=R.m('MULTIPLY',R.m('GREATER_THAN',z,0),R.m('GREATER_THAN',lp.outputs['Transmission Depth'],.5)); mx=R.nodo('ShaderNodeMix',data_type='RGBA'); R.une(arr,mx.inputs[0]); R.une(hondo,mx.inputs[6]); R.une(es.outputs[0],mx.inputs[7]); R.une(mx.outputs[2],N.nodes['Background'].inputs[0]); N.nodes['Background'].inputs[1].default_value=1
     superficie(n)
     B=bpy.data.objects.new('Hundido',None); s.collection.objects.link(B); vida=[(1,.95),(46,.62),(88,.20),(104,.22),(150,.85),(n,1.0)]
     P,F,l=lampara((0,0,-.13),1.0,1.5,rot=.5,semilla=6,encendida=vida,brillo=5); P.parent=B
@@ -59,7 +59,7 @@ def construir(s,n):
     H=bpy.data.materials.new('Halo'); H.use_nodes=True; NH=H.node_tree; NH.nodes.remove(NH.nodes['Principled BSDF']); Q=Red(NH); tc=Q.nodo('ShaderNodeTexCoord'); ln=Q.nodo('ShaderNodeVectorMath',operation='LENGTH'); Q.une(tc.outputs['Object'],ln.inputs[0]); hh=Q.m('POWER',Q.rango(ln.outputs['Value'],0,.62,1,0,False),6.5); fu=Q.valor([(1,.55),(46,.34),(88,.07),(104,.08),(150,.46),(n,.66)]); em=Q.nodo('ShaderNodeEmission'); em.inputs[0].default_value=(1,.30,.07,1); Q.une(Q.m('MULTIPLY',hh,fu),em.inputs[1]); tr=Q.nodo('ShaderNodeBsdfTransparent'); ad=Q.nodo('ShaderNodeAddShader'); Q.une(em.outputs[0],ad.inputs[0]); Q.une(tr.outputs[0],ad.inputs[1]); Q.une(ad.outputs[0],NH.nodes['Material Output'].inputs['Surface'])
     ha=plano(1.3,(0,0,0),H); ha.visible_shadow=False; ha.visible_diffuse=False; ha.visible_glossy=False; ha.visible_transmission=False
     # mantos de luz
-    haz(n,[(1,0),(84,0),(100,.62),(n,.62)],.20,.46,-3.0,SUP,(1,.50,.15),1,.35,(0,0),BAJA,1.5); haz(n,[(1,0),(84,0),(110,.40),(n,.46)],.42,1.05,-3.0,SUP,(1,.58,.22),2,.30,(0,3),BAJA,1.9); haz(n,[(1,.20),(84,.13),(150,.24),(n,.30)],1.0,2.4,-3.2,SUP,(.20,.60,.70),3,.22,(0,7),None,2.3)
+    haz(n,[(1,0),(84,0),(100,.80),(n,.72)],.20,.46,-3.0,SUP,(1,.50,.15),1,.35,(0,0),BAJA,1.5); haz(n,[(1,0),(84,0),(110,.17),(n,.26)],.42,1.05,-3.0,SUP,(1,.58,.22),2,.30,(0,3),BAJA,1.9); haz(n,[(1,.20),(84,.13),(150,.24),(n,.30)],1.0,2.4,-3.2,SUP,(.20,.60,.70),3,.22,(0,7),None,2.3)
     so=luz('SPOT',(0,-.25,SUP-.1),0,(0,0,-2),.12,(1,.72,.40),angulo=math.radians(26),mezcla=1); so.visible_glossy=False; anima(so.data,'energy',[(1,14),(88,8),(132,900),(n,1000)])
     for lo,en,ta,co in(((-1.1,.9,1.0),230,.9,(.25,.66,.90)),((.9,-1.5,.7),60,1.0,(.30,.60,.75))):   # la luz fria del agua acompana al farol
         q=luz('AREA',lo,en,(0,0,0),ta,co); q.visible_glossy=False; sg=bpy.data.objects.new('Sigue',None); s.collection.objects.link(sg); q.parent=sg

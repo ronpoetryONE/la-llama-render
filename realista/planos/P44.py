@@ -43,16 +43,16 @@ def media_granada(col,m_ar,semilla=1,esc=1.0,abre=.0):
         V=[];C=[];m=26
         for i in range(m+1):
             t=i/m; p=cen(a,t); d=(cen(a,min(1,t+.02))-cen(a,max(0,t-.02))).normalized(); no=Vector((-d.y,d.x,0)); w=.00032+.0009*(1-t)**4+.0008*t**6+.00022*noise.noise(p*420)
-            top=c.z+.0016+.0032*noise.noise(p*130+Vector((0,0,a))); V+=[tuple(p+no*w+Vector((0,0,top))),tuple(p-no*w+Vector((0,0,top))),tuple(p-no*w*1.6+Vector((0,0,c.z+.028))),tuple(p+no*w*1.6+Vector((0,0,c.z+.028)))]
+            hon=min(.028,.036*math.sqrt(1-(.94*t)**2)); top=c.z+.0016+.0032*noise.noise(p*130+Vector((0,0,a))); V+=[tuple(p+no*w+Vector((0,0,top))),tuple(p-no*w+Vector((0,0,top))),tuple(p-no*w*1.6+Vector((0,0,c.z+hon))),tuple(p+no*w*1.6+Vector((0,0,c.z+hon)))]
         for i in range(m):
             for k in range(4): C.append((4*i+k,4*i+(k+1)%4,4*i+4+(k+1)%4,4*i+4+k))
         q=malla('Tabique',V,C,mem,True); be=q.modifiers.new('B','BEVEL'); be.width=.0003; be.segments=2; q.parent=P
     # granos: relleno por rechazo con relajacion, en tres capas
     ms=[arilo_malla(k,m_ar) for k in range(7)]
-    for capa,(z,rm,des) in enumerate(((.0008,.0056,0),(.0078,.0052,.5),(.0143,.0050,.2))):
+    for capa,(z,rm,tope) in enumerate(((.0008,.0056,.885),(.0078,.0052,.84),(.0143,.0050,.78))):   # tope: nada asoma por la corteza
         P2=[]
         for _ in range(16000):
-            a=rnd.random()*math.tau; t=math.sqrt(rnd.random())*.90; p=Vector((c.x+math.cos(a)*radio(a)*t,c.y+math.sin(a)*radio(a)*t,0))
+            a=rnd.random()*math.tau; t=math.sqrt(rnd.random())*tope; p=Vector((c.x+math.cos(a)*radio(a)*t,c.y+math.sin(a)*radio(a)*t,0))
             if t<.07 or any((p-x).length<rm*1.27 for x in P2): continue
             if any((p-cen(b,i/22)).length<rm*.84 for b in ang for i in range(1,23)): continue
             P2.append(p)
@@ -93,5 +93,5 @@ def construir(s,n):
         for j in range(4):
             for k in range(18): C.append((b+j*18+k,b+j*18+(k+1)%18,b+j*18+18+(k+1)%18,b+j*18+18+k))
     malla('Jugo',V,C,jugo,True)
-    k1=luz('AREA',(-.62,-.90,.60),32,(-.045,.0,.05),.20,(1,.82,.60)); k2=luz('AREA',(.95,.02,.42),9.0,(0,.02,.04),.30,(1,.86,.66)); cielo(None,.008,color=(.35,.7,.55))
-    c=camara((.12,-.50,.14),(.0,.06,.06),42,foco=(-.065,-.045,.055),f=9.0); recorrido(c,[(1,(.27,-.56,.250),(.030,.09,.060)),(n,(.195,-.45,.215),(.022,.09,.056))],.0008)
+    k1=luz('AREA',(-.62,-.90,.60),27,(-.045,.0,.05),.20,(1,.82,.60)); k2=luz('AREA',(.95,.02,.42),9.0,(0,.02,.04),.30,(1,.86,.66)); cielo(None,.008,color=(.35,.7,.55))
+    c=camara((.12,-.50,.14),(.0,.06,.06),42,foco=(-.065,-.045,.055),f=9.0); recorrido(c,[(1,(.265,-.57,.205),(.050,.09,.092)),(n,(.200,-.46,.182),(.046,.09,.088))],.0008)

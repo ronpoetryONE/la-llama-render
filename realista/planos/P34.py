@@ -81,12 +81,12 @@ def chispas(s,n):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); base=bpy.context.object.data; bpy.data.objects.remove(bpy.context.object); tipos=[]
     for col,fz in(((1,.22,.035),5),((1,.30,.06),12),((1,.42,.11),30)): b=base.copy(); b.materials.append(mat('Chispa',col,.5,emision=col,fuerza=fz)); tipos.append(b)
     rnd=random.Random(6); boca=Vector((.034,-.022,.022)); ga=rnd.gauss
-    for i in range(150):
+    for i in range(240):
         tam=rnd.random()**3.2; r=.00016+.00072*tam; q=bpy.data.objects.new('Chispa',tipos[0 if tam<.05 else 1 if tam<.35 else 2]); s.collection.objects.link(q); q.visible_shadow=False; q.visible_diffuse=False
-        pierde=rnd.random()<.24; f0=rnd.uniform(-44,38); dur=rnd.uniform(34,62)*(1.15-.3*tam); a=Vector((-.085+ga(0,.016),-.205+ga(0,.016),.128+rnd.uniform(-.006,.03)))
-        p1=a+Vector((ga(.01,.030),ga(.022,.026),rnd.uniform(.012,.085))); fin=boca+Vector((ga(0,.006),ga(0,.004),ga(0,.005))); p2=fin+Vector((ga(.0,.030),ga(-.055,.022),abs(ga(.030,.030))))
+        pierde=rnd.random()<.34; f0=rnd.uniform(-50,44); dur=rnd.uniform(34,62)*(1.15-.3*tam); a=Vector((-.085+ga(0,.016),-.205+ga(0,.016),.128+rnd.uniform(-.006,.03)))
+        p1=a+Vector((ga(.01,.040),ga(.030,.036),rnd.uniform(.0,.085))); fin=boca+Vector((ga(0,.006),ga(0,.004),ga(0,.005))); p2=fin+Vector((ga(.0,.040),ga(-.050,.034),abs(ga(.030,.040))))
         if pierde: p2=p1+Vector((ga(0,.05),ga(.05,.05),rnd.uniform(-.02,.06))); fin=p2+Vector((ga(0,.04),ga(.04,.05),rnd.uniform(-.04,.05)))
-        am=rnd.uniform(.006,.020); se=rnd.random()*90; fase=rnd.random()*6.28; ti=rnd.uniform(.25,.7)
+        am=rnd.uniform(.008,.028); se=rnd.random()*90; fase=rnd.random()*6.28; ti=rnd.uniform(.25,.7)
         for f in range(1,n+1):
             t=(f-f0)/dur
             if 0<=t<=1:

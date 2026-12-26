@@ -34,8 +34,8 @@ def material_vaho(M,n,despeje=None,goteras=(),minimo=.86,centro=(0,-.06),tono=(.
     N=M.node_tree; R=Red(N); P=N.nodes['Principled BSDF']; out=next(x for x in N.nodes if x.type=='OUTPUT_MATERIAL')
     tc=R.nodo('ShaderNodeTexCoord'); sx=R.nodo('ShaderNodeSeparateXYZ'); R.une(tc.outputs['Object'],sx.inputs[0]); x=R.m('MULTIPLY',sx.outputs[0],ESC); z=R.m('MULTIPLY',sx.outputs[2],ESC); v=tc.outputs['Object']
     nub=R.ruido(v,5,4); fino=R.ruido(v,42,3); vaho=R.rango(R.m('ADD',R.m('MULTIPLY',nub,.8),R.m('MULTIPLY',fino,.2)),.25,.62,minimo,1)
-    # el borde conserva siempre un hilo sin empanar, como en los espejos de verdad (arco de medio punto: radio .36, centro a z=.20, base a z=-.575)
-    zar=R.m('MAXIMUM',R.m('SUBTRACT',z,.20),0); dbor=R.m('SUBTRACT',.362,R.m('SQRT',R.m('ADD',R.m('MULTIPLY',x,x),R.m('MULTIPLY',zar,zar)))); dbor=R.m('MINIMUM',dbor,R.m('ADD',z,.578)); dbor=R.m('SUBTRACT',dbor,R.m('MULTIPLY',R.rango(R.ruido(v,9,4),.35,.70),.030)); vaho=R.m('MULTIPLY',vaho,R.rango(dbor,-.004,.016,.25,1))
+    # el borde conserva siempre un hilo sin empanar, como en los espejos de verdad (arco de medio punto: radio .36, centro a z=.20); abajo, donde escurre el agua, el vaho llega hasta el marco
+    zar=R.m('MAXIMUM',R.m('SUBTRACT',z,.20),0); dbor=R.m('SUBTRACT',.362,R.m('SQRT',R.m('ADD',R.m('MULTIPLY',x,x),R.m('MULTIPLY',zar,zar)))); dbor=R.m('SUBTRACT',dbor,R.m('MULTIPLY',R.rango(R.ruido(v,9,4),.35,.70),.030)); vaho=R.m('MULTIPLY',vaho,R.rango(dbor,-.004,.016,.25,1))
     if despeje:
         r=R.m('SQRT',R.m('ADD',R.m('POWER',R.m('MULTIPLY',R.m('SUBTRACT',x,centro[0]),1.35),2),R.m('POWER',R.m('SUBTRACT',z,centro[1]),2))); r=R.m('ADD',r,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(v,7,3),.5),.26)); r=R.m('ADD',r,R.m('MULTIPLY',R.m('SUBTRACT',R.ruido(v,60,2),.5),.035))
         q=R.valor(despeje); queda=R.rango(R.m('SUBTRACT',r,q),-.07,.08); vaho=R.m('MULTIPLY',vaho,queda)
