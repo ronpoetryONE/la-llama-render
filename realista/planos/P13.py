@@ -1,6 +1,7 @@
 from nucleo import *
 import arena as A, numpy as np
-AJUSTES=dict(muestras=36,paso=6)
+AJUSTES=dict(muestras=28,paso=4)
+SONIDOS=[]     # la arena entro hace anos: solo el viento del ambiente
 AX,FY,HT=3.1,6.4,3.55      # semiancho, fondo y alto del salon (la puerta esta en y=0)
 VY=[(1.55,2.55),(3.75,4.75)]; VZ=(.95,2.95)      # ventanas del muro izquierdo
 def montes():
@@ -55,7 +56,7 @@ def construir(s,n):
     # Kolmanskop: un salon que se creyo eterno. La arena entro sin ruido y se sento en el sillon.
     pared=ruina('blue_plaster_weathered',.42,(.55,.78,.86),desc=.555); alto=ruina('blue_plaster_weathered',.42,(1.0,.95,.84),desc=.60); blanco=ruina('white_plaster_rough_01',.6,(.80,.78,.74),desc=.60,color2=(.30,.24,.19)); piso=pbr('dark_wooden_planks','2k',.6)
     mad=ruina('white_plaster_rough_01',1.6,(.74,.75,.74),desc=.60,color2=(.13,.085,.055)); oscuro=ruina('blue_plaster_weathered',.42,(.34,.42,.50),desc=.62)
-    ar=A.mat_arena((.50,.41,.31),1.6)
+    ar=A.mat_arena((.58,.45,.31),1.6)
     # Muros con grosor. Izquierdo con dos ventanas; frente con la puerta por la que entra la camara; fondo con otra puerta entreabierta a la luz.
     def muro(x0,x1,y0,y1,z0,z1,m): return caja((x1-x0,y1-y0,z1-z0),((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),m,.004)
     ys=[0]+[v for a in VY for v in a]+[FY]
@@ -95,10 +96,13 @@ def construir(s,n):
         for z0,z1 in((VZ[0],cz[0]),(cz[1],cz[2]),(cz[3],cz[4]),(cz[5],VZ[1])): caja((.045,b-a,z1-z0),(xf,(a+b)/2,(z0+z1)/2),mad,.006)
         for i in range(2):
             for j in range(3):
-                y0,y1,z0,z1=cy[2*i],cy[2*i+1],cz[2*j],cz[2*j+1]; haz([(xf,y0,z0),(xf,y1,z0),(xf,y1,z1),(xf,y0,z1)],ds,8.5,.050,(1.0,.90,.76))
+                y0,y1,z0,z1=cy[2*i],cy[2*i+1],cz[2*j],cz[2*j+1]; haz([(xf,y0,z0),(xf,y1,z0),(xf,y1,z1),(xf,y0,z1)],ds,8.5,.085,(1.0,.88,.70))
     # Fuera: resplandor frio del desierto antes de que caliente.
-    cielo(None,1,color=(.16,.24,.36)); luz('SUN',tuple(-ds*30),15,(0,0,0),.012,(1.0,.87,.70))
-    for a,b in VY: o=luz('AREA',(-AX-.45,(a+b)/2,1.95),52,(0,(a+b)/2,1.2),b-a,(.62,.80,1.0),tam_y=2); o.visible_camera=False
+    cielo(None,1,color=(.20,.27,.36)); luz('SUN',tuple(-ds*30),19,(0,0,0),.012,(1.0,.87,.70))
+    for a,b in VY: o=luz('AREA',(-AX-.45,(a+b)/2,1.95),80,(0,(a+b)/2,1.2),b-a,(.76,.88,1.0),tam_y=2); o.visible_camera=False
+    # El sol rebota en la arena y alcanza el marco de la puerta: el borde del cuadro se adivina, no es un telon negro.
+    for q in(luz('AREA',(-.1,.9,.55),5,(.0,-.6,1.2),.9,(1,.80,.58)),luz('AREA',(.3,-2.6,2.3),7,(0,-.2,1.2),1.0,(.70,.84,1.0))): q.visible_camera=q.visible_glossy=False
+    s.view_settings.exposure=.35
     # La duna.
     A.terreno(duna,-AX,AX,-.0,FY,760,860,ar,'Duna'); A.terreno(duna,-1.45,1.45,-4.6,.0,380,520,ar,'Lengua'); A.terreno(lambda X,Y:duna(X,Y*0+FY)-.10*(Y-FY)+.03*A.perlin(X*2,Y*2,4),-.6,3.2,FY,FY+2.6,200,160,ar,'Fondo')
     # Lo que se creyo eterno, vencido y medio enterrado.
@@ -123,6 +127,6 @@ def construir(s,n):
     # Polvo en el aire e hilo de arena que todavia cae del alfeizar.
     polvo(1500,(-.4,2.8,1.5),(4.8,4.6,2.6),.0011,(.03,.012,-.012),(1,.92,.8))
     rg=np.random.default_rng(2); m=9000; yy=rg.normal(2.12,.035,m); P0=np.c_[-AX+.155+rg.normal(0,.004,m),yy,VZ[0]+.012+rg.random(m)*.01]; g=A.Granos(P0,rg.uniform(-60,n,m),A.mat_grano((.85,.72,.55),.4),(.0004,.0011),(.04,0,-1.5),.05,(.2,1),duna,3,vida=40,caida=2); A.al_cuadro(g.cuadro)
-    s.cycles.max_bounces=5; s.cycles.adaptive_threshold=.03; s.cycles.volume_step_rate=5; s.cycles.volume_max_steps=64
+    s.cycles.max_bounces=4; s.cycles.diffuse_bounces=2; s.cycles.glossy_bounces=2; s.cycles.transmission_bounces=4; s.cycles.adaptive_threshold=.05; s.cycles.volume_step_rate=9; s.cycles.volume_max_steps=28
     cam=camara((.0,-2.7,1.45),(.05,4,1.15),24,foco=(0,3.1,1.1),f=4)
-    recorrido(cam,[(1,(.10,-2.55,1.42),(-.05,4,1.42)),(n,(-.02,-.35,1.30),(.08,4,1.52))],.004)
+    recorrido(cam,[(1,(.10,-1.42,1.38),(-.03,4,1.36)),(n,(.0,.62,1.42),(-.16,4,1.34))],.004)
