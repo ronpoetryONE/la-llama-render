@@ -33,7 +33,7 @@ def capitone(p,a=.118,b=.150,hondo=.020):
             x,z=(i+j)*a/2,.80+(i-j)*b/2; k,l=round((x-x0)/(x1-x0)*nx),round((z-z0)/(z1-z0)*nz)
             if 2<k<nx-2 and 2<l<nz-2 and bor[l,k]>.55:
                 bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=10,radius=.0085,location=(x,float(Yf[l,k])-.001,z)); q=bpy.context.object; q.scale=(1,.5,1); q.data.shade_smooth(); poner(q,cu); q.parent=p
-def ciudad(fuerza=3.0,y=13):
+def ciudad(fuerza=2.3,y=13):
     """La torre del reloj entre chimeneas, fuera de foco (imagen propia: herramientas/londres_torre.py)."""
     M=bpy.data.materials.new('Ciudad'); M.use_nodes=True; N=M.node_tree; N.nodes.remove(N.nodes['Principled BSDF']); t=nodo(N,'ShaderNodeTexImage'); t.image=bpy.data.images.load(f'{DAT}/londres_torre.jpg',check_existing=True); ga=nodo(N,'ShaderNodeGamma'); ga.inputs[1].default_value=1.25; e=nodo(N,'ShaderNodeEmission'); e.inputs[1].default_value=fuerza; N.links.new(t.outputs[0],ga.inputs[0]); N.links.new(ga.outputs[0],e.inputs[0]); N.links.new(e.outputs[0],N.nodes['Material Output'].inputs[0])
     o=malla('Ciudad',[(-4,y,-1),(4,y,-1),(4,y,3.5),(-4,y,3.5)],[(0,1,2,3)],M); u=o.data.uv_layers.new(name='UV')
@@ -43,14 +43,14 @@ def construir(s,n):
     q=materiales(); cuarto(q,estante=False); ventana(q,.16,2000,24,vel=.9,rmin=.0012,rmax=.0060); ciudad()
     escritorio(q); capitone(sillon((.02,2.50,0),math.radians(7)))
     x,y,_=ESC; z=TAPA+.0016
-    lampara_banco(q,(x-.60,y+.16,z),.25,energia=13)
+    lampara_banco(q,(x-.545,y+.16,z),.25,energia=13)
     libro_cerrado((x+.27,y-.20,z),(0,0,math.radians(-24)),color=(.060,.012,.008),q=q)
     gafas((x+.02,y-.17,z+.0232),(0,0,math.radians(197)))
     papeles(q,(x-.10,y-.16,z),.12,9); pluma(q,(x-.03,y-.285,z+.0042),(0,0,math.radians(28))); tintero(q,(x-.33,y+.05,z),.3)
     modelo('fancy_picture_frame_01','2k',(1.40,YV-.005,1.52),(0,0,0),1.15)
     # cielo encapotado que se abre: fria al principio, luego un rayo calido y bajo sobre el libro
     a=luz('AREA',(0,4.3,2.3),120,(0,1.6,.8),2.2,(.58,.74,1.0),tam_y=2.0); a.visible_camera=False; a.visible_transmission=False; anima(a.data,'energy',[(1,120),(110,120),(n,45)])
-    r=luz('SPOT',(-.74,7.0,2.86),0,(x+.27,y-.20,z+.05),.05,(1,.56,.24),angulo=math.radians(5.4),mezcla=1); anima(r.data,'energy',[(1,0),(100,150),(180,5200),(n,6800)])
+    r=luz('SPOT',(-.74,7.0,2.86),0,(x+.27,y-.20,z+.05),.05,(1,.56,.24),angulo=math.radians(8.5),mezcla=1); anima(r.data,'energy',[(1,0),(100,150),(180,5200),(n,6800)])
     k=luz('AREA',(-1.7,1.05,1.75),26,(.1,2.4,.85),.45,(1,.62,.34)); k.visible_glossy=True       # aplique calido a la izquierda: rasante sobre el cuero
     polvo(170,(x+.1,y+.35,1.15),(1.3,.9,.8),.00045,(.02,-.02,-.015),(1,.95,.85))
     c=camara((.16,.42,1.10),(.10,2.4,.88),40,foco=(.05,2.3,.9),f=2.0)
