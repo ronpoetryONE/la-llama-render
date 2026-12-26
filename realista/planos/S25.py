@@ -56,9 +56,9 @@ def construir(s, n):
             v = (u - 0.13) / 0.77
             p = a.lerp(b, u / 0.13) if u < 0.13 else b.lerp(c, v) if u < 0.9 else c.lerp(d, (u - 0.9) / 0.1)
             am = 0.004 * math.exp(-(t - t0 - 0.1) * 7) if t > t0 + 0.1 else 0
-            am += 0.0014 if t >= 287.92 else 0
+            am += 0.0026 if t >= 287.92 else 0
             if 0.13 < u < 0.9:
-                p = p + Vector((am * math.sin(math.pi * v) * math.sin(t * 151 + i), 0, 0))
+                p = p + Vector((am * math.sin(math.pi * v) * math.sin(t * 62 + i), 0, 0))
             if m > 0:
                 w = 1 - u
                 an = w * math.tau * 4.2 + i

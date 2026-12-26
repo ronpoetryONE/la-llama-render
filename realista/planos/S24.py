@@ -1,6 +1,6 @@
 from violin_entero import *
 AJUSTES = dict(muestras=26)
-SONIDOS = [(271.58, 'sinfonia_entra', 0.7), (272.3, 'arco_para', 0.4), (273.38, 'madera_suelta', 0.6), (274.78, 'clavija', 0.55), (275.5, 'cuerdas_saltan', 0.7), (276.39, 'cuerda_pulsada', 0.6, 'A4'), (279.36, 'madera_cae', 0.75)]
+SONIDOS = [(277.26, 'cuerda_pulsada', 0.35, 'A4'), (271.58, 'sinfonia_entra', 0.7), (272.3, 'arco_para', 0.4), (273.38, 'madera_suelta', 0.6), (274.78, 'clavija', 0.55), (275.5, 'cuerdas_saltan', 0.7), (276.39, 'cuerda_pulsada', 0.6, 'A4'), (279.36, 'madera_cae', 0.75)]
 
 def construir(s, n):
     e = Escena(s, n)
@@ -72,8 +72,8 @@ def construir(s, n):
             elif u < 0.9:
                 v = (u - 0.13) / 0.77
                 p = b.lerp(c, v)
-                am = (0.0016 if toca else 0) + (0.0042 * math.exp(-(t - 276.39) * 0.9) if i == 2 and 276.39 <= t < 279.36 else 0)
-                p = p + Vector((am * math.sin(math.pi * v) * math.sin(t * 151 + i), 0, 0))
+                am = (0.0016 if toca else 0) + (0.0088 * math.exp(-(t - 276.39) * 0.75) if i == 2 and 276.39 <= t < 279.36 else 0)
+                p = p + Vector((am * math.sin(math.pi * v) * math.sin(t * 62 + i), 0, 0))
             else:
                 p = c.lerp(d, (u - 0.9) / 0.1)
             if 274.78 <= t < rota:
@@ -91,6 +91,9 @@ def construir(s, n):
         if t >= 279.36:
             Mq = O['mango'][0].matrix_basis
         return [tuple(p) for p in L]
+    b_ = mc[2].node_tree.nodes['Principled BSDF']
+    b_.inputs['Emission Color'].default_value = (1, 0.46, 0.11, 1)
+    e.valor(b_.inputs['Emission Strength'], 'default_value', [(270.1, 0), (276.36, 0), (276.41, 3.2, 'e'), (277.2, 1.3), (278.4, 0.5), (279.36, 0)])
     mgo = O['mango'][0]
     for i in range(4):
         cu = bpy.data.curves.new('Cuerda', 'CURVE')
@@ -156,9 +159,11 @@ def construir(s, n):
     g.p(275.56, 'susto', x=-0.17, rueda=0, vuelca=-6, dobla=-16, ant=1, dur=3)
     g.a(276.06, 'senala', x=-0.17, y=-0.06, z=0.1, gira=-84, vuelca=-34, dobla=8, ant=1, dur=0)
     g.p(276.41, 'senala', x=-0.115, ant=4, dur=0, yema=22)
-    g.p(276.6, 'abierta', x=-0.18, yema=0, vuelca=-8, ant=3)
-    g.a(277.1, 'relajada', rueda=10, dobla=4)
-    g.p(278.0, 'relajada', rueda=-8, ant=6)
+    g.p(276.6, 'abierta', x=-0.08, yema=0, vuelca=-26, ant=3)
+    g.a(276.95, 'relajada', x=-0.074, rueda=8, dobla=6, brillo=1.8)
+    g.p(277.26, 'abierta', x=-0.055, dobla=-8, rueda=-6, ant=3)
+    g.a(277.7, 'relajada', x=-0.042, rueda=8, dobla=8)
+    g.p(278.13, 'abierta', x=-0.044, dobla=-6, rueda=0, ant=3)
     g.p(278.7, 'relajada', dobla=14, gira=-60, ant=5)
     g.p(279.2, 'toma', x=-0.13, gira=-84, vuelca=-20, ant=5)
     g.p(279.4, 'susto', x=-0.2, vuelca=6, dobla=-18, z=0.06, ant=1, dur=3)
@@ -170,6 +175,32 @@ def construir(s, n):
     g.hornea()
     estela(e, g, ritmo=1.0, extra=[(271.6, 30, 1)])
     po = polvo(420, (0.1, -0.03, 0.24), (0.4, 0.22, 0.36), 0.0011, (0.005, 0.012, 0.006), (1, 0.82, 0.55))
+    rn = random.Random(24)
+    cx = W((0.004, 0.3, 0.05))
+    for i, t0 in enumerate((276.41, 276.53, 276.66, 276.8, 276.95, 277.26, 277.4, 277.56, 278.13, 278.26)):
+        M = mat('Onda', (1, 0.7, 0.36), 0.6, emision=(1, 0.5, 0.15), fuerza=0)
+        M = M.copy()
+        vs, fs = ([], [])
+        for j in range(230):
+            a = j / 230 * math.tau + rn.uniform(-0.012, 0.012)
+            d = 1 + rn.gauss(0, 0.022)
+            z = 0.0062 * rn.uniform(0.35, 1)
+            q = Vector((d * math.cos(a), rn.gauss(0, 0.05), d * math.sin(a)))
+            n0 = len(vs)
+            vs += [tuple(q + Vector(v) * z) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+            fs += [tuple((n0 + k for k in t_)) for t_ in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]
+        o = malla('Onda', vs, fs, M, True)
+        o.location = cx
+        o.visible_shadow = False
+        fu = (1.0, 0.8, 0.66, 0.52, 0.42, 0.85, 0.6, 0.45, 0.8, 0.55)[i]
+        for f in range(max(1, F(t0) - 1), min(n, F(t0 + 1.7)) + 1):
+            u = max(0, (f - 1) / 24 + e.ini - t0)
+            r = 0.006 + 0.215 * u ** 0.8
+            o.scale = (r, 0.5 * r + 0.02, r * 1.04)
+            o.keyframe_insert('scale', frame=f)
+        e._lin(o)
+        e.valor(M.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], 'default_value', [(270.1, 0), (t0, 0), (t0 + 0.05, 7 * fu, 'e'), (t0 + 0.5, 3.2 * fu), (t0 + 1.3, 0)])
+        visible(o, [(F(t0), min(F(t0 + 1.35), F(278.36) - 1))])
     l1 = luz('AREA', (-0.55, -0.6, 0.8), 0, (0.1, 0.0, 0.24), 0.26, (1, 0.78, 0.5))
     l2 = luz('AREA', (0.75, 0.35, 0.7), 0, (0.1, 0.05, 0.26), 0.24, (1, 0.62, 0.32))
     l3 = luz('AREA', (-0.5, 0.5, 0.8), 0, (0.1, 0.05, 0.26), 0.3, (0.45, 0.62, 1))
