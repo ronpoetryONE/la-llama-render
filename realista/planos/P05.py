@@ -1,7 +1,7 @@
 from nucleo import *
 from efectos_a import *
 from efectos_a import _N, _esf
-AJUSTES=dict(muestras=32,paso=2)
+AJUSTES=dict(muestras=22,paso=2)
 def cuerda(z0,z1,zr,x=0,y=0,radio=.0125,sem=1):
     """Cuerda de canamo de tres cordones hechos de hebras. En zr dos cordones estan rotos y abiertos; uno solo aguanta."""
     P=bpy.data.objects.new('Cuerda',None); bpy.context.scene.collection.objects.link(P); R=random.Random(sem)
