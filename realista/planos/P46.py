@@ -2,7 +2,7 @@ from nucleo import *
 from nucleo import _img
 from bloqueg import *
 import bata as BT
-AJUSTES=dict(muestras=40,paso=2)          # la cinta corre: 1,4 mm por cuadro
+AJUSTES=dict(muestras=26,paso=2)          # la cinta corre: 1,4 mm por cuadro
 SONIDOS=[]          # nada golpea: solo el cuarto de noche, que ya esta en el ambiente
 def cinta(n,puntos,ancho,vel):
     """Tira de papel que sigue un recorrido (x,y,z) suavizado. Las letras avanzan por la cinta: 14,8 mm por letra."""
@@ -29,7 +29,7 @@ def cinta(n,puntos,ancho,vel):
     return o
 def construir(s,n):
     # La maquina de leer: lee cada letra, sin fin, y no hay nadie que pregunte quien escribe.
-    s.cycles.transmission_bounces=8
+    s.cycles.transmission_bounces=6; s.cycles.adaptive_threshold=.035
     mic=modelo('vintage_microscope','2k',(0,0,0),(0,0,math.radians(62))); R=Matrix.Rotation(math.radians(62),3,'Z')
     ST=R@Vector((0,-.031,.1335))              # centro de la platina
     bpy.context.view_layer.update(); zt=[]
