@@ -42,7 +42,7 @@ u10f0037: p.alegre ; corazon(p.sentado.tunica.halo~nino~espejo)~oro @conoce ; !=
 u10f0038: i.scales *1.2 ; p.reza.tunica.barba @musulmán ; i.t.mosque @musulmán ; p.lee.sombrero.barba @judío ; i.candle-flame~oro @luces
 u10f0039: p.mira ; i.polar-star~sube *1.1 @luces ; + @estrellas ; i.polar-star~oro @estrellas ; -> @conjunción ; i.astrolabe @horóscopo
 u10f0040: i.lightning-storm ; + @impotencia ; p.abraza.tunica.halo~nino~espejo~oro *.9 @impotencia ; -> @epigrama ; i.scroll-quill @epigrama | p.habla @millón ; p.habla.falda.pelo @repeticiones ; i.megaphone @repeticiones ; i.polar-star @común
-u10f0041: circulo(p.duerme.tunica.halo~nino~espejo~oro) *1.7 ; p.senala~espejo @único
+u10f0041: circulo(p.duerme.tunica.halo~nino~espejo~oro) ; p.senala~espejo @único
 u10f0042: i.mountain-cave~oro *1.5 ; i.galaxy @lugar ; -> @extremos ; p.camina.tunica.halo~nino~espejo *.7 @tocan
 u10f0043: p.firme.casco.lanza ; -> @influencia ; p.abraza~nino~oro @humanización ; i.h.church-outline *1.2 @cristiandad
 u10f0044: p.saluda ; i.peace-dove @polémico ; <- @elegiría ; i.t.christmas-tree~oro *1.2 @Navidad ; p.abraza~espejo @Navidad

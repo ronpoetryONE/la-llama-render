@@ -254,7 +254,7 @@ u13f0251: i.theater-curtains~oro *1.4 ; p.huye.tunica.cruz @interludio ; i.exit-
 u13f0252: i.theater-curtains ; i.check-mark @fin ; i.eye-of-horus~apaga @interludio ; i.tombstone~oro @superstición
 u13f0253: i.tombstone ; <- @fue ; i.imperial-crown @emperador ; + @moda ; i.top-hat~oro @generación
 u13f0254: p.rey.tunica.corona ; t.Constantino @Constantino ; -> @entonces ; p.yace.tunica.barba.corona~oro @terminó ; t.Juliano @Juliano
-u13f0255: i.candle-flame~oro~late *1.7 ; i.wind-slap @terminó
+u13f0255 +: i.candle-flame~oro~late
 u13f0256: p.firme.mitra.barba.baston~oro *1.5 ; i.uprising *1.2 @tumulto | t.Atanasio @Atanasio ; vs @contra ; i.world @mundo
 u13f0257: p.senala.mitra.barba.baston ; i.discussion @debatía ; i.open-book @historia ; p.duda.sombrero~espejo~oro @moderno ; ? @sentido
 u13f0258: p.habla *1.3 ; i.light-bulb~oro @modo
