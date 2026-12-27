@@ -1,0 +1,120 @@
+# capítulo | título | segundos
+# frase:  emoción / ritmo / pausa después (s) / palabra clave / página :: texto  [=> forma hablada para el sintetizador]
+@1|Apertura|40
+curiosidad/lento/0.9/ficha/37 :: Una ficha cae, y empuja a otra.
+calma/medio/0.8/siguiente/37 :: Y esa, a la siguiente.
+duda/lento/1.3/causa/45 :: ¿Todo lo que ocurre tiene, antes, una causa?
+calma/medio/1.0/fenómeno/39 :: La ciencia clásica respondió que sí: detrás de cada fenómeno, hay otro que ocurrió primero.
+curiosidad/lento/1.4/última/39-40 :: Pero, ¿y si la última ficha pudiera empujar a la primera?
+calma/medio/0.6/viaje/36 :: Ese es el viaje que propone Ricardo De la Cruz Gil, en la Revista MAD. => Ese es el viaje que propone Ricardo de la Cruz Gil, en la Revista Mad.
+calma/medio/1.6/Maturana/36 :: De la causalidad de Aristóteles, a la cibernética, y de ahí, a la biología cognitiva de Humberto Maturana.
+@2|El movimiento|60
+calma/lento/0.8/movimiento/37 :: Aristóteles mira la naturaleza, y encuentra movimiento en todas partes.
+calma/lento/1.0/circular/37 :: Un movimiento puede ser lineal, puede ser circular, o una combinación de los dos.
+curiosidad/medio/0.8/mueva/37 :: Pero, ¿qué hace que algo se mueva?
+énfasis/lento/1.4/movido/37 :: Su respuesta cabe en una frase: «Todo lo que está en movimiento es movido por algo o por otro».
+calma/medio/0.7/empuja/37 :: Imagina dos cuerpos. A empuja, y B se mueve. => Imagina dos cuerpos. A, empuja; y Be, se mueve.
+calma/medio/0.7/pasado/37 :: A comienza en el pasado. B aparece en el presente. => A, comienza en el pasado. Be, aparece en el presente.
+énfasis/medio/0.9/sentido/37 :: Y la influencia va en un solo sentido: de A hacia B, nunca al revés. => Y la influencia va en un solo sentido: de A hacia Be, nunca al revés.
+calma/lento/0.9/efecto/39 :: Primero, la causa. Después, el efecto.
+asombro/lento/1.5/flecha/37,45 :: De esta idea nació la causalidad lineal: una flecha que avanza, y nunca regresa.
+@3|Potencia y acto|55
+curiosidad/lento/0.8/semilla/38 :: Ahora, mira esta semilla.
+asombro/lento/1.0/árbol/38 :: En ella ya hay un árbol. Pero todavía no.
+calma/medio/0.8/potencia/38 :: A eso, Aristóteles lo llama potencia: la posibilidad de ser, algo que aún no se ha realizado.
+énfasis/lento/0.8/acto/38 :: Y cuando esa posibilidad se cumple, la llama acto.
+calma/lento/1.0/futuro/38 :: La potencia es futuro. El acto es presente.
+calma/medio/0.5/mármol/38 :: Lo mismo ocurre con un bloque de mármol.
+curiosidad/medio/1.0/estatua/38 :: Entra en el taller del escultor como una estatua en potencia, y sale como una estatua en acto.
+asombro/lento/1.0/movimiento/37 :: Para Aristóteles, ese paso, de la potencia al acto, es el movimiento.
+énfasis/lento/1.4/mármol/38 :: Pero el mármol no puede esculpirse a sí mismo. Necesita que algo lo mueva.
+@4|Las cuatro causas|75
+curiosidad/medio/0.9/estatua/38 :: Entonces, ¿por qué existe esta estatua?
+calma/lento/1.0/cuatro/38 :: Aristóteles no da una sola respuesta. Da cuatro.
+calma/medio/1.0/materia/38 :: La primera es la materia: el mármol del que está hecha.
+calma/medio/1.0/forma/38 :: La segunda es la forma: su apariencia, sus dimensiones, su color.
+énfasis/medio/1.0/mano/38-39 :: La tercera es la causa eficiente, el motor: la mano del escultor.
+curiosidad/lento/1.2/para qué/39 :: Y la cuarta, la causa final, es el para qué: el propósito de ponerla en una plaza pública.
+calma/medio/0.9/intrínsecas/38 :: Las dos primeras, la materia y la forma, están en la propia estatua. Son causas intrínsecas.
+calma/medio/1.0/extrínsecas/38 :: Las otras dos, el motor y el fin, se encuentran fuera de ella. Son causas extrínsecas.
+asombro/lento/1.1/cuatro/38 :: Es la misma estatua, vista cuatro veces.
+duda/lento/0.8/fundamental/39 :: ¿Y cuál de las cuatro es la fundamental?
+calma/lento/1.0/futuro/39 :: Para Aristóteles, la última: ese para qué, que mira hacia el futuro.
+énfasis/lento/1.5/desaparecer/39 :: Recuerda esa causa, porque está a punto de desaparecer.
+@5|La herencia de Newton|50
+calma/medio/0.8/Newton/39 :: Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Newton. => Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Niuton.
+curiosidad/lento/1.0/perdió/39 :: Pero, en el camino, algo se perdió.
+calma/medio/0.7/medir/39 :: La ciencia clásica quiso, sobre todo, medir.
+énfasis/medio/1.0/eficiente/39 :: Y del rico aporte de Aristóteles, se quedó con una sola causa: la eficiente, la que empuja.
+duda/lento/1.2/olvidada/39,46 :: Las otras se fueron apagando. Y más que ninguna, la causa final, relegada y olvidada.
+curiosidad/medio/0.7/mundo/39 :: ¿Qué mundo resulta de ahí?
+calma/lento/1.0/universo/39 :: Un único universo. Una sola verdad. Un mundo preciso, medible y ordenado.
+asombro/lento/1.4/antes/39 :: Un mundo donde todo fenómeno tiene su causa en otro, que ocurrió antes.
+@6|Lo vivo en Aristóteles|50
+curiosidad/medio/0.9/vivos/39-40 :: Sin embargo, Aristóteles también miró a los seres vivos. Y ahí encontró algo distinto.
+calma/lento/0.9/sí mismo/39-40 :: Un ser vivo no es dirigido desde fuera. Se mueve por sí mismo.
+asombro/lento/1.0/Eidos/39-40 :: ¿Qué lo mantiene unido? El alma, el Eidos: un principio que unifica desde el interior. => ¿Qué lo mantiene unido? El alma, el Éidos: un principio que unifica desde el interior.
+énfasis/lento/1.0/vida/40 :: «El alma es el Eidos, la forma específica del viviente, también su entidad y su entelequia, el alma es la vida». => El alma es el Éidos, la forma específica del viviente, también su entidad y su entelequia, el alma es la vida.
+calma/lento/1.1/entelequia/38,40 :: Entelequia, es decir, su actualización: lo posible, hecho realidad.
+asombro/lento/0.8/giro/45 :: Y aquí llega el giro del artículo.
+énfasis/medio/1.5/clausura/45 :: De la Cruz Gil plantea que, al pensar lo vivo como algo cerrado a las instrucciones externas, Aristóteles fue precursor de una idea de Maturana: la clausura operativa.
+@7|La cibernética|60
+calma/medio/1.0/círculo/39 :: La causa final vuelve a la ciencia con la cibernética de Wiener. Y esta vez, llega de la mano de un círculo. => La causa final vuelve a la ciencia con la cibernética de Wíner. Y esta vez, llega de la mano de un círculo.
+curiosidad/lento/0.7/causa/39-40 :: Mira esta línea. A causa B, B causa C, C causa D. => Mira esta línea. A, causa be; be, causa ce; ce, causa de.
+asombro/lento/1.2/curva/39-40 :: Y entonces la línea se curva, y D vuelve sobre A. => Y entonces la línea se curva, y De, vuelve sobre A.
+énfasis/medio/1.0/retroalimentación/40 :: Eso es la retroalimentación: la acción sobre su propio resultado.
+calma/lento/1.0/uróboro/40 :: Como el uróboro, la mítica serpiente que se come su propia cola.
+curiosidad/medio/1.0/fin/40 :: En ese círculo se integran la causa que empuja, y la causa que busca un fin.
+asombro/lento/1.1/aprender/40 :: Y algo nuevo se vuelve posible: aprender a aprender. Cambiar el cambio.
+calma/lento/1.4/equilibrio/39 :: Así mantienen su equilibrio los sistemas biológicos: gracias a la causalidad circular.
+@8|El observador|50
+curiosidad/lento/0.9/falta/40 :: Pero falta alguien en este dibujo.
+duda/lento/1.2/mirando/40 :: ¿Quién lo está mirando?
+calma/medio/0.9/fuera/40 :: Hasta aquí, el observador estaba fuera, ajeno y separado de lo que observa.
+énfasis/medio/0.9/segundo/40 :: Con Heinz Von Foerster nace la cibernética de segundo orden. => Con Jáinz Fon Férster nace la cibernética de segundo orden.
+asombro/lento/1.2/dentro/40-41 :: Y quien mira, aparece dentro de lo que mira.
+calma/medio/1.0/huella/40-41 :: Ya no es un espectador: participa. Y todo lo que observa lleva su huella.
+duda/lento/0.8/realmente/41 :: ¿Puede conocer cómo es realmente el mundo?
+calma/lento/1.1/construcciones/41 :: No. Los modelos que elabora son construcciones, no reflejos de una realidad exterior.
+énfasis/medio/1.4/bucle/41 :: Observador y observado forman un solo sistema. Un bucle.
+@9|Maturana|110
+calma/lento/0.9/Maturana/41 :: En ese contexto piensa Humberto Maturana.
+asombro/lento/1.2/vida/42 :: Y en sus manos, el círculo cobra vida.
+calma/medio/0.9/acoplado/41 :: Todo ser vivo está acoplado a su medio, en interacción constante.
+curiosidad/lento/0.9/perturba/41,43 :: El medio lo perturba, pero no le da instrucciones.
+énfasis/medio/1.0/organismo/41 :: Es el propio organismo quien determina su respuesta.
+calma/medio/0.8/clausura/42 :: Eso es la clausura operativa: el organismo intercambia con su medio, pero sus operaciones dependen solo de él.
+asombro/lento/1.0/construirlas/42 :: No puede importar sus estructuras. Tiene que construirlas.
+énfasis/lento/1.0/autopoiesis/42 :: A esa capacidad de producir sus propios componentes, Maturana la llama autopoiesis. => A esa capacidad de producir sus propios componentes, Maturana la llama autopóyesis.
+calma/medio/0.9/identidad/42 :: Así conserva su identidad, y se distingue del medio.
+asombro/lento/1.3/tiempo/47 :: Aquí, la causa ya no va antes del efecto. Suceden al mismo tiempo.
+calma/medio/0.8/niveles/42 :: Y hay tres niveles de sistemas autopoiéticos.
+calma/lento/0.9/ameba/43 :: El primero: una ameba, con la membrana que separa el adentro del afuera.
+calma/medio/1.0/humano/43 :: El segundo: un ser humano, a quien el entorno ya no solo lo afecta con estímulos, sino también con el significado.
+calma/lento/1.1/sociedad/43 :: Y el tercero: la familia, la sociedad, compuestas por seres humanos.
+curiosidad/medio/0.8/direcciones/43 :: Entre esos niveles, la causalidad viaja en dos direcciones.
+énfasis/lento/0.8/ascendente/43 :: De las partes al todo: causalidad ascendente.
+énfasis/lento/1.5/descendente/43 :: Y del todo hacia las partes: causalidad descendente.
+@10|Conocer es vivir|50
+duda/lento/1.0/copia/44 :: ¿Y qué es conocer? ¿Guardar una copia del mundo en la cabeza?
+énfasis/medio/1.0/significados/44 :: No. El sistema nervioso no recibe el mundo tal como es: construye un mundo de significados.
+calma/medio/0.9/preparado/44 :: Cada organismo percibe solo aquello para lo que está preparado.
+asombro/lento/1.0/juntos/44 :: El mundo externo y el mundo interno emergen juntos.
+calma/medio/0.9/conocimiento/44 :: Alimentarse, buscar a la presa, huir del depredador: en todo eso ya hay conocimiento.
+énfasis/lento/1.0/cognición/44 :: Todos los seres vivos son seres cognitivos. No hay vida sin cognición.
+asombro/lento/1.5/vivir/45 :: O, como escribieron Maturana y Varela: «conocer es vivir y vivir es conocer».
+@11|Objetividad con y sin paréntesis|45
+calma/medio/0.8/objetividad/41 :: Maturana distingue, entonces, dos maneras de entender la objetividad.
+calma/medio/1.0/universo/41,46 :: En la objetividad sin paréntesis, el observador está excluido. Existe un solo universo.
+curiosidad/lento/1.0/paréntesis/41,46 :: Pero si ponemos la objetividad entre paréntesis, el observador vuelve a entrar.
+asombro/lento/1.2/multiverso/41 :: Y el universo se abre en un multiverso: hay tantas realidades como observadores.
+énfasis/lento/1.0/independiente/41 :: Ninguna puede existir independiente de quien la observa.
+calma/lento/1.4/circular/46 :: Es un cambio de lente: de una causalidad lineal, a una causalidad circular.
+@12|Cierre|45
+énfasis/lento/1.0/cambio/45 :: Aristóteles afirmó: «no hay movimiento del movimiento, ni cambio del cambio».
+curiosidad/medio/1.0/cambiar/45 :: Para Maturana, y para la cibernética, sí es posible: también el cambio puede cambiar.
+calma/lento/1.2/final/47 :: Y sin embargo, según el artículo, en Maturana se encuentran los dos: la causa final de Aristóteles, y el círculo de la cibernética.
+duda/lento/1.0/causa/45 :: Entonces, ¿todo lo que ocurre tiene, antes, una causa?
+calma/lento/0.9/fichas/46 :: Mira otra vez las fichas.
+asombro/lento/1.0/comienzo/46 :: En el círculo no existe un comienzo, ni un final.
+calma/lento/2.0/principio/46 :: Todo es principio y fin, al mismo tiempo.
