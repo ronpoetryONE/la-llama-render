@@ -11,7 +11,7 @@ u01f0007: p.senala.gafas ; marco(p.pie.tunica.casco ; p.pie.tunica.corona ; p.pr
 u01f0008: p.camina ; i.house @sabemos ; i.book-pile~tacha @erudito | p.pide *1.1 @depender ; <- @moda ; p.da.birrete.barba~espejo @saben
 u01f0009: r.chesterton ; != @discrepado ; r.wells @Uéls ; i.scroll-unfurled~oro @historia
 u01f0010 +: p.aplaude *1.1 ; i.laurel-crown~oro @valor ; i.bookshelf *1.3 @obra ; i.earth-africa-europe @vasta
-u01f0011: p.da.birrete.gafas ; i.stone-pile @razonable ; -> @derecho ; p.martilla.sombrero @aficionado ; i.stone-tower~oro *1.3 @hechos
+u01f0011: p.da.birrete.gafas ; i.stone-pile @razonable ; -> @derecho | p.martilla.sombrero @aficionado ; i.stone-tower~oro @hechos
 u01f9004: i.open-gate *1.5 ; p.camina *1.2
 u01f9005: i.treasure-map *1.6~oro ; p.mira *1.1 @libro
 u01f0012: p.camina ; -> @llegar ; i.house~oro *1.3 @casa ; i.armchair *1.1 @quedarse

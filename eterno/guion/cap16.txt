@@ -1,0 +1,76 @@
+u16f9001: i.finish-line *1.4 ; p.camina.sombrero.gafas
+u16f9002: r.chesterton *1.4 ; p.escribe ; i.white-book~oro *1.3 @libro
+u16f0001: r.chesterton ; p.pide.sombrero.gafas @prestada ; <- @expresión ; r.wells @excelente ; i.scroll-unfurled~oro *1.2 @historia
+u16f0002: p.carga.sombrero.gafas ; i.white-book *.8 @estudio ; vs @compararse ; i.bookshelf *1.6 @enciclopedia ; r.wells @nombre
+u16f0003: i.white-book ; <-> @referencia ; i.scroll-unfurled @toca ; i.scissors~oro *1.2 @corta
+u16f0004: r.wells ; globo(i.world ; i.scroll-unfurled) @cuenta ; p.senala.sombrero.gafas~espejo @criticar ; i.t.vector-spline~oro @esquema
+u16f0005: p.duda.sombrero.gafas ; i.scroll-unfurled @mal ; i.t.x~oro @esquema
+u16f0006: p.aplaude.sombrero.gafas ; i.book-pile @acumulación ; i.warehouse *1.2 @almacén ; i.open-treasure-chest~oro *1.2 @tesoro ; p.predica~espejo @disertación
+u16f0007: p.mira.sombrero.gafas ; i.telescope @amplificación ; i.scroll-unfurled *1.2 @historia ; != @falsa ; i.t.vector-spline~tacha~oro @esquema
+u16f0008: p.senala.sombrero.gafas ; i.easel *1.3 @esquema ; -> @clase ; i.t.line~oro *1.4 @línea
+u16f0009: i.pencil *.9 ; r.churchill *1.3 @Uínston ; != @ser ; p.sentado.sombrero.gafas *1.2 @Álfred
+u16f0010: p.habla.sombrero ; i.hills @sobresalen ; i.stone-tower~oro *1.4 @sobresalen ; i.invisible *1.2 @silueta
+u16f0011: i.unbalanced *1.2 ; i.rock @cierto ; vs @comparado ; i.fog~apaga @incierto | p.rey *1.3 @gran ; vs @comparado#2 ; p.pie~oro *.6 @menor
+u16f0012: p.pie.sombrero *.8 ; p.pie.sombrero *.8 @ordinario ; i.giant~oro *1.6 @extraordinario ; p.pie.sombrero *.8 @corriente ; ! @excepción
+u16f0013: p.saluda.sombrero.gafas ; r.wells *1.2 @gran | p.miraabajo.sombrero.gafas @tarea ; i.white-book *.8 @pequeña#2 ; i.archery-target @siento ; i.broken-arrow~oro @fallado
+u16f0014: p.habla.sombrero.gafas ; globo(i.scales) @principal ; p.duda~espejo @lector | i.t.ruler-measure *1.2 @proporciones ; i.tortoise @detenido ; i.hourglass~oro @unas ; i.fast-arrow~apaga @otras
+u16f0015: p.piensa.sombrero.gafas ; i.t.map @plan ; i.open-gate @introducción | p.escribe.gafas @añado ; -> @especie ; i.finish-line~oro *1.1 @conclusión
+u16f0016: p.firme.sombrero.gafas ; i.sword-altar~oro *1.4 @insistido ; vs @historia ; i.trash-can~apaga @descartado
+u16f0017: p.senala~espejo ; marco(i.forest *1.3 ; p.camina.pelo.barba~apaga) @imagen ; i.t.eraser~oro *1.2 @borrando ; i.high-grass @naturaleza
+u16f0018: i.greek-temple~apaga ; -> @borrando ; i.wood-club @barbarie | i.sun-priest~apaga @religión ; -> @borrando#2 ; i.harpy @mitología | i.church~apaga @propia ; i.t.eraser~oro @borrando#3 ; i.pagoda *.9 @religiones ; i.lotus *.9 @mundo
+u16f0019: p.escribe.gafas ; i.scroll-unfurled *1.2 @trazar ; i.t.eraser~tacha~oro *1.4 @borrar
+u16f0020: i.crossroad ; p.senala.sombrero.gafas @elegir ; i.sunbeams~oro @verdad | p.habla.barba.baston @contar ; p.sentado~nino~espejo @sencillez
+u16f0021: i.campfire ; p.habla.pelo.barba.baston ; nube(p.siembra ; i.t.sun ; i.t.stars)~oro *1.2 @hizo ; nube(i.t.sparkles ; -> ; i.monkey) *1.2 @dios
+u16f0022: p.habla.sombrero.gafas ; i.scales @realista ; -> @breve ; i.caveman ; ... @humanidad ; p.camina.sombrero~oro @humanidad
+u16f0023: i.sun~oro *1.5 ; i.world *1.1 @resplandor | i.mountains @inmóviles ; i.oak @cosas ; i.deer @movimiento ; i.waves @movimiento
+u16f0024: i.sheep *.8 ; i.horse-head *.8 @Entre ; p.camina.pelo.corona~oro *1.4 @raza ; i.lion *.8 @otras ; i.ram *.8 @otras
+u16f0025: p.firme.corona *1.1 ; <-> @subrayado ; p.lucha *1.1 @comportarse ; i.devil-mask~oro *1.2 @demonios
+u16f0026: i.egyptian-bird ; i.feather @plumas ; i.mirror-mirror @pájaro ; != @es ; i.cut-diamond~oro *1.4 @caras
+u16f0027: p.pensador ; nube(p.pie.corona~tacha) *1.2 @especulaciones ; i.monkey @negarla ; != ; cabeza(i.light-bulb)~oro @negarla
+u16f0028: p.firme.corona ; i.t.link @unidos ; i.tree-roots *1.2 @él | i.t.repeat @otro ; i.cube~oro @aspecto
+u16f0029: i.high-grass ; p.pie~crece @crezcan ; p.camina @caminen ; i.goat @bestias | i.gladius @afila ; i.crown~oro *1.2 @distinción
+u16f0030: p.pie.barba.sombrero.baston ; i.fairy-wand @mago ; vs @hombre ; p.baila.alas.falda.pelo~oro *1.2 @hadas ; i.barefoot @pies
+u16f0031: p.mira.sombrero.gafas ; i.magnifying-glass @concentrar ; i.monkey *.8 @semejanzas ; i.hand *.8 @leves | i.giant~oro *1.5 @olvidar ; i.blindfold @olvidar
+u16f0032: p.senala.birrete.gafas ; p.pie @hombre ; = @parece ; i.gorilla~oro *1.2 @criaturas
+u16f0033: i.gorilla *1.1 ; p.mira.sombrero *1.2 ; i.t.eye~oro *1.3 @ver
+u16f0034: i.tropical-fish ; ? @descubre ; i.fishbone @espina ; i.sparrow~flota @aves | i.elephant *1.2 @elefante ; <-> @comparan ; i.ostrich *1.1 @emú ; i.sauropod-skeleton~tacha~oro @esqueletos
+u16f0035: i.galaxy *1.5 ; p.pie~oro @hombre ; circulo(i.person) @solitaria
+u16f0036: cabeza(i.world) *1.3 ; i.t.link @unido ; i.t.stars @todas ; i.t.unlink~oro *1.2 @separarlo
+u16f0037: p.mira.pelo.barba.vela~oro *1.4 ; i.campfire @llama ; i.t.brightness-up @hace | i.forest *1.1 @visible#2 ; i.mountains *1.1 @mundo#2 ; i.river @mundo#2
+u16f0038: p.mira.pelo.barba.vela ; marco(i.oak ; i.hills)~oro *1.3 @mundo
+u16f0039: i.sunrise ; i.t.repeat~oro @reglas ; i.sunset @repeticiones ; i.t.moon @repeticiones
+u16f0040: p.mira.pelo.barba ; i.oak~crece *1.4 @arquitectura ; i.hand~tacha @manos | i.pencil-ruler @plan ; i.oak-leaf @patrón ; i.hand-of-god~oro *1.3 @dedo
+u16f0041: i.fog~tacha *1.4 ; p.brazoscruzados @vaga
+u16f0042: p.camina.baston~miedo ; i.blindfold @ciega ; i.t.x~oro @vida
+u16f0043: i.seedling~crece ; -> @busca ; i.sunbeams~oro *1.3 @glorioso | i.daisy *1.2 @margarita ; i.dandelion-flower @diente ; p.camina.sombrero @pasear
+u16f0044: i.sprout ; -> @crecimiento ; i.t.seedling *1.2 @finalidad ; -> ; i.rose~oro *1.5 @flor
+u16f0045: i.sunflower ; i.crown~oro *1.6 @coronas ; i.daisy
+u16f0046: i.daisy *.9 ; p.manocorazon.corona @influido ; -> @señores ; p.senala.pelo.barba @inmensa ; p.mira @mayoría ; p.mira.falda.pelo @movida | i.world~oro *1.2 @visión
+u16f0047: i.world *1.2 ; i.pencil-ruler @plan ; = @como ; i.oak *1.2 @árbol | i.on-target @fin ; i.crown~oro @corona ; = @corona ; i.flowers @flor
+u16f0048: p.pensador ; nube(i.pencil-ruler) @plan ; -> @consigo ; nube(?)~oro *1.3 @emocionante ; p.salta~miedo @terrible
+u16f0049: i.oak ; i.mountains @alguien ; i.invisible~oro *1.4 @invisible ; i.pencil-ruler @diseñado
+u16f0050: i.invisible *1.3 ; i.shaking-hands~oro *1.2 @amigo ; p.saluda~espejo @amigo
+u16f0051: i.invisible *1.2 ; i.forest @bosques ; i.hills @colinas | i.sunrise~oro *1.4 @amanecer ; p.duerme @levantaran ; p.arrodilla @criado ; i.fireplace @fuego
+u16f0052: i.galaxy *1.2 ; cabeza(i.sunbeams~oro) *1.2 @mente ; -> @confirmación ; p.pie @confirmación ; i.t.check @hombres
+u16f0053: p.reza ; corazon(i.candle-flame~oro) @meditaciones ; p.manocorazon.falda.pelo @experiencias ; vs @cualquier ; i.t.geometry~apaga @razonamiento ; i.world @mundo
+u16f0054: p.habla.sombrero.gafas ; i.maze~tacha @sencillos ; i.rock~oro @concretos
+u16f0055: p.pie ; p.pie.falda.pelo @mayoría ; p.pie.tunica.barba.libro @sabios ; i.world @mundo | i.finish-line @final ; <- @tanto ; i.sunbeams~oro *1.2 @primera
+u16f0056: p.camina~espejo ; p.camina.falda.pelo~espejo @mayoría ; i.crossroad~oro *1.3 @separaron ; p.camina.tunica.barba.libro @sabios
+u16f0057: i.sunbeams ; i.split-arrows~oro *1.3 @dos | i.campfire @tratar ; p.habla.pelo.barba @componen ; p.escribe.tunica.barba @religiosa ; i.t.geometry @mundo
+u16f0058: p.mira ; p.mira.falda.pelo @minoría ; i.theater-curtains *1.4 @sentido ; i.invisible~oro @señor ; i.key @secreto
+u16f0059: p.habla.falda.pelo ; globo(i.invisible) @masa ; p.habla~espejo @tratarlo ; i.human-ear~oro *1.2 @chisme
+u16f0060: globo(i.t.check ; i.t.x)~oro *1.5 ; p.habla.falda.pelo~espejo @verdad ; p.duda @mentira
+u16f0061: i.campfire ; p.habla.barba.baston @contarse ; globo(i.invisible ; ?) *1.2 @desconocido | i.t.sun *.9 @hijos ; i.imp *.9 @criados ; i.wingfoot~oro @mensajeros
+u16f0062: i.rocking-chair ; p.habla.falda.pelo.baston ; globo(i.sunrise) @mañana ; p.sentado~nino~espejo @remotos | i.moon *.9 @luna ; i.baby-face~oro *.9 @niña ; i.mountains @montañas ; i.cauldron @cocer
+u16f0063: p.camina.sombrero.baston ; i.bindle @viajeros ; -> @traídos ; i.fog *1.2 @fronterizas ; i.open-gate~oro *1.2 @experiencia
+u16f0064: p.yace ; -> @curaciones ; p.salta~alegre~oro @milagrosas | i.tombstone @susurros ; i.floating-ghost~flota @muertos ; i.human-ear @muertos
+u16f0065: p.habla.sombrero.baston ; globo(i.t.check)~oro *1.3 @verdaderos
+u16f0066: p.piensa.sombrero ; i.scales @sentido ; p.mira @consciente ; i.theater-curtains *1.6 @telón ; i.sunbeams~oro @cósmico
+u16f0067: p.mira~miedo ; i.t.eye @apariencias ; -> @llame ; i.ghost~oro~flota *1.3 @apariciones
+u16f0068: i.ghost *1.3 ; -> @y ; i.ghost~apaga *1.3 @desapariciones
+u16f0069: p.rey~apaga *1.2 ; i.ghost~flota @fantasmas ; i.secret-door~oro *1.2 @vislumbres
+u16f0070: p.habla ; globo(i.secret-door) @chismes ; i.human-ear~oro @vislumbres
+u16f0071: i.world *1.3 ; i.discussion @rumores ; i.conversation @rumores ; i.black-book~oro *1.2 @novelas
+u16f0072: p.habla.barba.baston ; globo(i.throne-king ; i.ghost) *1.2 @dioses ; p.sentado~nino~espejo @fantasmas | corazon(i.open-book) @cuento ; corazon(i.invisible)~oro @tema
+u16f0073: p.sentado~nino ; p.sentado.falda.pelo @interés ; i.infinity~oro @eterno ; i.gavel~tacha @prueba
+u16f0074: i.pegasus *1.3 ; i.lyre @poesía ; i.book-cover~apaga @tapas ; i.butterfly~oro~flota @sujeta#2

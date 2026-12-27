@@ -15,16 +15,16 @@ u07f0011: p.habla.sombrero ; i.devil-mask~apaga @mayor ; i.t.candle @brevedad | 
 u07f0012: p.duerme ; nube(i.elven-castle) @ensueño ; != ; p.duerme~miedo @segunda ; nube(i.evil-eyes)~oro @pesadilla
 u07f0013: i.horseshoe *1.2 ; i.t.repeat @reaparece ; cabeza(i.gears) @racionalistas ; <- ; i.horseshoe~oro
 u07f0014: r.chesterton ; globo(i.church) @religiosa ; vs @contra ; i.meal @mesa | p.sentado.gafas @agnósticos ; p.brazoscruzados.gafas ; p.sentado.gafas~espejo @distinguidos ; i.wine-glass @almuerzo
-u07f0015: p.senala.gafas~espejo ; i.horseshoe @bolsillo ; i.pocket-watch @cadena ; i.rabbit-head | p.pie.gafas~miedo @amuleto ; i.dream-catcher~oro @talismán ; p.abraza.gafas @separaba ; i.clover @nunca
+u07f0015: p.senala.gafas~espejo ; i.horseshoe @bolsillo ; i.pocket-watch @cadena ; i.rabbit-head | p.pie.gafas~miedo @amuleto ; i.dream-catcher~oro @talismán ; p.abraza.gafas @separaba ; i.t.clover @nunca
 u07f0016: r.chesterton ; i.open-palm @descuidado ; i.horseshoe~tacha~oro @fetiche
 u07f0017: i.horseshoe ; i.t.repeat @reaparece ; cabeza(i.gears) @racionalista | p.duda.gafas @descansa ; ? @relación ; -> ; i.horseshoe~oro @escepticismo
 u07f0018: i.horseshoe *1.2 ; i.linked-rings~oro @emparentada ; ? *1.4 @agnosticismo
-u07f0019: p.manocorazon *1.2 ; i.candle-holder @humano ; p.arrodilla.tunica @invocaciones ; i.fountain ; i.sparkles~oro @númen
+u07f0019: p.manocorazon *1.2 ; i.candle-holder @humano ; p.arrodilla.tunica @invocaciones ; i.well ; i.sparkles~oro @númen
 u07f0020: p.mira ; i.galaxy *1.2 @leyes ; ? @universo | i.gears~tacha @razón ; != @distintas ; i.vortex~oro @leyes#2
 u07f0021: p.mira ; i.mountains *1.3 @enormes ; <- @dependen ; i.key~oro *.6 @minúsculas
-u07f0022: p.habla.capucha ; i.t.ear @susurro ; i.old-lantern @tradición | i.clover *.7 @minúscula ; -> ; i.key~oro @clave ; p.manocorazon @profundo ; ! @improbable
-u07f0023: i.clover *1.2 ; -> ; i.ceremonial-mask @dos ; + ; i.devil-mask @paganismo
-u07f0024: i.clover ; -> @segunda ; i.evil-bud @transformado ; i.evil-eyes~oro *1.4 @terrible
+u07f0022: p.habla.capucha ; i.t.ear @susurro ; i.old-lantern @tradición | i.t.clover *.7 @minúscula ; -> ; i.key~oro @clave ; p.manocorazon @profundo ; ! @improbable
+u07f0023: i.t.clover *1.2 ; -> ; i.ceremonial-mask @dos ; + ; i.devil-mask @paganismo
+u07f0024: i.t.clover ; -> @segunda ; i.evil-bud @transformado ; i.evil-eyes~oro *1.4 @terrible
 u07f0025: r.chesterton ; i.feather~flota @ligera ; i.ceremonial-mask @mitología ; ? @discutible
 u07f0026: p.grita.tunica ; i.sea-serpent @mar ; i.tornado @elementos ; -> @llamar ; i.black-hole-bolas~apaga ; i.evil-eyes~oro *1.2 @abismo
 u07f0027: r.shakespeare ; p.grita.pluma @burlón ; ? @acuden ; i.ghost~flota~oro @espíritus
@@ -315,7 +315,7 @@ u07f0311: i.jungle *1.4 ; i.elephant-head @mitología ; i.snake @extravagante ; 
 u07f0312: p.baila.falda ; i.jungle @fecundidad ; i.lotus @folclore ; != ; p.brazoscruzados.tunica.barba @pesimismo ; i.falling-leaf~oro @marchitado
 u07f0313: p.escribe.sombrero ; i.elephant-head *1.2 @imaginería ; i.lotus-flower | p.postrado.tunica @adoración ; i.totem-head~oro *1.3 @ídolo ; i.incense
 u07f0314: p.sentado.tunica.barba *1.2 ; i.incense @brahmánico ; i.totem-head~tacha~oro @brahmanes
-u07f0315: p.senala.sombrero *1.2 ; i.weight~oro *1.3 @peso
+u07f0315: p.senala.sombrero *1.2 ; i.stone-block~oro *1.3 @peso
 u07f0316: i.stairs *1.5 ; p.pie.tunica.corona @castas ; p.firme.tunica.lanza | p.siembra.tunica @India ; p.carga.tunica~oro
 u07f0317: p.martilla ; p.siembra @ventajas ; i.anvil @gremial ; i.castle~oro @Europa
 u07f0318: p.pie ; p.abraza @democracia ; i.t.cross ; != @concibe ; i.stairs *1.4 @superioridad ; p.reza.tunica.halo.corona~oro @espiritual
