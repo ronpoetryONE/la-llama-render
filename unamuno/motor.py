@@ -180,14 +180,20 @@ class Capitulo:
         K = []
         for li, L in enumerate(s.L):
             for i, v in enumerate(L["V"]):
-                z = max(v["h"] * 1.55, v["w"] * 1.32 / 16 * 9, 150); q = [e for e in plano(v["filas"])]; K.append((v["ini"] - .35, v["x"], v["y"], z)); d = v["fin"] - v["ini"]
-                sg = 1 if (li + i) % 2 else -1; K.append((v["fin"] - .1, v["x"] + sg * v["w"] * .035, v["y"] - 2, z * (.9 if d > 4 else .96)))
+                El = sorted(((min(h.t for h in plano([[e]])), e, r) for r, f in enumerate(v["filas"]) for e in f), key=lambda q: q[0]); ult = -9
+                for j, (t, e, r) in enumerate(El):   # encuadra lo ya trazado en esta fila y la anterior, y lo que viene enseguida
+                    if t - ult < .9 and j: continue
+                    ult = t; Q = [q for q in El[:j + 1] if q[2] >= r - 1] + [q for q in El[j + 1:] if q[0] < t + 1.5]
+                    x0, x1 = min(q[1].x - q[1].w / 2 for q in Q), max(q[1].x + q[1].w / 2 for q in Q); y0, y1 = min(q[1].y - q[1].h / 2 for q in Q), max(q[1].y + q[1].h / 2 for q in Q)
+                    K.append((t - .3, v["x"] + (x0 + x1) / 2, v["y"] + (y0 + y1) / 2, max((y1 - y0) * 1.5, (x1 - x0) * 1.3 / 16 * 9, 165)))
+                x, y, z = K[-1][1:]; sg = 1 if (li + i) % 2 else -1
+                if v["fin"] - .1 > K[-1][0] + .8: K.append((v["fin"] - .1, x + sg * z * .04, y - 2, z * .93))
             if len(L["V"]) > 2:
                 w, h = L["x1"] - L["x0"], L["y1"] - L["y0"]; sig = s.L[li + 1]["ini"] if li + 1 < len(s.L) else s.dur; t = L["fin"] + .15
                 K.append((min(t + .5, (t + sig) / 2 + .2), (L["x0"] + L["x1"]) / 2, (L["y0"] + L["y1"]) / 2, max(h * 1.2, w * 1.12 / 16 * 9)))
         K.sort(key=lambda k: k[0]); s.K = K; s.kt = np.array([k[0] for k in K]); s.kv = np.array([[k[1], k[2], math.log(k[3])] for k in K])
         # se recorre con un filtro de segundo orden: nunca se detiene en seco
-        n = int(s.dur * 30) + 2; t = np.arange(n) / 30; obj = np.stack([np.interp(t, s.kt, s.kv[:, j]) for j in range(3)], 1); pos = np.zeros_like(obj); x = obj[0].copy(); v = np.zeros(3); w = 4.2
+        n = int(s.dur * 30) + 2; t = np.arange(n) / 30; obj = np.stack([np.interp(t, s.kt, s.kv[:, j]) for j in range(3)], 1); pos = np.zeros_like(obj); x = obj[0].copy(); v = np.zeros(3); w = 3.6
         ad = np.minimum(np.arange(n) + 10, n - 1)
         for i in range(n): a = w * w * (obj[ad[i]] - x) - 2 * w * v; v = v + a / 30; x = x + v / 30; pos[i] = x
         s.cam = pos
@@ -202,7 +208,9 @@ class Capitulo:
             viva = 1 - sua((t - v["fin"] - .3) / 1.2); c.save(); c.translate(v["x"], v["y"]); s.op = .4 + .6 * viva; s.viva = viva
             lam = next((L for L in s.L if L["V"][0]["par"] == v["par"]), None)
             if lam and t > lam["fin"]: s.op = max(s.op,    .4 + .55 * sua((t - lam["fin"]) / .5) * (1 - sua((t - lam["fin"] - 2.2) / 1.5)))
-            for f in v["filas"]:
+            base = s.op; ini = [min((h.t for h in plano([[e] for e in f])), default=0) for f in v["filas"]]
+            for j, f in enumerate(v["filas"]):   # una fila se atenúa cuando ya se dibuja dos más abajo
+                s.op = base if j + 2 >= len(ini) or (lam and t > lam["fin"]) else min(base, .4 + .6 * (1 - sua((t - ini[j + 2]) / 1.)))
                 for e in f: s.dib(c, e, 1.)
             c.restore()
         return su

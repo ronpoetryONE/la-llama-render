@@ -1,0 +1,113 @@
+// Capítulo 7. Símbolos: conciencia = vela; amor = corazón; dolor = corazón roto, llanto; muerte = lápida; Dios = sol; universo = galaxia; razón = cerebro, engranajes; personalizar = cosa dentro de una cabeza
+u07f9003: t.VII *2.2 ; i.lovers~oro *1.5
+u07f9004: i.hearts~oro *1.2 @amor ; p.llora @dolor ; p.abraza @compasión ; cabeza(i.candle-flame) @personalidad
+u07f0001: p.pie.barba.tunica *1.2 ; t.Caín *1.5
+u07f0002: p.pide.barba.tunica ; nube(i.infinity~oro) @antísipeit | p.alegre @jápi ; vs ; p.abatido~triste @anjápi
+u07f0003: p.brazoscruzados.alas *1.2 ; t.Lucifer *1.5
+u07f0004: p.senala.alas ; -> ; p.pie.barba~espejo @kéim ; i.fetus~tacha @bifór
+u07f0005: t.Caín *1.3 ; p.duda.barba *1.2
+u07f0006: globo(t.¿Cómo?) ; p.pide.barba
+u07f0007: t.Lucifer *1.3 ; p.senala.alas *1.2
+u07f0008: i.bleeding-heart~oro *1.5 ; p.arrodilla.barba~triste
+u07f0009: r.byron ; i.open-book @kéin ; t.Cain,_II,_1 @acto
+u07f0010: i.hearts~oro *1.3 @amor ; i.drama-masks @trágico | i.carnival-mask @hijo -> i.charm @amor#2 -> ; i.broken-heart @desengaño
+u07f0011: p.llora ; <- ; p.abraza~espejo @consuelo | i.medicines @medicina ; vs ; i.grim-reaper @muerte ; = ; i.hearts~oro @hermana
+u07f0012: t.Amore~oro *1.4 @amóre ; t.e_Morte *1.4 @mórte | p.pie.falda.pelo~nino @Fratéli ; p.pie.capucha~nino @inyeneró ; i.rolling-dices @sórte
+u07f0013: r.leopardi *1.2 ; i.lyre @cantó
+u07f0014: p.corre ; -> ; p.pie.falda.pelo @amado ; -> ; i.polar-star~oro~flota @allende | p.abatido @halla ; i.despair @desespera
+u07f0015: cabeza(i.lovers) ; p.pie @hombre ; + ; p.pie.falda.pelo~espejo @mujer | i.family-tree @perpetuar ; i.world @tierra
+u07f0016: i.t.heart~oro ; != ; i.brain @intelectivo ; != ; i.t.muscle-bicep @volitivo | p.manocorazon~late @sentimental ; i.hand @sensitivo
+u07f0017: i.hearts~late ; != ; i.light-bulb~tacha @idea ; i.t.muscle-bicep~tacha @volición ; -> ; i.burning-passion~oro @deseo | i.angel-outfit @espíritu ; + ; i.heart-organ~late @carnal
+u07f0018: i.soul ; <- ; i.t.heart~oro @amor ; i.heart-organ @carne
+u07f0019: i.plant-seed~oro @sexual ; -> ; i.oak @generador ; i.charm @otro
+u07f0020: p.abraza ; p.abraza.falda.pelo~espejo ; -> ; i.infinity @perpetuarnos | i.tombstone @morir ; p.yace @morir ; -> ; p.da @entregar ; i.candle-flame~oro @vida ; p.pide~nino~espejo @vida
+u07f0021: i.parmecia ; i.h.cell-nuclei-outline @multiplican ; -> ; i.h.cell-nuclei-outline *.7 @dividiéndose ; i.h.cell-nuclei-outline *.7 @partiéndose | circulo(i.t.minus) ~tacha @uno
+u07f0022: i.battery-25~apaga ; i.h.cell-nuclei-outline~tiembla *.7 @vitalidad ; -> ; i.h.cell-nuclei-outline~apaga *.45 @multiplica ; i.h.cell-nuclei-outline~apaga *.45 @dividiéndose
+u07f0023: i.empty-hourglass~gira ; i.water-fountain~oro @renovar ; i.parmecia @uniones | i.h.cell-nuclei-outline *.8 @individuos ; <-> ; i.h.cell-nuclei-outline *.8 @decadentes ; t.conjugación @conjugación
+u07f0024: i.linked-rings ; -> ; i.battery-100~oro @brío ; -> ; i.divergence @dividirse
+u07f0025: i.plant-seed @engendramiento ; -> ; i.split-body @dejar ; ... ; i.sprout~oro @partirse | i.tombstone *.7 @muerte
+u07f0026: p.da ; i.heart-inside~oro @darse ; -> ; i.infinity @perpetuarse | i.candle-light~apaga @morir
+u07f0027: i.rose ; p.mira @deleite ; i.jeweled-chalice @gustar ; i.grim-reaper @muerte | i.shattered-heart~oro @desgarramiento
+u07f0028: p.abraza ; p.abraza.falda.pelo~espejo @otro | p.huye~espejo @partirnos ; i.broken-heart~oro @partirnos ; p.huye.falda.pelo @íntimo#2 ; i.tearing @desgarramiento
+u07f0029: i.charm ; -> ; i.stump-regrowth @resurrección | p.yace @resucitar ; -> ; p.salta~nino~sube @otro ; i.candle-flame~oro @perpetuarnos
+u07f0030: i.heart-stake ; i.earth-crack @destructivo ; i.t.heart~tiembla @amor | i.paw-print @animal ; i.wolf-head @presenta
+u07f0031: i.magnet ; i.male @macho ; <-> ; i.female @hembra ; i.entangled-typhoon~oro~gira @furia
+u07f0032: p.abraza ; p.abraza.falda.pelo~espejo @cuerpos ; i.stone-wall @separa ; i.soul @almas | p.lucha @odian ; i.crossed-swords @luchan ; p.lucha.falda.pelo~espejo @luchan#2 ; nube(i.fetus~oro) @tercero
+u07f0033: i.crossed-swords ; i.lion @macho ; i.bandaged @maltrata | i.praying-mantis~oro *1.2 @devora ; <- ; i.praying-mantis~espejo *.6 @macho#2
+u07f0034: i.nested-hearts ; p.manocorazon @egoísmo ; <-> ; p.manocorazon.falda.pelo~espejo @mutuo
+u07f0035: p.pide ; i.grab @poseer ; p.duda.falda.pelo~espejo @otro | nube(i.mirror-mirror) @propia ; i.infinity~oro @perpetuación ; i.smitten @goce
+u07f0036: i.violin ; p.mira @instrumento ; i.wine-glass @goce ; -> ; p.pie~nino~oro @perpetuación
+u07f0037: p.rey ; i.slavery-whip @tiranos ; p.encadenado.falda.pelo~espejo @esclavos | p.encadenado @tirano ; i.crossed-chains~oro @vez ; p.rey.falda.pelo~espejo @otro
+u07f0038: ? ; p.predica.habito @religioso ; i.temptation~tacha @carnal | i.church @exaltando ; p.reza.habito.halo.falda~oro @virginidad
+u07f0039: r.pablo ; i.open-treasure-chest~oro @avaricia ; -> ; i.temptation @pecados | p.abraza @avaricia#2 ; i.h.money-bag-outline @riqueza ; != ; i.flag-objective @fin
+u07f0040: i.apple-core ; i.ladder @medios ; = ; i.flag-objective @fines | p.huye~espejo @desconocer ; i.flag-objective~tacha @despreciar
+u07f0041: p.pide ; i.wine-glass @goce ; i.sprout~tacha @perpetuación | p.abraza @qué ; i.coins-pile~oro @avaricia
+u07f0042: p.camina.habito.vela ; i.padlock @guarde ; i.shut-rose~oro @virginidad
+u07f0043: i.scroll-quill @perpetuar ; -> ; i.soul~oro @humano ; i.heart-organ~apaga @carne
+u07f0044: p.pie ; i.baby-face @perpetúan ; p.pie.falda.pelo~espejo @amantes | i.bleeding-heart~oro @dolor ; p.llora @dolor#2 ; i.tombstone @muerte
+u07f0045: i.hearts~oro *1.2 ; <-> ; i.grim-reaper @muerte | i.baby-bottle *.8 @hijo ; i.cycle~gira @padre ; i.coffin *.8 @madre
+u07f0046: i.well *1.2 ; i.hearts @amor ; i.despair @desesperarse | i.water-fountain @brotan ; i.sprout~oro~crece @esperanza ; p.abraza @consuelo
+u07f0047: i.animal-hide ; i.lovers @carnal ; i.vitruvian-man @cuerpo | i.paw-print @animal ; -> ; i.h.people-outline @sociedad ; -> ; i.heart-wings~oro~flota @espiritual
+u07f0048: i.heart-wings~oro ; <- ; i.bleeding-heart @dolor ; <- ; i.hasty-grave @muerte | p.abraza @protección ; p.pide~nino~espejo @hijos ; p.abraza.falda.pelo~espejo @padres
+u07f0049: p.abraza ; p.abraza.falda.pelo~espejo ; i.soul @almas | corazon(p.pie~triste) @mazo ; i.anvil-impact @dolor ; corazon(p.pie.falda.pelo~triste) @corazones ; -> ; i.pestle-mortar~oro @almirez
+u07f0050: p.abraza ; p.abraza.falda.pelo~espejo @cuerpos | p.miraabajo~espejo @separaba ; i.brick-wall @almas ; p.miraabajo.falda.pelo @extraña ; -> ; p.pie~nino~oro @hijo
+u07f0051: p.yace~nino @hijo ; i.t.thermometer @enfermó ; -> ; i.hasty-grave @murió
+u07f0052: i.hasty-grave ; p.miraabajo~triste~espejo @fusión ; ... ; p.miraabajo.falda.pelo~triste @separación | i.cold-heart @fríos ; + ; i.cold-heart @cuerpos ; -> ; i.opposite-hearts~oro @almas
+u07f0053: p.abraza~triste ; i.hasty-grave *.7 @amantes ; p.abraza.falda.pelo~espejo~triste @padres | i.tear-tracks @desesperación ; i.heart-wings~oro~sube *1.3 @nació
+u07f0054: i.breaking-chain~oro ; p.camina~espejo @lazo ; ... ; p.camina.falda.pelo @unía ; i.t.wind @suspiro
+u07f0055: p.llora ; p.llora.falda.pelo~espejo @hombres ; i.t.hearts~oro @amor | p.empuja @sufrido ; p.empuja.falda.pelo @juntos ; i.plow *1.2 @araron ; i.stone-pile @pedregosa
+u07f0056: p.mira ; p.mira.falda.pelo~espejo @conocieron ; i.telepathy @sintieron | p.llora @miseria ; i.t.empathize~oro @compadecieron ; p.abraza.falda.pelo~espejo @compadecieron
+u07f0057: i.t.empathize~oro *1.2 ; = ; i.bleeding-heart @compadecer | p.baila @cuerpos ; p.baila.falda.pelo~espejo @goce ; i.linked-rings @almas ; i.droplets @pena
+u07f0058: p.siembra ; i.sprout~oro~crece @brota ; i.tree-roots @arraiga ; i.dagger-rose @trágicos | p.lucha @luchar ; i.big-diamond-ring @diamantinas ; i.crossed-chains @destino
+u07f0059: i.sprout~oro ; i.t.snowflake @destiempo ; i.hourglass @antes | p.senala @norma ; i.world @mundo ; p.brazoscruzados.sombrero~espejo @costumbre
+u07f0060: p.corre ; i.stone-wall @murallas ; i.brick-wall @mundo ; i.castle @ley ; p.corre.falda.pelo~espejo @amantes | i.magnet~oro @fuerza ; -> ; i.lovers @empujados
+u07f0061: p.manocorazon ; i.jeweled-chalice @amarga ; p.llora @dolor | p.pide @quererse#2 ; i.window-bars @claras ; p.pide.falda.pelo~espejo @claras ; i.bird-cage @libremente
+u07f0062: i.tree-roots *1.1 ; corazon(p.llora) @raíces ; <-> ; corazon(p.llora.falda.pelo) @corazón | i.wood-pile @miseria ; i.campfire~oro *1.2 @fuego
+u07f0063: p.salta~triste ; <-> ; p.llora.falda.pelo~alegre @gozando ; i.drama-masks~oro @sufrimiento
+u07f0064: i.world ; p.carga @fuerza ; i.crossed-chains @yugo ; -> | nube(i.lovers~oro) *1.6 @otro ; i.broken-wall @barreras ; i.heart-organ~tacha @carne
+u07f0065: i.dead-wood ; p.miraabajo @penetra ; -> ; i.open-gate @esperanza ; i.heaven-gate~oro @mundo | i.fruit-tree~apaga @fructifique ; i.carnival-mask @apariencias
+u07f0066: p.abraza.falda.pelo *1.2 ; p.llora~nino~espejo @débil ; i.t.heart~oro *.6 @compasión | i.baby-face @niño ; i.baby-bottle @leche ; i.h.lactating-outline @regazo
+u07f0067: p.pie.falda.pelo ; circulo(p.pie~nino)~oro @maternal
+u07f0068: i.heart-wings ; = ; i.t.empathize @compadecer | p.abraza @compadece ; i.hearts~oro~crece *1.3 @ama
+u07f0069: p.da ; i.burning-passion~oro @encendidos ; p.pide~espejo @prójimos | p.miraabajo @llegaron ; i.well @fondo ; i.invisible @aparencialidad ; i.t.blob-dashed @nadería
+u07f0070: i.h.eyes-outline ; -> ; p.pide~espejo @semejantes ; p.abatido~espejo @miserables ; i.invisible @aparenciales | p.llora @compadecieron ; p.abraza.falda.pelo~espejo~oro @amaron
+u07f0071: p.pide ; i.t.hearts~oro @amado ; = ; i.t.empathize @compadecido
+u07f0072: p.llora ; globo(i.broken-heart) @sientan ; p.mira~espejo @compartan ; i.shaking-hands~oro @penas
+u07f0073: i.road ; p.pide.barba @limosna ; i.receive-money @limosna | p.sentado.barba @mendigos ; i.arm-bandage~oro @llaga ; i.h.crutches-outline @muñón ; p.camina.sombrero~espejo @viandante
+u07f0074: i.receive-money ; != ; i.bindle @socorro ; -> ; i.t.empathize~oro @compasión
+u07f0075: p.pide.barba ; i.broken-heart @agradece ; i.pay-money @limosna ; p.huye.sombrero @cara | i.sight-disabled~oro @verle
+u07f0076 +: p.pide.barba ; i.t.heart~oro @compadezca ; p.abraza~espejo @compadezca | i.scales @prefiera ; i.two-coins @esto
+u07f0077: p.habla.barba ; globo(i.arm-bandage | i.tear-tracks) @cuitas ; p.manocorazon~espejo~triste @conmueve ; i.human-ear~oro @oyéndoselas
+u07f0078: p.pide.barba ; <- ; p.abraza~espejo~oro @amado
+u07f0079: p.abraza.falda.pelo ; p.arrodilla~espejo @compasivo ; circulo(i.baby-face)~oro @maternal
+u07f0080: p.arrodilla~triste @rinde ; i.burning-passion @deseo ; p.miraabajo.falda.pelo~espejo
+u07f0081: p.abraza.falda.pelo ; t.Isabel ; p.llora~espejo ; t.Lorenzo @Lorenzo | p.abraza.falda.pelo.corona @Julieta ; t.Julieta @Julieta ; p.llora~espejo @Romeo ; t.Romeo @Romeo | p.abraza.falda.pelo @Francisca ; t.Francisca @Francisca ; p.llora~espejo @Pablo ; t.Paolo @Pablo
+u07f0082: p.abraza.falda.pelo ; globo(i.t.empathize~oro) @ven ; p.abatido~espejo @pobrecito
+u07f0083: p.firme.falda.pelo ; i.shining-heart~oro *1.3 @amoroso ; i.shield @valiente ; i.horizon-road @largo
+u07f0084: i.t.empathize~oro *1.3 ; -> ; i.heart-wings @espiritual | cabeza(i.candle-flame) @conciencia ; i.paw-print~tacha @animal ; p.pensador @racional
+u07f0085: p.abraza ; p.llora~espejo @compadece ; i.nested-hearts~oro~crece *1.2 @ama
+u07f0086: t.nihil_volitum @nihil ; <- ; i.brain @precognitum | t.nihil_cognitum @cognitum ; <- ; i.hearts~oro @prevolitum
+u07f0087: i.magnifying-glass ; p.mira @conoce ; -> ; i.rose @querido | p.manocorazon @añadir ; i.heart-key~oro @conocer ; i.locked-door @bien
+u07f0088: i.t.heart~crece *.6 ; i.hearts~crece @ansia ; i.echo-ripples~oro @extendiéndose | p.abraza @todo ; i.sitting-dog @ve ; i.t.trees @compadeciendo ; i.t.star @todo#2
+u07f0089: i.cave-entrance ; p.camina.vela @adentras ; i.hole-ladder @ahondas | cabeza(i.t.blob-dashed) @inanidad ; i.mountains~tacha @eres ; i.crown~tacha @quisieras ; i.t.point~oro *.5 @nonada
+u07f0090: i.hand ; i.hole @nadería ; i.sinking-trap @fondo ; i.infinity~tacha @infinitud | i.eternal-love~tacha @eternidad ; p.manocorazon~triste @compadeces ; i.self-love~oro @ti
+u07f0091: p.manocorazon ; i.burning-passion~oro @enciendes ; i.sword-wound @matando ; i.mirror-mirror @propio | p.mira @delectación ; i.mirror-mirror~tacha @gozarse
+u07f0092: p.manocorazon~triste ; t.egotismo~oro @egotismo ; != ; t.egoísmo @egoísmo ; p.abraza @vulgar ; i.coins-pile @vulgar
+u07f0093: i.despair ; p.llora @desesperación | i.fetus~apaga @nacer ; <- ; p.manocorazon @fuiste ; -> ; i.tombstone @morir ; -> ; p.abraza~oro @compadecer
+u07f0094: p.abraza ; i.h.i-groups-perspective-crowd-outline @semejantes | i.shadow-follower @sombras ; -> ; i.two-shadows~apaga @desfilan ; i.match-head~oro @chispas ; i.candles~late @brillan ; i.night-sky @tinieblas
+u07f0095: p.pie ; -> ; i.h.people-outline @semejantes ; -> ; i.family-house @convivientes | i.deer @viven ; i.oak @viven ; i.rock~oro @existe
+u07f0096: p.mira ; i.t.star~oro~flota~late @estrella ; i.telescope @noche | -> @apagará ; i.t.star~apaga @apagará ; i.dust-cloud @polvo
+u07f0097: i.stars-stack~apaga ; i.star-formation~apaga @cielo ; i.t.stars~apaga @estrellado
+u07f0098: p.llora ; <- ; i.night-sky~oro~cae *1.4 @cielo
+u07f0099: i.tombstone ; i.broken-heart @doloroso ; vs ; p.encadenado @seguir ; i.mirror-mirror @mismo | i.cage @mismo#2 ; i.bird-twitter~apaga @otro ; i.big-wave~apaga @demás ; i.galaxy~apaga~oro @serlo
+u07f0100: p.mira ; i.galaxy @universo ; -> ; i.magnifying-glass @cerca ; cabeza(i.galaxy~oro) *1.3 @mismo | i.h.eye-outline @contemplas ; -> ; i.candle-flame @conciencia
+u07f0101 +: i.t.footsteps ; i.footprint @huella ; i.broken-heart @dolorosa ; p.abatido @tedio ; i.well *1.3 @pozo ; t.vanidad_de_vanidades~oro @vanidad
+u07f0102: p.abraza *1.2 ; i.galaxy @compadecerlo ; corazon(i.world)~oro @universal
+u07f0103: p.abraza ; i.sheep @humano ; i.wheat @viviente ; i.rock @viviente#2 | corazon(i.sheep) @sientas ; corazon(i.wheat) @dentro ; corazon(i.rock)~oro @personalices
+u07f0104: i.hearts~oro ; -> ; cabeza(i.oak) @personaliza ; cabeza(i.deer) @ama ; cabeza(i.t.star) @compadece
+u07f0105: p.abraza ; p.pie~espejo @semejante ; = ; i.mirror-mirror~oro @asemeja
+u07f0106: i.t.empathize~crece ; i.t.hearts~crece~oro @amor | p.mira @cosas ; = ; i.monkey @semejanzas ; = ; i.t.tree @nosotros
+u07f0107: i.t.heart~crece~late ; -> ; i.lantern-flame~oro @revela ; p.pie @semejanzas ; = ; i.two-shadows @semejanzas
+u07f0108: p.mira~triste ; i.t.star~oro~flota~late @estrella ; i.falling-star~apaga @desaparecerá ; corazon(i.t.star) @amor
+u07f0109 +: p.manocorazon ; cabeza(i.candle-light) @conciencia ; i.t.star~tiembla @sufrir ; i.galaxy~apaga @estrella ; i.tombstone @dejarlo
+u07f0110: cabeza(i.candle-flame~oro) *1.3 ; = ; i.tombstone @muerte ; + ; i.broken-heart @dolor

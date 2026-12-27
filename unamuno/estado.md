@@ -15,3 +15,4 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `unamuno/`. Loop horario: trig_01LA
 - Al final: unir los 12 en un solo video (versión entera).
 ## Capítulos entregados
 (ninguno todavía)
+- Voz: la parte 11 de 52139952152 murió (137); relanzada sola en la tanda 2 (ver la última ejecución de u_voz). Si otra falla, relanzar solo esa con "partes".

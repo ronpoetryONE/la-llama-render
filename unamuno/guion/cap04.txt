@@ -1,0 +1,118 @@
+u04f9003: t.Capítulo_4 *1.4
+u04f9004: t.La_esencia_del_catolicismo *1.2 | i.church~oro *1.7 @catolicismo
+u04f0001: p.camina ; -> ; i.church @católica ; r.pablo @pauliniana ; r.atanasio @atanasiana | p.pide~triste @íntimo ; nube(i.infinity~oro) @hambre
+u04f0002: i.t.cross~oro ~crece | i.t.menorah @judaica ; -> ; i.river *1.3 @espirituales ; <- ; i.greek-temple @helénica | i.coliseum @Roma ; i.stamper @sello
+u04f0003: p.senala.gafas ; i.t.fish-christianity~oro *1.2 @cristianismo ; ? @precipitación | i.tombstone @anescatológico ; -> @fe ; p.camina.alas~tacha @vida
+u04f0004: i.sands-of-time ; i.world~tiembla *1.2 @mundo ; -> ; i.heaven-gate~oro *1.3 @reino ; t.quiliasmo @quiliasmo
+u04f0005: p.duda ; i.heaven-gate ; = @fondo ; i.infinity~oro @misma
+u04f0006: i.soul~oro *1.2 ; ? @precisaba | p.lee ; marco(i.t.bible) *1.4 @subentendido ; i.silence @tácito
+u04f0007: p.lee.gafas.sombrero ; i.sight-disabled @situación ; i.open-book *1.2 @leen | p.reza.tunica @cristianos ; p.clama.tunica ; <-> @opuesta ; i.brick-wall @impide
+u04f0008: i.sun-cloud~oro *1.6 @segunda ; p.predica.tunica.pelo.barba.halo *1.3 @Cristo | i.scales @juzgar ; p.alegre.tunica~sube @unos | i.fire-zone @gehena
+u04f0009: p.llora ; p.abatido~grito @crujir ; i.fire-zone | i.open-book @Evangelio ; p.predica.tunica.pelo.barba @Cristo ; p.firme.tunica @algunos ; i.tombstone~tacha @muerte ; i.heaven-gate~oro @reino
+u04f0010: i.hourglass ; p.mira.tunica.barba @generación ; p.mira.tunica~nino | p.firme.tunica.pelo @Jacobo ; p.firme.tunica.barba @Pedro ; p.firme.tunica @Juan
+u04f0011: i.mountains *1.5 ; p.predica.tunica.pelo.barba.halo~oro *1.2 @Transfiguración ; globo(i.hasty-grave ; -> ; i.sunrise) @resucitaría
+u04f0012: p.piensa.tunica.barba ; i.discussion *1.2 @razonando ; p.duda.tunica | i.t.grave-2 @resucitar ; -> ; ?
+u04f0013: i.scroll-quill *1.3 ; p.escribe.tunica.barba @compuso ; ... ; i.sprout~crece~oro *1.3 @creencia ; i.t.cross @cristianismo
+u04f0014: i.t.bible *1.2 ; t.Mateo @Mateo ; i.bookmark @veintidós ; t.Marcos @Marcos ; p.lee.tunica @veintisiete | t.Lucas @Lucas ; i.scroll-unfurled @dieciséis ; i.open-book @veinte ; i.quill-ink @treinta#2 | t.Juan @Juan ; i.t.grave-2 @cinco ; i.bread @seis ; i.sunrise @ocho#2 ; p.alegre.tunica~oro @once ; i.heaven-gate @catorce
+u04f0015: i.sunrise~oro *1.3 ; p.predica.tunica.pelo.barba.halo @resucitar | i.crypt-entrance @santos ; p.yace.tunica @dormían ; -> ; p.salta.tunica~sube @resucitaron
+u04f0016: i.seedling~tacha *1.2 ; i.t.grave-2 @resurrección ; ! @no#2
+u04f0017: i.candle-light ; i.t.cross @fe#2 ; i.hasty-grave~tacha @muerto | i.sunbeams *1.3 @Dios ; p.alegre.tunica.pelo.barba.halo~oro~sube *1.3 @resucitó ; ! @hecho
+u04f0018: r.platon ; nube(i.soul) @alma ; != ; p.camina.tunica.halo~oro @filosófico ; r.harnack @Járnac
+u04f0019 +: i.book-cover ; t.Prolegomena
+u04f0020: p.firme.mitra.barba ; p.firme.habito.barba @Iglesia ; i.soul @alma ; != ; i.t.seedling @natural
+u04f0021: p.lee.tunica.barba ; i.t.bible *1.2 @Escrituras ; i.soul @don | i.hand-of-god @gratuito ; i.present~oro *1.2 @Dios ; p.pide
+u04f0022: i.road ; p.camina~espejo
+u04f0023: i.t.jewish-star *1.2 ; -> ; i.t.cross~oro *1.4 @confluencia ; <- ; i.t.alphabet-greek *1.2 @helénico | p.clama.tunica.barba @cada ; p.piensa.tunica ; nube(i.t.infinity) @anhelo ; ? @precisa
+u04f0024: i.t.menorah ; i.fog @clara ; i.tombstone | p.camina.tunica.baston @llevó ; -> ; i.sunbeams~oro~late *1.4 @vivo ; i.scroll-unfurled @historia
+u04f0025: i.moon ; i.sun~oro @Yavé ; i.bull @otros ; i.egyptian-bird @muchos | p.postrado.tunica @pueblo ; i.mountaintop *1.3 @Sinaí ; i.lightning-storm @tormenta
+u04f0026: i.angry-eyes *1.2 ; i.bull~tacha @celoso ; i.moon~tacha @exigía ; p.postrado.tunica @culto ; i.sun~oro *1.3 @sólo | i.t.jewish-star @judíos ; -> ; t.un_solo_Dios @monoteísmo
+u04f0027: i.sun~late~oro *1.3 ; != ; nube(i.t.triangle) @metafísica | p.lucha.tunica.casco @dios ; i.crossed-swords @batallas ; p.lucha.tunica.lanza~espejo
+u04f0028: i.crossed-swords ; p.conquista.casco.lanza @guerrero ; -> ; p.clama.tunica.barba @profetas | corazon(i.sun~oro) *1.2 @íntimo#2 ; p.manocorazon.tunica @individual ; i.world *1.2 @universal
+u04f0029: i.sun *1.2 ; corazon(i.t.jewish-star) *1.1 @ama ; -> ; p.abraza.tunica~oro @toma ; p.alegre~nino @hijo#2
+u04f0030: i.sunbeams *1.2 ; p.abraza.barba @Padre ; p.pie~nino ; -> ; p.camina ; i.infinity~oro @eternización | i.sunrise @alborea ; p.firme.tunica.barba @fariseísmo
+u04f0031: i.greek-temple ; p.mira.tunica @descubriendo ; i.tombstone *1.2 @muerte ; -> ; p.pide.tunica~triste @descubrir ; nube(i.t.infinity~oro) @inmortalidad
+u04f0032: r.homero ; i.lyre @poemas ; i.sunrise~tacha @inicial ; i.sunset @final | i.ancient-ruins *1.2 @término
+u04f0033: i.stone-bridge *1.4 ; p.camina.tunica @paso | i.lightning-storm @Zeus ; -> ; i.lyre @Apolo ; i.sunbeams~oro @redención
+u04f0034: i.greek-temple | i.dungeon-gate *1.3 @persistía ; p.camina.tunica.vela @eleusinos ; i.wheat~oro ; i.elysium-shade @almas ; i.family-tree @antepasados
+u04f0035: p.clama.tunica.pelo ; i.steam @délfica ; i.greek-temple | i.puzzle @elementos ; p.mira.tunica
+u04f0036: i.soul~oro ; -> ; i.tombstone @muerte ; -> ; i.soul~flota | p.da.tunica @populares ; i.grave-flowers @difuntos ; r.rohde @Róde
+u04f0037: i.giant ; vs ; i.grapes @dionisíaco | i.bird-cage *1.3 @cuerpo ; i.breaking-chain @libertarse ; i.dove~sube~oro *1.2 @alma
+u04f0038 +: r.rohde ; i.open-book ; t.Psyche @Psyche
+u04f0039: r.nietzsche ; i.ouroboros~gira~oro *1.4 @vuelta ; i.lyre @órfica
+u04f0040: i.soul~oro ; != ; i.philosopher-bust @filosófico
+u04f0041: p.senala.tunica.barba ; i.rock @hermanar ; + ; i.soul @espiritualismo | p.mira.lanza.tunica @ciencia ; i.unbalanced @puede ; i.infinity~apaga~oro @perpetuidad
+u04f0042: i.soul~tiembla ; i.church~oro *1.2 @apoyo ; p.empuja.habito @teológica
+u04f0043: p.camina.tunica.barba ; i.plants-and-animals @natural ; i.exit-door @saliéndose ; -> ; i.greek-temple @teología | i.grapes~oro @dionisíaco ; i.lyre~tacha @apolíneo
+u04f0044: p.firme.tunica ; cabeza(i.t.flame) @propia ; i.infinity @imperecedera | i.village @fe ; p.brazoscruzados.tunica @popular ; != ; i.soul
+u04f0045 +: i.bookmark ; r.rohde *.8
+u04f0046: r.platon ; t.Fedón @Fedón ; r.plotino @neoplatónicas ; cabeza(i.t.universe) @elucubraciones
+u04f0047: p.pide.tunica ; i.infinity~oro @inmortalidad ; <- ; p.clama.tunica @ansia#2 | i.brain @razón ; -> ; p.abatido.tunica @pesimismo ; i.drama-masks @helénico
+u04f0048 +: p.lee.gafas.barba ; i.archive-research @religuións ; i.scroll-quill @gueshíjtlijer ; i.book-pile @Berlín
+u04f0049: i.sun *1.3 ; p.baila.tunica~alegre~oro @sereno ; p.salta.tunica~alegre @juveniles ; i.sailboat | i.sunset @cambió ; p.miraabajo.tunica~triste @completo ; i.life-in-the-balance @valor
+u04f0050: i.ancient-columns ; p.piensa.tunica.barba @especulaciones | i.world *1.2 @mundo ; i.sun~oro @luminoso ; p.baila.tunica~alegre @tiempo
+u04f0051: i.cave-entrance *1.3 ; p.sentado.tunica~triste @morada ; i.fog @tinieblas | i.sands-of-time @prueba ; p.corre.tunica @nunca ; -> @prisa ; i.exit-door~oro
+u04f0052: i.candle-flame~apaga *1.3 ; t.nirvana @nirvana ; i.greek-temple @helénica
+u04f0053: p.camina.tunica.barba.baston ; i.t.jewish-star @judíos ; -> ; i.grim-reaper~oro *1.4 @muerte ; <- ; i.t.alphabet-greek @griegos ; p.camina.tunica~espejo
+u04f0054: p.pie~nino ; -> ; p.piensa~triste @pubertad ; i.tear-tracks @trágico | i.h.people-outline *1.2 @humanidad ; -> ; i.sunbeams~oro~crece *1.4 @Dios
+u04f0055: i.tombstone ; -> ; i.sun @Dios | i.crucifix~oro *1.7 @Cristo ; p.llora.falda.capucha @perfecto ; p.arrodilla.tunica @debía ; i.eclipse @murió
+u04f0056: i.t.menorah ; -> ; i.sunrise~oro *1.4 @inmortalidad ; <- ; i.ancient-columns @helénico | i.t.fish-christianity *1.3 @cristiano
+u04f0057: r.pablo *1.3 ; i.t.jewish-star @judío ; + ; i.t.alphabet-greek @helenizado
+u04f0058: r.pablo ; ... @conocido ; p.predica.tunica.pelo.barba @Jesús | i.sight-disabled ; -> @descubrió ; i.sun-radiations~oro *1.3 @Cristo
+u04f0059: p.escribe.tunica.barba *1.3 ; i.scroll-quill @teología ; i.sprout @primera ; i.t.fish-christianity~oro @cristiana
+u04f0060: r.pablo ; nube(p.predica.tunica.pelo.barba ; ?) *1.2 @falta ; <- ; i.book-aura @sustituíale | r.weizsacker @Váitseker ; i.book-cover @apostólishe ; i.bookmark @fráiburg ; i.church @mil
+u04f0061: p.manocorazon.tunica.barba *1.4 ; corazon(i.sunrise~oro) @renacer ; -> ; p.predica.tunica.pelo.barba.halo @Cristo
+u04f0062: p.predica.tunica.barba ; i.crucifix~oro *1.4 @cruz | p.tapaoidos.tunica.barba @escándalo ; i.t.jewish-star @judíos ; p.alegre.tunica @necedad ; i.t.alphabet-greek @griegos | i.t.bible @Corintios ; i.hasty-grave @dogma ; -> ; p.alegre.tunica.pelo.barba.halo~sube @resurrección
+u04f0063: i.embryo ; p.pie.tunica.pelo.barba @hombre ; i.crucifix @muerto ; i.sunrise~oro *1.2 @resucitado | i.teacher~tacha @moral ; != ; i.eternal-love @eternizadora
+u04f0064: p.escribe.tunica.barba ; i.scroll-unfurled @inmortales ; p.predica.tunica @predica ; i.sunrise @resucitó | p.duda.tunica @algunos ; p.brazoscruzados.tunica ; i.tombstone @muertos#2 ; ? 
+u04f0065: i.t.grave-2 ; -> ; i.t.cross~apaga @Cristo | p.predica.tunica~triste @predicación ; globo(i.dust-cloud) ; i.candle-flame~apaga~oro @fe
+u04f0066: p.duerme.tunica ; i.black-hole-bolas~gira @pierden
+u04f0067: p.miraabajo.tunica ; i.t.cross @Cristo ; i.brick-wall @vida ; p.llora.tunica~oro *1.2 @miserables | i.t.bible @Corintios ; i.envelope @quince
+u04f0068: p.brazoscruzados.sombrero ; i.crypt-entrance @resurrección ; p.camina.tunica.pelo.barba.halo~oro @carnal | p.aplaude.sombrero @filocristo ; != ; i.t.fish-christianity @cristiano
+u04f0069: p.habla.tunica.barba *1.2 ; t.Justino @Justino ; i.brain~oro @razón ; = ; i.t.cross ; p.firme.tunica @ateos
+u04f0070: r.socrates @Sócrates ; r.heraclito @Heráclito ; p.clama.tunica.barba @mártir ; i.pyre @mártir#2 ; ? @testigo
+u04f0071 +: i.cross-mark~oro *.8
+u04f0072: p.predica.tunica.pelo.barba.halo~oro *1.3 ; i.sunrise @resurreción | i.wax-seal @garantía ; -> ; p.reza ; p.pide.falda @cada ; p.clama.baston | i.byzantin-temple *1.2 @cristología
+u04f0073: i.sunbeams *1.2 ; -> ; p.pie.tunica.pelo.barba.halo @encarnado | p.trepa @hombre#2 ; -> ; i.infinity~oro *1.3 @inmortal
+u04f0074: i.sun~oro *1.5 ; p.abraza.tunica.pelo.barba @Padre ; i.vitruvian-man *1.2 @antropomórfico
+u04f0075: i.t.school ; p.lee~nino @Catecismo ; p.sentado~nino @escuela ; p.lee.falda~nino | i.hand-of-god @creado ; -> ; i.world~oro *1.3 @mundo ; <- ; p.senala @cada
+u04f0076: p.da.tunica.pelo.barba *1.2 ; i.life-buoy @redención ; i.shiny-apple @ética | i.grim-reaper~tacha *1.2 @muerte ; i.apple-core @pecado ; -> ; i.skeleton @éste
+u04f0077: i.crucifix ; -> ; i.sunrise~oro *1.3 @resucitó | p.manocorazon @mí ; p.manocorazon.falda @cada ; p.manocorazon~nino @nosotros
+u04f0078: i.sunbeams ; i.shaking-hands~oro *1.3 @solidaridad ; p.saluda @criatura
+u04f0079: r.malebranche ; i.shiny-apple @hombre ; p.cae @cayó ; -> ; p.da.tunica.pelo.barba.halo~oro @redimiera
+u04f0080: i.sands-of-time ; p.camina.tunica.barba ; p.camina.falda ; p.camina.habito @generaciones | p.martilla.tunica @trabajando ; i.t.cross *1.2 @dogma ; p.cava.tunica~espejo ; i.soul~oro @alma
+u04f0081: i.round-table *1.4 @Niceno ; r.atanasio *1.4 @Atanasio ; p.reza ; i.candles~oro @fe ; p.reza.falda~espejo @popular
+u04f0082: r.atanasio ; i.scroll-unfurled~tacha @letras ; corazon(i.candle-light~oro) @fe | i.h.i-groups-perspective-crowd-outline *1.3 @popular ; p.pide.tunica @henchido ; i.infinity @inmortalidad
+u04f0083: r.atanasio ; p.firme.tunica.barba @opúsose ; vs ; p.empuja.tunica~espejo @arrianismo | p.martilla.sombrero~espejo @protestantismo ; i.ancient-columns~tiembla *1.2 @amenazaba ; i.candle-light~oro @fe
+u04f0084: i.teacher *1.4 ; p.senala.tunica.pelo.barba @maestro#2 | i.vitruvian-man @perfectísimo ; -> ; p.trepa @demás ; i.stairs *1.2 @llegar ; i.star-medal~oro @suma
+u04f0085: r.atanasio ; i.sun~oro @Dios ; -> ; p.da.tunica.pelo.barba.halo @divinidad ; -> ; p.pide.tunica | i.candle-light @participación ; i.unlit-candelabra @participado
+u04f0086: p.pie.tunica.pelo.barba ; -> ; i.sun~tacha @Dios | i.sun~oro *1.2 @siendo#2 ; -> ; p.pie.tunica.pelo.barba.halo @hombre#2 ; -> ; p.alegre.halo @deificara ; t.θεοποίησις @zeopoiése
+u04f0087: r.plotino ; i.orrery @cosmológico ; != ; p.reza.tunica.mitra.barba @Atanasio ; i.t.cross~oro @adoraba
+u04f0088: i.tree-roots ; i.t.arrows-split @separasen ; i.sunbeams @revelación
+u04f0089: i.t.universe~tacha *1.2 ; i.scales~tacha @ético ; p.predica.tunica.pelo.barba.halo~oro *1.4 @eternizador ; -> ; p.alegre.halo @deificador ; i.heaven-gate @religioso
+u04f0090: r.harnack ; globo(p.predica.tunica.pelo.barba.halo~tiembla) *1.4 @Cristo ; i.mirror-mirror @docético ; i.fog~flota @aparencial
+u04f0091: p.pie.tunica ; -> ; p.alegre.tunica.halo~sube @divinización ; i.heaven-gate @escatológico | p.duda ; i.t.cross @Cristo#2 ; ?~oro @real
+u04f0092: p.lee.gafas.birrete ; i.archive-research @histórico ; p.pie.tunica.pelo.barba~apaga~oro @exégesis | i.lyre @mito ; i.atom @átomo
+u04f0093: r.harnack ; i.brain @racionalista ; p.empuja.tunica @arrianismo ; -> ; i.t.grave-2 *1.2 @muerte ; i.t.fish-christianity~oro @cristianismo
+u04f0094: i.orrery ; + ; i.scales @moral | p.camina.birrete.gafas @doctos ; i.stone-bridge *1.3 @puente ; i.church @catolicismo | i.brain @razón ; -> ; i.candle-light~oro @fe
+u04f0095: r.harnack ; i.thumb-down @perverso | r.atanasio @Atanasio ; i.life-buoy @salvó ; i.t.fish-christianity @cristianismo ; p.reza @comunión ; i.sunbeams~oro *1.2 @Dios
+u04f0096: p.martilla.mitra.barba ; marco(p.pie.tunica.pelo.barba~apaga) *1.5 @Jesús ; i.archive-register @histórico | r.pablo @Pablo ; r.atanasio @Atanasio ; r.harnack @Járnac ; i.sight-disabled @mismo
+u04f0097: p.yace.tunica.pelo.barba *1.2 ; i.scalpel~oro *1.2 @escalpelo ; p.mira.gafas~espejo @crítica | p.predica.tunica.pelo.barba.halo @Cristo ; i.church @católico
+u04f0098 +: i.sands-of-time @siglos ; p.arrodilla ; i.wax-seal @garantizando ; i.infinity~oro @inmortalidad
+u04f0099: r.atanasio ; i.lion @valor ; i.fire @afirmar ; + ; i.snowflake-1 @contradictorias
+u04f0100: t.ὁμοούσιος~oro *1.2 @jomoúsios ; i.sun ; = ; p.pie.tunica.pelo.barba @contradicción | i.rally-the-troops *1.3 @ejército ; i.sabers-choc @contradicciones ; r.harnack @Járnac
+u04f0101: p.miraabajo.barba ; i.check-mark~oro @tuvo
+u04f0102: i.wax-seal ; p.saluda.mitra @despidió ; i.light-bulb~apaga *1.2 @claro | p.camina.mitra @acostumbró ; -> ; i.maze~oro *1.2 @contrarracional
+u04f0103: i.person-in-bed *1.4 @acostó ; corazon(i.sprout~oro) @vida ; != ; i.light-bulb @pensamiento
+u04f0104: corazon(i.cut-diamond~oro) ; != @racionalizables ; i.abacus ; <- ; i.crossed-swords @antirracionales
+u04f0105: i.round-table *1.4 @Nicea ; p.alegre.mitra @Vaticano ; p.grita.mitra.barba @idiotas ; p.firme.mitra | i.sheep~oro @ingenuos ; p.lucha.mitra.baston @cerriles ; i.goat @voluntariosos
+u04f0106: i.h.i-groups-perspective-crowd-outline *1.3 ; p.grita ; i.grim-reaper~tacha @morirse | p.tapaoidos @quiera ; i.brain @razón ; i.wax-seal @garantía ; i.stone-block~oro @material
+u04f0107: p.clama ; t.Quid_ad_aeternitatem? *1.2 @eternitatem ; i.t.infinity~oro *1.2 @capital
+u04f0108: p.predica.mitra ; t.Credo @Credo ; i.raise-skeleton @mortuorum ; -> ; p.camina.tunica @resurrección ; i.sunrise~oro *1.3 @venidera
+u04f0109: i.gate *1.2 ; i.graveyard *1.2 @Mallona ; p.lee.sombrero.barba @pueblo ; i.tombstone~oro *1.3 @grabada
+u04f0110: i.skeleton ; i.dust-cloud @polvo ; -> ; p.pide.tunica @Señor ; i.sunbeams~oro *1.3 @esperanza
+u04f0111 +: i.half-dead ; -> @vivir ; p.alegre~sube @vestidos ; i.clothes~oro @carne
+u04f0112: i.book-cover ; i.person @cuerpos ; + ; i.soul~oro @almas ; = ; p.alegre
+u04f0113: i.wax-seal ; i.fluffy-cloud @dicha ; p.firme.halo~triste @bienaventurados ; ... @perfecta | i.soul ; -> @recobran ; i.muscular-torso~oro *1.2 @cuerpos
+u04f0114: i.heaven-gate ; p.llora.halo @quejido ; p.clama.halo.falda @nace | p.habla.habito @Fray ; i.book-cover @Malón ; i.spain @español ; i.split-body~oro *1.2 @enteros
+u04f0115: i.soul *1.2 ; p.mira.halo.alas @pena ; i.sun~oro *1.4 @Dios ; p.alegre.halo @gozan | p.miraabajo.halo~triste @contentos ; nube(i.person)
+u04f0116: p.firme.halo ; <- ; i.clothes ; i.muscular-torso @cuerpos ; p.salta.halo~oro~alegre @propios

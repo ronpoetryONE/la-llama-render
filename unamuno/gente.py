@@ -37,7 +37,7 @@ def cuerpo(n, x=0., ropa=(), nino=False, cara=None):
         cu = dict(alegre=-.16, triste=.16, sereno=-.04, miedo=0, grito=0)[cara]; w = np.linspace(-1, 1, 7)
         if cara in ("grito", "miedo"): L.append(("l", np.array([K + V * R * (.42 + .17 * math.cos(z)) + U * R * (-.42 + (.24 if cara == "grito" else .13) * math.sin(z)) for z in np.linspace(0, 6.3, 12)])))
         else: L.append(("l", np.array([K + V * R * (.42 + .3 * z) + U * R * (-.42 + cu * (1 - z * z) - cu * .3) for z in w])))
-    if "barba" in ropa: L.append(("p", Polygon(o((-.9,.1),(-.55,-.3),(0,-.62),(.55,-.68),(.98,-.3),(.95,-1),(.6,-1.6),(.1,-1.85),(-.45,-1.45),(-.85,-.7))))); L.append(("l", o((-.3,-.8),(-.05,-1.3)))); L.append(("l", o((.35,-.95),(.35,-1.45))))
+    if "barba" in ropa: L.append(("p", Polygon(o((-.82,-.3),(-.4,-.72),(.1,-.84),(.6,-.78),(.98,-.22),(1.02,-.85),(.72,-1.5),(.2,-1.9),(-.35,-1.55),(-.78,-.95))))); L.append(("l", o((-.2,-1.0),(0,-1.45)))); L.append(("l", o((.42,-1.0),(.38,-1.5))))
     if "pelo" in ropa: L.append(("l", o((-.9,.3),(-1.35,-.3),(-1.3,-1.2),(-.9,-1.7)))); L.append(("l", o((-1.05,.1),(-1.1,-.8),(-.8,-1.4)))); L.append(("l", o((.2,.95),(-.4,.75),(-.85,.15))))
     if "corona" in ropa: L.append(("p", Polygon(o((-.85,.55),(-1,1.5),(-.5,1.05),(0,1.7),(.5,1.05),(1,1.5),(.85,.55)))))
     if "sombrero" in ropa: L.append(("p", Polygon(o((-1.6,.5),(1.6,.5),(1.6,.72),(.8,.76),(.7,1.7),(-.7,1.7),(-.8,.76),(-1.6,.72)))))
@@ -45,7 +45,9 @@ def cuerpo(n, x=0., ropa=(), nino=False, cara=None):
     if "halo" in ropa: a = np.linspace(0, 2 * math.pi, 26); L.append(("o", np.array([K + U * R * (1.5 + .28 * math.sin(w)) + V * R * 1.05 * math.cos(w) for w in a])))
     if "mitra" in ropa: L.append(("p", Polygon(o((-.8,.5),(-.95,1.3),(0,2.3),(.95,1.3),(.8,.5))))); L.append(("l", o((0,.6),(0,2)))); L.append(("l", o((-.4,1.3),(.4,1.3))))
     if "capucha" in ropa: L.append(("l", o((.55,.95),(-.2,1.4),(-1.2,.8),(-1.35,-.6),(-.7,-1.3))))
-    if "gafas" in ropa: L.append(("l", np.array([K + V * R * (.45 + .28 * math.cos(w)) + U * R * (.15 + .28 * math.sin(w)) for w in np.linspace(0, 6.4, 14)])))
+    if "gafas" in ropa:
+        for v in (.12, .68): L.append(("l", np.array([K + V * R * (v + .22 * math.cos(w)) + U * R * (.12 + .22 * math.sin(w)) for w in np.linspace(0, 6.4, 13)])))
+        L.append(("l", o((-.95,.2),(-.1,.14))))
     if "alas" in ropa:
         for s in (-1, 1): z = [S + np.array(v) * [s, 1] for v in ((4,0),(20,-22),(40,-30),(36,-12),(28,4),(14,12),(4,8))]; L.insert(0, ("p", Polygon(z).buffer(1.2))); L.insert(1, ("l", np.array([z[1] + [0, 6], z[4]])))
     if "casco" in ropa: L.append(("p", Polygon(o((-1.05,-.1),(-1.05,.5),(-.6,1.05),(0,1.2),(.6,1.05),(1.05,.5),(1.25,.2),(.5,.2))))); L.append(("l", o((0,1.2),(-.3,1.9),(-1.2,1.6))))

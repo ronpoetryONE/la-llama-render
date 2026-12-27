@@ -1,0 +1,64 @@
+u03f9003: t.Capítulo_3 *1.6
+u03f9004 +: p.sentado ; i.meal ; nube(i.t.infinity~oro) @inmortalidad | t.El_hambre_de_inmortalidad *1.4 @hambre
+u03f0001: p.pie ; nube(i.t.infinity~oro) @inmortal ; i.t.infinity *.6 ~flota @inmortalidad | p.habla.birrete.gafas @gnósticos ; globo(i.megaphone) @retórica ; != ; i.book-pile @filosofía
+u03f0002: r.platon @divino ; globo(i.dove~oro) @inmortalidad ; -> @conviene ; i.open-book @leyendas ; i.lyre | t.μυθολογεῖν *1.2 @mizologueín
+u03f0003: p.lee ; r.spinoza @Spinoza ; i.plant-seed @cada ; -> ; i.sprout @esfuerza ; -> ; i.oak~oro @perseverar ; = @esencia ; p.firme @misma
+u03f0004: p.camina @implica ; i.path-distance @indefinido ; i.clockwork | cabeza(i.t.sun-high) @claras ; + ; cabeza(i.fluffy-cloud) @confusas ; -> ; i.infinity~oro @perseverar ; p.manocorazon @sabedor
+u03f0005 +: i.secret-book ; t.Ethice,_III,_6-9 @parte
+u03f0006: p.piensa ; nube(i.invisible~apaga) @existentes ; ? | p.empuja @esfuerzo ; i.stone-wall ; cabeza(i.candle-light~oro) @conciencia ; != ; i.hole @anonadamiento
+u03f0007: p.lee @lector ; i.candle-flame~oro @vela ; ? ; marco(i.person-in-bed) @sueño | cabeza(i.hole) @llenar ; <- ; p.empuja~espejo @representación ; ! @verás
+u03f0008: p.cae @Causa ; i.vortex~gira *1.3 @vértigo
+u03f0009 +: marco(i.invisible~tacha) @concebirnos ; p.duda @existiendo
+u03f0010: i.night-sky @visible ; -> ; i.bird-cage *1.3 @jaula ; i.dove~tiembla~oro @alma | p.empuja @barrotes ; i.window-bars ; p.clama @fáltame ; i.wind-slap~apaga @aire
+u03f0011: p.pie *.6 @Más ; p.pie *.8 @Más#2 ; p.predica @quiero ; <-> @además ; i.t.friends @otros | i.puzzle @totalidad ; i.galaxy @espacio ; <- ; i.expand ; -> ; i.infinity~oro @tiempo
+u03f0012: circulo(i.world ; i.person) @todo ; != ; i.invisible @fuera | p.firme @menos ; = ; i.menhir ; -> ; i.infinity~oro @siempre#2
+u03f0013 +: p.manocorazon @ser ; = ; i.three-friends~oro @demás
+u03f0014: i.world~lleno *1.2 @todo ; vs ; i.hole *1.2 @nada
+u03f0015: p.grita ; globo(t.¡Todo_o_nada!~oro *1.4)
+u03f0016: p.duda ; i.h.death-outline @ser ; ? @o
+u03f0017: r.shakespeare ; globo(t.to_be_or_not_to_be *1.7) @bi | i.centurion-helmet @Marcio ; p.conquista.casco.lanza @Coroliano ; -> @necesitaba ; i.t.infinity~oro @eternidad ; = ; i.sun @dios
+u03f0018 +: t.but_eternity! *1.2 ~oro
+u03f0019: p.camina @anhelo ; i.drinking @sed ; = @llama ; i.shining-heart~oro @amor | p.abraza @ama ; p.abraza~espejo @otro ; -> ; corazon(i.infinity) @eternizarse
+u03f0020 +: i.bubbles @eterno ; = ; i.invisible~apaga @real
+u03f0021: p.clama @Gritos ; i.lyre @poetas ; <- @visión ; i.big-wave~oro *1.3 @olas ; i.waves @vida
+u03f0022: r.pindaro @sueño ; t.σκιᾶς_ὄναρ @skiás ; i.t.shadow @sombra | r.calderon @vida ; nube(i.theater-curtains) @sueño#2 ; i.wood-beam @madera ; -> ; nube(i.t.zzz)
+u03f0023: r.shakespeare ; vs @trágica ; r.calderon @castellano ; -> @sólo ; nube(i.journey)~oro @sueño
+u03f0024: p.duerme @soñadores ; nube(p.duerme)~oro @inglés | nube(nube(p.duerme)) @sueño#2 ; ...
+u03f0025: i.air-balloon @vanidad ; i.t.wind @pasa ; + ; i.hearts~oro @amor ; -> ; i.harp @notas ; p.escribe.pluma @poesía
+u03f0026 +: i.love-song *1.2 @notas ; <-> ; i.resonance @resuene
+u03f0027: p.miraabajo ; i.falling-leaf~cae @vanidad ; -> ; i.pierced-heart @amor | corazon(i.sun-radiations)~oro @único ; -> @vence ; i.soap-experiment~tacha @vano ; i.hourglass @transitorio ; p.alegre @rellena
+u03f0028 +: p.duda @parecer ; ... @realidad
+u03f0029: p.lucha @amor ; i.pierced-heart ; vs ; i.tarot-10-wheel-of-fortune @destino ; i.carnival-mask @apariencias | i.broken-wall @abre ; i.shiny-entrance~oro @vislumbre ; p.corre ; i.breaking-chain @vencido ; i.freedom-dove @libertad
+u03f0030: i.sands-of-time *1.5
+u03f0031 +: p.pide ; i.water-fountain @fuente ; i.drinking @chorro | p.pie ; i.shiny-apple~oro @fruto ; <- ; i.fruit-tree @árbol
+u03f0032: p.clama @Ser ; i.t.infinity @siempre ; i.drop @sed ; i.meal @hambre | i.sun~oro *1.3 @Dios ; <- ; p.trepa @amor ; i.ladder @eternizante ; p.predica @ser#4
+u03f0033: i.temptation~oro *1.3 ; globo(i.crown ; i.sun) @dioses | i.t.bible @Génesis ; t.Gén._3,_5 ; p.pie.pelo~espejo @pareja ; p.pide ; i.fruit-tree
+u03f0034: i.crucifix ; r.pablo @esperar ; p.miraabajo @lastimosos ; i.hourglass~tacha @vida ; t.1_Cor._15,_19 @Corintios | p.arrodilla.vela @culto ; i.tombstone @muertos ; -> @decir ; i.infinity~oro @inmortalidad ; <- ; i.church
+u03f0035: r.spinoza @trágico ; globo(i.grim-reaper~tacha) @menos | p.firme @libre#2 ; = ; i.coffin @muerto ; i.spring~apaga @resorte ; i.broken-heart @amor ; i.manacles~oro @esclavo
+u03f0036: cabeza(i.grim-reaper) ; i.closed-doors @enigma ; ? | i.heart-beats~late~oro *1.3 @latir ; p.manocorazon @conciencia
+u03f0037: p.mira ; i.field @campo ; i.h.eyes-outline @ojos ; i.wing-cloak @alma | corazon(i.sprout)~crece~oro @hinche ; i.water-splash @empapo ; p.alegre @creo ; i.sunrise @porvenir
+u03f0038: i.grim-reaper ; i.sound-waves @susurra ; i.human-ear ; i.feathered-wing @ala | p.tapaoidos ; i.h.heart-organ-outline~late @sístole ; -> ; i.droplets~oro @sangre
+u03f0039: r.pascal ; p.brazoscruzados @asegura ; i.two-coins @ardite | p.camina @abandono ; <- @asunto ; i.infinity~apaga @eternidad ; i.soul~apaga @todo
+u03f0040: p.firme~grito @irrita ; p.salta~miedo @espanta ; -> @siente ; p.brazoscruzados~espejo ; = ; marco(i.gluttony)~oro *1.2 @monstruo
+u03f0041: i.dolmen *1.2 @veces ; p.arrodilla @culto ; i.primitive-torch ; p.postrado @antepasados ; -> @enceta ; i.totem~oro @religiones
+u03f0042: i.sitting-dog ; i.elephant @animales ; != ; p.carga @guarde ; i.coffin @muertos | i.vines~apaga @descuido ; i.earth-africa-europe @tierra ; p.firme.lanza @animal ; i.crypt-entrance~oro *1.2 @guardamuertos
+u03f0043: p.duda ; i.tombstone ; ?
+u03f0044 +: p.abraza~triste ; i.coffin @ampara ; i.hole @pobre
+u03f0045: p.huye @huye ; <- ; i.hole *1.2 @aniquilación | i.embryo @animal ; -> @desplacentándose ; p.pie @frente ; vs ; i.world @mundo#2 ; -> @querer ; nube(i.shiny-entrance~oro) @vida
+u03f0046 +: i.earth-africa-europe @tierra ; -> ; i.graveyard~crece~oro *1.2 @cementerio ; i.raise-zombie~sube @remueran
+u03f0047: p.martilla ; i.hut @chozas ; i.wind-slap @intemperie ; -> ; i.dust-cloud~apaga @destruído | p.carga @elevábase ; i.stone-crafting @piedra ; i.tumulus~oro *1.2 @túmulos ; != ; i.wood-cabin @habitaciones
+u03f0048: i.egyptian-pyramids~oro *1.3 @casas ; i.sundial @siglos ; vs @vivos ; i.camping-tent~apaga @paso | p.yace @queda ; i.crypt-entrance
+u03f0049: p.arrodilla ; i.skull-crossed-bones~tacha @muerte ; -> @sino ; i.infinity~oro @inmortalidad ; -> @inicia ; i.church @religiones ; p.reza
+u03f0050: i.guillotine @delirio ; r.robespierre @Robespierre ; p.habla.pluma @declarar ; i.tribunal-jury @Convención | i.sunbeams~oro @Supremo ; i.dove @consolador ; i.ouroboros @inmortalidad
+u03f0051 +: r.robespierre~tiembla @Incorruptible ; nube(i.worms ; i.h.death-outline) @corromperse
+u03f0052: i.medical-thermometer ; ?
+u03f0053: p.sentado ; i.medicines ; -> @descuida ; i.health-increase | i.vitruvian-man @hombre ; = ; p.abatido @animal ; i.h.heart-cardiogram-outline~oro @enfermo
+u03f0054: i.h.hospitalized-outline ; ?
+u03f0055: p.encadenado @vida ; i.prisoner @presa ; -> ; i.coffin @muerte | i.stoned-skull @enfermedad ; = ; i.well~oro *1.2 @manantial ; -> ; p.salta @salud#2
+u03f0056: i.hole @hondo ; p.trepa @congoja ; i.hole-ladder @abismo ; i.shiny-entrance @luz | i.fire-silhouette @infierno ; -> ; r.dante @Dante ; i.t.stars~oro @estrellas
+u03f0057: p.mira.tunica.capucha *1.1 ; i.t.stars~oro ; i.star-formation | t.a_riveder_le_stelle @rivedér
+u03f0058: p.abatido ; i.h.death-outline @mortalidad ; -> @cabo ; p.firme~alegre ; i.oak~oro @corroboradora
+u03f0059: p.lee @Recógete ; cabeza(i.person) @mismo ; i.disintegrate~apaga @deshacerte ; i.wall-light~apaga~oro @luz
+u03f0060: i.ringing-bell~apaga @enmudezcan ; i.silenced @silencio ; p.pide @derritan ; i.melting-metal~cae~oro @manos
+u03f0061: p.cae @escurra ; i.edge-crack @piso ; nube(i.portrait~apaga) @recuerdos ; i.smoke-bomb~sube @disipando ; i.hole~apaga @nada
+u03f0062: i.invisible~apaga @disipándote ; -> ; i.candle-flame~apaga @conciencia | i.open-palm @agarradero ; i.t.shadow~apaga~oro @sombra ; ...
