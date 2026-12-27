@@ -33,7 +33,7 @@ jobs:
         with: {tipo: "${{ matrix.x.tipo }}"}
       - run: |
           . v/bin/activate
-          S=$([ ${{ matrix.x.tipo }} = whisper ] && echo transcribir || echo acustica)
+          case ${{ matrix.x.tipo }} in whisper) S=transcribir;; *) S=${{ matrix.x.tipo }};; esac
           python medir/$S.py audios m_${{ matrix.x.k }}.json ${{ matrix.x.k }} ${{ matrix.x.n }}
       - uses: actions/upload-artifact@v4
         with: {name: "med-${{ matrix.x.tipo }}-${{ matrix.x.k }}", path: "m_*.json"}

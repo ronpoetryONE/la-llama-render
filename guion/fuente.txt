@@ -42,7 +42,7 @@ duda/lento/0.8/fundamental/39 :: ¿Y cuál de las cuatro es la fundamental?
 calma/lento/1.0/futuro/39 :: Para Aristóteles, la última: ese para qué, que mira hacia el futuro.
 énfasis/lento/1.5/desaparecer/39 :: Recuerda esa causa, porque está a punto de desaparecer.
 @5|La herencia de Newton|50
-calma/medio/0.8/Newton/39 :: Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Newton. => Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Niuton.
+calma/medio/0.8/Newton/39 :: Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Newton. => Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Níuton.
 curiosidad/lento/1.0/perdió/39 :: Pero, en el camino, algo se perdió.
 calma/medio/0.7/medir/39 :: La ciencia clásica quiso, sobre todo, medir.
 énfasis/medio/1.0/eficiente/39 :: Y del rico aporte de Aristóteles, se quedó con una sola causa: la eficiente, la que empuja.
@@ -85,7 +85,7 @@ curiosidad/lento/0.9/perturba/41,43 :: El medio lo perturba, pero no le da instr
 énfasis/medio/1.0/organismo/41 :: Es el propio organismo quien determina su respuesta.
 calma/medio/0.8/clausura/42 :: Eso es la clausura operativa: el organismo intercambia con su medio, pero sus operaciones dependen solo de él.
 asombro/lento/1.0/construirlas/42 :: No puede importar sus estructuras. Tiene que construirlas.
-énfasis/lento/1.0/autopoiesis/42 :: A esa capacidad de producir sus propios componentes, Maturana la llama autopoiesis. => A esa capacidad de producir sus propios componentes, Maturana la llama autopóyesis.
+énfasis/lento/1.0/autopoiesis/42 :: A esa capacidad de producir sus propios componentes, Maturana la llama autopoiesis. => A esa capacidad de producir sus propios componentes, Maturana la llama autopoyésis.
 calma/medio/0.9/identidad/42 :: Así conserva su identidad, y se distingue del medio.
 asombro/lento/1.3/tiempo/47 :: Aquí, la causa ya no va antes del efecto. Suceden al mismo tiempo.
 calma/medio/0.8/niveles/42 :: Y hay tres niveles de sistemas autopoiéticos.
