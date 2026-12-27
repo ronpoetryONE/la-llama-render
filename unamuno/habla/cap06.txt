@@ -1,0 +1,544 @@
+# 6. En el fondo del abismo
+
+[párrafo 0, titulo]
+u06f9003 Capítulo seis.
+u06f9004 En el fondo del abismo.
+
+[párrafo 1, prosa]
+u06f0001 Parce unice espes tocius orbis.
+
+[párrafo 2, prosa]
+u06f0002 Tertuliano, adversus mercionem, cinco.
+
+[párrafo 3, prosa]
+u06f0003 Ni, pues, el anhelo vital de inmortalidad humana halla confirmación racional, ni tampoco la razón nos da aliciente y consuelo de vida y verdadera finalidad a ésta.
+u06f0004 Mas he aquí que en el fondo del abismo se encuentran la desesperación sentimental y volitiva y el escepticismo racional frente a frente, y se abrazan como hermanos.
+u06f0005 Y va a ser de este abrazo, un abrazo trágico, es decir, entrañadamente amoroso, de donde va a brotar manantial de vida, de una vida seria y terrible.
+u06f0006 El escepticismo, la incertidumbre, última posición a que llega la razón ejerciendo su análisis sobre sí misma, sobre su propia validez, es el fundamento sobre que la desesperación del sentimiento vital ha de fundar su esperanza.
+
+[párrafo 4, prosa]
+u06f0007 Tuvimos que abandonar, desengañados, la posición de los que quieren hacer verdad racional y lógica del consuelo, pretendiendo probar su racionalidad,
+u06f0008 O por lo menos su no irracionalidad, y tuvimos también que abandonar la posición de los que querían hacer de la verdad racional consuelo y motivo de vida.
+u06f0009 Ni una ni otra de ambas posiciones nos satisfacía.
+u06f0010 La una riñe con nuestra razón, la otra con nuestro sentimiento.
+u06f0011 La paz entre estas dos potencias se hace imposible, y hay que vivir de su guerra.
+u06f0012 Y hacer de ésta, de la guerra misma, condición de nuestra vida espiritual.
+
+[párrafo 5, prosa]
+u06f0013 Ni cabe aquí tampoco ese expediente repugnante y grosero que han inventado los políticos, más o menos parlamentarios, y a que llaman una fórmula de concordia, de que no resulten ni vencedores ni vencidos.
+u06f0014 No hay aquí lugar para el pasteleo.
+u06f0015 Tal vez una razón degenerada y cobarde llegase a proponer tal fórmula de arreglo, porque en rigor la razón vive de fórmulas; pero la vida, que es informulable; la vida, que vive y quiere vivir siempre, no acepta fórmulas.
+u06f0016 Su única fórmula es: o todo o nada.
+u06f0017 El sentimiento no transige con términos medios.
+
+[párrafo 6, prosa]
+u06f0018 Inicium sapiencie timor domini, se dijo, queriendo acaso decir timor mortis, o tal vez timor vite, que es lo mismo.
+u06f0019 Siempre resulta que el principio de la sabiduría es un temor.
+
+[párrafo 7, prosa]
+u06f0020 Y este escepticismo salvador de que ahora voy a hablaros, ¿puede decirse que sea la duda?
+u06f0021 Es la duda, sí, pero es mucho más que la duda.
+u06f0022 La duda es con frecuencia una cosa muy fría, muy poco vitalizadora, y, sobre todo, una cosa algo artificiosa, especialmente desde que Decárt la rebajó al papel de método.
+u06f0023 El conflicto entre la razón y la vida es algo más que una duda.
+u06f0024 Porque la duda con facilidad se reduce a ser un elemento cómico.
+
+[párrafo 8, prosa]
+u06f0025 La duda metódica de Decárt es una duda cómica, una duda puramente teórica, provisoria, es decir, la duda de uno que hace como que duda sin dudar.
+u06f0026 Y porque era una duda de estufa, el hombre que concluyó que existía de que pensaba, no aprobaba esos humores turbulentos, brullones, e inquietos que,
+u06f0027 No siendo llamados ni por su nacimiento ni por su fortuna al manejo de los negocios públicos, no dejan de hacer siempre en idea alguna nueva reforma, y se dolía de que pudiera haber algo de esto en su escrito.
+u06f0028 No; él, Decárt, no se propuso sino reformar sus propios pensamientos y edificar sobre un cimiento suyo propio.
+u06f0029 Y se propuso no recibir por verdadero nada que no conociese evidentemente ser tal, y destruir todos los prejuicios e ideas recibidas para construirse de nuevo su morada intelectual.
+u06f0030 Pero como no basta, antes de comenzar a reconstruir la casa en que se mora, abatirla y hacer provisión de materiales y arquitectos,
+u06f0031 O ejercitarse uno mismo en la arquitectura... sino que es menester haberse provisto de otra en que pueda uno alojarse cómodamente mientras trabaja,
+u06f0032 Se formó una moral provisional, in morál de provisión,
+u06f0033 Cuya primera ley era obedecer a las costumbres de su país y retener constantemente la religión en que Dios le hizo la gracia de que se hubiese instruído desde su infancia, gobernándose en todo según las opiniones más moderadas.
+u06f0034 Vamos, sí, una religión provisional, y hasta un Dios provisional.
+u06f0035 Y escogía las opiniones más moderadas, por ser las más cómodas para la práctica.
+u06f0036 Pero más vale no seguir.
+
+[párrafo 9, prosa]
+u06f0037 Esta duda cartesiana, metódica o teórica, esta duda filosófica de estufa, no es la duda, no es el escepticismo, no es la incertidumbre de que aquí os hablo, ¡no!
+u06f0038 Esta otra duda es una duda de pasión, es el eterno conflicto entre la razón y el sentimiento, la ciencia y la vida, la lógica y la biótica.
+u06f0039 Porque la ciencia destruye el concepto de personalidad, reduciéndolo a un complejo en continuo flujo de momento, es decir, destruye la base misma sentimental de la vida del espíritu, que, sin rendirse se revuelve contra la razón.
+
+[párrafo 10, prosa]
+u06f0040 Y esta duda no puede valerse de moral alguna de provisión, sino que tiene que fundar su moral, como veremos, sobre el conflicto mismo, una moral de batalla, y tiene que fundar sobre sí misma la religión.
+u06f0041 Y habita una casa que se está derruyendo de continuo y a la que de continuo hay que restablecer.
+u06f0042 De continuo la voluntad, quiero decir, la voluntad de no morirse nunca, la irresignación a la muerte, fragua la morada de la vida, y de continuo la razón la está abatiendo con vendavales y chaparrones.
+
+[párrafo 11, prosa]
+u06f0043 Aún hay más, y es que en el problema concreto vital que nos interesa, la razón no toma posición alguna.
+u06f0044 En rigor, hace algo peor aún que negar la inmortalidad del alma, lo cual sería una solución, y es que desconoce el problema como el deseo vital nos lo presenta.
+u06f0045 En el sentido racional y lógico del término problema no hay tal problema.
+u06f0046 Esto de la inmortalidad del alma, de la persistencia de la conciencia individual, no es racional, cae fuera de la razón.
+u06f0047 Es como problema, y aparte de la solución que se le dé, irracional.
+u06f0048 Racionalmente carece de sentido hasta el plantearlo.
+u06f0049 Tan inconcebible es la inmortalidad del alma, como es, en rigor, su mortalidad absoluta.
+u06f0050 Para explicarnos el mundo y la existencia, y tal es la obra de la razón, no es menester supongamos ni que es mortal ni inmortal nuestra alma.
+u06f0051 Es, pues, una irracionalidad el solo planteamiento del supuesto problema.
+
+[párrafo 12, prosa]
+u06f0052 Oigamos al hermano Kírkegor, que nos dice: Donde precisamente se muestra el riesgo de la abstracción, es respecto al problema de la existencia cuya dificultad resuelve soslayándola, jactándose luego de haberlo explicado todo.
+u06f0053 Explica la inmortalidad en general, y lo hace egregiamente, identificándola con la eternidad; con la eternidad, que es esencialmente el medio del pensamiento.
+u06f0054 Pero que cada hombre singularmente existente sea inmortal, que es precisamente la dificultad, de esto no se preocupa la abstracción, no le interesa,
+u06f0055 Pero la dificultad de la existencia es el interés del existente; al que existe le interesa infinitamente existir.
+u06f0056 El pensamiento abstracto no le sirve a mi inmortalidad sino para matarme en cuanto individuo singularmente existente, y así hacerme inmortal,
+u06f0057 Poco más o menos a la manera de aquel Doctor de Jólberg, que con su medicina quitaba la vida al paciente, pero le quitaba también la fiebre.
+u06f0058 Cuando se considera un pensador abstracto que no quiere poner en claro y confesar la relación que hay entre su pensamiento abstracto y el hecho de que él sea existente,
+u06f0059 Nos produce, por excelente y distinguido que sea, una impresión cómica, porque corre el riesgo de dejar de ser hombre.
+u06f0060 Mientras un hombre efectivo, compuesto de infinitud y de finitud, tiene su efectividad precisamente en mantener juntas esas dos y se interesa infinitamente en existir, un semejante pensador abstracto es un ser doble,
+u06f0061 Un ser fantástico que vive en el puro ser de la abstracción, y a las veces la triste figura de un profesor que deja a un lado aquella esencia abstracta como deja el bastón.
+u06f0062 Cuando se lee la vida de un pensador así, cuyos escritos pueden ser excelentes, tiembla uno ante la idea de lo que es ser hombre.
+u06f0063 Y cuando se lee en sus escritos que el pensar y el ser son una misma cosa, se piensa, pensando en su vida, que ese ser que es idéntico al pensar, no es precisamente ser hombre.
+u06f0064 Áuslutende uvidenskábeli éfterskrift, capítulo tres.
+
+[párrafo 13, prosa]
+u06f0065 ¡Qué intensa pasión, es decir, qué verdad encierra esta amarga invectiva contra Jéguel, prototipo del racionalista, que nos quita la fiebre quitándonos la vida,
+u06f0066 Y nos promete, en vez de una inmortalidad concreta, una inmortalidad abstracta, como si fuese abstracta, y no concreta, el hambre de ella, que nos consume!
+
+[párrafo 14, prosa]
+u06f0067 Podrá decirse, sí, que muerto el perro se acabó la rabia, y que después que me muera no me atormentará ya esta hambre de no morir, y que el miedo a la muerte, o mejor dicho, a la nada, es un miedo irracional, pero...
+u06f0068 Sí, pero...
+u06f0069 Epúr si muóve! Y seguirá moviéndose.
+u06f0070 ¡Como que es la fuente de todo movimiento!
+
+[párrafo 15, prosa]
+u06f0071 Mas no creo esté del todo en lo cierto el hermano Kírkegor, porque el mismo pensador abstracto, o pensador de abstracciones,
+u06f0072 Piensa para existir, para no dejar de existir, o tal vez piensa para olvidar que tendrá que dejar de existir.
+u06f0073 Tal es el fondo de la pasión del pensamiento abstracto.
+u06f0074 Y acaso Jéguel se interesaba tan infinitamente como Kírkegor en su propia, concreta y singular existencia, aunque para mantener el decoro profesional de filósofo del Estado lo ocultase.
+u06f0075 Exigencias del cargo.
+
+[párrafo 16, prosa]
+u06f0076 La fe en la inmortalidad es irracional.
+u06f0077 Y, sin embargo, fe, vida y razón se necesitan mutuamente.
+u06f0078 Ese anhelo vital no es propiamente problema, no puede tomar estado lógico, no puede formularse en proposiciones racionalmente discutibles, pero se nos plantea, como se nos plantea el hambre.
+u06f0079 Tampoco un lobo que se echa sobre su presa para devorarla, o sobre la loba para fecundarla, puede plantearse racionalmente y como problema lógico su empuje.
+u06f0080 Razón y fe son dos enemigos que no pueden sostenerse el uno sin el otro.
+u06f0081 Lo irracional pide ser racionalizado, y la razón sólo puede operar sobre lo irracional.
+u06f0082 Tienen que apoyarse uno en otro y asociarse.
+u06f0083 Pero asociarse en lucha, ya que la lucha es un modo de asociación.
+
+[párrafo 17, prosa]
+u06f0084 En el mundo de los vivientes, la lucha por la vida, de strágol for láif, establece una asociación, y estrechísima, no ya entre los que se unen para combatir a otro, sino entre los que se combaten mutuamente.
+u06f0085 ¿Y hay, acaso, asociación más íntima que la que se traba entre el animal que se come a otro y éste que es por él comido, entre el devorador y el devorado?
+u06f0086 Y si esto se ve claro en la lucha de los individuos entre sí, más claro aun se ve en la de los pueblos.
+u06f0087 La guerra ha sido siempre el más completo factor de progreso, más aún que el comercio.
+u06f0088 Por la guerra es como aprenden a conocerse y, como consecuencia de ello, a quererse vencedores y vencidos.
+
+[párrafo 18, prosa]
+u06f0089 Al cristianismo, a la locura de la cruz, a la fe irracional en que el Cristo había resucitado para resucitarnos, le salvó la cultura helénica racionalista, y a ésta el cristianismo.
+u06f0090 Sin éste, sin el cristianismo, habría sido imposible el Renacimiento; sin el Evangelio, sin San Pablo, los pueblos que habían atravesado la Edad Media no habrían comprendido ni a Platón ni a Aristóteles.
+u06f0091 Una tradición puramente racionalista es tan imposible como una tradición puramente religiosa.
+u06f0092 Suele discutirse si la Reforma nació como hija del Renacimiento o en protesta a éste, y cabe decir que las dos cosas, porque el hijo nace siempre en protesta contra el padre.
+u06f0093 Dícese también que fueron los clásicos griegos redivivos los que volvieron a hombres como Erasmo a San Pablo y al cristianismo primitivo, el más irracional,
+u06f0094 Pero cabe retrucar diciendo que fué San Pablo, que fué la irracionalidad cristiana que sustentaba su teología católica, lo que les volvió a los clásicos.
+u06f0095 El cristianismo es lo que ha llegado a ser, se dice, sólo por su alianza con la antigüedad, mientras entre los coptos y etíopes no es sino una bufonada.
+u06f0096 El Islam se desenvolvió bajo el influjo de cultura persa y griega, y bajo el de los turcos se ha convertido en destructora incultura.
+
+[párrafo 19, prosa]
+u06f0097 Salimos de la Edad Media y de su fe tan ardiente como en el fondo desesperada, y no sin íntimas y hondas incertidumbres, y entramos en la edad del racionalismo, no tampoco sin sus incertidumbres.
+u06f0098 La fe en la razón está expuesta a la misma insostenibilidad racional que toda otra fe.
+u06f0099 Y cabe decir con Roberto Bráuning, que todo lo que hemos ganado con nuestra incredulidad es una vida de duda diversificada por la fe, en vez de una de fe diversificada por la duda.
+
+[párrafo 20, verso]
+u06f0100 Ol uí jav guéind den bai áuer anbilíf, is a láif of dáut daivérsifaid bai féiz,
+u06f0101 For uán of féiz daivérsifaid bai dáut.
+
+[párrafo 21, prosa]
+u06f0102 Bíshop blógrams apóloyi.
+
+[párrafo 22, prosa]
+u06f0103 Y es que, como digo, si la fe, la vida, no se puede sostener sino sobre razón que la haga trasmisible, y ante todo trasmisible de mí a mí mismo, es decir, refleja y consciente,
+u06f0104 La razón a su vez no puede sostenerse sino sobre fe, sobre vida, siquiera fe en la razón, fe en que ésta sirve para algo más que para conocer, sirve para vivir.
+u06f0105 Y, sin embargo, ni la fe es trasmisible o racional, ni la razón es vital.
+
+[párrafo 23, prosa]
+u06f0106 La voluntad y la inteligencia se necesitan y a aquel viejo aforismo de nihil volitum cuin precognitum, no se quiere nada que no se haya conocido antes,
+u06f0107 No es tan paradójico como a primera vista parece retrucarlo diciendo nihil cognitum cuin prevolitum, no se conoce nada que no se haya antes querido.
+u06f0108 El conocimiento mismo del espíritu como tal, escribe Viné en su estudio sobre el libro de Cusán acerca de los Pensamientos de Pascál, necesita del corazón.
+u06f0109 Sin el deseo de ver, no se ve; en una gran materialización de la vida y del pensamiento, no se cree en las cosas del espíritu.
+u06f0110 Ya veremos que creer es en primera instancia querer creer.
+
+[párrafo 24, prosa]
+u06f0111 La voluntad y la inteligencia buscan cosas opuestas: aquélla absorber al mundo en nosotros, apropiárnoslo; y ésta, que seamos absorbidos en el mundo.
+u06f0112 ¿Opuestas?
+u06f0113 ¿No son más bien una misma cosa?
+u06f0114 No, no lo son, aunque lo parezca.
+u06f0115 La inteligencia es monista o panteísta, la voluntad es monoteísta o egotista.
+u06f0116 La inteligencia no necesita algo fuera de ella en que ejercerse; se funde con las ideas mismas, mientras que la voluntad necesita materia.
+u06f0117 Conocer algo, es hacerme aquello que conozco; pero para servirme de ello, para dominarlo, ha de permanecer distinto de mí.
+
+[párrafo 25, prosa]
+u06f0118 Filosofía y religión son enemigas entre sí, y por ser enemigas se necesitan una a otra.
+u06f0119 Ni hay religión sin alguna base filosófica, ni filosofía sin raíces religiosas; cada una vive de su contraria.
+u06f0120 La historia de la filosofía es, en rigor, una historia de la religión.
+u06f0121 Y los ataques que a la religión se dirigen desde un punto de vista presunto científico o filosófico, no son sino ataques desde otro adverso punto de vista religioso.
+u06f0122 La colisión que ocurre entre la ciencia natural y la religión cristiana no lo es, en realidad, sino entre el instinto de la religión natural, fundido en la observación natural científica,
+u06f0123 Y el valor de la concepción cristiana del universo, que asegura al espíritu su preeminencia en el mundo natural todo, dice Ríchel, réjtfertigung unt fersónung, tres, capítulo cuarto, párrafo veintiocho.
+u06f0124 Ahora, que ese instinto es el instinto mismo de racionalidad.
+u06f0125 Y el idealismo crítico de Kant es de origen religioso, y para salvar a la religión es para lo que franqueó Kant los límites de la razón después de haberla en cierto modo disuelto en escepticismo.
+u06f0126 El sistema de antítesis, contradicciones y antinomias sobre que construyó Jéguel su idealismo absoluto, tiene su raíz y germen en Kant mismo, y esa raíz es una raíz irracional.
+
+[párrafo 26, prosa]
+u06f0127 Ya veremos más adelante, al tratar de la fe, cómo ésta no es en su esencia sino cosa de voluntad, no de razón, como creer es querer creer, y creer en Dios ante todo y sobre todo es querer que le haya.
+u06f0128 Y así, creer en la inmortalidad del alma es querer que el alma sea inmortal, pero quererlo con tanta fuerza que esta querencia, atropellando a la razón, pasa sobre ella.
+u06f0129 Mas no sin represalia.
+
+[párrafo 27, prosa]
+u06f0130 El instinto de conocer y el de vivir, o más bien de sobrevivir, entran en lucha.
+u06f0131 El doctor érnst Maj, en su obra sobre El análisis de las sensaciones y la relación de lo físico a lo psíquico, di analíse der empfíndungen unt das ferjéltnis des físishen tsum psíjishen,
+u06f0132 Nos dice en una nota, uno, párrafo doce, que también el investigador,
+u06f0133 El sabio, der fórsher, lucha en la batalla por la existencia, que también los caminos de la ciencia llevan a la boca,
+u06f0134 Y que no es todavía sino un ideal en nuestras actuales condiciones sociales el puro instinto de conocer, der ráine erkéntnis trib.
+u06f0135 Y así será siempre.
+u06f0136 Primum vivere, deinde filosofari, o mejor acaso primum supervivere o superese.
+
+[párrafo 28, prosa]
+u06f0137 Toda posición de acuerdo y armonía persistentes entre la razón y la vida, entre la filosofía y la religión, se hace imposible.
+u06f0138 Y la trágica historia del pensamiento humano no es sino la de una lucha entre la razón y la vida, aquélla empeñada en racionalizar a ésta haciéndola que se resigne a lo inevitable, a la mortalidad,
+u06f0139 Y ésta, la vida, empeñada en vitalizar a la razón obligándola a que sirva de apoyo a sus anhelos vitales.
+u06f0140 Y esta es la historia de la filosofía, inseparable de la historia de la religión.
+
+[párrafo 29, prosa]
+u06f0141 El sentimiento del mundo, de la realidad objetiva, es necesariamente subjetivo, humano, antropomórfico.
+u06f0142 Y siempre se levantará frente al racionalismo el vitalismo, siempre la voluntad se erguirá frente a la razón.
+u06f0143 De donde el ritmo de la historia de la filosofía y la sucesión de períodos en que se impone la vida produciendo formas espiritualistas,
+u06f0144 Y otros en que la razón se impone produciendo formas materialistas, aunque a una y otra clase de formas de creer se las disfrace con otros nombres.
+u06f0145 Ni la razón ni la vida se dan por vencidas nunca.
+u06f0146 Mas sobre esto volveremos en el próximo capítulo.
+
+[párrafo 30, prosa]
+u06f0147 La consecuencia vital del racionalismo sería el suicidio.
+u06f0148 Lo dice muy bien Kírkegor: El suicidio es la consecuencia de existencia del pensamiento puro...
+u06f0149 No elogiamos el suicidio, pero sí la pasión.
+u06f0150 El pensador, por el contrario, es un curioso animal, que es muy inteligente a ciertos ratos del día, pero que, por lo demás, nada tiene de común con el hombre.
+u06f0151 Áuslutende uvidenskábeli éfterskrift, capítulo tres, párrafo uno.
+
+[párrafo 31, prosa]
+u06f0152 Como el pensador no deja, a pesar de todo, de ser hombre, pone la razón al servicio de la vida, sépalo o no.
+u06f0153 La vida engaña a la razón; y ésta a aquélla.
+u06f0154 La filosofía escolástico-aristotélica, al servicio de la vida, fraguó un sistema teleológico-evolucionista de metafísica, al parecer racional, que sirviese de apoyo a nuestro anhelo vital.
+u06f0155 Esa filosofía, base del sobrenaturalismo ortodoxo cristiano, sea católico o sea protestante, no era, en el fondo, sino una astucia de la vida para obligar a la razón a que la apoyase.
+u06f0156 Pero tanto la apoyó ésta que acabó por pulverizarla.
+
+[párrafo 32, prosa]
+u06f0157 He leído que el ex carmelita Jacinto Luasón decía poder presentarse a Dios tranquilo, pues estaba en paz con su conciencia y con su razón.
+u06f0158 ¿Con qué conciencia?
+u06f0159 ¿Con la religiosa?
+u06f0160 Entonces no lo comprendo.
+u06f0161 Y es que no cabe servir a dos señores, y menos cuando estos dos señores, aunque firmen treguas y armisticios y componendas, son enemigos por ser opuestos sus intereses.
+
+[párrafo 33, prosa]
+u06f0162 No faltará a todo esto quien diga que la vida debe someterse a la razón, a lo que contestaremos que nadie debe lo que no puede, y la vida no puede someterse a la razón.
+u06f0163 Debe, luego puede, replicará algún kantiano.
+u06f0164 Y le contrarreplicaremos: no puede, luego no debe.
+u06f0165 Y no lo puede porque el fin de la vida es vivir y no lo es comprender.
+
+[párrafo 34, prosa]
+u06f0166 Ni ha faltado quien haya hablado del deber religioso de resignarse a la mortalidad.
+u06f0167 Es ya el colmo de la aberración y de la insinceridad.
+u06f0168 Y a esto de la sinceridad vendrá alguien oponiéndonos la veracidad.
+u06f0169 Sea, mas ambas cosas pueden muy bien conciliarse.
+u06f0170 La veracidad, el respeto a lo que creo ser lo racional, lo que lógicamente llamamos verdad, me mueve a afirmar una cosa en este caso,
+u06f0171 Que la inmortalidad del alma individual es un contrasentido lógico, es algo, no sólo irracional, sino contrarracional,
+u06f0172 Pero la sinceridad me lleva a afirmar también que no me resigno a esa otra afirmación y que protesto contra su validez.
+u06f0173 Lo que siento es una verdad, tan verdad por lo menos como lo que veo, toco, oigo y se me demuestra, yo creo que más verdad aún, y la sinceridad me obliga a no ocultar mis sentimientos.
+
+[párrafo 35, prosa]
+u06f0174 Y la vida, que se defiende, busca el flaco de la razón y lo encuentra en el escepticismo, y se agarra de él y trata de salvarse asida a tal agarradero.
+u06f0175 Necesita de la debilidad de su adversaria.
+
+[párrafo 36, prosa]
+u06f0176 Nada es seguro; todo está al aire.
+u06f0177 Y exclama, henchido de pasión, Lamené, esé sir landiferáns an matiér de religión, tercera parte, capítulo sesenta y siete: ¡Y qué!
+u06f0178 ¿Iremos a hundirnos, perdida toda esperanza y a ojos ciegas en las mudas honduras de un escepticismo universal?
+u06f0179 ¿Dudaremos si pensamos, si sentimos, si somos?
+u06f0180 No nos lo deja la naturaleza; oblíganos a creer hasta cuando nuestra razón no está convencida.
+u06f0181 La certeza absoluta y la duda absoluta nos están igualmente vedadas.
+u06f0182 Flotamos en un medio vago entre estos dos extremos, como entre el ser y la nada, porque el escepticismo completo sería la extinción de la inteligencia y la muerte total del hombre.
+u06f0183 Pero no le es dado anonadarse; hay en él algo que resiste invenciblemente a la destrucción, yo no sé qué fe vital, indomable hasta para su voluntad misma.
+u06f0184 Quiéralo o no, es menester que crea, porque tiene que obrar, porque tiene que conservarse.
+u06f0185 Su razón, si no escuchase más que a ella, enseñándole a dudar de todo y de sí misma, le reduciría a un estado de inacción absoluta; perecería aun antes de haberse podido probar a sí mismo que existe.
+
+[párrafo 37, prosa]
+u06f0186 No es, en rigor, que la razón nos lleve al escepticismo absoluto, ¡no!
+u06f0187 La razón no me lleva ni puede llevarme a dudar de que exista; adonde la razón me lleva es al escepticismo vital; mejor aún, a la negación vital; no ya a dudar, sino a negar que mi conciencia sobreviva a mi muerte.
+u06f0188 El escepticismo vital viene del choque entre la razón y el deseo.
+u06f0189 Y de este choque, de este abrazo entre la desesperación y el escepticismo, nace la santa, la dulce, la salvadora incertidumbre, nuestro supremo consuelo.
+
+[párrafo 38, prosa]
+u06f0190 La certeza absoluta, completa, de que la muerte es un completo y definitivo e irrevocable anonadamiento de la conciencia personal,
+u06f0191 Una certeza de ello como estamos ciertos de que los tres ángulos de un triángulo valen dos rectos, o la certeza absoluta, completa,
+u06f0192 De que nuestra conciencia personal se prolonga más allá de la muerte en estas o las otras condiciones,
+u06f0193 Haciendo sobre todo entrar en ello la extraña y adventicia añadidura del premio o del castigo eternos, ambas certezas nos harían igualmente imposible la vida.
+u06f0194 En un escondrijo, el más recóndito del espíritu, sin saberlo acaso el mismo que cree estar convencido de que con la muerte acaba para siempre su conciencia personal, su memoria, en aquel escondrijo le queda una sombra,
+u06f0195 Una vaga sombra, una sombra de sombra de incertidumbre, y mientras él se dice: ea, ¡a vivir esta vida pasajera, que no hay otra! el silencio de aquel escondrijo le dice: ¡quién sabe!...
+u06f0196 Cree acaso no oirlo, pero lo oye.
+u06f0197 Y en un repliegue también del alma del creyente que guarde más fe en la vida futura hay una voz tapada, voz de incertidumbre, que le cuchichea al oído, espiritual: ¡quién sabe!...
+u06f0198 Son estas voces acaso como el zumbar de un mosquito cuando el vendaval brama entre los árboles del bosque; no nos damos cuenta de ese zumbido y, sin embargo, junto con el fragor de la tormenta, nos llega al oído.
+u06f0199 ¿Cómo podríamos vivir, si no, sin esa incertidumbre?
+
+[párrafo 39, prosa]
+u06f0200 El ¿y si hay? y el ¿y si no hay? son las bases de nuestra vida íntima.
+u06f0201 Acaso haya racionalista que nunca haya vacilado en su convicción de la mortalidad del alma, y vitalista que no haya vacilado en su fe en la inmortalidad,
+u06f0202 Pero eso sólo querrá decir a lo sumo que así como hay monstruos, hay también estúpidos afectivos o de sentimiento, por mucha inteligencia que tengan, y estúpidos intelectuales, por mucha que su virtud sea.
+u06f0203 Mas en lo normal no puedo creer a los que me aseguren que nunca, ni en un parpadeo el más fugaz, ni en las horas de mayor soledad y tribulación, se les ha aflorado a la conciencia ese rumor de la incertidumbre.
+u06f0204 No comprendo a los hombres que me dicen que nunca les atormentó la perspectiva del allende la muerte, ni el anonadamiento propio les inquieta,
+u06f0205 Y por mi parte no quiero poner paz entre mi corazón y mi cabeza, entre mi fe y mi razón; quiero más bien que se peleen entre sí.
+
+[párrafo 40, prosa]
+u06f0206 En el capítulo nueve del Evangelio según Marcos, se nos cuenta cómo llevó uno a Jesús a ver a su hijo preso de un espíritu mudo,
+u06f0207 Que dondequiera le cogiese le despedazaba, haciéndole echar espumarajos, crujir de dientes e irse secando, por lo cual quería presentárselo para que le curara.
+u06f0208 Y el Maestro, impaciente de aquellos hombres que no querían sino milagros y señales, exclamó: ¡Oh generación infiel!
+u06f0209 ¿hasta cuándo estaré con vosotros?
+u06f0210 ¿hasta cuándo os tengo de sufrir?
+u06f0211 ¡Traédmele!
+u06f0212 Versículo diecinueve, y se lo trajeron; le vió el Maestro revolcándose por tierra, preguntó a su padre cuánto tiempo hacía de aquéllo,
+u06f0213 Contestóle éste que desde que era su hijo niño, y Jesús le dijo: Si puedes creer, al que cree todo es posible, versículo veintitrés.
+u06f0214 Y entonces el padre del epiléptico o endemoniado contestó con estas preñadas y eternas palabras: ¡Creo, Señor; ayuda mi incredulidad!
+u06f0215 Pisteúo, kírie, boézei té apistía mu, versículo veintitrés.
+
+[párrafo 41, prosa]
+u06f0216 ¡Creo, Señor; socorre a mi incredulidad!
+u06f0217 Esto podrá parecer una contradicción, pues si cree, si confía, ¿cómo es que pide al Señor que venga en socorro de su falta de confianza?
+u06f0218 Y, sin embargo, esa contradicción es lo que da todo su más hondo valor humano a ese grito de las entrañas del padre del endemoniado.
+u06f0219 Su fe es una fe a base de incertidumbre.
+u06f0220 Porque cree, es decir, porque quiere creer, porque necesita que su hijo se cure, pide al Señor que venga en ayuda de su incredulidad, de su duda de que tal curación pueda hacerse.
+u06f0221 Tal es la fe humana; tal fué la heroica fe que Sancho Panza tuvo en su amo el Caballero Don Quijote de la Mancha, según creo haberlo mostrado en mi Vida de Don Quijote y Sancho; una fe a base de incertidumbre, de duda.
+u06f0222 Y es que Sancho Panza era hombre, hombre entero y verdadero, y no era estúpido, pues sólo siéndolo hubiese creído, sin sombra de duda, en las locuras de su amo.
+u06f0223 Que a su vez tampoco creía en ellas de ese modo, pues tampoco, aunque loco, era estúpido.
+u06f0224 Era, en el fondo, un desesperado, como en esa mi susomentada obra creo haber mostrado.
+u06f0225 Y por ser un heroico desesperado, el héroe de la desesperación íntima y resignada, por eso es el eterno dechado de todo hombre cuya alma es un campo de batalla entre la razón y el deseo inmortal,
+u06f0226 Nuestro Señor Don Quijote es el ejemplar del vitalista cuya fe se basa en incertidumbre, y Sancho lo es del racionalista que duda de su razón.
+
+[párrafo 42, prosa]
+u06f0227 Atormentado Augusto Jérman Fránke por torturadoras dudas, decidió invocar a Dios, a un Dios en que no creía ya,
+u06f0228 O en quien más bien creía no creer, para que tuviese piedad de él, del pobre pietista Fránke, si es que existía.
+u06f0229 Y un estado análogo de ánimo es el que me inspiró aquel soneto titulado La oración del ateo, que en mi Rosario de sonetos líricos figura y termina así,
+
+[párrafo 43, verso]
+u06f0230 Sufro yo a tu costa, Dios no existente, pues si tú existieras.
+u06f0231 Existiría yo también de veras.
+
+[párrafo 44, prosa]
+u06f0232 Sí, si existiera el Dios garantizador de nuestra inmortalidad personal, entonces existiríamos nosotros de veras.
+u06f0233 ¡Y si no, no!
+
+[párrafo 45, prosa]
+u06f0234 Aquel terrible secreto, aquella voluntad oculta de Dios que se traduce en la predestinación, aquella idea que dictó a Lutero su servum arbitrium y da su trágico sentido al calvinismo,
+u06f0235 Aquella duda en la propia salvación, no es en el fondo, sino la incertidumbre, que aliada a la desesperación forma la base de la fe.
+u06f0236 La fe, dicen algunos, es no pensar en ello; entregarse confiadamente a los brazos de Dios, los secretos de cuya providencia son inescudriñables.
+u06f0237 Sí, pero también la infidelidad es no pensar en ello.
+u06f0238 Esa fe absurda, esa fe sin sombra de incertidumbre, esa fe de estúpidos carboneros, se une a la incredulidad absurda,
+u06f0239 A la incredulidad sin sombra de incertidumbre, a la incredulidad de los intelectuales atacados de estupidez afectiva, para no pensar en ello.
+
+[párrafo 46, prosa]
+u06f0240 ¿Y qué sino la incertidumbre, la duda, la voz de la razón era el abismo, el gufr terrible ante el que temblaba Pascál?
+u06f0241 Y ello fué lo que le llevó a formular su terrible sentencia: il fo sabetír, ¡hay que entontecerse!
+
+[párrafo 47, prosa]
+u06f0242 Todo el jansenismo, adaptación católica del calvinismo, lleva este mismo sello.
+u06f0243 Aquel Port Royal que se debía a un vasco, el abate de Saint-Sirán, vasco como Íñigo de Loyola, y como el que estas líneas traza, lleva siempre en su fondo un sedimento de desesperación religiosa, de suicidio de la razón.
+u06f0244 También Íñigo la mató en la obediencia.
+
+[párrafo 48, prosa]
+u06f0245 Por desesperación se afirma, por desesperación se niega, y por ella se abstiene uno de afirmar y de negar.
+u06f0246 Observad a los más de nuestros ateos, y veréis que lo son por rabia, por rabia de no poder creer que haya Dios.
+u06f0247 Son enemigos personales de Dios.
+u06f0248 Han sustantivado y personalizado la Nada, y su no Dios es un Anti-Dios.
+
+[párrafo 49, prosa]
+u06f0249 Y nada hemos de decir de aquella frase abyecta e innoble de si no hubiera Dios habría que inventarlo.
+u06f0250 Esta es la expresión del inmundo escepticismo de los conservadores, de los que estiman que la religión es un resorte de gobierno,
+u06f0251 Y cuyo interés es que haya en la otra vida infierno para los que aquí se oponen a sus intereses mundanos.
+u06f0252 Esa repugnante frase de saduceo es digna del incrédulo adulador de poderosos a quien se atribuye.
+
+[párrafo 50, prosa]
+u06f0253 No, no es ese el hondo sentido vital.
+u06f0254 No se trata de una policía trascendente, no de asegurar el orden, ¡vaya un orden! en la tierra con amenazas de castigos y halagos de premios eternos después de la muerte.
+u06f0255 Todo esto es muy bajo, es decir, no más que política, o si se quiere ética.
+u06f0256 Se trata de vivir.
+
+[párrafo 51, prosa]
+u06f0257 Y la más fuerte base de la incertidumbre, lo que más hace vacilar nuestro deseo vital, lo que más eficacia da a la obra disolvente de la razón, es el ponernos a considerar lo que podría ser una vida del alma después de la muerte.
+u06f0258 Porque, aun venciendo, por un poderoso esfuerzo de fe, a la razón que nos dice y enseña que el alma no es sino una función del cuerpo organizado, queda luego el imaginarnos que pueda ser una vida inmortal y eterna del alma.
+u06f0259 En esta imaginación las contradicciones y los absurdos se multiplican y se llega, acaso, a la conclusión de Kírkegor, y es que si es terrible la mortalidad del alma, no menos terrible es su inmortalidad.
+
+[párrafo 52, prosa]
+u06f0260 Pero vencida la primera dificultad, la única verdadera, vencido el obstáculo de la razón, ganada la fe, por dolorosa y envuelta en incertidumbre que ésta sea,
+u06f0261 De que ha de persistir nuestra conciencia personal después de la muerte, ¿qué dificultad, qué obstáculo hay en que nos imaginemos esa persistencia a medida de nuestro deseo?
+u06f0262 Sí, podemos imaginárnosla como un eterno rejuvenecimiento, como un eterno acrecentarnos, e ir hacia Dios, hacia la Conciencia Universal, sin alcanzarle nunca, podemos imaginárnosla...
+u06f0263 ¿Quién pone trabas a la imaginación, una vez que ha roto la cadena de lo racional?
+
+[párrafo 53, prosa]
+u06f0264 Ya sé que me pongo pesado, molesto, tal vez tedioso, pero todo es menester.
+u06f0265 Y he de repetir una vez más que no se trata ni de policía trascendente, ni de hacer de Dios un gran Juez o Guardia civil,
+u06f0266 Es decir, no se trata de cielo y de infierno para apuntalar nuestra pobre moral mundana, ni se trata de nada egoísta y personal.
+u06f0267 No soy yo, es el linaje humano todo el que entra en juego; es la finalidad última de nuestra cultura toda.
+u06f0268 Yo soy uno; pero todos son yos.
+
+[párrafo 54, prosa]
+u06f0269 ¿Recordáis el fin de aquel Cántico del gallo salvaje, que en prosa escribiera el desesperado Leopárdi, el víctima de la razón, que no logró llegar a creer?
+u06f0270 Tiempo llegará, dice, en que este Universo y la Naturaleza misma se habrán extinguido.
+u06f0271 Y al modo que de grandísimos reinos e imperios humanos y sus maravillosas acciones que fueron en otra edad famosísimas, no queda hoy ni señal ni fama alguna,
+u06f0272 Así igualmente del mundo entero y de las infinitas vicisitudes y calamidades de las cosas creadas no quedará ni un solo vestigio, sino un silencio desnudo y una quietud profundísima llenarán el espacio inmenso.
+u06f0273 Así este arcano admirable y espantoso de la existencia universal, antes de haberse declarado o dado a entender, se extinguirá y perderáse.
+u06f0274 A lo cual llaman ahora, con un término científico y muy racionalista, la entropía.
+u06f0275 Muy bonito, ¿no?
+u06f0276 Spénser inventó aquello del homogéneo primitivo, del cual no se sabe cómo pudo brotar heterogeneidad alguna.
+u06f0277 Pues bien; esto de la entropía es una especie de homogéneo último, de estado de perfecto equilibrio.
+u06f0278 Para un alma ansiosa de vida, lo más parecido a la nada que puede darse.
+
+[párrafo 55, corte]
+
+[párrafo 56, prosa]
+u06f0279 He traído hasta aquí al lector que ha tenido la paciencia de leerme al través de una serie de dolorosas reflexiones, y procurando siempre dar a la razón su parte y dar también su parte al sentimiento.
+u06f0280 No he querido callar lo que callan otros; he querido poner al desnudo, no ya mi alma, sino el alma humana; sea ella lo que fuere y esté o no destinada a desaparecer.
+u06f0281 Y hemos llegado al fondo del abismo, al irreconciliable conflicto entre la razón y el sentimiento vital.
+u06f0282 Y llegado aquí, os he dicho que hay que aceptar el conflicto como tal y vivir de él.
+u06f0283 Ahora me queda el exponeros cómo, a mi sentir y hasta a mi pensar, esa desesperación puede ser base de una vida vigorosa, de una acción eficaz, de una ética, de una estética, de una religión y hasta de una lógica.
+u06f0284 Pero en lo que va a seguir habrá tanto de fantasía como de raciocinio; es decir, mucho más.
+
+[párrafo 57, prosa]
+u06f0285 No quiero engañar a nadie ni dar por filosofía lo que acaso no sea sino poesía o fantasmagoría, mitología en todo caso.
+u06f0286 El divino Platón, después que en su diálogo Fedón discutió la inmortalidad del alma, una inmortalidad ideal, es decir, mentirosa, lanzóse a exponer los mitos sobre la otra vida, diciendo que se debe también mitologizar.
+u06f0287 Vamos, pues, a mitologizar.
+
+[párrafo 58, prosa]
+u06f0288 El que busque razones, lo que estrictamente llamamos tales, argumentos científicos, consideraciones técnicamente lógicas, puede renunciar a seguirme.
+u06f0289 En lo que de estas reflexiones sobre el sentimiento trágico resta, voy a pescar la atención del lector a anzuelo desnudo, sin cebo; el que quiera picar que pique, mas yo a nadie engaño.
+u06f0290 Sólo al final pienso recogerlo todo y sostener que esta desesperación religiosa que os decía, y que no es sino el sentimiento mismo trágico de la vida, es, más o menos velada,
+u06f0291 El fondo mismo de la conciencia de los individuos y de los pueblos cultos de hoy en día, es decir, de aquellos individuos y de aquellos pueblos que no padecen ni de estupidez intelectual ni de estupidez sentimental.
+
+[párrafo 59, prosa]
+u06f0292 Y es ese sentimiento la fuente de las hazañas heroicas.
+
+[párrafo 60, prosa]
+u06f0293 Si en lo que va a seguir os encontráis con apotegmas arbitrarios, con transiciones bruscas, con soluciones de continuidad, con verdaderos saltos mortales del pensamiento, no os llaméis a engaño.
+u06f0294 Vamos a entrar, si es que queréis acompañarme, en un campo de contradicciones entre el sentimiento y el raciocinio, y teniendo que servirnos del uno y del otro.
+
+[párrafo 61, prosa]
+u06f0295 Lo que va a seguir no me ha salido de la razón, sino de la vida, aunque para trasmitíroslo tengo en cierto modo que racionalizarlo.
+u06f0296 Lo más de ello no puede reducirse a teoría o sistema lógico; pero como Wolt Wítman, el enorme poeta yanqui, os encargo que no se funde escuela o teoría sobre mí.
+
+[párrafo 62, prosa]
+u06f0297 Ai charch dat der bi nóu zíori or scul fáunded áut of mi.
+
+[párrafo 63, prosa]
+u06f0298 Maisélf and máin.
+
+[párrafo 64, prosa]
+u06f0299 Ni son las fantasías que han de seguir mías, ¡no!
+u06f0300 Son también de otros hombres, no precisamente de otros pensadores, que me han precedido en este valle de lágrimas y han sacado fuera su vida y la han expresado.
+u06f0301 Su vida, digo, y no su pensamiento sino en cuanto era pensamiento de vida; pensamiento a base irracional.
+
+[párrafo 65, prosa]
+u06f0302 ¿Quiere esto decir que cuanto vamos a ver, los esfuerzos de lo irracional por expresarse, carece de toda racionalidad, de todo valor objetivo?
+u06f0303 No; lo absoluta, lo irrevocablemente irracional es inexpresable, es intrasmisible.
+u06f0304 Pero lo contrarracional no.
+u06f0305 Acaso no haya modo de racionalizar lo irracional; pero lo hay de racionalizar lo contrarracional y es tratando de exponerlo.
+u06f0306 Como sólo es inteligible, de veras inteligible, lo racional, como lo absurdo está condenado, careciendo como carece de sentido, a ser intrasmisible,
+u06f0307 Veréis que cuando algo que parece irracional o absurdo logra uno expresarlo y que se lo entiendan, se resuelve en algo racional siempre, aunque sea en la negación de lo que se afirma.
+
+[párrafo 66, prosa]
+u06f0308 Los más locos ensueños de la fantasía tienen algún fondo de razón, y quién sabe si todo cuanto puede imaginar un hombre no ha sucedido, sucede o sucederá alguna vez en uno o en otro mundo.
+u06f0309 Las combinaciones posibles son acaso infinitas.
+u06f0310 Sólo falta saber si todo lo imaginable es posible.
+
+[párrafo 67, prosa]
+u06f0311 Se podrá también decir, y con justicia, que mucho de lo que voy a exponer es repetición de ideas, cien veces expuestas antes y otras cien refutadas,
+u06f0312 Pero cuando una idea vuelve a repetirse, es que, en rigor, no fué de veras refutada.
+u06f0313 No pretendo la novedad de las más de estas fantasías, como no pretendo tampoco, ¡claro está! el que no hayan resonado antes que la mía voces dando al viento las mismas quejas.
+u06f0314 Pero el que pueda volver la misma eterna queja, saliendo de otra boca, sólo quiere decir que el dolor persiste.
+
+[párrafo 68, prosa]
+u06f0315 Y conviene repetir una vez más las mismas eternas lamentaciones, las que eran ya viejas en tiempo de Job y del Eclesiastés,
+u06f0316 Y aunque sea repetirlas con las mismas palabras, para que vean los progresistas que eso es algo que nunca muere.
+u06f0317 El que, haciéndose propio el vanidad de vanidades del Eclesiastés, o las quejas de Job, las repite, aun al pie de la letra, cumple una obra de advertencia.
+u06f0318 Hay que estar repitiendo de continuo el memento mori.
+
+[párrafo 69, prosa]
+u06f0319 ¿Para qué?
+u06f0320 Diréis.
+u06f0321 Aunque sólo sea para que se irriten algunos y vean que eso no ha muerto, que eso, mientras haya hombres, no puede morir; para que se convenzan de que subsisten hoy, en el siglo veinte, todos los siglos pasados y todos ellos vivos.
+u06f0322 Cuando hasta un supuesto error vuelve, es, creédmelo, que no ha dejado de ser verdad en parte, como cuando uno reaparece, es que no murió del todo.
+
+[párrafo 70, prosa]
+u06f0323 Sí, ya sé que otros han sentido antes que yo lo que yo siento y expreso; que otros muchos lo sienten hoy, aunque se lo callan.
+u06f0324 ¿Por qué no lo callo también?
+u06f0325 Pues porque lo callan los más de los que lo sienten; pero, aun callándolo, obedecen en silencio a esa voz de las entrañas.
+u06f0326 Y no lo callo, porque es para muchos lo que no debe decirse, lo infando, infandum, y creo que es menester decir una y otra vez lo que no debe decirse.
+u06f0327 ¿Que a nada conduce?
+u06f0328 Aunque sólo condujese a irritar a los progresistas, a los que creen que la verdad es consuelo, conduciría a no poco.
+u06f0329 A irritarles y a que digan: ¡lástima de hombre!; ¡si emplease mejor su inteligencia!...
+u06f0330 A lo que alguien acaso añada que no sé lo que me digo, y yo le responderé que acaso tenga razón, ¡y tener razón es tan poco!, pero que siento lo que digo y sé lo que siento, y me basta.
+u06f0331 Y que es mejor que le falte a uno razón que no el que le sobre.
+
+[párrafo 71, prosa]
+u06f0332 Y el que me siga leyendo verá también cómo de este abismo de desesperación puede surgir esperanza,
+u06f0333 Y cómo puede ser fuente de acción y de labor humana, hondamente humana, y de solidaridad y hasta de progreso, esta posición crítica.
+u06f0334 El lector que siga leyéndome verá su justificación pragmática.
+u06f0335 Y verá cómo para obrar, y obrar eficaz y moralmente, no hace falta ninguna de las dos opuestas certezas, ni la de la fe ni la de la razón,
+u06f0336 Ni menos aún, esto en ningún caso, esquivar el problema de la inmortalidad del alma o deformarlo idealísticamente, es decir, hipócritamente.
+u06f0337 El lector verá cómo esa incertidumbre, y el dolor de ella y la lucha infructuosa por salir de la misma, puede ser y es base de acción y cimiento de moral.
+
+[párrafo 72, prosa]
+u06f0338 Y con esto de ser base de acción y cimiento de moral el sentimiento de la incertidumbre y la lucha íntima entre la razón y la fe y el apasionado anhelo de vida eterna, quedaría, según un pragmatista, justificado tal sentimiento.
+u06f0339 Mas debe constar que no le busco esta consecuencia práctica para justificarlo, sino porque la encuentro por experiencia íntima.
+u06f0340 Ni quiero ni debo buscar justificación alguna a ese estado de lucha interior y de incertidumbre y de anhelo; es un hecho, y basta.
+u06f0341 Y si alguien encontrándose en él, en el fondo del abismo, no encuentra allí mismo móviles e incentivos de acción y de vida,
+u06f0342 Y por ende se suicida corporal o espiritualmente, o bien matándose o bien renunciando a toda labor de solidaridad humana, no seré yo quien se lo censure.
+u06f0343 Y aparte de que las malas consecuencias de una doctrina, es decir, lo que llamamos malas, sólo prueban, repito,
+u06f0344 Que la doctrina es para nuestros deseos mala, pero no que sea falsa, las consecuencias dependen, más aún que de la doctrina, de quien las saca.
+u06f0345 Un mismo principio sirve a uno para obrar y a otro para abstenerse de obrar; a éste para obrar en tal sentido, y a aquél para obrar en sentido contrario.
+u06f0346 Y es que nuestras doctrinas no suelen ser sino la justificación a posteriori de nuestra conducta, o el modo como tratamos de explicárnosla para nosotros mismos.
+
+[párrafo 73, prosa]
+u06f0347 El hombre, en efecto, no se aviene a ignorar los móviles de su conducta propia, y así como uno a quien habiéndosele hipnotizado y sugerido tal o cual acto,
+u06f0348 Inventa luego razones que lo justifiquen y hagan lógico a sus propios ojos y a los de los demás,
+u06f0349 Ignorando, en realidad, la verdadera causa de su acto, así todo otro hombre, que es un hipnotizado también, pues que la vida es sueño, busca razones de su conducta.
+u06f0350 Y si las piezas del ajedrez tuviesen conciencia, es fácil que se atribuyeran albedrío en sus movimientos, es decir, la racionalidad finalista de ellos.
+u06f0351 Y así resulta, que toda teoría filosófica sirve para explicar y justificar una ética, una doctrina de conducta, que surge en realidad del íntimo sentimiento moral del autor de ella.
+u06f0352 Pero de la verdadera razón o causa de este sentimiento, acaso no tiene clara conciencia el mismo que lo abriga.
+
+[párrafo 74, prosa]
+u06f0353 Consiguientemente a esto creo poder suponer que si mi razón, que es en cierto modo parte de la razón de mis hermanos en humanidad,
+u06f0354 En tiempo y en espacio, me enseña ese absoluto escepticismo por lo que al anhelo de vida inacabable se refiere,
+u06f0355 Mi sentimiento de la vida, que es la esencia de la vida misma, mi vitalidad, mi apetito desenfrenado de vivir y mi repugnancia a morirme,
+u06f0356 Esta mi irresignación a la muerte, es lo que me sugiere las doctrinas con que trato de contrarrestar la obra de la razón.
+u06f0357 ¿Estas doctrinas tienen un valor objetivo?
+u06f0358 Me preguntará alguien, y yo responderé que no entiendo qué es eso del valor objetivo de una doctrina.
+u06f0359 Yo no diré que sean las doctrinas más o menos poéticas o infilosóficas que voy a exponer, las que me hacen vivir; pero me atrevo a decir que es mi anhelo de vivir y de vivir por siempre el que me inspira esas doctrinas.
+u06f0360 Y si con ellas logro corroborar y sostener en otro ese mismo anhelo, acaso desfalleciente, habré hecho obra humana, y sobre todo, habré vivido.
+u06f0361 En una palabra, que con razón, sin razón o contra ella, no me da la gana de morirme.
+u06f0362 Y cuando al fin me muera, si es del todo, no me habré muerto yo, esto es, no me habré dejado morir, sino que me habrá matado el destino humano.
+u06f0363 Como no llegue a perder la cabeza, o mejor aún que la cabeza, el corazón, yo no dimito de la vida; se me destituirá de ella.
+
+[párrafo 75, prosa]
+u06f0364 Y nada tampoco se adelanta con sacar a relucir las ambiguas palabras de pesimismo y optimismo, que con frecuencia nos dicen lo contrario que quien las emplea quiso decirnos.
+u06f0365 Poner a una doctrina el mote de pesimista, no es condenar su validez ni los llamados optimistas son más eficaces en la acción.
+u06f0366 Creo, por el contrario, que muchos de los más grandes héroes, acaso los mayores, han sido desesperados, y que por desesperación acabaron sus hazañas.
+u06f0367 Y que aparte esto y aceptando, ambiguas y todo como son, esas denominaciones de optimismo y pesimismo,
+u06f0368 Cabe un cierto pesimismo trascendente engendrador de un optimismo temporal y terrenal, es cosa que me propongo desarrollar en lo sucesivo de este tratado.
+
+[párrafo 76, prosa]
+u06f0369 Muy otra es, bien sé, la posición de nuestros progresistas, los de la corriente central del pensamiento europeo contemporáneo,
+u06f0370 Pero no puedo hacerme a la idea de que estos sujetos no cierran voluntariamente los ojos al gran problema y viven, en el fondo de una mentira, tratando de ahogar el sentimiento trágico de la vida.
+
+[párrafo 77, prosa]
+u06f0371 Y hechas estas consideraciones, que son a modo de resumen práctico de la crítica desarrollada en los seis primeros capítulos de este tratado,
+u06f0372 Una manera de dejar asentada la posición práctica a que la tal crítica puede llevar al que no quiere renunciar a la vida y no quiere tampoco renunciar a la razón,
+u06f0373 Y tiene que vivir y obrar entre esas dos muelas contrarias que nos trituran el alma, ya sabe el lector que en adelante me siga,
+u06f0374 Que voy a llevarle a un campo de fantasías no desprovistas de razón, pues sin ella nada subsiste, pero fundadas en sentimiento.
+u06f0375 Y en cuanto a su verdad, la verdad verdadera, lo que es independientemente de nosotros, fuera de nuestra lógica y nuestra cardíaca, de eso, ¿quién sabe?
+
+[párrafo 78, nota]
+u06f9101 Nota quince. Vide Trelch, en sistemátishe crístlije religuión de la colección di cultúr der guéguenvart.
+
+[párrafo 79, nota]
+u06f9102 Nota dieciséis. Dejo así, casi sin traducir, su expresión original Existents-Consequents.
+u06f9103 Quiere decir la consecuencia existencial o práctica, no de razón pura o lógica.
+
+[párrafo 80, nota]
+u06f9104 Nota diecisiete. A. Álbrejt Ríchel, gueshíjte des pietísmus, dos, uno Abt. Bonn mil ochocientos ochenta y cuatro, página doscientos cincuenta y uno.

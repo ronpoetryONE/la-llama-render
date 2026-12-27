@@ -1,0 +1,721 @@
+# 12. Don Quijote en la tragi-comedia europea contemporánea
+
+[párrafo 0, titulo]
+u12f9003 Conclusión.
+u12f9004 Don Quijote en la tragi-comedia europea contemporánea.
+
+[párrafo 1, prosa]
+u12f0001 ¡Voz que clama en el desierto!
+
+[párrafo 2, prosa]
+u12f0002 ISAÍAS, cuarenta, tres.
+
+[párrafo 3, prosa]
+u12f0003 Fuerza me es ya concluir, por ahora al menos, estos ensayos que amenazan convertírseme en el cuento de nunca acabar.
+u12f0004 Han ido saliendo de mis manos a la imprenta en una casi improvisación sobre notas recogidas durante años, sin haber tenido presentes al escribir cada ensayo los que le precedieron.
+u12f0005 Y así irán llenos de contradicciones íntimas, al menos aparentes, como la vida y como yo mismo.
+
+[párrafo 4, prosa]
+u12f0006 Mi pecado ha sido, si alguno, el haberlos exornado en exceso con citas ajenas, muchas de las cuales parecerán traídas con cierta violencia.
+u12f0007 Mas ya lo explicaré otra vez.
+
+[párrafo 5, prosa]
+u12f0008 Muy pocos años después de haber andado Nuestro Señor Don Quijote por España, decíanos Jacobo Béme, Aurora, capítulo once, párrafo setenta y cinco,
+u12f0009 Que no escribía una historia que le hubiesen contado otros, sino que tenía que estar él mismo en la batalla, y en ella en gran pelea,
+u12f0010 Donde a menudo tenía que ser vencido como todos los hombres, y más adelante, párrafo ochenta y tres, añade que aunque tenga que hacerse espectáculo del mundo y del demonio,
+u12f0011 Le queda la esperanza en Dios sobre la vida futura, en quien quiere arriesgarla y no resistir al Espíritu.
+u12f0012 Amén.
+u12f0013 Y tampoco yo, como este Quijote del pensamiento alemán, quiero resistir al Espíritu.
+
+[párrafo 6, prosa]
+u12f0014 Y por esto lanzo mi voz que clamará en el desierto, y la lanzo desde esta Universidad de Salamanca, que se llamó a sí misma arrogantemente omnium escienciarum princeps,
+u12f0015 Y a la que Carláil llamó fortaleza de la ignorancia, y un literato francés, hace poco, Universidad fantasma,
+u12f0016 Desde esta España, tierra de los ensueños que se hacen realidades, defensora de Europa, hogar del ideal caballeresco,
+u12f0017 Así me decía en carta no ha mucho míster Árcher em Jántington, poeta; desde esta España, cabeza de la Contra-Reforma en el siglo dieciséis.
+u12f0018 ¡Y bien se lo guardan!
+
+[párrafo 7, prosa]
+u12f0019 En el cuarto de estos ensayos os hablé de la esencia del catolicismo.
+u12f0020 Y a desesenciarlo, esto es, a descatolizar a Europa, han contribuído el Renacimiento, la Reforma y la Revolución, sustituyendo aquel ideal de una vida eterna ultraterrena por el ideal del progreso, de la razón, de la ciencia.
+u12f0021 O mejor de la Ciencia, con letra mayúscula.
+u12f0022 Y lo último, lo que hoy más se lleva, es la Cultura.
+
+[párrafo 8, prosa]
+u12f0023 Y en la segunda mitad del pasado siglo diecinueve, época infilosófica y tecnicista, dominada por especialismo miope y por el materialismo histórico,
+u12f0024 Ese ideal se tradujo en una obra no ya de vulgarización, sino de avulgaramiento científico, o más bien pseudocientífico, que se desahogaba en democráticas bibliotecas baratas y sectarias.
+u12f0025 Quería así popularizarse la ciencia como si hubiere de ser ésta la que haya de bajar al pueblo y servir sus pasiones, y no el pueblo el que debe subir a ella y por ella más arriba aún, a nuevos y más profundos anhelos.
+
+[párrafo 9, prosa]
+u12f0026 Todo esto llevó a Brunetiér a proclamar la bancarrota de la ciencia, y esa ciencia o lo que fuere, bancarroteó en efecto.
+u12f0027 Y como ella no satisfacía, no dejaba de buscarse la felicidad; sin encontrarla ni en la riqueza, ni en el saber, ni en el poderío, ni en el goce, ni en la resignación, ni en la buena conciencia moral, ni en la cultura.
+u12f0028 Y vino el pesimismo.
+
+[párrafo 10, prosa]
+u12f0029 El progresismo no satisfacía tampoco.
+u12f0030 Progresar, ¿para qué?
+u12f0031 El hombre no se conformaba con lo racional, el cultúrkampf no le bastaba; quería dar finalidad final a la vida, que esta que llamo la finalidad final es el verdadero óntos ón.
+u12f0032 Y la famosa maladí di siécl, que se anuncia en Rusó y acusa más claramente que nadie el Óberman de Senancúr,
+u12f0033 No era ni es otra cosa que la pérdida de la fe en la inmortalidad del alma, en la finalidad humana del Universo.
+
+[párrafo 11, prosa]
+u12f0034 Su símbolo, su verdadero símbolo es un ente de ficción, el doctor Fausto.
+
+[párrafo 12, prosa]
+u12f0035 Este inmortal doctor Fausto que se nos aparece ya a principios del siglo diecisiete, en mil seiscientos cuatro, por obra del Renacimiento y de la Reforma y por ministerio de Cristóbal Márlou,
+u12f0036 Es ya el mismo que volverá a descubrir Guéte, aunque en ciertos respectos más espontáneo y más fresco.
+u12f0037 Y junto a él aparece Mefistófeles, a quien pregunta Fausto aquello de ¿qué bien hará mi alma a tu señor?
+u12f0038 Y le contesta: Ensanchar su reino.
+u12f0039 ¿Y es esa la razón por la que nos tienta así? vuelve a preguntar el Doctor, y el espíritu maligno responde,
+u12f0040 Solamen miseris socios habuise doloris, que es lo que mal traducido en romance, decimos: mal de muchos, consuelo de tontos.
+u12f0041 Donde estamos, allí está el infierno, y donde está el infierno, allí tenemos que estar siempre, añade Mefistófeles, a lo que Fausto agrega que cree ser una fábula tal infierno, y le pregunta quién hizo el mundo.
+u12f0042 Y este trágico Doctor, torturado por nuestra tortura, acaba encontrando a Helena, que no es otra, aunque Márlou acaso no lo sospechase, que la Cultura renaciente.
+u12f0043 Y hay aquí en este Fáust de Márlou una escena que vale por toda la segunda parte del Fáust de Guéte.
+u12f0044 Le dice a Helena Fausto: Dulce Helena, hazme inmortal con un beso, y le besa.
+u12f0045 Sus labios me chupan el alma; ¡mira cómo huye!
+u12f0046 ¡Ven, Helena, ven; devuélveme el alma!
+u12f0047 Aquí quiero quedarme, porque el cielo está en estos labios, y todo lo que no es Helena, escoria es.
+
+[párrafo 13, prosa]
+u12f0048 ¡Devuélveme el alma!
+u12f0049 He aquí el grito de Fausto, el Doctor, cuando después de haber besado a Helena va a perderse para siempre.
+u12f0050 Porque al Fausto primitivo no hay ingenua Margarita alguna que le salve.
+u12f0051 Esto de la salvación fué invención de Guéte.
+u12f0052 ¿Y quién no conoce a su Fausto, nuestro Fausto, que estudió Filosofía, Jurisprudencia, Medicina, hasta Teología,
+u12f0053 Y sólo vió que no podemos saber nada, y quiso huir al campo libre, jináus ins váite lant! y topó con Mefistófeles,
+u12f0054 Parte de aquella fuerza que siempre quiere el mal haciendo siempre el bien, y éste le llevó a los brazos de Margarita, del pueblo sencillo, a la que aquél, el sabio perdió,
+u12f0055 Pero merced a la cual, que por él se entregó, se salva, redimido por el pueblo creyente con fe sencilla?
+u12f0056 Pero tuvo esa segunda parte, porque aquel otro Fausto era el Fausto anecdótico y no el categórico de Guéte, y volvió a entregarse a la Cultura,
+u12f0057 A Helena, y a engendrar en ella a Euforión, acabando todo con aquello del eterno femenino entre coros místicos.
+u12f0058 ¡Pobre Euforión!
+
+[párrafo 14, prosa]
+u12f0059 Y esta Helena, ¿es la esposa del rubio Menelao, la que robó Paris y causó la guerra de Troya,
+u12f0060 Y de quien los ancianos troyanos decían que no debía indignar el que se pelease por mujer que por su rostro se parecía tan terriblemente a las diosas inmortales?
+u12f0061 Creo más bien que esa Helena de Fausto era otra, la que acompañaba a Simón Mago, y que éste decía ser la inteligencia divina.
+u12f0062 Y Fausto puede decirle: ¡devuélveme el alma!
+
+[párrafo 15, prosa]
+u12f0063 Porque Helena con sus besos nos saca el alma.
+u12f0064 Y lo que queremos y necesitamos es alma, y alma de bulto y de sustancia.
+
+[párrafo 16, prosa]
+u12f0065 Pero vinieron el Renacimiento, la Reforma y la Revolución, trayéndonos a Helena, o más bien empujados por ella, y ahora nos hablan de Cultura y de Europa.
+
+[párrafo 17, prosa]
+u12f0066 ¡Europa!
+u12f0067 Esta noción primitiva e inmediatamente geográfica nos la han convertido por arte mágica en una categoría casi metafísica.
+u12f0068 ¿Quién sabe hoy ya, en España por lo menos, lo que es Europa?
+u12f0069 Yo sólo sé que es un chibolete, véase mis Tres Ensayos.
+u12f0070 Y cuando me pongo a escudriñar lo que llaman Europa nuestros europeizantes, paréceme a las veces que queda fuera de ella mucho de lo periférico.
+u12f0071 España desde luego, Inglaterra, Italia, Escandinavia, Rusia... y que se reduce a lo central, a Franco-Alemania, con sus anejos y dependencias.
+
+[párrafo 18, prosa]
+u12f0072 Todo esto nos lo han traído, digo, el Renacimiento y la Reforma, hermanos mellizos que vivieron en aparente guerra intestina.
+u12f0073 Los renacientes italianos, socinianos todos ellos; los humanistas, con Erasmo a la cabeza, tuvieron por un bárbaro a aquel fraile Lutero, que del claustro sacó su ímpetu, como de él lo sacaron Bruno y Campanella.
+u12f0074 Pero aquel bárbaro era su hermano mellizo; combatiéndolos, combatía a su lado contra el enemigo común.
+u12f0075 Todo eso nos han traído el Renacimiento y la Reforma, y luego la Revolución, su hija, y nos han traído también una nueva Inquisición,
+u12f0076 La de la ciencia o la cultura, que usa por armas el ridículo y el desprecio para los que no se rinden a su ortodoxia.
+
+[párrafo 19, prosa]
+u12f0077 Al enviar Galileo al Gran Duque de Toscana su escrito sobre la movilidad de la Tierra, le decía que conviene obedecer y creer a las determinaciones de los superiores,
+u12f0078 Y que reputaba aquel escrito como una poesía o bien un ensueño, y por tal recíbalo Vuestra Alteza.
+u12f0079 Y otras veces le llama quimera y capricho matemático.
+u12f0080 Y así yo en estos ensayos, por temor también, ¿por qué no confesarlo? a la Inquisición, pero a la de hoy, a la científica, presento como poesía, ensueño, quimera o capricho místico lo que más de dentro me brota.
+u12f0081 Y digo con Galileo: epúr si muóve! Mas ¿es sólo por ese temor?
+u12f0082 ¡Ah, no! que hay otra más trágica Inquisición, y es la que un hombre moderno, culto, europeo, como lo soy yo, quiéralo o no, lleva dentro de sí.
+u12f0083 Hay un más terrible ridículo, y es el ridículo de uno ante sí mismo y para consigo.
+u12f0084 Es mi razón que se burla de mi fe y la desprecia.
+
+[párrafo 20, prosa]
+u12f0085 Y aquí es donde tengo que acogerme a mi Señor Don Quijote para aprender a afrontar el ridículo y vencerlo, y un ridículo que acaso, ¿quién sabe? él no conoció.
+
+[párrafo 21, prosa]
+u12f0086 Sí, sí, ¿cómo no ha de sonreir mi razón de estas construcciones pseudo-filosóficas, pretendidas místicas, diletantescas, en que hay de todo menos paciente estudio, objetividad y método... científicos?
+u12f0087 ¡Y, sin embargo...
+u12f0088 Epúr si muóve!
+
+[párrafo 22, prosa]
+u12f0089 Epúr si muóve, sí!
+u12f0090 Y me acojo al diletantismo, a lo que un pedante llamaría filosofía demimondén, contra la pedantería especialista, contra la filosofía de los filósofos profesionales.
+u12f0091 Y quién sabe...
+u12f0092 Los progresos suelen venir del bárbaro, y nada más estancado que la filosofía de los filósofos y la teología de los teólogos.
+
+[párrafo 23, prosa]
+u12f0093 ¡Y que nos hablen de Europa!
+u12f0094 La civilización del Tibet es paralela a la nuestra, y ha hecho y hace vivir a hombres que desaparecen como nosotros.
+u12f0095 Y queda flotando sobre las civilizaciones todas el Eclesiastés, y aquello de así muere el sabio como el necio, dos, tres.
+
+[párrafo 24, prosa]
+u12f0096 Corre entre las gentes de nuestro pueblo una respuesta admirable a la ordinaria pregunta de ¿qué tal? o ¿cómo va? y es aquella que responde: ¡se vive!...
+u12f0097 Y de hecho es así; se vive, vivimos tanto como los demás.
+u12f0098 ¿Y qué más puede pedirse?
+u12f0099 ¿Y quién no recuerda lo de la copla?
+u12f0100 Cada vez que considero, que me tengo de morir, tiendo la capa en el suelo, y no me harto de dormir.
+u12f0101 Pero no dormir, no, sino soñar; soñar la vida, ya que la vida es sueño.
+
+[párrafo 25, prosa]
+u12f0102 Proverbial se ha hecho también en muy poco tiempo entre nosotros, los españoles, la frase de que la cuestión es pasar el rato, o sea matar el tiempo.
+u12f0103 Y de hecho hacemos tiempo para matarlo.
+u12f0104 Pero hay algo que nos ha preocupado siempre tanto o más que pasar el rato, fórmula que marca una posición estética, y es ganar la eternidad; fórmula de la posición religiosa.
+u12f0105 Y es que saltamos de lo estético y lo económico a lo religioso, por encima de lo lógico y lo ético; del arte a la religión.
+
+[párrafo 26, prosa]
+u12f0106 Un joven novelista nuestro, Ramón Pérez de Ayala, en su reciente novela La pata de la raposa, nos dice que la idea de la muerte es el cepo,
+u12f0107 El espíritu, la raposa, o sea virtud astuta con que burlar las celadas de la fatalidad, y añade: Cogidos en el cepo, hombres débiles y pueblos débiles yacen por tierra...,
+u12f0108 Los espíritus recios y los pueblos fuertes reciben en el peligro clarividente estupor, desentrañan de pronto la desmesurada belleza de la vida y,
+u12f0109 Renunciando para siempre a la agilidad y locura primeras, salen del cepo con los músculos tensos para la acción y con las fuerzas del alma centuplicadas en ímpetu, potencia y eficacia.
+u12f0110 Pero veamos; hombres débiles... pueblos débiles... espíritus recios... pueblos fuertes... ¿qué es eso?
+u12f0111 Yo no lo sé.
+u12f0112 Lo que creo saber es que unos individuos y pueblos no han pensado aún de veras en la muerte y la inmortalidad; no las han sentido, y otros han dejado de pensar en ellas, o más bien han dejado de sentirlas.
+u12f0113 Y no es, creo, cosa de que se engrían los hombres y los pueblos que no han pasado por la edad religiosa.
+
+[párrafo 27, prosa]
+u12f0114 Lo de la desmesurada belleza de la vida está bien para escrito, y hay, en efecto, quienes se resignan y la aceptan tal cual es, y hasta quienes nos quieren persuadir que el del cepo no es problema.
+u12f0115 Pero ya dijo Calderón, Gustos y disgustos no son más que imaginación, acto uno, escena cuarta, que No es consuelo de desdichas, es otra desdicha aparte, querer a quien las padece, persuadir que no son tales.
+u12f0116 Y además, a un corazón no habla sino otro corazón, según fray Diego de Estella, Vanidad del mundo, capítulo veintiuno.
+
+[párrafo 28, prosa]
+u12f0117 No ha mucho hubo quien hizo como que se escandalizaba de que, respondiendo yo a los que nos reprochaban a los españoles nuestra incapacidad científica, dijese, después de hacer observar que la luz eléctrica luce aquí,
+u12f0118 Y corre aquí la locomotora tan bien como donde se inventaron, y nos servimos de los logaritmos como en el país donde fueron ideados, aquello de: ¡que inventen ellos!
+u12f0119 Expresión paradójica a que no renuncio.
+u12f0120 Los españoles deberíamos apropiarnos no poco de aquellos sabios consejos que a los rusos, nuestros semejantes, dirigía el conde José de Mestr en aquellas sus admirables cartas al conde Rasumóvski,
+u12f0121 Sobre la educación pública en Rusia, cuando le decía que no por no estar hecha para la ciencia debe una nación estimarse menos,
+u12f0122 Que los romanos no entendieron de artes ni tuvieron un matemático, lo que no les impidió hacer su papel, y todo lo que añadía sobre esa muchedumbre de semisabios falsos y orgullosos,
+u12f0123 Idólatras de los gustos, las modas y las lenguas extranjeras, y siempre prontos a derribar cuanto desprecian, que es todo.
+
+[párrafo 29, prosa]
+u12f0124 ¿Que no tenemos espíritu científico?
+u12f0125 ¿Y qué, si tenemos algún espíritu?
+u12f0126 ¿Y se sabe si el que tenemos es o no compatible con ese otro?
+
+[párrafo 30, prosa]
+u12f0127 Mas al decir ¡que inventen ellos! no quise decir que hayamos de contentarnos con un papel pasivo, no.
+u12f0128 Ellos a la ciencia de que nos aprovecharemos; nosotros, a lo nuestro.
+u12f0129 No basta defenderse, hay que atacar.
+
+[párrafo 31, prosa]
+u12f0130 Pero atacar con tino y cautela.
+u12f0131 La razón ha de ser nuestra arma.
+u12f0132 Lo es hasta del loco.
+u12f0133 Nuestro loco sublime, nuestro modelo, Don Quijote, después que destrozó de dos cuchilladas aquella a modo de media celada que encajó con el morrión, la tornó a hacer de nuevo,
+u12f0134 Poniéndole unas barras de hierro por de dentro, de tal manera que él quedó satisfecho de su fortaleza, y sin querer hacer nueva experiencia della la diputó y tuvo por celada finísima de encaje.
+u12f0135 Y con ella en la cabeza se inmortalizó.
+u12f0136 Es decir, se puso en ridículo.
+u12f0137 Pues fué poniéndose en ridículo como alcanzó su inmortalidad Don Quijote.
+
+[párrafo 32, prosa]
+u12f0138 ¡Y hay tantos modos de ponerse en ridículo...!
+u12f0139 Curnó, treté de lanshenmán de sidé fondamantál, etcétera, párrafo quinientos diez, dijo: No hay que hablar ni a los príncipes ni a los pueblos de sus probabilidades de muerte,
+u12f0140 Los príncipes castigan esta temeridad con la desgracia; el público se venga de ella por el ridículo.
+u12f0141 Así es, y por eso dicen que hay que vivir con el siglo.
+u12f0142 Corrumpere et corrumpi seculum vocatur, Tácito, Germania, diecinueve.
+
+[párrafo 33, prosa]
+u12f0143 Hay que saber ponerse en ridículo, y no sólo ante los demás, sino ante nosotros mismos.
+u12f0144 Y más ahora, en que tanto se charla de la conciencia de nuestro atraso respecto a los demás pueblos cultos; ahora, en que unos cuantos atolondrados que no conocen nuestra propia historia, que está por hacer,
+u12f0145 Deshaciendo antes lo que la calumnia protestante ha tejido en torno de ella, dicen que no hemos tenido ni ciencia, ni arte, ni filosofía, ni Renacimiento, éste acaso nos sobraba, ni nada.
+
+[párrafo 34, prosa]
+u12f0146 Cardúchi, el que habló de los contorchiménti del afanósa grandiositá spañóla, dejó escrito, en móske cokiére, que hasta España que jamás tuvo hegemonía de pensamiento, tuvo su Cervantes.
+u12f0147 ¿Pero es que Cervantes se dió aquí solo, aislado, sin raíces, sin tronco, sin apoyo?
+u12f0148 Mas se comprende que diga que España non ébe eyemonía mái di pensiéro un racionalista italiano que recuerda que fué España la que reaccionó contra el Renacimiento en su patria.
+u12f0149 Y qué ¿acaso no fué algo, y algo hegemónico en el orden cultural, la Contra-Reforma,
+u12f0150 Que acaudilló España y que empezó de hecho con el saco de Roma, providencial castigo contra la ciudad de los paganos Papas del Renacimiento pagano?
+u12f0151 Dejemos ahora si fué mala o buena la Contra-Reforma, pero ¿es que no fueron algo hegemónico Loyola y el Concilio de Trento?
+u12f0152 Antes de éste dábanse en Italia cristianismo y paganismo, o mejor, inmortalismo y mortalismo en nefando abrazo y contubernio,
+u12f0153 Hasta en las almas de algunos Papas, y era verdad en filosofía lo que en teología no lo era, y todo se arreglaba con la fórmula de salva la fe.
+u12f0154 Después ya no, después vino la lucha franca y abierta entre la razón y la fe, la ciencia y la religión.
+u12f0155 Y el haber traído esto, gracias sobre todo a la testarudez española, ¿no fué hegemónico?
+
+[párrafo 35, prosa]
+u12f0156 Sin la Contra-Reforma, no habría la Reforma seguido el curso que siguió; sin aquélla, acaso ésta, falta del sostén del pietismo, habría perecido en la ramplona racionalidad de la áufklerung, de la ilustración.
+u12f0157 Sin Carlos primero, sin Felipe segundo, nuestro gran Felipe, ¿habría sido todo igual?
+
+[párrafo 36, prosa]
+u12f0158 Labor negativa, dirá alguien.
+u12f0159 ¿Qué es eso?
+u12f0160 ¿Qué es lo negativo?
+u12f0161 ¿qué lo positivo?
+u12f0162 ¿En el tiempo, línea que va siempre en la misma dirección, del pasado al porvenir, dónde está el cero que marca el límite entre lo positivo y lo negativo?
+u12f0163 España, esta tierra que dicen de caballeros y pícaros, y todos pícaros, ha sido la gran calumniada de la Historia precisamente por haber acaudillado la Contra-Reforma.
+u12f0164 Y porque su arrogancia le ha impedido salir a la plaza pública, a la feria de las vanidades, a justificarse.
+
+[párrafo 37, prosa]
+u12f0165 Dejemos su lucha de ocho siglos con la morisma, defendiendo a Europa del mahometismo, su labor de unificación interna,
+u12f0166 Su descubrimiento de América y las Indias, que lo hicieron España y Portugal, y no Colón y Gama; dejemos eso y más, y no es dejar poco.
+u12f0167 ¿No es nada cultural crear veinte naciones sin reservarse nada y engendrar, como engendró el conquistador, en pobres indias siervas hombres libres?
+u12f0168 Fuera de esto, en el orden del pensamiento, ¿no es nada nuestra mística?
+u12f0169 Acaso un día tengan que volver a ella, a buscar su alma, los pueblos a quienes Helena se la arrebatara con sus besos.
+
+[párrafo 38, prosa]
+u12f0170 Pero ya se sabe, la Cultura se compone de ideas y sólo de ideas y el hombre no es sino un instrumento de ella.
+u12f0171 El hombre para la idea, y no la idea para el hombre; el cuerpo para la sombra.
+u12f0172 El fin del hombre es hacer ciencia, catalogar el Universo para devolvérselo a Dios en orden, como escribí hace unos años en mi novela Amor y Pedagogía.
+u12f0173 El hombre no es, al parecer, ni siquiera una idea.
+u12f0174 Y al cabo el género humano sucumbirá al pie de las bibliotecas, talados bosques enteros para hacer el papel que en ellas se almacena, museos, máquinas, fábricas, laboratorios... para legarlos...
+u12f0175 ¿a quién?
+u12f0176 Porque Dios no los recibirá.
+
+[párrafo 39, prosa]
+u12f0177 Aquella hórrida literatura regeneracionista, casi toda ella embuste, que provocó la pérdida de nuestras últimas colonias americanas, trajo la pedantería de hablar del trabajo perseverante y callado, eso sí,
+u12f0178 Voceándolo mucho, voceando el silencio, de la prudencia, la exactitud, la moderación, la fortaleza espiritual, la sindéresis, la ecuanimidad, las virtudes sociales, sobre todo los que más carecemos de ellas.
+u12f0179 En esa ridícula literatura caímos casi todos los españoles, unos más y otros menos, y se dió el caso de aquel archi-español Joaquín Costa, uno de los espíritus menos europeos que hemos tenido,
+u12f0180 Sacando lo de europeizarnos y poniéndose a cidear mientras proclamaba que había que cerrar con siete llaves el sepulcro del Cid y... conquistar África.
+u12f0181 Y yo di un ¡muera Don Quijote! y de esta blasfemia, que quería decir todo lo contrario que decía, así estábamos entonces, brotó mi Vida de Don Quijote y Sancho y mi culto al quijotismo como religión nacional.
+
+[párrafo 40, prosa]
+u12f0182 Escribí aquel libro para repensar el Quijote contra cervantistas y eruditos, para hacer obra de vida de lo que era y sigue siendo para los más letra muerta.
+u12f0183 ¿Que me importa lo que Cervantes quiso o no quiso poner allí y lo que realmente puso?
+u12f0184 Lo vivo es lo que yo allí descubro, pusiéralo o no Cervantes, lo que yo allí pongo y sobrepongo y sotopongo, y lo que ponemos allí todos.
+u12f0185 Quise allí rastrear nuestra filosofía.
+
+[párrafo 41, prosa]
+u12f0186 Pues abrigo cada vez más la convicción de que nuestra filosofía, la filosofía española, está líquida y difusa en nuestra literatura, en nuestra vida, en nuestra acción, en nuestra mística, sobre todo, y no en sistemas filosóficos.
+u12f0187 Es concreta.
+u12f0188 ¿Y es que acaso no hay en Guéte, verbigracia, tanta o más filosofía que en Jéguel?
+u12f0189 Las coplas de Jorge Manrique, el Romancero, el Quijote, La vida es sueño, la Subida al Monte Carmelo, implican una intuición del mundo y un concepto de la vida, véltanshauung unt lébensansijt.
+u12f0190 Filosofía esta nuestra que era difícil se formulase en esa segunda mitad del siglo diecinueve, época afilosófica, positivista, tecnicista, de pura historia y de ciencias naturales, época en el fondo materialista y pesimista.
+
+[párrafo 42, prosa]
+u12f0191 Nuestra lengua misma, como toda lengua culta, lleva implícita una filosofía.
+
+[párrafo 43, prosa]
+u12f0192 Una lengua, en efecto, es una filosofía potencial.
+u12f0193 El platonismo es la lengua griega que discurre en Platón, desarrollando sus metáforas seculares: la escolástica es la filosofía del latín muerto de la Edad Media en lucha con las lenguas vulgares,
+u12f0194 En Decárt discurre la lengua francesa, la alemana en Kant y en Jéguel y el inglés en Jium y en Stiúart Mil.
+u12f0195 Y es que el punto de partida lógico de toda especulación filosófica no es el yo, ni es la representación, fórshtelung, o el mundo tal como se nos presenta inmediatamente a los sentidos,
+u12f0196 Sino que es la representación mediata o histórica, humanamente elaborada y tal como se nos da principalmente en el lenguaje por medio del cual conocemos el mundo; no es la representación psíquica sino la pneumática.
+u12f0197 Cada uno de nosotros parte para pensar, sabiéndolo o no y quiéralo o no lo quiera, de lo que han pensado los demás que le precedieron y le rodean.
+u12f0198 El pensamiento es una herencia.
+u12f0199 Kant pensaba en alemán, y al alemán tradujo a Jium y a Rusó, que pensaban en inglés y en francés respectivamente.
+u12f0200 Y Spinoza, ¿no pensaba en judeo-portugués, bloqueado por el holandés y en lucha con él?
+
+[párrafo 44, prosa]
+u12f0201 El pensamiento reposa en prejuicios y los prejuicios van en la lengua.
+u12f0202 Con razón adscribía Bacon al lenguaje no pocos errores de los idola fori.
+u12f0203 Pero, ¿cabe filosofar en pura álgebra o siquiera en esperanto?
+u12f0204 No hay sino leer el libro de Avenarius de crítica de la experiencia pura, ráine erfárung, de esta experiencia prehumana, o sea inhumana, para ver adónde puede llevar eso.
+u12f0205 Y Avenarius mismo, que ha tenido que inventarse un lenguaje, lo ha inventado sobre tradición latina, con raíces que llevan en su fuerza metafórica todo un contenido de impura experiencia, de experiencia social humana.
+
+[párrafo 45, prosa]
+u12f0206 Toda filosofía es, pues, en el fondo, filología.
+u12f0207 Y la filología, con su grande y fecunda ley de las formaciones analógicas, da su parte al azar, a lo irracional, a lo absolutamente inconmensurable.
+u12f0208 La historia no es matemática ni la filosofía tampoco.
+u12f0209 ¡Y cuántas ideas filosóficas no se debe en rigor a algo así como rima, a la necesidad de colocar un consonante!
+u12f0210 En Kant mismo abunda no poco de esto, de simetría estética; de rima.
+
+[párrafo 46, prosa]
+u12f0211 La representación es, pues, como el lenguaje, como la razón misma, que no es sino el lenguaje interior, un producto social y racial,
+u12f0212 Y la raza, la sangre del espíritu es la lengua, como ya lo dejó dicho, y yo muy repetido, Óliver Uéndel Jolms, el yanqui.
+
+[párrafo 47, prosa]
+u12f0213 Nuestra filosofía occidental entró en madurez, llegó a conciencia de sí, en Atenas, con Sócrates, y llegó a esta conciencia mediante el diálogo, la conversación social.
+u12f0214 Y es hondamente significativo que la doctrina de las ideas innatas, del valor objetivo y normativo de las ideas, de lo que luego, en la Escolástica, se llamó realismo, se formulase en diálogos.
+u12f0215 Y esas ideas, que son la realidad, son nombres, como el nominalismo enseñaba.
+u12f0216 No que no sean más que nombres, flatus vocis, sino que son nada menos que nombres.
+u12f0217 El lenguaje es el que nos da la realidad, y no como un mero vehículo de ella, sino como su verdadera carne, de que todo lo otro, la representación muda o inarticulada, no es sino esqueleto.
+u12f0218 Y así la lógica opera sobre la estética; el concepto sobre la expresión, sobre la palabra, y no sobre la percepción bruta.
+
+[párrafo 48, prosa]
+u12f0219 Y esto hasta tratándose del amor.
+u12f0220 El amor no se descubre a sí mismo hasta que no habla, hasta que no dice: ¡Yo te amo!
+u12f0221 Con muy profunda intuición, Stendál, en su novela la shartrés de parm, hace que el conde Mosca,
+u12f0222 Furioso de celos y pensando en el amor que cree une a la duquesa de Sanseverina con su sobrino Fabricio, se diga: Hay que calmarse,
+u12f0223 Si empleo maneras rudas, la duquesa es capaz, por simple pique de vanidad, de seguirle a Belyiráte, y allí, durante el viaje,
+u12f0224 El azar puede traer una palabra que dará nombre a lo que sienten uno por otro, y después, en un instante, todas las consecuencias.
+
+[párrafo 49, prosa]
+u12f0225 Así es, todo lo hecho se hizo por la palabra, y la palabra fué en un principio.
+
+[párrafo 50, prosa]
+u12f0226 El pensamiento, la razón, esto es, el lenguaje vivo, es una herencia, y el solitario de Aben Tofail, el filósofo arábigo guadijeño, tan absurdo como el yo de Decárt.
+u12f0227 La verdad concreta y real, no metódica e ideal, es: homo sum, ergo cogito.
+u12f0228 Sentirse hombre es más inmediato que pensar.
+u12f0229 Mas, por otra parte, la Historia, el proceso de la cultura, no halla su perfección y efectividad plena sino en el individuo; el fin de la Historia y de la Humanidad somos los sendos hombres, cada hombre, cada individuo.
+u12f0230 Homo sum, ergo cogito; cóyito ut sim Mícael de Unamuno. El individuo es el fin del Universo.
+
+[párrafo 51, prosa]
+u12f0231 Y esto de que el individuo sea el fin del Universo, lo sentimos muy bien nosotros, los españoles.
+u12f0232 ¿No dijo Martin éi yéi Jium, de spánish pípol, aquello de la individualidad introspectiva del español, y lo comenté yo en un ensayo publicado en la revista La España Moderna?
+
+[párrafo 52, prosa]
+u12f0233 Y es acaso este individualismo mismo introspectivo el que no ha permitido que brotaran aquí sistemas estrictamente filosóficos, o más bien metafísicos.
+u12f0234 Y ello, a pesar de Suárez, cuyas sutilezas formales no merecen tal nombre.
+
+[párrafo 53, prosa]
+u12f0235 Nuestra metafísica, si algo, ha sido metantrópica, y los nuestros, filólogos, o más bien humanistas en el más comprensivo sentido.
+
+[párrafo 54, prosa]
+u12f0236 Menéndez y Pelayo, de quien con exactitud dijo Benedéto Cróche, Estética, apéndice bibliográfico, que se inclinaba al idealismo metafísico,
+u12f0237 Pero parecía querer acoger algo de los otros sistemas, hasta de las teorías empíricas; por lo cual su obra sufría, al parecer de Cróche, que se refería a su Historia de las ideas estéticas de España,
+u12f0238 De cierta incerteza, desde el punto de vista teórico del autor, Menéndez y Pelayo, en su exaltación de humanista español, que no quería renegar del Renacimiento,
+u12f0239 Inventó lo del vivismo, la filosofía de Luis Vives, y acaso, no por otra cosa que por ser, como él, este otro, español renaciente y ecléctico.
+u12f0240 Y es que Menéndez y Pelayo, cuya filosofía era, ciertamente, todo incerteza, educado en Barcelona, en las timideces del escocesismo traducido al espíritu catalán,
+u12f0241 En aquella filosofía rastrera del cómon sens que no quería comprometerse, y era toda de compromiso, y que tan bien representó Balmes, huyó siempre de toda robusta lucha interior y fraguó con compromisos su conciencia.
+
+[párrafo 55, prosa]
+u12f0242 Más acertado anduvo, a mi entender, Ángel Ganivet, todo adivinación e instinto, cuando pregonó como nuestro el senequismo, la filosofía,
+u12f0243 Sin originalidad de pensamiento, pero grandísima de acento y tono, de aquel estoico cordobés pagano, a quien por suyo tuvieron no pocos cristianos.
+u12f0244 Su acento fué un acento español, latino-africano, no helénico, y ecos de él se oyen en aquel, también tan nuestro, Tertuliano,
+u12f0245 Que creyó corporales de bulto a Dios y al alma, y que fué algo así como un Quijote del pensamiento cristiano de la segunda centuria.
+
+[párrafo 56, prosa]
+u12f0246 Mas donde acaso hemos de ir a buscar el héroe de nuestro pensamiento, no es a ningún filósofo que viviera en carne y hueso, sino a un ente de ficción y de acción, más real que los filósofos todos; es a Don Quijote.
+u12f0247 Porque hay un quijotismo filosófico, sin duda, pero también una filosofía quijotesca.
+u12f0248 ¿Es acaso otra en el fondo la de los conquistadores, la de los contrarreformadores, la de Loyola, y, sobre todo, ya en el orden del pensamiento abstracto, pero sentido, la de nuestros místicos?
+u12f0249 ¿Qué era la mística de San Juan de la Cruz sino una caballería andante del sentimiento a lo divino?
+
+[párrafo 57, prosa]
+u12f0250 Y el de Don Quijote no puede decirse que fuera en rigor idealismo; no peleaba por ideas.
+u12f0251 Era espiritualismo; peleaba por espíritu.
+
+[párrafo 58, prosa]
+u12f0252 Convertid a Don Quijote a la especulación religiosa,
+u12f0253 Como ya él soñó una vez en hacerlo cuando encontró aquellas imágenes de relieve y entalladura que llevaban unos labradores para el retablo de su aldea, y a la meditación de las verdades eternas,
+u12f0254 Y vedle subir al Monte Carmelo por medio de la noche oscura del alma, a ver desde allí arriba, desde la cima,
+u12f0255 Salir el sol que no se pone, y como el águila que acompaña a San Juan en Patmos, mirarle cara a cara y escudriñar sus manchas, dejando a la lechuza que acompaña en el Olimpo a Atena.
+u12f0256 La de ojos glaucos, esto es, lechucinos, la que ve en las sombras, pero a la que la luz del mediodía deslumbra, buscar entre sombras con sus ojos la presa para sus crías.
+
+[párrafo 59, prosa]
+u12f0257 Y el quijotismo especulativo o meditativo es, como el práctico, locura; locura hija de la locura de la cruz.
+u12f0258 Y por eso es despreciado por la razón.
+u12f0259 La filosofía en el fondo, aborrece al cristianismo, y bien lo probó el manso Marco Aurelio.
+
+[párrafo 60, prosa]
+u12f0260 La tragedia de Cristo, la tragedia divina, es la de la cruz.
+u12f0261 Pilato, el escéptico, el cultural, quiso convertirla por la burla en sainete, e ideó aquella farsa del rey de cetro de caña y corona de espinas, diciendo,
+u12f0262 ¡He aquí el hombre!; pero el pueblo, más humano que él, el pueblo que busca tragedia gritó: ¡Crucifícale, crucifícale!
+u12f0263 Y la otra tragedia, la tragedia humana, intra-humana, es la de Don Quijote con la cara enjabonada para que se riera de él la servidumbre de los Duques, y los Duques mismos, tan siervos como ellos.
+u12f0264 ¡He aquí el loco!
+u12f0265 Se dirían.
+u12f0266 Y la tragedia cómica, irracional, es la pasión por la burla y el desprecio.
+
+[párrafo 61, prosa]
+u12f0267 El más alto heroísmo para un individuo, como para un pueblo, es saber afrontar el ridículo; es, mejor aún, saber ponerse en ridículo y no acobardarse en él.
+
+[párrafo 62, prosa]
+u12f0268 Aquel trágico suicida portugués, Antero de Kentál, de cuyos ponderosos sonetos os he ya dicho, dolorido en su patria a raíz del ultimatum inglés a ella en mil ochocientos noventa, escribió: Dijo un hombre de Estado inglés del siglo pasado,
+u12f0269 Que era también por cierto un perspicaz observador y un filósofo, Horacio Wólpoul, que la vida es una tragedia para los que sienten y una comedia para los que piensan.
+u12f0270 Pues bien; si hemos de acabar trágicamente, nosotros, portugueses, que sentimos, prefiramos con mucho ese destino terrible, pero noble,
+u12f0271 A aquel que le está reservado, y tal vez en un futuro no muy remoto, a Inglaterra que piensa y calcula, el cual destino es el de acabar miserable y cómicamente.
+u12f0272 Dejemos lo de que Inglaterra piensa y calcula, como implicando que no siente, en lo que hay una injusticia que se explica por la ocasión en que fué eso escrito,
+u12f0273 Y dejemos lo de que los portugueses sienten, implicando que apenas piensan ni calculan,
+u12f0274 Pues siempre nuestros hermanos atlánticos se distinguieron por cierta pedantería sentimental, y quedémonos con el fondo de la terrible idea, y es que unos,
+u12f0275 Los que ponen el pensamiento sobre el sentimiento, yo diría la razón sobre la fe, mueren cómicamente, y mueren trágicamente los que ponen la fe sobre la razón.
+u12f0276 Porque son los burladores los que mueren cómicamente, y Dios se ríe luego de ellos, y es para los burlados la tragedia, la parte noble.
+
+[párrafo 63, prosa]
+u12f0277 Y hay que buscar, tras de las huellas de Don Quijote, la burla.
+
+[párrafo 64, prosa]
+u12f0278 ¿Y volverá a decírsenos que no ha habido filosofía española en el sentido técnico de esa palabra?
+u12f0279 Y digo: ¿cuál es ese sentido?
+u12f0280 ¿qué quiere decir filosofía?
+u12f0281 Víndelband, historiador de la filosofía, en su ensayo sobre lo que la filosofía sea, vas ist filosofí? en el volumen primero de sus prelúdien,
+u12f0282 Nos dice que la historia del nombre de la filosofía es la historia de la significación cultural de la ciencia,
+u12f0283 Añadiendo: Mientras el pensamiento científico se independentiza como impulso del conocer por saber, toma el nombre de filosofía,
+u12f0284 Cuando después la ciencia unitaria se divide en sus ramas, es la filosofía el conocimiento general del mundo que abarca a los demás.
+u12f0285 Tan pronto como el pensamiento científico se rebaja de nuevo a un medio moral o de la contemplación religiosa, trasfórmase la filosofía en un arte de la vida o en una formulación de creencias religiosas.
+u12f0286 Y así que después se liberta de nuevo la vida científica, vuelve a encontrar la filosofía el carácter de independiente conocimiento del mundo,
+u12f0287 Y en cuanto empieza a renunciar a la solución de este problema, cámbiase en una teoría de la ciencia misma.
+u12f0288 He aquí una breve caracterización de la historia de la filosofía desde Tales hasta Kant pasando por la escolástica medieval en que intentó fundamentar las creencias religiosas.
+u12f0289 ¿Pero es que acaso no hay lugar para otro oficio de la filosofía, y es que sea la reflexión sobre el sentimiento mismo trágico de la vida tal como lo hemos estudiado,
+u12f0290 La formulación de la lucha entre la razón y la fe, entre la ciencia y la religión, y el mantenimiento reflexivo de ella?
+
+[párrafo 65, prosa]
+u12f0291 Dice luego Víndelband: Por filosofía en el sentido sistemático, no en el histórico, no entiendo otra cosa que la ciencia crítica de los valores de validez universal, alguemáinguiltigen vérten.
+u12f0292 ¿Pero qué valores de más universal validez que el de la voluntad humana queriendo ante todo y sobre todo la inmortalidad personal,
+u12f0293 Individual y concreta del alma, o sea, la finalidad humana del Universo, y el de la razón humana, negando la racionalidad y hasta la posibilidad de ese anhelo?
+u12f0294 ¿Qué valores de más universal validez que el valor racional o matemático y el valor volitivo o teleológico del Universo en conflicto uno con otro?
+
+[párrafo 66, prosa]
+u12f0295 Para Víndelband, como para los kantianos y neokantianos en general, no hay sino tres categorías normativas, tres normas universales, y son las de lo verdadero o falso, lo bello o lo feo, y lo bueno o lo malo moral.
+u12f0296 La filosofía se reduce a lógica, estética y ética, según estudia la ciencia, el arte o la moral.
+u12f0297 Queda fuera otra categoría, y es la de lo grato y lo ingrato, o agradable y desagradable; esto es, lo hedónico.
+u12f0298 Lo hedónico no puede, según ellos, pretender validez universal, no puede ser normativo.
+u12f0299 Quien eche sobre la filosofía, escribe Víndelband, la carga de decidir en la cuestión del optimismo y del pesimismo,
+u12f0300 Quien le pida que dé un juicio acerca de si el mundo es más apropiado a engendrar dolor que placer, o viceversa,
+u12f0301 El tal, si se conduce más que diletantescamente, trabaja en el fantasma de hallar una determinación absoluta en un terreno en que ningún hombre razonable la ha buscado.
+u12f0302 Hay que ver, sin embargo, si esto es tan claro como parece, en caso de que sea yo un hombre razonable y no me conduzca nada más que diletantescamente, lo cual sería la abominación de la desolación.
+
+[párrafo 67, prosa]
+u12f0303 Con muy hondo sentido, Benedéto Cróche, en su filosofía del espíritu junto a la estética como ciencia de la expresión y a la lógica como ciencia del concepto puro,
+u12f0304 Dividió la filosofía de la práctica en dos ramas: económica y ética.
+u12f0305 Reconoce, en efecto, la existencia de un grado práctico del espíritu, meramente económico, dirigido a lo singular, sin preocupación de lo universal.
+u12f0306 Yago o Napoleón son tipos de perfección, de genialidad económica, y este grado queda fuera de la moralidad.
+u12f0307 Y por él pasa todo hombre, porque ante todo, debe querer ser él mismo, como individuo, y sin ese grado no se explicaría la moralidad como sin la estética la lógica carece de sentido.
+u12f0308 Y el descubrimiento del valor normativo del grado económico, que busca lo hedónico, tenía que partir de un italiano,
+u12f0309 De un discípulo de Maquiavelo, que tan honradamente especuló sobre la virtú, la eficacia práctica, que no es precisamente la virtud moral.
+
+[párrafo 68, prosa]
+u12f0310 Pero ese grado económico no es, en el fondo, sino la incoación del religioso.
+u12f0311 Lo religioso es lo económico o hedónico trascendental.
+u12f0312 La religión es una economía o una hedonística trascendental.
+u12f0313 Lo que el hombre busca en la religión, en la fe religiosa, es salvar su propia individualidad, eternizarla, lo que no se consigue ni con la ciencia, ni con el arte, ni con la moral.
+u12f0314 Ni ciencia, ni arte, ni moral nos exigen a Dios; lo que nos exige Dios es la religión.
+u12f0315 Y con muy genial acierto hablan nuestros jesuítas del gran negocio de nuestra salvación.
+u12f0316 Negocio, sí, negocio, algo de género económico, hedonístico, aunque trascendente.
+u12f0317 Y a Dios no le necesitamos ni para que nos enseñe la verdad de las cosas, ni su belleza, ni nos asegure la moralidad con penas y castigos, sino para que nos salve, para que no nos deje morir del todo.
+u12f0318 Y este anhelo singular es por ser de todos y de cada uno de los hombres normales, los anormales por barbarie o por supercultura no entran en cuenta, universal y normativo.
+
+[párrafo 69, prosa]
+u12f0319 Es, pues, la religión una economía trascendente, o si se quiere, metafísica.
+u12f0320 El Universo tiene para el hombre, junto a sus valores lógico, estético y ético, también un valor económico, que hecho así universal y normativo, es el valor religioso.
+u12f0321 No se trata sólo para nosotros de verdad, belleza y bondad; trátase también, y ante todo, de salvación del individuo, de perpetuación, que aquellas normas no nos procuran.
+u12f0322 La economía llamada política nos enseña el modo más adecuado, más económico, de satisfacer nuestras necesidades, sean o no racionales, feas o bellas, morales o inmorales, un buen negocio económico puede ser una estafa,
+u12f0323 O algo que a la larga nos lleve a la muerte, y la suprema necesidad humana es la de no morir, la de gozar por siempre la plenitud de la propia limitación individual.
+u12f0324 Que si la doctrina católica eucarística enseña que la sustancia del cuerpo de Jesucristo está toda en la hostia consagrada y toda en cada parte de ésta,
+u12f0325 Eso quiere decir que Dios está todo en todo el Universo y todo en cada uno de los individuos que le integran.
+u12f0326 Y éste es, en el fondo, un principio no lógico, ni estético, ni ético, sino económico trascendente, o religioso.
+u12f0327 Y con esa norma puede la filosofía juzgar del optimismo y del pesimismo.
+u12f0328 Si el alma humana es inmortal, el mundo es económica o hedonísticamente bueno,
+u12f0329 Y si no lo es, es malo. Y el sentido que a las categorías de bueno y de malo dan el pesimismo y el optimismo, no es un sentido ético, sino un sentido económico o hedonístico.
+u12f0330 Es bueno lo que satisface nuestro anhelo vital y malo aquello que no lo satisface.
+
+[párrafo 70, prosa]
+u12f0331 Es, pues, la filosofía también ciencia de la tragedia de la vida, reflexión del sentimiento trágico de ella.
+u12f0332 Y un ensayo de esta filosofía, con sus inevitables contradicciones o antinomias íntimas, es lo que he pretendido en estos ensayos.
+u12f0333 Y no ha de pasar por alto el lector que he estado operando sobre mí mismo; que ha sido éste un trabajo de auto-cirugía y sin más anestésico que el trabajo mismo.
+u12f0334 El goce de operarme ennoblecíame el dolor de ser operado.
+
+[párrafo 71, prosa]
+u12f0335 Y en cuanto a mi otra pretensión, y es la de que esto sea filosofía española, tal vez la filosofía española,
+u12f0336 De que si un italiano descubre el valor normativo y universal del grado económico sea un español el que enuncie que ese grado no es sino el principio del religioso y que la esencia de nuestra religión,
+u12f0337 De nuestro catolicismo español, es precisamente el ser no una ciencia, ni un arte, ni una moral, sino una economía a lo eterno, o sea a lo divino,
+u12f0338 Que esto sea lo español, digo, dejo para otro trabajo, éste histórico, el intento siquiera de justificarlo.
+u12f0339 Mas por ahora y aun dejando la tradición expresa y externa, la que se nos muestra en documentos históricos, ¿es que no soy yo un español, y un español que apenas si ha salido de España,
+u12f0340 Un producto, por lo tanto, de la tradición española, de la tradición viva, de la que se trasmite en sentimientos e ideas que sueñan y no en textos que duermen?
+
+[párrafo 72, prosa]
+u12f0341 Aparéceseme la filosofía en el alma de mi pueblo como la expresión de una tragedia íntima análoga a la tragedia del alma de Don Quijote,
+u12f0342 Como la expresión de una lucha entre lo que el mundo es según la razón de la ciencia nos lo muestra, y lo que queremos que sea, según la fe de nuestra religión nos lo dice.
+u12f0343 Y en esta filosofía está el secreto de eso que suele decirse de que somos en el fondo irreductibles a la Cultura, es decir, que no nos resignamos a ella.
+u12f0344 No, Don Quijote no se resigna ni al mundo ni a su verdad, ni a la ciencia o lógica, ni al arte o estética, ni a la moral o ética.
+
+[párrafo 73, prosa]
+u12f0345 Es que con todo esto, se me ha dicho más de una vez y más que por uno, no conseguirías en todo caso sino empujar a las gentes al más loco catolicismo.
+u12f0346 Y se me ha acusado de reaccionario y hasta de jesuíta.
+u12f0347 ¡Sea!
+u12f0348 ¿Y qué?
+
+[párrafo 74, prosa]
+u12f0349 Sí, ya lo sé, ya sé que es locura querer volver las aguas del río a su fuente, y que es el vulgo el que busca la medicina de sus males en el pasado,
+u12f0350 Pero también sé que todo el que pelea por un ideal cualquiera, aunque parezca del pasado, empuja el mundo al porvenir, y que los únicos reaccionarios son los que se encuentran bien en el presente.
+u12f0351 Toda supuesta restauración del pasado es hacer porvenir, y si el pasado ese es un ensueño, algo mal conocido... mejor que mejor.
+u12f0352 Como siempre, se marcha al porvenir; el que anda, a él va, aunque marche de espaldas.
+u12f0353 ¡Y quién sabe si no es esto mejor!...
+
+[párrafo 75, prosa]
+u12f0354 Siéntome con un alma medieval, y se me antoja que es medieval el alma de mi patria; que ha atravesado ésta, a la fuerza, por el Renacimiento,
+u12f0355 La Reforma y la Revolución, aprendiendo, sí, de ellas, pero sin dejarse tocar al alma, conservando la herencia espiritual de aquellos tiempos que llaman caliginosos.
+u12f0356 Y el quijotismo no es sino lo más desesperado de la lucha de la Edad Media contra el Renacimiento, que salió de ella.
+
+[párrafo 76, prosa]
+u12f0357 Y si los unos me acusaren de servir a una obra de reacción católica, acaso los otros, los católicos oficiales...
+u12f0358 Pero estos en España apenas se fijan en cosa alguna ni se entretienen sino en sus propias disensiones y querellas.
+u12f0359 ¡Y además, tienen unas entendederas los pobres!
+
+[párrafo 77, prosa]
+u12f0360 Pero es que mi obra, iba a decir mi misión, es quebrantar la fe de unos y de otros y de los terceros, la fe en la afirmación, la fe en la negación y la fe en la abstención, y esto por fe en la fe misma,
+u12f0361 Es combatir a todos los que se resignan, sea al catolicismo, sea al racionalismo, sea al agnosticismo; es hacer que vivan todos inquietos y anhelantes.
+
+[párrafo 78, prosa]
+u12f0362 ¿Será esto eficaz?
+u12f0363 ¿Pero es que creía Don Quijote acaso en la eficacia inmediata aparencial de su obra?
+u12f0364 Es muy dudoso, y por lo menos no volvió, por si acaso, a acuchillar segunda vez su celada.
+u12f0365 Y numerosos pasajes de su historia delatan que no creía gran cosa conseguir de momento su propósito de restaurar la caballería andante.
+u12f0366 ¿Y qué importaba si así vivía él y se inmortalizaba?
+u12f0367 Y debió de adivinar, y adivinó de hecho, otra más alta eficacia de aquella su obra, cual era la que ejercería en cuantos con piadoso espíritu leyesen sus hazañas.
+
+[párrafo 79, prosa]
+u12f0368 Don Quijote se puso en ridículo, ¿pero conoció acaso el más trágico ridículo, el ridículo reflejo, el que uno hace ante sí mismo, a sus propios ojos del alma?
+u12f0369 Convertid el campo de batalla de Don Quijote a su propia alma; ponedle luchando en ella por salvar a la Edad Media del Renacimiento, por no perder su tesoro de la infancia,
+u12f0370 Haced de él un Don Quijote interior, con su Sancho, un Sancho también interior y también heroico, al lado, y decidme de la tragedia cómica.
+
+[párrafo 80, prosa]
+u12f0371 ¿Y qué ha dejado Don Quijote? diréis.
+u12f0372 Y os diré que se ha dejado a sí mismo y que un hombre, un hombre vivo y eterno, vale por todas las teorías y por todas las filosofías.
+u12f0373 Otros pueblos nos han dejado sobre todo instituciones, libros; nosotros hemos dejado almas.
+u12f0374 Santa Teresa vale por cualquier instituto, por cualquier Crítica de la razón pura.
+
+[párrafo 81, prosa]
+u12f0375 Es que Don Quijote se convirtió.
+u12f0376 Sí, para morir el pobre.
+u12f0377 Pero el otro, el real, el que se quedó y vive entre nosotros alentándonos con su aliento, ése no se convirtió, ése sigue animándonos a que nos pongamos en ridículo, ése no debe morir.
+u12f0378 Y el otro, el que se convirtió para morir, pudo haberse convertido porque fué loco y fué su locura, y no su muerte ni su conversión, lo que le inmortalizó, mereciéndole el perdón del delito de haber nacido.
+u12f0379 Felix culpa! Y no se curó tampoco, sino que cambió de locura.
+u12f0380 Su muerte fué su última aventura caballeresca; con ella forzó el cielo, que padece fuerza.
+
+[párrafo 82, prosa]
+u12f0381 Murió aquel Don Quijote y bajó a los infiernos, y entró en ellos lanza en ristre, y libertó a los condenados todos, como a los galeotes, y cerró sus puertas,
+u12f0382 Y quitando de ellas el rótulo que allí viera el Dante, puso uno que decía: ¡viva la esperanza! y escoltado por los libertados, que de él se reían, se fué al cielo.
+u12f0383 Y Dios se rió paternalmente de él y esta risa divina le llenó de felicidad eterna el alma.
+
+[párrafo 83, prosa]
+u12f0384 Y el otro Don Quijote se quedó aquí, entre nosotros, luchando a la desesperada.
+u12f0385 ¿Es que su lucha no arranca de desesperación?
+u12f0386 ¿Por qué entre las palabras que el inglés ha tomado a nuestra lengua figura entre siesta, camarilla, guerrilla y otras, la de desperado, esto es, desesperado?
+u12f0387 Ese Quijote interior que os decía, consciente de su propia trágica comicidad, ¿no es un desesperado?
+u12f0388 Un desperado, sí, como Pizarro y como Loyola.
+u12f0389 Pero, es la desesperación dueña de los imposibles, nos enseña Salazar y Torres, en Elegir al enemigo, acto uno,
+u12f0390 Y es de la desesperación y sólo de ella de donde nace la esperanza heroica, la esperanza absurda, la esperanza loca.
+u12f0391 Espero cuia absurdum, debía decirse, más bien que credo.
+
+[párrafo 84, prosa]
+u12f0392 Y Don Quijote, que estaba solo, buscaba más soledad aún, buscaba las soledades de la Peña Pobre para entregarse allí, a solas, sin testigos, a mayores disparates en que desahogar el alma.
+u12f0393 Pero no estaba tan solo, pues le acompañaba Sancho.
+u12f0394 Sancho el bueno, Sancho el creyente, Sancho el sencillo.
+u12f0395 Si, como dicen algunos, Don Quijote murió en España y queda Sancho, estamos salvados, porque Sancho se hará, muerto su amo, caballero andante.
+u12f0396 Y en todo caso, espera otro caballero loco a quien seguir de nuevo.
+
+[párrafo 85, prosa]
+u12f0397 Hay también una tragedia de Sancho.
+u12f0398 Aquél, el otro, el que anduvo con el Don Quijote que murió no consta que muriese, aunque hay quien cree que murió loco de remate,
+u12f0399 Pidiendo la lanza y creyendo que había sido verdad cuanto su amo abominó por mentira en su lecho de muerte y de conversión.
+u12f0400 Pero tampoco consta que murieran ni el bachiller Sansón Carrasco, ni el cura, ni el barbero, ni los duques y canónigos, y con éstos es con los que tiene que luchar el heroico Sancho.
+
+[párrafo 86, prosa]
+u12f0401 Solo anduvo Don Quijote, solo con Sancho, solo con su soledad.
+u12f0402 ¿No andaremos también solos sus enamorados, forjándonos una España quijotesca que sólo en nuestro magín existe?
+
+[párrafo 87, prosa]
+u12f0403 Y volverá a preguntársenos: ¿qué ha dejado a la Cultura Don Quijote?
+u12f0404 Y diré: ¡el quijotismo, y no es poco!
+u12f0405 Todo un método, toda una epistemología, toda una estética, toda una lógica, toda una ética, toda una religión sobre todo, es decir, toda una economía a lo eterno y lo divino, toda una esperanza en lo absurdo racional.
+
+[párrafo 88, prosa]
+u12f0406 ¿Por qué peleó Don Quijote?
+u12f0407 Por Dulcinea, por la gloria, por vivir, por sobrevivir.
+u12f0408 No por Iseo, que es la carne eterna; no por Beatriz, que es la teología; no por Margarita, que es el pueblo; no por Helena, que es la cultura.
+u12f0409 Peleó por Dulcinea, y la logró, pues que vive.
+
+[párrafo 89, prosa]
+u12f0410 Y lo más grande de él fué haber sido burlado y vencido, porque siendo vencido es como vencía; dominaba al mundo dándole que reir de él.
+
+[párrafo 90, prosa]
+u12f0411 ¿Y hoy?
+u12f0412 Hoy siente su propia comicidad y la vanidad de su esfuerzo en cuanto a lo temporal,
+u12f0413 Se ve desde fuera, la cultura le ha enseñado a objetivarse, esto es, a enajenarse en vez de ensimismarse, y al verse desde fuera, se ríe de sí mismo, pero amargamente.
+u12f0414 El personaje más trágico acaso fuese un Margúte íntimo, que, como el de Púlchi, muera reventando de risa, pero de risa de sí mismo.
+u12f0415 E riderá in etérno, reirá eternamente, dijo de Margúte el ángel Gabriel.
+u12f0416 ¿No oís la risa de Dios?
+
+[párrafo 91, prosa]
+u12f0417 Don Quijote el mortal, al morir, comprendió su propia comicidad y lloró sus pecados, pero el inmortal, comprendiéndola, se sobrepone a ella y la vence sin desecharla.
+
+[párrafo 92, prosa]
+u12f0418 Y Don Quijote no se rinde, porque no es pesimista, y pelea.
+u12f0419 No es pesimista porque el pesimismo es hijo de vanidad, es cosa de moda, puro esnobismo, y Don Quijote ni es vano ni vanidoso,
+u12f0420 Ni moderno de ninguna modernidad, menos modernista, y no entiende qué es eso de esnob mientras no se lo digan en cristiano viejo español.
+u12f0421 No es pesimista Don Quijote, porque como no entiende qué sea eso de la yuá de vivr, no entiende de su contrario.
+u12f0422 Ni entiende de tonterías futuristas tampoco.
+u12f0423 A pesar de Clavileño, no ha llegado al aeroplano, que parece querer alejar del cielo a no pocos atolondrados.
+u12f0424 Don Quijote no ha llegado a la edad del tedio de la vida, que suele traducirse en esa tan característica topofobia de no pocos espíritus modernos,
+u12f0425 Que se pasan la vida corriendo a todo correr de un lado para otro, y no por amor a aquel adonde van, sino por odio a aquel otro de donde vienen, huyendo de todos.
+u12f0426 Lo que es una de las formas de la desesperación.
+
+[párrafo 93, prosa]
+u12f0427 Pero Don Quijote oye ya su propia risa, oye la risa divina, y como no es pesimista, como cree en la vida eterna, tiene que pelear,
+u12f0428 Arremetiendo contra la ortodoxia inquisitorial científica moderna por traer una nueva e imposible Edad Media, dualística, contradictoria, apasionada.
+u12f0429 Como un nuevo Savonaróla, Quijote italiano de fines del siglo quince, pelea contra esta Edad Moderna que abrió Maquiavelo y que acabará cómicamente.
+u12f0430 Pelea contra el racionalismo heredado del dieciocho.
+u12f0431 La paz de la conciencia, la conciliación entre la razón y la fe, ya, gracias a Dios providente, no cabe.
+u12f0432 El mundo tiene que ser como Don Quijote quiere y las ventas tienen que ser castillos, y peleará con él y será, al parecer, vencido, pero vencerá al ponerse en ridículo.
+u12f0433 Y se vencerá riéndose de sí mismo y haciéndose reir.
+
+[párrafo 94, prosa]
+u12f0434 La razón habla y el sentido muerde, dijo el Petrarca; pero también la razón muerde, y muerde en el cogollo del corazón.
+u12f0435 Y no hay más calor a más luz.
+u12f0436 ¡Luz, luz, más luz todavía! dicen que dijo Guéte moribundo.
+u12f0437 No, calor, calor, más calor todavía, que nos morimos de frío y no de oscuridad.
+u12f0438 La noche no mata; mata el hielo.
+u12f0439 Y hay que libertar a la princesa encantada y destruir el retablo de Maese Pedro.
+
+[párrafo 95, prosa]
+u12f0440 ¿Y no habrá también pedantería, Dios mío, en esto de creerse uno burlado y haciendo el Quijote?
+u12f0441 Los regenerados, opvácte, desean que el mundo impío se burle de ellos para estar seguros de ser regenerados, puesto que son burlados,
+u12f0442 Y gozar la ventaja de poder quejarse de la impiedad del mundo, dijo Kírkegor, áuslutende uvidenskábeli éfterskrift, dos Áusnit dos, capítulo cuatro, sectio dos, B.
+
+[párrafo 96, prosa]
+u12f0443 ¿Cómo escapar a una u otra pedantería, o una u otra afectación, si el hombre natural no es sino un mito, y somos artificiales todos?
+
+[párrafo 97, prosa]
+u12f0444 ¡Romanticismo!
+u12f0445 Sí, acaso sea esa en parte la palabra.
+u12f0446 Y nos sirve más y mejor por su imprecisión misma.
+u12f0447 Contra eso, contra el romanticismo, se ha desencadenado recientemente, sobre todo en Francia, la pedantería racionalista y clasicista.
+u12f0448 ¿Que él, que el romanticismo, es otra pedantería, la pedantería sentimental?
+u12f0449 Tal vez.
+u12f0450 En este mundo un hombre culto, o es diletante o es pedante: a escoger, pues.
+u12f0451 Sí, pedantes acaso René y Adolfo y Óberman y Lara...
+u12f0452 El caso es buscar consuelo en el desconsuelo.
+
+[párrafo 98, prosa]
+u12f0453 A la filosofía de Bergsón, que es una restauración espiritualista, en el fondo mística, medieval, quijotesca, se le ha llamado filosofía demimondén.
+u12f0454 Quitadle el demí; mondén, mundana.
+u12f0455 Mundana, sí para el mundo y no para los filósofos, como no debe ser la química para los químicos solos.
+u12f0456 El mundo quiere ser engañado, mundus vult decipi, o con el engaño de antes de la razón, que es la poesía, o con el engaño de después de ella, que es la religión.
+u12f0457 Y ya dijo Maquiavelo que quien quiera engañar encontrará siempre quien deje que le engañen.
+u12f0458 ¡Y bienaventurados los que hacen el primo!
+u12f0459 Un francés, Yil de Gotié, dijo que el privilegio de su pueblo era netr pa dip, no hacer el primo.
+u12f0460 ¡Triste privilegio!
+
+[párrafo 99, prosa]
+u12f0461 La ciencia no le da a Don Quijote lo que éste le pide.
+u12f0462 ¡Que no le pida eso, dirán; que se resigne, que acepte la vida y la verdad como son!
+u12f0463 Pero él no las acepta así, y pide señales, a lo que le mueve Sancho, que está a su lado.
+u12f0464 Y no es que Don Quijote no comprenda lo que comprende quien así le habla, el que procura resignarse y aceptar la vida y la verdad racionales.
+u12f0465 No; es que sus necesidades efectivas son mayores.
+u12f0466 ¿Pedantería?
+u12f0467 ¡Quién sabe...!
+
+[párrafo 100, prosa]
+u12f0468 Y en este siglo crítico, Don Quijote, que se ha contaminado de criticismo también, tiene que arremeter contra sí mismo, víctima de intelectualismo y de sentimentalismo, y que cuando quiere ser más espontáneo, más afectado aparece.
+u12f0469 Y quiere el pobre racionalizar lo irracional e irracionalizar lo racional.
+u12f0470 Y cae en la desesperación íntima del siglo crítico de que fueron las dos más grandes víctimas Níche y Tolstói.
+u12f0471 Y por desesperación entra en el furor heroico de que hablaba aquel Quijote del pensamiento que escapó al claustro, Yordáno Bruno, y se hace despertador de las almas que duermen, dormitancium animorum excubitor,
+u12f0472 Como dijo de sí mismo el exdominicano, el que escribió: El amor heroico es propio de las naturalezas superiores llamadas insanas, insáne, no porque no saben, non sáno, sino porque sobresaben, soprasáno.
+
+[párrafo 101, prosa]
+u12f0473 Pero Bruno creía en el triunfo de sus doctrinas, o por lo menos al pie de su estatua, en el Campo dei Fiori, frente al Vaticano, han puesto que se la ofrece el siglo por él adivinado, il sécolo da lúi divináto.
+u12f0474 Mas nuestro Don Quijote, el redivivo, el interior, el consciente de su propia comicidad, no cree que triunfen sus doctrinas en este mundo porque no son de él.
+u12f0475 Y es mejor que no triunfen.
+u12f0476 Y si le quisieran hacer a Don Quijote rey, se retiraría solo al monte, huyendo de las turbas regificientes y regicidas,
+u12f0477 Como se retiró solo al monte el Cristo cuando, después del milagro de los peces y los panes, le quisieron proclamar rey.
+u12f0478 Dejó el título de rey para encima de la cruz.
+
+[párrafo 102, prosa]
+u12f0479 ¿Cuál es, pues, la nueva misión de Don Quijote hoy en este mundo?
+u12f0480 Clamar, clamar en el desierto.
+u12f0481 Pero el desierto oye, aunque no oigan los hombres, y un día se convertirá en selva sonora, y esa voz solitaria que va posando en el desierto como semilla,
+u12f0482 Dará un cedro gigantesco que con sus cien mil lenguas cantará un hosana eterno al Señor de la vida y de la muerte.
+
+[párrafo 103, prosa]
+u12f0483 Y vosotros ahora, bachilleres Carrascos del regeneracionismo europeizante, jóvenes que trabajáis a la europea, con método y crítica... científicos,
+u12f0484 Haced riqueza, haced patria, haced arte, haced ciencia, haced ética, haced o más bien traducid sobre todo Cultura, que así mataréis a la vida y a la muerte.
+u12f0485 ¡Para lo que ha de durarnos todo...!
+
+[párrafo 104, corte]
+
+[párrafo 105, prosa]
+u12f0486 Y con esto se acaban ya, ¡ya era hora! por ahora al menos, estos ensayos sobre el sentimiento trágico de la vida en los hombres y en los pueblos,
+u12f0487 O por lo menos en mí, que soy hombre, y en el alma de mi pueblo tal como en la mía se refleja.
+
+[párrafo 106, prosa]
+u12f0488 Espero, lector, que mientras dure nuestra tragedia, en algún entreacto, volvamos a encontrarnos.
+u12f0489 Y nos reconoceremos.
+u12f0490 Y perdona si te he molestado más de lo debido e inevitable, más de lo que, al tomar la pluma para distraerte un poco de tus distracciones, me propuse.
+u12f0491 ¡Y Dios no te dé paz y sí gloria!
+
+[párrafo 107, prosa]
+u12f0492 En Salamanca, año de gracia de mil novecientos doce.
+
+[párrafo 108, nota]
+u12f9101 Nota veintidós. El individualismo español, en el tomo ciento setenta y uno, correspondiente al primero de Marzo de mil novecientos tres.
+
+[párrafo 109, nota]
+u12f9102 Nota veintitrés. Véase capítulo cincuenta y ocho de la Segunda Parte de El ingenioso hidalgo Don Quijote de la Mancha, y el mismo de mi Vida de Don Quijote y Sancho.
+
+[párrafo 110, nota]
+u12f9103 Nota veinticuatro. En un folleto que estuvo para publicarse con ocasión del ultimatum, y cuyos originales obran en poder del Sr. Conde de Ameal.
+u12f9104 Este fragmento se publicó en el núm. tres de la revista portuguesa A Águia, Marzo de mil novecientos doce.

@@ -1,0 +1,420 @@
+# 1. El hombre de carne y hueso
+
+[párrafo 0, titulo]
+u01f9001 Del sentimiento trágico de la vida.
+u01f9002 Miguel de Unamuno.
+u01f9003 Capítulo uno.
+u01f9004 El hombre de carne y hueso.
+
+[párrafo 1, prosa]
+u01f0001 Homo sum; nihil humani a me alienum puto, dijo el cómico latino.
+u01f0002 Y yo diría más bien, nullum hominem a me alienum puto; soy hombre, a ningún otro hombre estimo extraño.
+u01f0003 Porque el adjetivo humanus me es tan sospechoso como su sustantivo abstracto humanitas, la humanidad.
+u01f0004 Ni lo humano ni la humanidad, ni el adjetivo simple, ni el adjetivo sustantivado, sino el sustantivo concreto: el hombre.
+u01f0005 El hombre de carne y hueso, el que nace, sufre y muere, sobre todo muere, el que come y bebe y juega y duerme y piensa y quiere, el hombre que se ve y a quien se oye, el hermano, el verdadero hermano.
+
+[párrafo 2, prosa]
+u01f0006 Porque hay otra cosa, que llaman también hombre, y es el sujeto de no pocas divagaciones más o menos científicas.
+u01f0007 Y es el bípedo implume de la leyenda, el dsóon politikón de Aristóteles, el contratante social de Rusó, el homo economicus de los manchesterianos, el homo sapiens, de Linneo, o, si se quiere, el mamífero vertical.
+u01f0008 Un hombre que no es de aquí o de allí, ni de esta época o de la otra, que no tiene ni sexo ni patria, una idea, en fin.
+u01f0009 Es decir, un no hombre.
+
+[párrafo 3, prosa]
+u01f0010 El nuestro es el otro, el de carne y hueso; yo, tú, lector mío; aquel otro de más allá, cuantos pesamos sobre la tierra.
+
+[párrafo 4, prosa]
+u01f0011 Y este hombre concreto, de carne y hueso, es el sujeto y el supremo objeto a la vez de toda filosofía, quiéranlo o no ciertos sedicentes filósofos.
+
+[párrafo 5, prosa]
+u01f0012 En las más de las historias de la filosofía que conozco se nos presenta a los sistemas como originándose los unos de los otros, y sus autores, los filósofos, apenas aparecen sino como meros pretextos.
+u01f0013 La íntima biografía de los filósofos, de los hombres que filosofaron ocupa un lugar secundario.
+u01f0014 Y es ella, sin embargo, esa íntima biografía, la que más cosas nos explica.
+
+[párrafo 6, prosa]
+u01f0015 Cúmplenos decir, ante todo, que la filosofía se acuesta más a la poesía que no a la ciencia.
+u01f0016 Cuantos sistemas filosóficos se han fraguado como suprema concinación de los resultados finales de las ciencias particulares,
+u01f0017 En un período cualquiera han tenido mucha menos consistencia y menos vida que aquellos otros que representaban el anhelo integral del espíritu de su autor.
+
+[párrafo 7, prosa]
+u01f0018 Y es que las ciencias, importándonos tanto y siendo indispensables para nuestra vida y nuestro pensamiento, nos son, en cierto sentido, más extrañas que la filosofía.
+u01f0019 Cumplen un fin más objetivo, es decir, más fuera de nosotros.
+u01f0020 Son, en el fondo, cosa de economía.
+u01f0021 Un nuevo descubrimiento científico, de los que llamamos teóricos, es como un descubrimiento mecánico, el de la máquina de vapor, el teléfono, el fonógrafo, el aeroplano, una cosa que sirve para algo.
+u01f0022 Así, el teléfono puede servirnos para comunicarnos a distancia con la mujer amada.
+u01f0023 Pero ésta ¿para qué nos sirve?
+u01f0024 Toma uno el tranvía eléctrico para ir a oir una ópera, y se pregunta: ¿cuál es en este caso más útil, el tranvía o la ópera?
+
+[párrafo 8, prosa]
+u01f0025 La filosofía responde a la necesidad de formarnos una concepción unitaria y total del mundo y de la vida, y como consecuencia de esa concepción, un sentimiento que engendre una actitud íntima y hasta una acción.
+u01f0026 Pero resulta que ese sentimiento, en vez de ser consecuencia de aquella concepción, es causa de ella.
+u01f0027 Nuestra filosofía, esto es, nuestro modo de comprender o de no comprender el mundo y la vida brota de nuestro sentimiento respecto a la vida misma.
+u01f0028 Y ésta, como todo lo afectivo, tiene raíces subconscientes, inconscientes tal vez.
+
+[párrafo 9, prosa]
+u01f0029 No suelen ser nuestras ideas las que nos hacen optimistas o pesimistas, sino que es nuestro optimismo o nuestro pesimismo, de origen fisiológico o patológico quizás, tanto el uno como el otro, el que hace nuestras ideas.
+
+[párrafo 10, prosa]
+u01f0030 El hombre, dicen, es un animal racional.
+u01f0031 No sé por qué no se haya dicho que es un animal afectivo o sentimental.
+u01f0032 Y acaso lo que de los demás animales le diferencia sea más el sentimiento que no la razón.
+u01f0033 Más veces he visto razonar a un gato que no reir o llorar.
+u01f0034 Acaso llore o ría por dentro, pero por dentro acaso también el cangrejo resuelva ecuaciones de segundo grado.
+
+[párrafo 11, prosa]
+u01f0035 Y así, lo que en un filósofo nos debe más importar es el hombre.
+
+[párrafo 12, prosa]
+u01f0036 Tomad a Kant, al hombre Manuel Kant, que nació y vivió en Kénigsberg, a fines del siglo dieciocho y hasta pisar los umbrales del diecinueve.
+u01f0037 Hay en la filosofía de este hombre Kant, hombre de corazón y de cabeza, es decir, hombre, un significativo salto,
+u01f0038 Como habría dicho Kírkegor, otro hombre, ¡y tan hombre!, el salto de la Crítica de la Razón Pura a la Crítica de la Razón Práctica.
+u01f0039 Reconstruye en ésta, digan lo que quieran los que no ven al hombre, lo que en aquélla abatió.
+u01f0040 Después de haber examinado y pulverizado con su análisis las tradicionales pruebas de la existencia de Dios, del Dios aristotélico, que es el Dios que corresponde al dsóon politikón del Dios abstracto,
+u01f0041 Del primer motor inmóvil, vuelve a reconstruir a Dios, pero al Dios de la conciencia, al Autor del orden moral, al Dios luterano, en fin.
+u01f0042 Ese salto de Kant está ya en germen en la noción luterana de la fe.
+
+[párrafo 13, prosa]
+u01f0043 El un Dios, el dios racional, es la proyección al infinito de fuera del hombre por definición, es decir, del hombre abstracto, del hombre no hombre,
+u01f0044 Y el otro Dios, el dios sentimental o volitivo, es la proyección al infinito de dentro del hombre por vida, del hombre concreto, de carne y hueso.
+
+[párrafo 14, prosa]
+u01f0045 Kant reconstruyó con el corazón lo que con la cabeza había abatido.
+u01f0046 Y es que sabemos, por testimonio de los que le conocieron y por testimonio propio, en sus cartas y manifestaciones privadas, que el hombre Kant,
+u01f0047 El solterón un sí es no es egoísta, que profesó filosofía en Kénigsberg a fines del siglo de la Enciclopedia y de la diosa Razón, era un hombre muy preocupado del problema.
+u01f0048 Quiero decir del único verdadero problema vital, del que más a las entrañas nos llega, del problema de nuestro destino individual y personal, de la inmortalidad del alma.
+u01f0049 El hombre Kant no se resignaba a morir del todo.
+u01f0050 Y porque no se resignaba a morir del todo, dió el salto aquél, el salto inmortal, de una a otra crítica.
+
+[párrafo 15, prosa]
+u01f0051 Quien lea con atención y sin anteojeras la Crítica de la Razón Práctica, verá que, en rigor, se deduce en ella la existencia de Dios de la inmortalidad del alma, y no ésta de aquélla.
+u01f0052 El imperativo categórico nos lleva a un postulado moral que exige a su vez, en el orden teleológico o más bien escatológico, la inmortalidad del alma, y para sustentar esta inmortalidad aparece Dios.
+u01f0053 Todo lo demás es escamoteo de profesional de la filosofía.
+
+[párrafo 16, prosa]
+u01f0054 El hombre Kant sintió la moral como base de la escatología, pero el profesor de filosofía invirtió los términos.
+
+[párrafo 17, prosa]
+u01f0055 Ya dijo no sé dónde otro profesor, el profesor y hombre Guillermo Yéims, que Dios para la generalidad de los hombres es el productor de inmortalidad.
+u01f0056 Sí, para la generalidad de los hombres, incluyendo al hombre Kant, al hombre Yéims y al hombre que traza estas líneas que estás, lector, leyendo.
+
+[párrafo 18, prosa]
+u01f0057 Un día, hablando con un campesino, le propuse la hipótesis de que hubiese, en efecto, un Dios que rige cielo y tierra,
+u01f0058 Conciencia del Universo, pero que no por eso sea el alma de cada hombre inmortal en el sentido tradicional y concreto.
+u01f0059 Y me respondió: Entonces, ¿para qué Dios?
+u01f0060 Y así se respondían en el recóndito foro de su conciencia el hombre Kant y el hombre Yéims.
+u01f0061 Sólo que al actuar como profesores tenían que justificar racionalmente esa actitud tan poco racional.
+u01f0062 Lo que no quiere decir, claro está, que sea absurda.
+
+[párrafo 19, prosa]
+u01f0063 Jéguel hizo célebre su aforismo de que todo lo racional es real y todo lo real racional,
+u01f0064 Pero somos muchos los que, no convencidos por Jéguel, seguimos creyendo que lo real, lo realmente real, es irracional; que la razón construye sobre irracionalidades.
+u01f0065 Jéguel, gran definidor, pretendió reconstruir el universo con definiciones, como aquel sargento de Artillería decía que se construyen los cañones tomando un agujero y recubriéndole de hierro.
+
+[párrafo 20, prosa]
+u01f0066 Otro hombre, el hombre José Butler, obispo anglicano, que vivió a principios del siglo dieciocho, y de quien dice el cardenal católico Niúman que es el nombre más grande de la Iglesia anglicana,
+u01f0067 Al final del capítulo primero de su gran obra sobre la analogía de la religión, di análoyi of rilíyon,
+u01f0068 Capítulo que trata de la vida futura, escribió estas preñadas palabras: Esta credibilidad en una vida futura, sobre lo que tanto aquí se ha insistido,
+u01f0069 Por poco que satisfaga nuestra curiosidad, parece responder a los propósitos todos de la religión tanto como respondería una prueba demostrativa.
+u01f0070 En realidad, una prueba, aun demostrativa, de una vida futura, no sería una prueba de religión.
+u01f0071 Porque el que hayamos de vivir después de la muerte es cosa que se compadece tan bien con el ateísmo, y que puede ser por éste tan tomada en cuenta como el que ahora estamos vivos,
+u01f0072 Y nada puede ser, por lo tanto, más absurdo que argüir del ateísmo que no puede haber estado futuro.
+
+[párrafo 21, prosa]
+u01f0073 El hombre Butler, cuyas obras acaso conociera el hombre Kant, quería salvar la fe en la inmortalidad del alma, y para ello la hizo independiente de la fe en Dios.
+u01f0074 El capítulo primero de su Analogía trata, como os digo, de la vida futura, y el segundo, del gobierno de Dios por premios y castigos.
+u01f0075 Y es que, en el fondo, el buen obispo anglicano deduce la existencia de Dios de la inmortalidad del alma.
+u01f0076 Y como el buen obispo anglicano partió de aquí, no tuvo que dar el salto que a fines de su mismo siglo tuvo que dar el buen filósofo luterano.
+u01f0077 Era un hombre el obispo Butler, y era otro hombre el profesor Kant.
+
+[párrafo 22, prosa]
+u01f0078 Y ser un hombre es ser algo concreto, unitario y sustantivo, es ser cosa, res.
+u01f0079 Y ya sabemos lo que otro hombre, el hombre Benito Spinoza, aquel judío portugués que nació y vivió en Holanda a mediados del siglo diecisiete, escribió de toda cosa.
+u01f0080 La proposición sexta de la parte tres de su Ética, dice: unacuecue res, cuatenus in se est, in suo ese perseverare conatur; es decir, cada cosa, en cuanto es en sí, se esfuerza por perseverar en su ser.
+u01f0081 Cada cosa, en cuanto es en sí, es decir, en cuanto sustancia, ya que, según él, sustancia es id cuod in se est et per se concipitur, lo que es por sí y por sí se concibe.
+u01f0082 Y en la siguiente proposición, la séptima, de la misma parte añade: conatus, cuo unacuecue rei in suo ese perserverare conatur, nihil est preter ipsius rei actualem esenciam,
+u01f0083 Esto es, el esfuerzo con que cada cosa trata de perseverar en su ser no es sino la esencia actual de la cosa misma.
+u01f0084 Quiere decirse que tu esencia, lector, la mía, la del hombre Spinoza, la del hombre Butler, la del hombre Kant y la de cada hombre que sea hombre, no es sino el conato, el esfuerzo que pone en seguir siendo hombre, en no morir.
+u01f0085 Y la otra proposición que sigue a estas dos, la octava, dice: conatus, cuo unacuecue res in suo ese perserverare conatur, nulum tempus finitum, sed indefinitum involvit, o sea,
+u01f0086 El esfuerzo con que cada cosa se esfuerza por perseverar en su ser, no implica tiempo finito, sino indefinido.
+u01f0087 Es decir, que tú, yo y Spinoza queremos no morirnos nunca y que este nuestro anhelo de nunca morirnos es nuestra esencia actual.
+u01f0088 Y, sin embargo, este pobre judío portugués, desterrado en las nieblas holandesas, no pudo llegar a creer nunca en su propia inmortalidad personal, y toda su filosofía no fué sino una consolación que fraguó para esa su falta de fe.
+u01f0089 Como a otros les duele una mano o un pie o el corazón o la cabeza, a Spinoza le dolía Dios.
+u01f0090 ¡Pobre hombre!
+u01f0091 ¡Y pobres hombres los demás!
+
+[párrafo 23, prosa]
+u01f0092 Y el hombre, esta cosa, ¿es una cosa?
+u01f0093 Por absurda que parezca la pregunta, hay quienes se la han propuesto.
+u01f0094 Anduvo no ha mucho por el mundo una cierta doctrina que llamábamos positivismo, que hizo mucho bien y mucho mal.
+u01f0095 Y entre otros males que hizo, fué el de traernos un género tal de análisis que los hechos se pulverizaban con él, reduciéndose a polvo de hechos.
+u01f0096 Los más de los que el positivismo llamaba hechos, no eran sino fragmentos de hechos.
+u01f0097 En psicología su acción fué deletérea.
+u01f0098 Hasta hubo escolásticos metidos a literatos, no digo filósofos metidos a poetas, porque poeta y filósofo son hermanos gemelos, si es que no la misma cosa,
+u01f0099 Que llevaron el análisis psicológico positivista a la novela y al drama, donde hay que poner en pie hombres concretos, de carne y hueso, y en fuerza de estados de conciencia, las conciencias desaparecieron.
+u01f0100 Les sucedió lo que dicen sucede con frecuencia al examinar y ensayar ciertos complicados compuestos químicos orgánicos, vivos,
+u01f0101 Y es que los reactivos destruyen el cuerpo mismo que se trata de examinar, y lo que obtenemos son no más que productos de su composición.
+
+[párrafo 24, prosa]
+u01f0102 Partiendo del hecho evidente de que por nuestra conciencia desfilan estados contradictorios entre sí, llegaron a no ver claro la conciencia, el yo.
+u01f0103 Preguntarle a uno por su yo, es como preguntarle por su cuerpo.
+u01f0104 Y cuenta que al hablar del yo, hablo del yo concreto y personal; no del yo de Fíjte, sino de Fíjte mismo, del hombre Fíjte.
+
+[párrafo 25, prosa]
+u01f0105 Y lo que determina a un hombre, lo que le hace un hombre, uno y no otro, el que es y no el que no es, es un principio de unidad y un principio de continuidad.
+u01f0106 Un principio de unidad primero en el espacio, merced al cuerpo, y luego en la acción y en el propósito.
+u01f0107 Cuando andamos, no va un pie hacia adelante y el otro hacia atrás: ni cuando miramos, mira un ojo al Norte y el otro al Sur, como estemos sanos.
+u01f0108 En cada momento de nuestra vida tenemos un propósito, y a él conspira la sinergia de nuestras acciones.
+u01f0109 Aunque al momento siguiente cambiemos de propósito.
+u01f0110 Y es en cierto sentido un hombre tanto más hombre, cuanto más unitaria sea su acción.
+u01f0111 Hay quien en su vida toda no persigue sino un solo propósito, sea el que fuere.
+
+[párrafo 26, prosa]
+u01f0112 Y un principio de continuidad en el tiempo.
+u01f0113 Sin entrar a discutir, discusión ociosa, si soy o no el que era hace veinte años, es indiscutible, me parece,
+u01f0114 El hecho de que el que soy hoy proviene, por serie continua de estados de conciencia, del que era en mi cuerpo hace veinte años.
+u01f0115 La memoria es la base de la personalidad individual, así como la tradición lo es de la personalidad colectiva de un pueblo.
+u01f0116 Se vive en el recuerdo y por el recuerdo, y nuestra vida espiritual no es, en el fondo, sino el esfuerzo de nuestro recuerdo por perseverar, por hacerse esperanza, el esfuerzo de nuestro pasado por hacerse porvenir.
+
+[párrafo 27, prosa]
+u01f0117 Todo esto es de una perogrullería chillante, bien lo sé; pero es que, rodando por el mundo, se encuentra uno con hombres que parece no se sienten a sí mismos.
+u01f0118 Uno de mis mejores amigos, con quien he paseado a diario durante muchos años enteros, cada vez que yo le hablaba de este sentimiento de la propia personalidad, me decía: Pues yo no me siento a mí mismo; no sé qué es eso.
+
+[párrafo 28, prosa]
+u01f0119 En cierta ocasión, este amigo a que aludo me dijo: Quisiera ser fulano, aquí un nombre, y le dije: eso es lo que yo no acabo nunca de comprender, que uno quiera ser otro cualquiera.
+u01f0120 Querer ser otro, es querer dejar de ser uno el que es.
+u01f0121 Me explico que uno desee tener lo que otro tiene, sus riquezas o sus conocimientos; pero ser otro, es cosa que no me la explico.
+u01f0122 Más de una vez se ha dicho que todo hombre desgraciado prefiere ser el que es, aun con sus desgracias, a ser otro sin ellas.
+u01f0123 Y es que los hombres desgraciados, cuando conservan la sanidad en su desgracia, es decir, cuando se esfuerzan por perseverar en su ser, prefieren la desgracia a la no existencia.
+u01f0124 De mí sé decir que cuando era un mozo, y aun de niño, no lograron conmoverme las patéticas pinturas que del infierno se me hacían, pues ya desde entonces nada se me aparecía tan horrible como la nada misma.
+u01f0125 Era una furiosa hambre de ser, un apetito de divinidad, como nuestro ascético dijo.
+
+[párrafo 29, prosa]
+u01f0126 Irle a uno con la embajada de que sea otro, de que se haga otro, es irle con la embajada de que deje de ser él.
+u01f0127 Cada cual defiende su personalidad, y sólo acepta un cambio en su modo de pensar o de sentir en cuanto este cambio pueda entrar en la unidad de su espíritu y enzarzar en la continuidad de él,
+u01f0128 En cuanto ese cambio pueda armonizarse e integrarse con todo el resto de su modo de ser, pensar y sentir, y pueda a la vez enlazarse a sus recuerdos.
+u01f0129 Ni a un hombre, ni a un pueblo, que es, en cierto sentido, un hombre también, se le puede exigir un cambio que rompa la unidad y la continuidad de su persona.
+u01f0130 Se le puede cambiar mucho, hasta por completo casi; pero dentro de continuidad.
+
+[párrafo 30, prosa]
+u01f0131 Cierto es que se da en ciertos individuos eso que se llama un cambio de personalidad; pero esto es un caso patológico, y como tal lo estudian los alienistas.
+u01f0132 En esos cambios de personalidad, la memoria, base de la conciencia, se arruina por completo, y sólo le queda al pobre paciente, como substracto de continuidad individual, ya que no personal, el organismo físico.
+u01f0133 Tal enfermedad equivale a la muerte para el sujeto que la padece; para quienes no equivale a su muerte es para los que hayan de heredarle, si tiene bienes de fortuna.
+u01f0134 Y esa enfermedad no es más que una revolución, una verdadera revolución.
+
+[párrafo 31, prosa]
+u01f0135 Una enfermedad es, en cierto respecto, una disociación orgánica,
+u01f0136 Es un órgano o un elemento cualquiera del cuerpo vivo que se rebela, rompe la sinergia vital y conspira a un fin distinto del que conspiran los demás elementos con él coordinados.
+u01f0137 Su fin puede ser, considerado en sí, es decir, en abstracto, más elevado, más noble, más... todo lo que se quiera, pero es otro.
+u01f0138 Podrá ser mejor volar y respirar en el aire que nadar y respirar en el agua; pero si las aletas de un pez dieran en querer convertirse en alas, el pez, como pez, perecería.
+u01f0139 Y no sirve decir que acabaría por hacerse ave, si es que no había en ello un proceso de continuidad.
+u01f0140 No lo sé bien, pero acaso se pueda dar que un pez engendre un ave, u otro pez que esté más cerca del ave que él; pero un pez, este pez, no puede él mismo, y durante su vida, hacerse ave.
+
+[párrafo 32, prosa]
+u01f0141 Todo lo que en mí conspire a romper la unidad y la continuidad de mi vida, conspira a destruirme y, por lo tanto, a destruirse.
+u01f0142 Todo individuo que en un pueblo conspira a romper la unidad y la continuidad espirituales de ese pueblo, tiende a destruirlo y a destruirse como parte de ese pueblo.
+u01f0143 ¿Que tal otro pueblo es mejor?
+u01f0144 Perfectamente, aunque no entendamos bien qué es eso de mejor o peor.
+u01f0145 ¿Que es más rico?
+u01f0146 Concedido.
+u01f0147 ¿Que es más culto?
+u01f0148 Concedido también.
+u01f0149 ¿Que vive más feliz?
+u01f0150 Esto ya... pero, en fin, ¡pase!
+u01f0151 ¿Que vence, eso que llaman vencer, mientras nosotros somos vencidos?
+u01f0152 Enhorabuena.
+u01f0153 Todo eso está bien, pero es otro.
+u01f0154 Y basta.
+u01f0155 Porque para mí, el hacerme otro, rompiendo la unidad y la continuidad de mi vida, es dejar de ser el que soy, es decir, es sencillamente dejar de ser.
+u01f0156 Y esto no; ¡todo antes que esto!
+
+[párrafo 33, prosa]
+u01f0157 ¿Que otro llenaría tan bien o mejor que yo el papel que lleno?
+u01f0158 ¿Que otro cumpliría mi función social?
+u01f0159 Sí, pero no yo.
+
+[párrafo 34, prosa]
+u01f0160 ¡Yo, yo, yo, siempre yo!
+u01f0161 Dirá algún lector; y ¿quién eres tú?
+u01f0162 Podría aquí contestarle con Óberman, con el enorme hombre Óberman, para el universo nada, para mí todo,
+u01f0163 Pero no, prefiero recordarle una doctrina del hombre Kant, y es la de que debemos considerar a nuestros prójimos, a los demás hombres, no como medios, sino como fines.
+u01f0164 Pues no se trata de mí tan sólo; se trata de ti, lector, que así refunfuñas; se trata del otro, se trata de todos y de cada uno.
+u01f0165 Los juicios singulares tienen valor de universales, dicen los lógicos.
+u01f0166 Lo singular no es particular, es universal.
+
+[párrafo 35, prosa]
+u01f0167 El hombre es un fin, no un medio.
+u01f0168 La civilización toda se endereza al hombre, a cada hombre, a cada yo.
+u01f0169 ¿O qué es ese ídolo, llámese Humanidad o como se llamare, a que se han de sacrificar todos y cada uno de los hombres?
+u01f0170 Porque yo me sacrifico por mis prójimos, por mis compatriotas, por mis hijos, y éstos a su vez por los suyos, y los suyos por los de ellos, y así en serie inacabable de generaciones.
+u01f0171 ¿Y quién recibe el fruto de ese sacrificio?
+
+[párrafo 36, prosa]
+u01f0172 Los mismos que nos hablan de ese sacrificio fantástico, de esa dedicación sin objeto, suelen también hablarnos del derecho a la vida.
+u01f0173 ¿Y qué es el derecho a la vida?
+u01f0174 Me dicen que he venido a realizar no sé qué fin social; pero yo siento que yo, lo mismo que cada uno de mis hermanos, he venido a realizarme, a vivir.
+
+[párrafo 37, prosa]
+u01f0175 Sí, sí, lo veo; una enorme actividad social, una poderosa civilización, mucha ciencia, mucho arte, mucha industria, mucha moral, y luego,
+u01f0176 Cuando hayamos llenado el mundo de maravillas industriales, de grandes fábricas, de caminos, de museos, de bibliotecas, caeremos agotados al pie de todo eso, y quedará ¿para quién?
+u01f0177 ¿Se hizo el hombre para la ciencia o se hizo la ciencia para el hombre?
+
+[párrafo 38, prosa]
+u01f0178 Ea, exclamará de nuevo el mismo lector, volvemos a aquello del Catecismo: Pregunta. ¿Para quién hizo Dios el mundo?
+u01f0179 Respuesta. Para el hombre.
+u01f0180 Pues bien, sí, así debe responder el hombre que sea hombre.
+u01f0181 La hormiga, si se diese cuenta de esto, y fuera persona, consciente de sí misma, contestaría que para la hormiga, y contestaría bien.
+u01f0182 El mundo se hace para la conciencia, para cada conciencia.
+
+[párrafo 39, prosa]
+u01f0183 Una alma humana vale por todo el universo, ha dicho no sé quién, pero ha dicho egregiamente.
+u01f0184 Un alma humana, ¿eh?
+u01f0185 No una vida.
+u01f0186 La vida ésta no.
+u01f0187 Y sucede que a medida que se cree menos en el alma, es decir, en su inmortalidad consciente, personal y concreta, se exagerará más el valor de la pobre vida pasajera.
+u01f0188 De aquí arrancan todas las afeminadas sensiblerías contra la guerra.
+u01f0189 Sí, uno no debe querer morir, pero la otra muerte.
+u01f0190 El que quiera salvar su vida, la perderá, dice el Evangelio; pero no dice el que quiera salvar su alma, el alma inmortal.
+u01f0191 O que creemos y queremos que lo sea.
+
+[párrafo 40, prosa]
+u01f0192 Y todos los definidores del objetivismo no se fijan, o mejor dicho, no quieren fijarse que al afirmar un hombre su yo, su conciencia personal, afirma al hombre,
+u01f0193 Al hombre concreto y real, afirma el verdadero humanismo, que no es el de las cosas del hombre, sino el del hombre, y al afirmar al hombre, afirma la conciencia.
+u01f0194 Porque la única conciencia de que tenemos conciencia es la del hombre.
+
+[párrafo 41, prosa]
+u01f0195 El mundo es para la conciencia.
+u01f0196 O, mejor dicho, este para, esta noción de finalidad, y mejor que noción sentimiento, este sentimiento teleológico no nace sino donde hay conciencia.
+u01f0197 Conciencia y finalidad son la misma cosa en el fondo.
+
+[párrafo 42, prosa]
+u01f0198 Si el sol tuviese conciencia, pensaría vivir para alumbrar a los mundos, sin duda; pero pensaría también, y sobre todo, que los mundos existen para que él los alumbre y se goce en alumbrarlos y así viva.
+u01f0199 Y pensaría bien.
+
+[párrafo 43, prosa]
+u01f0200 Y toda esta trágica batalla del hombre por salvarse, ese inmortal anhelo de inmortalidad que le hizo al hombre Kant dar aquel salto inmortal de que os decía, todo eso no es más que una batalla por la conciencia.
+u01f0201 Si la conciencia no es, como ha dicho algún pensador inhumano, nada más que un relámpago entre dos eternidades de tinieblas, entonces no hay nada más execrable que la existencia.
+
+[párrafo 44, prosa]
+u01f0202 Alguien podrá ver un fondo de contradicción en todo cuanto voy diciendo, anhelando unas veces la vida inacabable, y diciendo otras que esta vida no tiene el valor que se la da.
+u01f0203 ¿Contradicción?
+u01f0204 ¡Ya lo creo!
+u01f0205 ¡La de mi corazón, que dice sí, y mi cabeza, que dice no!
+u01f0206 Contradicción, naturalmente.
+u01f0207 ¿Quién no recuerda aquellas palabras del Evangelio: ¡Señor, creo; ayuda a mi incredulidad!?
+u01f0208 ¡Contradicción! ¡naturalmente!
+u01f0209 Como que sólo vivimos de contradicciones, y por ellas; como que la vida es tragedia, y la tragedia es perpetua lucha, sin victoria ni esperanza de ella; es contradicción.
+
+[párrafo 45, prosa]
+u01f0210 Se trata, como veis, de un valor afectivo, y contra los valores afectivos no valen razones.
+u01f0211 Porque las razones no son nada más que razones, es decir, ni siquiera son verdades.
+u01f0212 Hay definidores de esos pedantes por naturaleza y por gracia, que me hacen el efecto de aquel señor que va a consolar a un padre que acaba de perder un hijo muerto de repente en la flor de sus años, y le dicen,
+u01f0213 ¡Paciencia, amigo, que todos tenemos que morirnos!
+u01f0214 ¿Os chocaría que este padre se irritase contra semejante impertinencia?
+u01f0215 Porque es una impertinencia.
+u01f0216 Hasta un axioma puede llegar a ser en ciertos casos una impertinencia.
+u01f0217 Cuántas veces no cabe decir aquello de.
+
+[párrafo 46, prosa]
+u01f0218 Para pensar cual tú, sólo es preciso no tener nada más que inteligencia.
+
+[párrafo 47, prosa]
+u01f0219 Hay personas, en efecto, que parecen no pensar más que con el cerebro, o con cualquier otro órgano que sea el específico para pensar,
+u01f0220 Mientras otros piensan con todo el cuerpo y toda el alma, con la sangre, con el tuétano de los huesos, con el corazón, con los pulmones, con el vientre, con la vida.
+u01f0221 Y las gentes que no piensan más que con el cerebro, dan en definidores; se hacen profesionales del pensamiento.
+u01f0222 ¿Y sabéis lo que es un profesional?
+u01f0223 ¿Sabéis lo que es un producto de la diferenciación del trabajo?
+
+[párrafo 48, prosa]
+u01f0224 Aquí tenéis un profesional del boxeo.
+u01f0225 Ha aprendido a dar puñetazos con tal economía, que reconcentra sus fuerzas en el puñetazo, y apenas pone en juego sino los músculos precisos para obtener el fin inmediato y concretado de su acción: derribar al adversario.
+u01f0226 Un boleo dado por un no profesional, podrá no tener tanta eficacia objetiva inmediata; pero vitaliza mucho más al que lo da, haciéndole poner en juego casi todo su cuerpo.
+u01f0227 El uno es un puñetazo de boxeador, el otro de hombre.
+u01f0228 Y sabido es que los hércules de circo, que los atletas de feria, no suelen ser sanos.
+u01f0229 Derriban a los adversarios, levantan enormes pesas, pero se mueren, o de tisis o de dispepsia.
+
+[párrafo 49, prosa]
+u01f0230 Si un filósofo no es un hombre, es todo menos un filósofo; es, sobre todo, un pedante, es decir, un remedo de hombre.
+u01f0231 El cultivo de una ciencia cualquiera, de la química, de la física, de la geometría, de la filología, puede ser, y aun esto muy restringidamente y dentro de muy estrechos límites, obra de especialización diferenciada,
+u01f0232 Pero la filosofía, como la poesía, o es obra de integración, de concinación, o no es sino filosofería, erudición pseudo-filosófica.
+
+[párrafo 50, prosa]
+u01f0233 Todo conocimiento tiene una finalidad.
+u01f0234 Lo de saber para saber, no es, dígase lo que se quiera, sino una tétrica petición de principio.
+u01f0235 Se aprende algo, o para un fin práctico inmediato, o para completar nuestros demás conocimientos.
+u01f0236 Hasta la doctrina que nos aparezca más teórica, es decir, de menor aplicación inmediata a las necesidades no intelectuales de la vida,
+u01f0237 Responde a una necesidad, que también lo es, intelectual, a una razón de economía en el pensar, a un principio de unidad y continuidad de la conciencia.
+u01f0238 Pero así como un conocimiento científico tiene su finalidad en los demás conocimientos,
+u01f0239 La filosofía que uno haya de abrazar tiene otra finalidad extrínseca, se refiere a nuestro destino todo, a nuestra actitud frente a la vida y al universo.
+u01f0240 Y el más trágico problema de la filosofía es el de conciliar las necesidades intelectuales con las necesidades afectivas y con las volitivas.
+u01f0241 Como que ahí fracasa toda filosofía que pretende deshacer la eterna y trágica contradicción, base de nuestra existencia.
+u01f0242 ¿Pero afrontan todos esta contradicción?
+
+[párrafo 51, prosa]
+u01f0243 Poco puede esperarse, verbigracia, de un gobernante que alguna vez, aun cuando sea por modo oscuro,
+u01f0244 No se ha preocupado del principio primero y del fin último de las cosas todas, y sobre todo de los hombres, de su primer por qué y de su último para qué.
+
+[párrafo 52, prosa]
+u01f0245 Y esta suprema preocupación no puede ser puramente racional, tiene que ser afectiva.
+u01f0246 No basta pensar, hay que sentir nuestro destino.
+u01f0247 Y el que, pretendiendo dirigir a sus semejantes, dice y proclama que le tienen sin cuidado las cosas de tejas arriba, no merece dirigirlos.
+u01f0248 Sin que esto quiera decir, ¡claro está! que haya de pedírsele solución alguna determinada.
+u01f0249 ¡Solución!
+u01f0250 ¿La hay acaso?
+
+[párrafo 53, prosa]
+u01f0251 Por lo que a mí hace, jamás me entregaré de buen grado, y otorgándole mi confianza, a conductor alguno de pueblos que no esté penetrado de que,
+u01f0252 Al conducir un pueblo, conduce hombres, hombres de carne y hueso, hombres que nacen, sufren, y aunque no quieran morir, mueren,
+u01f0253 Hombres que son fines en sí mismos, no sólo medios; hombres que han de ser los que son y no otros; hombres, en fin, que buscan eso que llamamos la felicidad.
+u01f0254 Es inhumano, por ejemplo, sacrificar una generación de hombres a la generación que le sigue cuando no se tiene sentimiento del destino de los sacrificados.
+u01f0255 No de su memoria, no de sus nombres, sino de ellos mismos.
+
+[párrafo 54, prosa]
+u01f0256 Todo eso de que uno vive en sus hijos, o en sus obras, o en el universo, son vagas elucubraciones con que sólo se satisfacen los que padecen de estupidez afectiva,
+u01f0257 Que pueden ser, por lo demás, personas de una cierta eminencia cerebral.
+u01f0258 Porque puede uno tener un gran talento, lo que llamamos un gran talento, y ser un estúpido del sentimiento y hasta un imbécil moral.
+u01f0259 Se han dado casos.
+
+[párrafo 55, prosa]
+u01f0260 Estos estúpidos afectivos con talento suelen decir que no sirve querer zahondar en lo inconocible ni dar coces contra el aguijón.
+u01f0261 Es como si se le dijera a uno a quien le han tenido que amputar una pierna, que de nada le sirve pensar en ello.
+u01f0262 Y a todos nos falta algo; sólo que unos lo sienten y otros no.
+u01f0263 O hacen como que no lo sienten, y entonces son unos hipócritas.
+
+[párrafo 56, prosa]
+u01f0264 Un pedante que vió a Solón llorar la muerte de un hijo, le dijo: ¿Para qué lloras así, si eso de nada sirve?
+u01f0265 Y el sabio le respondió: Por eso precisamente, porque no sirve.
+u01f0266 Claro está que el llorar sirve de algo, aunque no sea más que de desahogo; pero bien se ve el profundo sentido de la respuesta de Solón al impertinente.
+u01f0267 Y estoy convencido de que resolveríamos muchas cosas si saliendo todos a la calle, y poniendo a luz nuestras penas,
+u01f0268 Que acaso resultasen una sola pena común, nos pusiéramos en común a llorarlas y a dar gritos al cielo y a llamar a Dios.
+u01f0269 Aunque no nos oyese, que sí nos oiría.
+u01f0270 Lo más santo de un templo es que es el lugar a que se va a llorar en común.
+u01f0271 Un miserere, cantado en común por una muchedumbre azotada del destino, vale tanto como una filosofía.
+u01f0272 No basta curar la peste, hay que saber llorarla.
+u01f0273 ¡Sí, hay que saber llorar!
+u01f0274 Y acaso ésta es la sabiduría suprema.
+u01f0275 ¿Para qué?
+u01f0276 Preguntádselo a Solón.
+
+[párrafo 57, prosa]
+u01f0277 Hay algo que, a falta de otro nombre, llamaremos el sentimiento trágico de la vida, que lleva tras sí toda una concepción de la vida misma y del universo, toda una filosofía más o menos formulada, más o menos consciente.
+u01f0278 Y ese sentimiento pueden tenerlo, y lo tienen, no sólo hombres individuales, sino pueblos enteros.
+u01f0279 Y ese sentimiento, más que brotar de ideas, las determina, aun cuando luego, claro está, estas ideas reaccionen sobre él, corroborándolo.
+u01f0280 Unas veces puede provenir de una enfermedad adventicia, de una dispepsia, verbigracia; pero otras veces es constitucional.
+u01f0281 Y no sirve hablar, como veremos, de hombres sanos e insanos.
+u01f0282 Aparte de no haber una noción normativa de la salud, nadie ha probado que el hombre tenga que ser naturalmente alegre.
+u01f0283 Es más: el hombre, por ser hombre, por tener conciencia, es ya, respecto al burro o a un cangrejo, un animal enfermo.
+u01f0284 La conciencia es una enfermedad.
+
+[párrafo 58, prosa]
+u01f0285 Ha habido entre los hombres de carne y hueso ejemplares típicos de esos que tienen el sentimiento trágico de la vida.
+u01f0286 Ahora recuerdo a Marco Aurelio, San Agustín, Pascál, Rusó, René, Óberman, Tómson, Leopárdi, Viñí, Lénau, Cláist, Amiel, Kentál, Kírkegor, hombres cargados de sabiduría más bien que de ciencia.
+
+[párrafo 59, prosa]
+u01f0287 Habrá quien crea que uno cualquiera de estos hombres adoptó su actitud, como si actitudes así cupiese adoptar, como quien adopta una postura, para llamar la atención o tal vez para congraciarse con los poderosos,
+u01f0288 Con sus jefes acaso, porque no hay nada más menguado que el hombre cuando se pone a suponer intenciones ajenas; pero oní suá ki mal i pans.
+u01f0289 Y esto por no estampar ahora y aquí otro proverbio, éste español, mucho más enérgico, pero que acaso raye en grosería.
+
+[párrafo 60, prosa]
+u01f0290 Y hay, creo, también pueblos que tienen el sentimiento trágico de la vida.
+
+[párrafo 61, prosa]
+u01f0291 Es lo que hemos de ver ahora, empezando por eso de la salud y la enfermedad.

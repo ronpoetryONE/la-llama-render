@@ -1,0 +1,558 @@
+# 5. La disolución racional
+
+[párrafo 0, titulo]
+u05f9003 Capítulo cinco.
+u05f9004 La disolución racional.
+
+[párrafo 1, prosa]
+u05f0001 El gran maestro del fenomenalismo racionalista, David Jium, empieza su ensayo Sobre la inmortalidad del alma, con estas definitivas palabras: Parece difícil probar con la mera luz de la razón la inmortalidad del alma.
+u05f0002 Los argumentos en favor de ella se derivan comúnmente de tópicos metafísicos, morales o físicos.
+u05f0003 Pero es en realidad el Evangelio, y sólo el Evangelio el que ha traído a luz la vida y la inmortalidad.
+u05f0004 Lo que equivale a negar la racionalidad de la creencia de que sea inmortal el alma de cada uno de nosotros.
+
+[párrafo 2, prosa]
+u05f0005 Kant, que partió de Jium para su crítica, trató de establecer la racionalidad de ese anhelo y de la creencia que éste importa,
+u05f0006 Y tal es el verdadero origen, el origen íntimo, de su crítica de la razón práctica y de su imperativo categórico y de su Dios.
+u05f0007 Mas a pesar de todo ello, queda en pie la afirmación escéptica de Jium, y no hay manera alguna de probar racionalmente la inmortalidad del alma.
+u05f0008 Hay en cambio, modos de probar racionalmente su mortalidad.
+
+[párrafo 3, prosa]
+u05f0009 Sería, no ya excusado, sino hasta ridículo, el que nos extendiésemos aquí en exponer hasta qué punto la conciencia individual humana depende de la organización del cuerpo, cómo va naciendo, poco a poco,
+u05f0010 Según el cerebro recibe las impresiones de fuera, cómo se interrumpe temporalmente, durante el sueño, los desmayos y otros accidentes,
+u05f0011 Y cómo todo nos lleva a conjeturar racionalmente que la muerte trae consigo la pérdida de la conciencia.
+u05f0012 Y así como antes de nacer no fuimos ni tenemos recuerdo alguno personal de entonces, así después de morir no seremos.
+u05f0013 Esto es lo racional.
+
+[párrafo 4, prosa]
+u05f0014 Lo que llamamos alma no es nada más que un término para designar la conciencia individual en su integridad y su persistencia; y que ella cambia, y que lo mismo que se integra se desintegra, es cosa evidente.
+u05f0015 Para Aristóteles era la forma sustancial del cuerpo, la entelequia, pero no una sustancia.
+u05f0016 Y más de un moderno la ha llamado un epifenómeno, término absurdo.
+u05f0017 Basta llamarla fenómeno.
+
+[párrafo 5, prosa]
+u05f0018 El racionalismo, y por éste entiendo la doctrina que no se atiene sino a la razón, a la verdad objetiva, es forzosamente materialista.
+u05f0019 Y no se me escandalicen los idealistas.
+
+[párrafo 6, prosa]
+u05f0020 Es menester ponerlo todo en claro, y la verdad es que eso que llamamos materialismo no quiere decir para nosotros otra cosa que la doctrina que niega la inmortalidad del alma individual,
+u05f0021 La persistencia de la conciencia personal después de la muerte.
+
+[párrafo 7, prosa]
+u05f0022 En otro sentido cabe decir que como no sabemos más lo que sea la materia que el espíritu, y como eso de la materia no es para nosotros más que una idea, el materialismo es idealismo.
+u05f0023 De hecho y para nuestro problema, el más vital, el único de veras vital, lo mismo da decir que todo es materia, como que es todo idea, o todo fuerza, o lo que se quiera.
+u05f0024 Todo sistema monístico se nos aparecerá siempre materialista.
+u05f0025 Sólo salvan la inmortalidad del alma los sistemas dualistas, los que enseñan que la conciencia humana es algo sustancialmente distinto y diferente de las demás manifestaciones fenoménicas.
+u05f0026 Y la razón es naturalmente monista.
+u05f0027 Porque es obra de la razón comprender y explicar el universo, y para comprenderlo y explicarlo, para nada hace falta el alma como sustancia imperecedera.
+u05f0028 Para explicarnos y comprender la vida anímica, para la psicología, no es menester la hipótesis del alma.
+u05f0029 La que en un tiempo llamaban psicología racional, por oposición a la llamada empírica, ni es psicología, sino metafísica, y muy turbia, y no es racional, sino profundamente irracional, o más bien contrarracional.
+
+[párrafo 8, prosa]
+u05f0030 La doctrina pretendida racional de la sustancialidad del alma y de su espiritualidad, con todo el aparato que la acompaña,
+u05f0031 No nació sino de que los hombres sentían la necesidad de apoyar en razón su incontrastable anhelo de inmortalidad y la creencia a éste subsiguiente.
+u05f0032 Todas las sofisterías que tienden a probar que el alma es sustancia simple e incorruptible, proceden de ese origen.
+u05f0033 Es más aún, el concepto mismo de sustancia, tal como lo dejó asentado y definido la escolástica, ese concepto que no resiste la crítica, es un concepto teológico enderezado a apoyar la fe en la inmortalidad del alma.
+
+[párrafo 9, prosa]
+u05f0034 Wíliam Yéims, en la tercera de las conferencias que dedicó al pragmatismo en el lóuel ínstitiut de Bóston,
+u05f0035 En Diciembre de mil novecientos seis y Enero de mil novecientos siete, y que es lo más débil de toda la obra del insigne pensador norteamericano, algo excesivamente débil, dice así,
+u05f0036 El escolasticismo ha tomado la noción de sustancia del sentido común, haciéndola técnica y articulada.
+u05f0037 Pocas cosas parecerían tener menos consecuencias pragmáticas para nosotros que las sustancias, privados como estamos de todo contacto con ellas.
+u05f0038 Pero hay un caso en que el escolasticismo ha probado la importancia de la sustancia-idea tratándola pragmáticamente.
+u05f0039 Me refiero a ciertas disputas concernientes al misterio de la Eucaristía.
+u05f0040 La sustancia aparecería aquí con un gran valor pragmático.
+u05f0041 Desde que los accidentes de la hostia no cambian en la consagración y se ha convertido ella, sin embargo, en el cuerpo de Cristo, el cambio no puede ser más que de la sustancia.
+u05f0042 La sustancia del pan tiene que haberse retirado, sustituyéndola milagrosamente la divina sustancia sin alterarse las propiedades sensibles inmediatas.
+u05f0043 Pero aun cuando éstas no se alteran, ha tenido lugar una tremenda diferencia; no menos sino el que nosotros, los que recibimos el sacramento, nos alimentamos ahora de la sustancia misma de la divinidad.
+u05f0044 La noción de sustancia irrumpe, pues, en la vida con terrible efecto si admitís que las sustancias pueden separarse de sus accidentes y cambiar estos últimos.
+u05f0045 Y es esta la única aplicación pragmática de la idea de sustancia de que tenga yo conocimiento, y es obvio que sólo puede ser tratada en serio por los que creen en la presencia real por fundamentos independientes.
+
+[párrafo 10, prosa]
+u05f0046 Ahora bien; dejando de lado la cuestión de si en buena teología, y no digo en buena razón, porque todo esto cae fuera de ella, se puede confundir la sustancia del cuerpo.
+u05f0047 Del cuerpo, no del alma, de Cristo con la sustancia misma de la divinidad, es decir, con Dios mismo, parece imposible que un tan ardiente anhelador de la inmortalidad del alma,
+u05f0048 Un hombre como wíliam Yéims, cuya filosofía toda no tiende sino a establecer racionalmente esa creencia,
+u05f0049 No hubiera echado de ver que la aplicación pragmática del concepto de sustancia a la doctrina de la transustanciación eucarística no es sino una consecuencia de su aplicación anterior a la doctrina de la inmortalidad del alma.
+u05f0050 Como en el anterior capítulo expuse, el sacramento de la eucaristía no es sino el reflejo de la creencia en la inmortalidad,
+u05f0051 Es, para el creyente, la prueba experimental mística de que es inmortal el alma y gozará eternamente de Dios.
+u05f0052 Y el concepto de sustancia nació, ante todo y sobre todo, del concepto de la sustancialidad del alma, y se afirmó éste para apoyar la fe en su persistencia después de separada del cuerpo.
+u05f0053 Tal es su primera aplicación pragmática y con ella su origen.
+u05f0054 Y luego hemos trasladado ese concepto a las cosas de fuera.
+u05f0055 Por sentirme sustancia, es decir, permanente en medio de mis cambios, es por lo que atribuyo sustancialidad a los agentes que fuera de mí, en medio de sus cambios, permanecen.
+u05f0056 Del mismo modo que el concepto de fuerza, en cuanto distinto del movimiento, nace de mi sensación de esfuerzo personal al poner en movimiento algo.
+
+[párrafo 11, prosa]
+u05f0057 Léase con cuidado, en la primera parte de la Summa theologica de Santo Tomás de Aquino, los seis artículos primeros de la cuestión setenta y cinco,
+u05f0058 En que trata de si el alma humana es cuerpo, de si es algo subsistente, de si lo es también el alma de los brutos, de si el hombre es alma, de si ésta se compone de materia y forma,
+u05f0059 Y de si es incorruptible, y dígase luego si todo aquello no está sutilmente enderezado a soportar la creencia de que esa sustancialidad incorruptible le permite recibir de Dios la inmortalidad,
+u05f0060 Pues claro es que como la creó al infundirla en el cuerpo, según Santo Tomás, podía al separarlo de él aniquilarla.
+u05f0061 Y como se ha hecho cien veces la crítica de esas pruebas, no es cosa de repetirla aquí.
+
+[párrafo 12, prosa]
+u05f0062 ¿Qué razón desprevenida puede concluir el que nuestra alma sea una sustancia del hecho de que la conciencia de nuestra identidad.
+u05f0063 Y esto dentro de muy estrechos y variables límites, persista a través de los cambios de nuestro cuerpo?
+u05f0064 Tanto valdría hablar del alma sustancial de un barco que sale de un puerto, pierde hoy una tabla que es sustituída por otra de igual forma y tamaño,
+u05f0065 Luego pierde otra pieza y así una a una todas, y vuelve el mismo barco, con igual forma, iguales condiciones marineras, y todos lo reconocen por el mismo.
+u05f0066 ¿Qué razón desprevenida puede concluir la simplicidad del alma del hecho de que tengamos que juzgar y unificar pensamientos?
+u05f0067 Ni el pensamiento es uno, sino vario, ni el alma es para la razón nada más que la sucesión de estados de conciencia coordinados entre sí.
+
+[párrafo 13, prosa]
+u05f0068 Es lo corriente que en los libros de psicología espiritualista, al tratarse de la existencia del alma como sustancia simple y separable del cuerpo, se empiece con una fórmula por este estilo,
+u05f0069 Hay en mí un principio que piensa, quiere y siente...
+u05f0070 Lo cual implica una petición de principio.
+u05f0071 Porque no es una verdad inmediata, ni mucho menos, el que haya en mí tal principio; la verdad inmediata es que pienso, quiero y siento yo.
+u05f0072 Y yo, el yo que piensa, quiere y siente, es inmediatamente mi cuerpo vivo con los estados de conciencia que soporta.
+u05f0073 Es mi cuerpo vivo el que piensa, quiere y siente.
+u05f0074 ¿Cómo?
+u05f0075 Como sea.
+
+[párrafo 14, prosa]
+u05f0076 Y pasan luego a querer fijar la sustancialidad del alma, hipostasiando los estados de conciencia,
+u05f0077 Y empiezan porque esa sustancia tiene que ser simple, es decir, por oponer, al modo del dualismo cartesiano, el pensamiento a la extensión.
+u05f0078 Y como ha sido nuestro Balmes uno de los espiritualistas que han dado forma más concisa y clara al argumento de la simplicidad del alma,
+u05f0079 Voy a tomarlo de él tal y como lo expone en el capítulo dos de la Psicología de su Curso de Filosofía Elemental.
+u05f0080 El alma humana es simple dice y añade: Es simple lo que carece de partes, y el alma no las tiene.
+u05f0081 Supóngase que hay en ella las partes A, B, C; pregunto: ¿Dónde reside el pensamiento?
+u05f0082 Si sólo en A, están de más B y C; y, por consiguiente, el sujeto simple A será el alma.
+u05f0083 Si el pensamiento reside en A, B y C, resalta el pensamiento dividido en partes, lo que es absurdo.
+u05f0084 ¿Qué serán una percepción, una comparación, un juicio, un raciocinio, distribuídos en tres sujetos?
+u05f0085 Más evidente petición de principio no cabe.
+u05f0086 Empieza por darse como evidente que el todo, como todo, no puede juzgar.
+u05f0087 Prosigue Balmes: La unidad de conciencia se opone a la división del alma: cuando pensamos, hay un sujeto que sabe todo lo que piensa, y esto es imposible atribuyéndole partes.
+u05f0088 Del pensamiento que está en la A, nada sabrán B ni C, y recíprocamente; luego no habrá una conciencia de todo el pensamiento,
+u05f0089 Cada parte tendrá su conciencia especial, y dentro de nosotros habrá tantos seres pensantes cuantas sean las partes.
+u05f0090 Sigue la petición de principio; supónese, porque sí, sin prueba alguna, que un todo como todo no puede percibir unitariamente.
+u05f0091 Y luego Balmes pasa a preguntar si esas partes A, B, C son simples o compuestas, y repite al argumento hasta venir a parar a que el sujeto pensante tiene que ser una parte que no sea todo, esto es, simple.
+u05f0092 El argumento se basa, como se ve, en la unidad de apercepción y de juicio.
+u05f0093 Y luego trata de refutar el supuesto de apelar a una comunicación de las partes entre sí.
+
+[párrafo 15, prosa]
+u05f0094 Balmes, y con él los espiritualistas a priori que tratan de racionalizar la fe en la inmortalidad del alma, dejan de lado la única explicación racional,
+u05f0095 La de que la apercepción y el juicio son una resultante, la de que son las percepciones o las ideas mismas componentes las que se concuerdan.
+u05f0096 Empiezan por suponer algo fuera y distinto de los estados de conciencia que no es el cuerpo vivo que los soporta, algo que no soy yo, sino que está en mí.
+
+[párrafo 16, prosa]
+u05f0097 El alma es simple, dicen otros, porque se vuelve sobre sí toda entera.
+u05f0098 No, el estado de conciencia A, en que pienso en mi anterior estado de conciencia B, no es este mismo.
+u05f0099 O si pienso en mi alma, pienso en una idea distinta del acto en que pienso en ella.
+u05f0100 Pensar que se piensa, y nada más, no es pensar.
+
+[párrafo 17, prosa]
+u05f0101 El alma es el principio de la vida, dicen.
+u05f0102 Sí; también se ha ideado la categoría de fuerza o de energía como principio del movimiento.
+u05f0103 Pero eso son conceptos, no fenómenos, no realidades externas.
+u05f0104 El principio del movimiento, ¿se mueve?
+u05f0105 Y sólo tiene realidad externa lo que se mueve.
+u05f0106 ¿El principio de la vida vive?
+u05f0107 Con razón escribía Jium: Jamás me encuentro con esta idea de mí mismo; sólo me observo deseando u obrando o sintiendo algo.
+u05f0108 La idea de algo individual, de este tintero que tengo delante, de ese caballo que está a la puerta de casa, de ellos dos y no de otros cualesquiera individuos de su clase, es el hecho, el fenómeno mismo.
+u05f0109 La idea de mí mismo soy yo.
+
+[párrafo 18, prosa]
+u05f0110 Todos los esfuerzos para sustantivar la conciencia, haciéndola independiente de la extensión, recuérdese que Decárt oponía el pensamiento a la extensión,
+u05f0111 No son sino sofísticas argucias para asentar la racionalidad de la fe en que el alma es inmortal.
+u05f0112 Se quiere dar valor de realidad objetiva a lo que no la tiene; a aquello cuya realidad no está sino en el pensamiento.
+u05f0113 Y la inmortalidad que apetecemos es una inmortalidad fenoménica, es una continuación de esta vida.
+
+[párrafo 19, prosa]
+u05f0114 La unidad de la conciencia no es para la psicología científica, la única racional, sino una unidad fenoménica.
+u05f0115 Nadie puede decir que sea una unidad sustancial.
+u05f0116 Es más aún, nadie puede decir que sea una sustancia.
+u05f0117 Porque la noción de sustancia es una categoría no fenoménica.
+u05f0118 Es el númeno y entra, en rigor, en lo inconocible.
+u05f0119 Es decir, según se le aplique.
+u05f0120 Pero en su aplicación trascendente es algo en realidad inconocible y en rigor irracional.
+u05f0121 Es el concepto mismo de sustancia lo que una razón desprevenida reduce a un uso que está muy lejos de aquella su aplicación pragmática a que Yéims se refería.
+
+[párrafo 20, prosa]
+u05f0122 Y no salva esta aplicación el tomarla idealísticamente, según el principio bercliano de que ser es ser percibido, ese est percipi.
+u05f0123 Decir que todo es idea o decir que todo es espíritu, es lo mismo que decir que todo es materia o que todo es fuerza, pues si siendo todo idea o todo espíritu este diamante es idea o espíritu,
+u05f0124 Lo mismo que mi conciencia, no se ve porque no ha de persistir eternamente el diamante, si mi conciencia, por ser idea o espíritu, persiste siempre.
+
+[párrafo 21, prosa]
+u05f0125 Jorge Bércli, obispo anglicano de Clóin y hermano en espíritu del también obispo anglicano José Butler, quería salvar como éste la fe en la inmortalidad del alma.
+u05f0126 Desde las primeras palabras del Prefacio de su Tratado referente a los principios del conocimiento humano, a trítis consérning de prínsipols of jiúman nólech,
+u05f0127 Nos dice que este su tratado le parece útil, especialmente para los tocados de escepticismo o que necesitan una demostración de la existencia e inmaterialidad de Dios y de la inmortalidad natural del alma.
+u05f0128 En el capítulo ciento cuarenta establece que tenemos una idea o más bien noción del espíritu, conociendo otros espíritus por medio de los nuestros,
+u05f0129 De lo cual afirma redondamente, en el párrafo siguiente, que se sigue la natural inmortalidad del alma.
+u05f0130 Y aquí entra en una serie de confusiones basadas en la ambigüedad que al término noción da.
+u05f0131 Y es después de haber establecido casi como per saltum la inmortalidad del alma, porque ésta no es pasiva,
+u05f0132 Como los cuerpos, cuando pasa en el capítulo ciento cuarenta y siete a decirnos que la existencia de Dios es más evidente que la del hombre.
+u05f0133 ¡Y decir que hay quien, a pesar de esto, duda de ella!
+
+[párrafo 22, prosa]
+u05f0134 Complicábase la cuestión porque se hacía de la conciencia una propiedad del alma, que era algo más que ella, es decir, una forma sustancial del cuerpo, originadora de las funciones orgánicas todas de éste.
+u05f0135 El alma no sólo piensa, siente y quiere, sino mueve al cuerpo y origina sus funciones vitales; en el alma humana se unen las funciones vegetativa, animal y racional.
+u05f0136 Tal es la doctrina.
+u05f0137 Pero el alma separada del cuerpo no puede tener ya funciones vegetativas y animales.
+
+[párrafo 23, prosa]
+u05f0138 Para la razón, en fin, un conjunto de verdaderas confusiones.
+
+[párrafo 24, prosa]
+u05f0139 A partir del Renacimiento y la restitución del pensamiento puramente racional y emancipado de toda teología, la doctrina de la mortalidad del alma se restableció con Alejandro Afrodisiense, Pedro Pomponátsi y otros.
+u05f0140 Y en rigor, poco o nada puede agregarse a cuanto Pomponátsi dejó escrito en su tractatus de inmortalitate anime.
+u05f0141 Esa es la razón, y es inútil darle vueltas.
+
+[párrafo 25, prosa]
+u05f0142 No ha faltado, sin embargo, quienes hayan tratado de apoyar empíricamente la fe en la inmortalidad del alma,
+u05f0143 Y ahí está la obra de Fréderic dábliu éich Máiers sobre la personalidad humana y su sobrevivencia a la muerte corporal: jiúman personáliti and its serváival of bódili dez.
+u05f0144 Nadie se ha acercado con más ansia que yo a los dos gruesos volúmenes de esta obra, en que el que fué alma de la Sociedad de Investigaciones psíquicas, sosáieti for sáikical risérch,
+u05f0145 Ha resumido el formidable material de datos, sobre todo género de corazonadas, apariciones de muertos, fenómenos de sueño, telepatía, hipnotismo, automatismo sensorial, éxtasis y todo lo que constituye el arsenal espiritista.
+u05f0146 Entré en su lectura, no sólo sin la prevención de antemano que a tales investigaciones guardan los hombres de ciencia,
+u05f0147 Sino hasta prevenido favorablemente, como quien va a buscar confirmación a sus más íntimos anhelos; pero por esto la decepción fué mayor.
+u05f0148 A pesar del aparato de crítica, todo eso en nada se diferencia de las milagrerías medievales.
+u05f0149 Hay en el fondo un error de método, de lógica.
+
+[párrafo 26, prosa]
+u05f0150 Y si la creencia en la inmortalidad del alma no ha podido hallar comprobación empírica racional, tampoco le satisface el panteísmo.
+u05f0151 Decir que todo es Dios, y que al morir volvemos a Dios, mejor dicho, seguimos en Él, nada vale a nuestro anhelo,
+u05f0152 Pues si es así, antes de nacer, en Dios estábamos, y si volvemos al morir adonde antes de nacer estábamos, el alma humana, la conciencia individual, es perecedera.
+u05f0153 Y como sabemos muy bien que Dios, el Dios personal y consciente del monoteísmo cristiano, no es sino el productor, y sobre todo,
+u05f0154 El garantizador de nuestra inmortalidad, de aquí que se dice, y se dice muy bien, que el panteísmo no es sino un ateísmo disfrazado.
+u05f0155 Y yo creo que sin disfrazar.
+u05f0156 Y tenían razón los que llamaron ateo a Spinoza, cuyo panteísmo es el más lógico, el más racional.
+u05f0157 Ni salva al anhelo de inmortalidad, sino que lo disuelve y hunde, el agnosticismo o doctrina de lo inconocible, que cuando ha querido dejar a salvo los sentimientos religiosos ha procedido siempre con la más refinada hipocresía.
+u05f0158 Toda la Primera Parte, y sobre todo, su capítulo cinco, el titulado Reconciliación, entre la razón y la fe, o la religión y la ciencia se entiende,
+u05f0159 De los Primeros Principios de Spénser es un modelo, a la vez que de superficialidad filosófica y de insinceridad religiosa, del más refinado cant británico.
+u05f0160 Lo inconocible, si es algo más que lo meramente desconocido hasta hoy, no es sino un concepto puramente negativo, un concepto de límite.
+u05f0161 Y sobre eso no se edifica sentimiento ninguno.
+
+[párrafo 27, prosa]
+u05f0162 La ciencia de la religión, por otra parte, de la religión como fenómeno psíquico individual y social sin entrar en la validez objetiva trascendente de las afirmaciones religiosas,
+u05f0163 Es una ciencia que, al explicar el origen de la fe en que el alma es algo que puede vivir separado del cuerpo, ha destruído la racionalidad de esta creencia.
+u05f0164 Por más que el hombre religioso repita con Shláiermajer: la ciencia no puede enseñarte nada, aprenda ella de ti, por dentro le queda otra.
+
+[párrafo 28, prosa]
+u05f0165 Por cualquier lado que la cosa se mire, siempre resulta que la razón se pone enfrente de ese nuestro anhelo de inmortalidad personal, y nos le contradice.
+u05f0166 Y es que en rigor la razón es enemiga de la vida.
+
+[párrafo 29, prosa]
+u05f0167 Es una cosa terrible la inteligencia.
+u05f0168 Tiende a la muerte como a la estabilidad la memoria.
+u05f0169 Lo vivo, lo que es absolutamente inestable, lo absolutamente individual, es, en rigor, ininteligible.
+u05f0170 La lógica tira a reducirlo todo a identidades y a géneros, a que no tenga cada representación más que un sólo y mismo contenido en cualquier lugar, tiempo o relación en que se nos ocurra.
+u05f0171 Y no hay nada que sea lo mismo en dos momentos sucesivos de su ser.
+u05f0172 Mi idea de Dios es distinta cada vez que la concibo.
+u05f0173 La identidad, que es la muerte, es la aspiración del intelecto.
+u05f0174 La mente busca lo muerto, pues lo vivo se le escapa; quiere cuajar en témpanos la corriente fugitiva, quiere fijarla.
+u05f0175 Para analizar un cuerpo, hay que menguarlo o destruirlo.
+u05f0176 Para comprender algo, hay que matarlo, enrigidecerlo en la mente.
+u05f0177 La ciencia es un cementerio de ideas muertas, aunque de ellas salga vida.
+u05f0178 También los gusanos se alimentan de cadáveres.
+u05f0179 Mis propios pensamientos, tumultuosos y agitados en los senos de mi mente, desgajados de su raíz cordial, vertidos a este papel y fijados en él en formas inalterables, son ya cadáveres de pensamientos.
+u05f0180 ¿Cómo, pues, va a abrirse la razón a la revelación de la vida?
+u05f0181 Es un trágico combate, es el fondo de la tragedia, el combate de la vida con la razón.
+u05f0182 ¿Y la verdad?
+u05f0183 ¿Se vive o se comprende?
+
+[párrafo 30, prosa]
+u05f0184 No hay sino leer el terrible Parménides de Platón, y llegar a su conclusión trágica de que el uno existe y no existe, y él y todo lo otro existen y no existen, aparecen y no aparecen en relación a sí mismos, y unos a otros.
+u05f0185 Todo lo vital es irracional, y todo lo racional es anti-vital, porque la razón es esencialmente escéptica.
+
+[párrafo 31, prosa]
+u05f0186 Lo racional, en efecto, no es sino lo relacional; la razón se limita a relacionar elementos irracionales.
+u05f0187 Las matemáticas son la única ciencia perfecta en cuanto suman, restan, multiplican y dividen números, pero no cosas reales y de bulto; en cuanto es la más formal de las ciencias.
+u05f0188 ¿Quién es capaz de extraer la raíz cúbica de este fresno?
+
+[párrafo 32, prosa]
+u05f0189 Y, sin embargo, necesitamos de la lógica, de este poder terrible, para trasmitir pensamientos y percepciones y hasta para pensar y percibir, porque pensamos con palabras, percibimos con formas.
+u05f0190 Pensar es hablar uno consigo mismo, y el habla es social, y sociales son el pensamiento y la lógica.
+u05f0191 Pero ¿no tienen acaso un contenido, una materia individual, intrasmisible e intraducible?
+u05f0192 ¿Y no está aquí su fuerza?
+
+[párrafo 33, prosa]
+u05f0193 Lo que hay es que el hombre, prisionero de la lógica, sin la cual no piensa, ha querido siempre ponerla al servicio de sus anhelos, y sobre todo del fundamental anhelo.
+u05f0194 Se quiso tener siempre a la lógica, y más en la Edad Media, al servicio de la teología y la jurisprudencia, que partían ambas de lo establecido por la autoridad.
+u05f0195 La lógica no se propuso hasta muy tarde el problema del conocimiento, el de la validez de ella misma, el examen de los fundamentos metalógicos.
+
+[párrafo 34, prosa]
+u05f0196 La teología occidental, escribe Stánli, es esencialmente lógica en su forma y se basa en la ley; la oriental es retórica en la forma y se basa en la filosofía.
+u05f0197 El teólogo latino sucedió al abogado romano; el teólogo oriental al sofista griego.
+
+[párrafo 35, prosa]
+u05f0198 Y todas las elucubraciones pretendidas racionales o lógicas en apoyo de nuestra hambre de inmortalidad, no son sino abogacía y sofistería.
+
+[párrafo 36, prosa]
+u05f0199 Lo propio y característico de la abogacía, en efecto, es poner la lógica al servicio de una tesis que hay que defender, mientras el método,
+u05f0200 Rigurosamente científico, parte de los hechos, de los datos que la realidad nos ofrece para llegar o no llegar a conclusión.
+u05f0201 Lo importante es plantear bien el problema, y de aquí que el progreso consiste, no pocas veces, en deshacer lo hecho.
+u05f0202 La abogacía supone siempre una petición de principio, y sus argumentos todos son ad probandum.
+u05f0203 Y la teología supuesta racional no es sino abogacía.
+
+[párrafo 37, prosa]
+u05f0204 La teología parte del dogma, y dogma, dógma, en su sentido primitivo y más directo, significa decreto, algo como el latín placitum, lo que ha parecido que debe ser ley a la autoridad legislativa.
+u05f0205 De este concepto jurídico parte la teología.
+u05f0206 Para el teólogo, como para el abogado, el dogma, la ley, es algo dado, un punto de partida que no se discute sino en cuanto a su aplicación y a su más recto sentido.
+u05f0207 Y de aquí, que el espíritu teológico o abogadesco sea en su principio dogmático, mientras el espíritu estrictamente científico, puramente racional, es escéptico, skeptikós, esto es, investigativo.
+u05f0208 Y añado en su principio, porque el otro sentido del término escepticismo, el que tiene hoy más corrientemente, el de un sistema de duda,
+u05f0209 De recelo y de incertidumbre, ha nacido del empleo teológico o abogadesco de la razón, del abuso del dogmatismo.
+u05f0210 El querer aplicar la ley de autoridad, el placitum, el dogma, a distintas y a las veces contrapuestas necesidades prácticas, es lo que ha engendrado el escepticismo de duda.
+u05f0211 Es la abogacía, o lo que es igual, la teología, la que enseña a desconfiar de la razón, y no la verdadera ciencia, la ciencia investigativa,
+u05f0212 Escéptica en el sentido primitivo y directo de este término, que no camina a una solución ya prevista ni procede sino a ensayar una hipótesis.
+
+[párrafo 38, prosa]
+u05f0213 Tomad la Summa Theologica de Santo Tomás, el clásico monumento de la teología, esto es, de la abogacía, católica, y abridla por dondequiera.
+u05f0214 Lo primero la tesis: utrum... si tal cosa es así o de otro modo; en seguida las objeciones: ad primum sic proceditur; luego las respuestas a las objeciones: sed contra est... o respondeo dicendum...
+u05f0215 Pura abogacía.
+u05f0216 Y en el fondo de una gran parte, acaso de la mayoría, de sus argumentos hallaréis una falacia lógica que puede expresarse more escolastico con este silogismo,
+u05f0217 Yo no comprendo este hecho sino dándole esta explicación; es así que tengo que comprenderlo, luego ésta tiene que ser su explicación.
+u05f0218 O me quedo sin comprenderlo.
+u05f0219 La verdadera ciencia enseña, ante todo, a dudar y a ignorar; la abogacía ni duda ni cree que ignora.
+u05f0220 Necesita de una solución.
+
+[párrafo 39, prosa]
+u05f0221 A este estado de ánimo en que se supone, más o menos a conciencia, que tenemos que conocer una solución, acompaña aquello de las funestas consecuencias.
+u05f0222 Coged cualquier libro apologético, es decir, de teología abogadesca, y veréis con qué frecuencia os encontráis con epígrafes que dicen: Funestas consecuencias de esta doctrina.
+u05f0223 Y las consecuencias funestas de una doctrina probarán, a lo sumo, que esta doctrina es funesta, pero no que es falsa, porque falta probar que lo verdadero sea lo que más nos conviene.
+u05f0224 La identificación de la verdad y el bien no es más que un piadoso deseo.
+u05f0225 A. Viné, en sus etíd sir bles pascál, dice: De las dos necesidades que trabajan sin cesar a la naturaleza humana,
+u05f0226 La de la felicidad no es sólo la más universalmente sentida y más constantemente experimentada, sino que es también la más imperiosa.
+u05f0227 Y esta necesidad no es sólo sensitiva; es intelectual.
+u05f0228 No sólo para el alma, sino también para el espíritu, es una necesidad la dicha.
+u05f0229 La dicha forma parte de la verdad.
+u05f0230 Esta proposición última: le bonér fe partí de la verité, es una proposición profundamente abogadesca, pero no científica ni de razón pura.
+u05f0231 Mejor sería decir que la verdad forma parte de la dicha en un sentido tertulianesco, de credo cuia absurdum, que en rigor quiere decir: credo cuia consolans, creo porque es cosa que me consuela.
+
+[párrafo 40, prosa]
+u05f0232 No, para la razón, la verdad es lo que se puede demostrar que es, que existe, consuélenos o no.
+u05f0233 Y la razón no es ciertamente una facultad consoladora.
+u05f0234 Aquel terrible poeta latino Lucrecio, bajo cuya aparente serenidad y ataraxia epicúrea tanta desesperación se cela, decía que la piedad consiste en poder contemplarlo todo con alma serena, pacata pose mente omnia tueri.
+u05f0235 Y fué este Lucrecio el mismo que escribió que la religión puede inducirnos a tantos males: tantum religio potuit suadere malorum.
+u05f0236 Y es que la religión, y sobre todo la cristiana más tarde, fué, como dice el Apóstol, un escándalo para los judíos y una locura para los intelectuales.
+u05f0237 Tácito llamó a la religión cristiana, a la de la inmortalidad del alma, perniciosa superstición, exicialis supersticio, afirmando que envolvía un odio al género humano, odium generis humani.
+
+[párrafo 41, prosa]
+u05f0238 Hablando de la época de estos hombres, de la época más genuinamente racionalista, escribía Flobér a madame Róyer des Yenét estas preñadas palabras,
+u05f0239 Tiene usted razón; hay que hablar con respeto de Lucrecio; no le veo comparable sino a Báiron, y Báiron no tiene ni su gravedad ni la sinceridad de su tristeza.
+u05f0240 La melancolía antigua me parece más profunda que la de los modernos, que sobrentienden todos más o menos la inmortalidad de más allá del agujero negro.
+u05f0241 Pero para los antiguos este agujero negro era el infinito mismo; sus ensueños se dibujan y pasan sobre un fondo de ébano inmutable.
+u05f0242 No existiendo ya los dioses, y no existiendo todavía Cristo, hubo, desde Cicerón a Marco Aurelio, un momento único en que el hombre estuvo solo.
+u05f0243 En ninguna parte encuentro esta grandeza; pero lo que hace a Lucrecio intolerable es su física, que da como positiva.
+u05f0244 Si es débil, es por no haber dudado bastante, ha querido explicar, ¡concluir!.
+
+[párrafo 42, prosa]
+u05f0245 Sí, Lucrecio quiso concluir, solucionar y, lo que es peor, quiso hallar en la razón consuelo.
+u05f0246 Porque hay también una abogacía anti-teológica y un odium anti-teologicum.
+
+[párrafo 43, prosa]
+u05f0247 Muchos, muchísimos hombres de ciencia, la mayoría de los que se llaman a sí mismos racionalistas, lo padecen.
+
+[párrafo 44, prosa]
+u05f0248 El racionalista se conduce racionalmente, esto es, está en su papel mientras se limita a negar que la razón satisfaga a nuestra hambre vital de inmortalidad,
+u05f0249 Pero pronto, poseído de la rabia de no poder creer, cae en la irritación del odium anti-teologicum, y dice con los fariseos: Estos vulgares que no saben la ley, son malditos.
+u05f0250 Hay mucho de verdad en aquellas palabras de Soloviev: Presiento la proximidad de tiempos en que los cristianos se reunan de nuevo en las catacumbas porque se persiga la fe,
+u05f0251 Acaso de una manera menos brutal que en la época de Nerón, pero con un rigor no menos refinado, por la mentira, la burla y todas las hipocresías.
+
+[párrafo 45, prosa]
+u05f0252 El odio anti-teológico, la rabia cientificista, no digo científica, contra la fe en otra vida, es evidente.
+u05f0253 Tomad no a los más serenos investigadores científicos, los que saben dudar, sino a los fanáticos del racionalismo, y ved con qué grosera brutalidad hablan de la fe.
+u05f0254 A Foct le parecía probable que los apóstoles ofreciesen en la estructura del cráneo marcados caracteres simianos,
+u05f0255 De las groserías de Jékel, este supremo incomprensivo, no hay que hablar; tampoco de las de Bíjner; Fírjo mismo no se ve libre de ellas.
+u05f0256 Y otros lo hacen más sutilmente.
+u05f0257 Hay gentes que parece como si no se limitasen a no creer que haya otra vida, o mejor dicho, a creer que no la hay, sino que les molesta y duele que otros crean en ella, o hasta que quieran que la haya.
+u05f0258 Y esta posición es despreciable así como es digna de respeto la de aquel que, empeñándose en creer que la hay, porque la necesita, no logra creerlo.
+u05f0259 Pero de este nobilísimo, y el más profundo, y el más humano, y el más fecundo estado de ánimo, el de la desesperación, hablaremos más adelante.
+
+[párrafo 46, prosa]
+u05f0260 Y los racionalistas que no caen en la rabia antiteológica se empeñan en convencer al hombre que hay motivos para vivir y hay consuelo de haber nacido,
+u05f0261 Aunque haya de llegar un tiempo, al cabo de más o menos decenas, centenas o millones de siglos, en que toda conciencia humana haya desaparecido.
+u05f0262 Y estos motivos de vivir y obrar, esto que algunos llaman humanismo, son la maravilla de la oquedad afectiva y emocional del racionalismo y de su estupenda hipocresía,
+u05f0263 Empeñada en sacrificar la sinceridad a la veracidad, y en no confesar que la razón es una potencia desconsoladora y disolvente.
+
+[párrafo 47, prosa]
+u05f0264 ¿He de volver a repetir lo que ya he dicho sobre todo eso de fraguar cultura, de progresar, de realizar el bien, la verdad y la belleza, de traer la justicia a la tierra,
+u05f0265 De hacer mejor la vida para los que nos sucedan, de servir a no sé qué destino, sin preocuparnos del fin último de cada uno de nosotros?
+u05f0266 ¿He de volver a hablaros de la suprema vaciedad de la cultura, de la ciencia, del arte, del bien, de la verdad, de la belleza, de la justicia... de todas estas hermosas concepciones, si al fin y al cabo,
+u05f0267 Dentro de cuatro días o dentro de cuatro millones de siglos, que para el caso es igual,
+u05f0268 No ha de existir conciencia humana que reciba la cultura, la ciencia, el arte, el bien, la verdad, la belleza, la justicia y todo lo demás así?
+
+[párrafo 48, prosa]
+u05f0269 Muchas y muy variadas son las invenciones racionalistas, más o menos racionales, con que desde los tiempos de epicúreos y estoicos se ha tratado de buscar en la verdad racional consuelo y de convencer a los hombres,
+u05f0270 Aunque los que de ello trataran no estuviesen en sí mismos convencidos, de que hay motivos de obrar y alicientes de vivir, aun estando la conciencia humana destinada a desaparecer un día.
+
+[párrafo 49, prosa]
+u05f0271 La posición epicúrea, cuya forma extrema y más grosera es la de comamos y bebamos, que mañana moriremos, o el carpe diem horaciano, que podría traducirse por vive al día,
+u05f0272 No es, en el fondo, distinta de la posición estoica con su cumple con lo que la conciencia moral te dicte, y que sea después lo que fuere.
+u05f0273 Ambas posiciones tienen una base común, y lo mismo es el placer por el placer mismo que el deber por el mismo deber.
+
+[párrafo 50, prosa]
+u05f0274 El más lógico y consecuente de los ateos, quiero decir de los que niegan la persistencia en tiempo futuro indefinido de la conciencia individual,
+u05f0275 Y el más piadoso a la vez de ellos, Spinoza, dedicó la quinta y última parte de su Ética a dilucidar la vía que conduce a la libertad y a fijar el concepto de la felicidad.
+u05f0276 ¡El concepto!
+u05f0277 ¡El concepto y no el sentimiento!
+u05f0278 Para Spinoza, que era un terrible intelectualista, la felicidad, la beatitudo, es un concepto, y el amor a Dios un amor intelectual.
+u05f0279 Después de establecer en la proposición veintiuno de esta parte quinta que la mente no puede imaginarse nada ni acordarse de las cosas pasadas sino mientras dura el cuerpo,
+u05f0280 Lo que equivale a negar la inmortalidad del alma, pues un alma que separada del cuerpo en que vivió no se acuerda ya de su pasado,
+u05f0281 Ni es inmortal ni es alma, procede a decirnos en la proposición veintitrés que la mente humana no puede destruirse en absoluto con el cuerpo,
+u05f0282 Sino que queda algo de ella, que es eterno, y esta eternidad de la mente es cierto modo de pensar.
+u05f0283 Mas no os dejéis engañar; no hay tal eternidad de la mente individual.
+u05f0284 Todo es sub eternitatis especie, es decir, un puro engaño.
+u05f0285 Nada más triste, nada más desolador, nada más antivital que esa felicidad, esa beatitudo spinoziana,
+u05f0286 Que consiste en el amor intelectual a Dios, el cual no es sino el amor mismo de Dios, el amor con que Dios se ama a sí mismo, proposición treinta y seis.
+u05f0287 Nuestra felicidad, es decir, nuestra libertad, consiste en el constante y eterno amor de Dios a los hombres.
+u05f0288 Así dice el escolio a esta proposición treinta y seis.
+u05f0289 Y todo para concluir en la proposición final de toda la Ética, en su coronamiento, con aquello de que la felicidad no es el premio de la virtud, sino la virtud misma.
+u05f0290 ¡Lo de todos!
+u05f0291 O dicho en plata: que de Dios salimos y a Dios volvemos; lo que, traducido a lenguaje vital, sentimental, concreto, quiere decir que mi conciencia personal brotó de la nada, de mi inconsciencia, y a la nada volverá.
+
+[párrafo 51, prosa]
+u05f0292 Y esa voz tristísima y desoladora de Spinoza es la voz misma de la razón.
+u05f0293 Y la libertad de que nos habla es una libertad terrible.
+u05f0294 Y contra Spinoza y su doctrina de la felicidad no cabe sino un argumento incontrastable: el argumento ad hominem ¿Fué feliz él, Baruc Spinoza, mientras para acallar su íntima infelicidad disertaba sobre la felicidad misma?
+u05f0295 ¿Fué él libre?
+
+[párrafo 52, prosa]
+u05f0296 En el escolio a la proposición cuarenta y uno de esta misma última y más trágica parte de esa formidable tragedia de su Ética, nos habla el pobre judío desesperado de Ámsterdam, de la persuasión común del vulgo sobre la vida eterna.
+u05f0297 Oigámosle: Parece que creen que la piedad y la religión y todo lo que se refiere a la fortaleza de ánimo,
+u05f0298 Son cargas que hay que deponer después de la muerte, y esperan recibir el precio de la servidumbre, no de la piedad y la religión.
+u05f0299 Y no sólo por esta esperanza, sino también, y más principalmente, por el miedo de ser castigados con terribles suplicios después de la muerte,
+u05f0300 Se mueven a vivir conforme a la prescripción de la ley divina en cuanto les lleva su debilidad y su ánimo impotente,
+u05f0301 Y si no fuese por esta esperanza y este miedo, y creyeran, por el contrario, que las almas mueren con los cuerpos,
+u05f0302 Ni les quedara el vivir más tiempo sino miserables bajo el peso de la piedad, volverían a su índole, prefiriendo acomodarlo todo a su gusto y entregarse a la fortuna más que a sí mismos.
+u05f0303 Lo cual no parece menos absurdo que si uno, por no creer poder alimentar a su cuerpo con buenos alimentos para siempre,
+u05f0304 Prefiriese saturarse de venenos mortíferos, o porque ve que el alma no es eterna o inmortal, prefiera ser sin alma, amens, y vivir sin razón,
+u05f0305 Todo lo cual es tan absurdo que apenas merece ser refutado, cue adeo absurda sunt, ut vix recenseri mereantur.
+
+[párrafo 53, prosa]
+u05f0306 Cuando se dice de algo que no merece siquiera refutación, tenedlo por seguro, o es una insigne necedad, y en este caso ni eso hay que decir de ella, o es algo formidable, es la clave misma del problema.
+u05f0307 Y así es en este caso.
+u05f0308 Porque sí, pobre judío portugués desterrado en Holanda, sí, que quien se convenza, sin rastro de duda, sin el más leve resquicio de incertidumbre salvadora,
+u05f0309 De que su alma no es inmortal, prefiera ser sin alma, amens, o irracional, o idiota, prefiera no haber nacido, no tiene nada, absolutamente nada de absurdo.
+u05f0310 Él, el pobre judío intelectualista definidor del amor intelectual y de la felicidad, ¿fué feliz?
+u05f0311 Porque este y no otro es el problema.
+u05f0312 ¿De qué te sirve saber definir la compunción, si no la sientes? dice el Kémpis.
+u05f0313 Y, ¿de que te sirve meterte a definir la felicidad si no logra uno con ello ser feliz?
+u05f0314 Aquí encaja aquel terrible cuento de Dideró sobre el eunuco que, para mejor poder escoger esclavas con destino al harén del soldán, su dueño, quiso recibir lecciones de estética de un marsellés.
+u05f0315 A la primera lección, fisiológica, brutal y carnalmente fisiológica, exclamó el eunuco compungido: ¡Está visto que yo nunca sabré estética!
+u05f0316 Y así es; ni los eunucos sabrán nunca estética aplicada a la selección de mujeres hermosas, ni los puros racionalistas sabrán ética nunca,
+u05f0317 Ni llegarán a definir la felicidad, que es una cosa que se vive y se siente, y no una cosa que se razona y se define.
+
+[párrafo 54, prosa]
+u05f0318 Y ahí tenemos otro racionalista, éste no ya resignado y triste, como Spinoza, sino rebelde, y fingiéndose hipócritamente alegre cuando era no menos desesperado que el otro,
+u05f0319 Ahí tenéis a Níche, que inventó matemáticamente!!! aquel remedo de la inmortalidad del alma que se llama la vuelta eterna, y que es la más formidable tragi-comedia o comi-tragedia.
+u05f0320 Siendo el número de átomos o primeros elementos irreductibles finito, en el universo eterno tiene que volver alguna vez a darse una combinación como la actual y,
+u05f0321 Por lo tanto, tiene que repetirse un número eterno de veces lo que ahora pasa.
+u05f0322 Claro está, y así como volveré a vivir la vida que estoy viviendo, la he vivido ya infinitas veces, porque hay una eternidad hacia el pasado, a parte ante, como la habrá en el porvenir, a parte post.
+u05f0323 Pero se da el triste caso de que yo no me acuerdo de ninguna de mis existencias anteriores, ni es posible que me acuerde de ellas, pues dos cosas absoluta y totalmente idénticas no son sino una sola.
+u05f0324 En vez de suponer que vivimos en un universo finito, de un número finito de primeros elementos componentes irreductibles,
+u05f0325 Suponed que vivamos en un universo infinito, sin límite en el espacio, la cual infinitud concreta no es menos inconcebible que la eternidad concreta,
+u05f0326 En el tiempo, y entonces resultará que este nuestro sistema, el de la vía láctea, se repite infinitas veces en el infinito del espacio, y que estoy yo viviendo infinitas vidas, todas exactamente idénticas.
+u05f0327 Una broma, como veis, pero no menos cómica, es decir, no menos trágica que la de Níche, la del león que se ríe.
+u05f0328 ¿Y de qué se ríe el león?
+u05f0329 Yo creo que de rabia, porque no acaba de consolarle eso de que ha sido ya el mismo león antes y que volverá a serlo.
+
+[párrafo 55, prosa]
+u05f0330 Pero es que tanto Spinoza como Níche eran, sí, racionalistas, cada uno de ellos a su modo; pero no eran eunucos espirituales; tenían corazón, sentimiento y, sobre todo, hambre, un hambre loca de eternidad, de inmortalidad.
+u05f0331 El eunuco corporal no siente la necesidad de reproducirse carnalmente, en cuerpo, y el eunuco espiritual tampoco siente el hambre de perpetuarse.
+
+[párrafo 56, prosa]
+u05f0332 Cierto es que hay quienes aseguran que con la razón les basta, y nos aconsejan desistamos de querer penetrar en lo impenetrable.
+u05f0333 Mas de éstos que dicen no necesitar de fe alguna en vida personal eterna para encontrar alicientes de vida y móviles de acción, no sé qué pensar.
+u05f0334 También un ciego de nacimiento puede asegurarnos que no siente gran deseo de gozar del mundo de la visión, ni mucha angustia por no haberlo gozado,
+u05f0335 Y hay que creerle, pues de lo totalmente desconocido no cabe anhelo por aquello de nihil volitum cuin precognitum,
+u05f0336 No cabe querer sino lo de antes conocido; pero el que alguna vez en su vida o en sus mocedades o temporalmente ha llegado a abrigar la fe en la inmortalidad del alma, no puedo persuadirme a creer que se aquiete sin ella.
+u05f0337 Y en este respecto apenas cabe entre nosotros la ceguera de nacimiento, como no sea por una extraña aberración.
+u05f0338 Que aberración y no otra cosa es el hombre mera y exclusivamente racional.
+
+[párrafo 57, prosa]
+u05f0339 Más sinceros, mucho más sinceros son los que dicen: De eso no se debe hablar, que es perder el tiempo y enervar la voluntad,
+u05f0340 Cumplamos aquí con nuestro deber, y sea luego lo que fuere; pero esta sinceridad oculta una más profunda insinceridad.
+u05f0341 ¿Es que acaso con decir: De eso no se debe hablar, se consigue que uno no piense en ello?
+u05f0342 ¿Que se enerva la voluntad?...
+u05f0343 ¿Y qué?
+u05f0344 ¿Que nos incapacita para una acción humana?
+u05f0345 ¿Y qué?
+u05f0346 Es muy cómodo decirle al que tiene una enfermedad mortal, que le condena a corta vida y lo sabe, que no piense en ello.
+
+[párrafo 58, verso]
+u05f0347 Mélio oprándo obliár, sénsa indagárlo, cuésto enórme mistér de luniverso!
+
+[párrafo 59, prosa]
+u05f0348 ¡Mejor obrando olvidar, sin indagarlo, este enorme misterio del universo! escribió Cardúchi en su Idilio maremmano,
+u05f0349 El mismo Cardúchi que al final de su oda Sobre el monte Mario nos habló de que la tierra, madre del alma fugitiva, ha de llevar en torno al sol gloria y dolor.
+
+[párrafo 60, verso]
+u05f0350 Hasta que bajo el Ecuador rendida, a las llamadas del calor que huye,
+u05f0351 La ajada prole una mujer tan sólo, tenga y un hombre,
+u05f0352 Que erguidos entre trozos de montañas, en muertos bosques, lívidos, con ojos.
+u05f0353 Vítreos te vean sobre inmenso hielo, ¡oh sol, ponerte!
+
+[párrafo 61, prosa]
+u05f0354 ¿Pero es posible trabajar en algo serio y duradero, olvidando el enorme misterio del universo y sin inquirirlo?
+u05f0355 ¿Es posible contemplarlo todo con alma serena, según la piedad lucreciana, pensando que un día no se ha de reflejar eso todo en conciencia humana alguna?
+
+[párrafo 62, prosa]
+u05f0356 ¿Sois felices? pregunta Caín en el poema baironiano a Lucifer, príncipe de los intelectuales, y éste le responde: Somos poderosos; y Caín replica: ¿Sois felices? y entonces el gran Intelectual le dice: No; ¿lo eres tú?
+u05f0357 Y más adelante este mismo Luzbel dice a Áda, hermana y mujer de Caín: Escoge entre el Amor y la Ciencia, pues no hay otra elección.
+u05f0358 Y en este mismo estupendo poema, al decir Caín que el árbol de la ciencia del bien y del mal era un árbol mentiroso, porque no sabemos nada,
+u05f0359 Y su prometida ciencia fué al precio de la muerte, Luzbel le replica: Puede ser que la muerte conduzca al más alto conocimiento.
+u05f0360 Es decir, a la nada.
+
+[párrafo 63, prosa]
+u05f0361 En todos estos pasajes donde he traducido ciencia, dice lord Báiron nólech, conocimiento,
+u05f0362 El francés sáiens y el alemán vísenshaft, al que muchos enfrentan la uísdom, sayés francesa y váisjait alemana, la sabiduría.
+u05f0363 La ciencia llega, pero la sabiduría se retarda, y trae un pecho cargado, lleno de triste experiencia, avanzando hacia la quietud de su descanso.
+
+[párrafo 64, prosa]
+u05f0364 Nólech cams, bat uísdom línguers, and ji bers a léiden brest, ful of sad ecspíriens, múving toúord de stílnes of jis rest,
+
+[párrafo 65, prosa]
+u05f0365 Dice otro lord, Ténison, en su lócsli jol.
+u05f0366 ¿Y qué es esta sabiduría, que hay que ir a buscarla principalmente en los poetas, dejando la ciencia?
+u05f0367 Está bien que se diga, con Mátiu Árnold, en su prólogo a los poemas de Uérdsuerz, que la poesía es la realidad, y la filosofía la ilusión,
+u05f0368 La razón es siempre la razón, y la realidad la realidad, lo que se puede probar que existe fuera de nosotros, consuélenos o desespérenos.
+
+[párrafo 66, prosa]
+u05f0369 No sé por qué tanta gente se escandalizó o hizo que se escandalizaba cuando Brunetiér volvió a proclamar la bancarrota de la ciencia.
+u05f0370 Porque la ciencia, en cuanto sustitutiva de la religión, y la razón en cuanto sustitutiva de la fe, han fracasado siempre.
+u05f0371 La ciencia podrá satisfacer, y de hecho satisface en una medida creciente, nuestras crecientes necesidades lógicas o mentales, nuestro anhelo de saber y conocer la verdad,
+u05f0372 Pero la ciencia no satisface nuestras necesidades afectivas y volitivas, nuestra hambre de inmortalidad, y lejos de satisfacerla, contradícela.
+u05f0373 La verdad racional y la vida están en contraposición.
+u05f0374 ¿Y hay acaso otra verdad que la verdad racional?
+
+[párrafo 67, prosa]
+u05f0375 Debe quedar, pues, sentado, que la razón, la razón humana, dentro de sus límites, no sólo no prueba racionalmente que el alma sea inmortal y que la conciencia humana haya de ser en la serie de los tiempos venideros indestructible,
+u05f0376 Sino que prueba más bien, dentro de sus límites, repito, que la conciencia individual no puede persistir después de la muerte del organismo corporal de que depende.
+u05f0377 Y esos límites, dentro de los cuales digo que la razón humana prueba esto, son los límites de la racionalidad, de lo que conocemos comprobadamente.
+u05f0378 Fuera de ellos está lo irracional, que es lo mismo que se la llame sobre-racional que infra-racional o contra-racional; fuera de ellos está el absurdo de Tertuliano, el imposible del certum est, cuia imposibile est.
+u05f0379 Y ese absurdo no puede apoyarse sino en la más absoluta incertidumbre.
+
+[párrafo 68, prosa]
+u05f0380 La disolución racional termina en disolver la razón misma, en el más absoluto escepticismo, en el fenomenalismo de Jium o en el contingencialismo absoluto de Stiúart Mil, éste el más consecuente y lógico de los positivistas.
+u05f0381 El triunfo supremo de la razón, facultad analítica, esto es, destructiva y disolvente, es poner en duda su propia validez.
+u05f0382 Cuando hay una úlcera en el estómago, acaba éste por digerirse a sí mismo.
+u05f0383 Y la razón acaba por destruir la validez inmediata y absoluta del concepto de verdad y del concepto de necesidad.
+u05f0384 Ambos conceptos son relativos; ni hay verdad ni hay necesidad absolutas.
+u05f0385 Llamamos verdadero a un concepto que concuerda con el sistema general de nuestros conceptos todos, verdadera a una percepción que no contradice al sistema de nuestras percepciones; verdad es coherencia.
+u05f0386 Y en cuanto al sistema todo, al conjunto, como no hay fuera de él nada para nosotros conocido, no cabe decir que sea o no verdadero.
+u05f0387 El universo es imaginable que sea en sí, fuera de nosotros, muy de otro modo que como a nosotros se nos aparece, aunque ésta sea una suposición que carezca de todo sentido racional.
+u05f0388 Y en cuanto a la necesidad, ¿la hay absoluta?
+u05f0389 Necesario no es sino lo que es y en cuanto es, pues en otro sentido más trascendente, ¿qué necesidad absoluta, lógica, independiente del hecho de que el universo existe, hay de que haya universo ni cosa alguna?
+
+[párrafo 69, prosa]
+u05f0390 El absoluto relativismo, que no es ni más ni menos que el escepticismo, en el sentido más moderno de esta denominación, es el triunfo supremo de la razón raciocinante.
+
+[párrafo 70, prosa]
+u05f0391 Ni el sentimiento logra hacer del consuelo verdad, ni la razón logra hacer de la verdad consuelo,
+u05f0392 Pero esta segunda, la razón, procediendo sobre la verdad misma, sobre el concepto mismo de realidad, logra hundirse en un profundo escepticismo.
+u05f0393 Y en este abismo encuéntrase el escepticismo racional con la desesperación sentimental, y de este encuentro es de donde sale una base, ¡terrible base! de consuelo.
+u05f0394 Vamos a verlo.
+
+[párrafo 71, nota]
+u05f9101 Nota diez. Pragmatism, a new name for some old ways of thinking.
+u05f9102 Popular lectures on philosophy by William Yéims, mil novecientos siete.
+
+[párrafo 72, nota]
+u05f9103 Nota once. Arthur Penrhyn Stánli, Lectures on the history of the Eastern Church.
+
+[párrafo 73, nota]
+u05f9104 Nota doce. Traduzco aquí por espíritu el francés esprit, aunque acaso fuera mejor traducir inteligencia.
+u05f9105 Así como tampoco nuestra voz felicidad corresponde por entero al bonheur francés, tal vez mejor: dicha, ni necesidad a besoin.
+
+[párrafo 74, nota]
+u05f9106 Nota trece. Gustavo Flobér, Correspondance.
+u05f9107 Troisième série, mil ochocientos cincuenta y cuatro a mil ochocientos sesenta y nueve.
+u05f9108 París, MDCCCCX.
+
+[párrafo 75, nota]
+u05f9109 Nota catorce. La traducción es mía, y figura en mi tomo de Poesías.

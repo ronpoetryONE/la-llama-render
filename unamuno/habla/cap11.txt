@@ -1,0 +1,755 @@
+# 11. El problema práctico
+
+[párrafo 0, titulo]
+u11f9003 Capítulo once.
+u11f9004 El problema práctico.
+
+[párrafo 1, prosa]
+u11f0001 Lom e perisábl. il se pé; me perisón an resistán, e, si le neán nu se reservé, ne fesón pa ke se suá in yistís.
+
+[párrafo 2, prosa]
+u11f0002 Senancúr: Óberman, carta noventa.
+
+[párrafo 3, prosa]
+u11f0003 Varias veces, en el errabundo curso de estos ensayos, he definido, a pesar de mi horror a las definiciones, mi propia posición frente al problema que vengo examinando,
+u11f0004 Pero sé que no faltará nunca el lector insatisfecho, educado en un dogmatismo cualquiera, que se dirá: Este hombre no se decide, vacila,
+u11f0005 Ahora parece afirmar una cosa, y luego la contraria, está lleno de contradicciones; no le puedo encasillar; ¿qué es?
+u11f0006 Pues eso, uno que afirma contrarios, un hombre de contradicción y de pelea, como de sí mismo decía Job: uno que dice una cosa con el corazón y la contraria con la cabeza, y que hace de esta lucha su vida.
+u11f0007 Más claro, ni el agua que sale de la nieve de las cumbres.
+
+[párrafo 4, prosa]
+u11f0008 Se me dirá que esta es una posición insostenible, que hace falta un cimiento en que cimentar nuestra acción y nuestras obras,
+u11f0009 Que no cabe vivir de contradicciones, que la unidad y la claridad son condiciones esenciales de la vida y del pensamiento, y que se hace preciso unificar éste.
+u11f0010 Y seguimos siempre en lo mismo.
+u11f0011 Porque es la contradicción íntima precisamente lo que unifica mi vida y le da razón práctica de ser.
+
+[párrafo 5, prosa]
+u11f0012 O más bien es el conflicto mismo, es la misma apasionada incertidumbre lo que unifica mi acción y me hace vivir y obrar.
+
+[párrafo 6, prosa]
+u11f0013 Pensamos para vivir, he dicho; pero acaso fuera más acertado decir que pensamos porque vivimos, y que la forma de nuestro pensamiento responde a la de nuestra vida.
+u11f0014 Una vez más tengo que repetir que nuestras doctrinas éticas y filosóficas en general no suelen ser sino la justificación a posteriori de nuestra conducta, de nuestros actos.
+u11f0015 Nuestras doctrinas suelen ser el medio que buscamos para explicar y justificar a los demás y a nosotros mismos nuestro propio modo de obrar.
+u11f0016 Y nótese que no sólo a los demás, sino a nosotros mismos.
+u11f0017 El hombre, que no sabe en rigor por qué hace lo que hace y no otra cosa, siente la necesidad de darse cuenta de su razón de obrar, y la forja.
+u11f0018 Los que creemos móviles de nuestra conducta no suelen ser sino pretextos.
+u11f0019 La misma razón que uno cree que le impulsa a cuidarse para prolongar su vida, es la que en la creencia de otro le lleva a éste a pegarse un tiro.
+
+[párrafo 7, prosa]
+u11f0020 No puede, sin embargo, negarse que los razonamientos, las ideas, no influyan en los actos humanos, y aun a las veces los determinen por un proceso análogo al de la sugestión en un hipnotizado,
+u11f0021 Y es por la tendencia que toda idea, que no es sino un acto incoado o abortado, tiene a resolverse en acción.
+u11f0022 Esta noción es la que llevó a Fuyé a lo de las ideas-fuerzas.
+u11f0023 Pero son de ordinario fuerzas que acomodamos a otras más íntimas y mucho menos conscientes.
+
+[párrafo 8, prosa]
+u11f0024 Mas dejando por ahora todo esto, quiero establecer que la incertidumbre, la duda, el perpetuo combate con el misterio de nuestro final destino,
+u11f0025 La desesperación mental y la falta de sólido y estable fundamento dogmático, pueden ser base de moral.
+
+[párrafo 9, prosa]
+u11f0026 El que basa o cree basar su conducta, interna o externa, de sentimiento o de acción, en un dogma o principio teórico que estima incontrovertible,
+u11f0027 Corre riesgo de hacerse un fanático, y, además, el día en que se le quebrante o afloje ese dogma, su moral se relaja.
+u11f0028 Si la tierra que cree firme vacila, él, ante el terremoto, tiembla, porque no todos somos el estoico ideal a quien le hieren impávido las ruinas del orbe hecho pedazos.
+u11f0029 Afortunadamente, le salvará lo que hay debajo de sus ideas.
+u11f0030 Pues al que os diga que si no estafa y pone cuernos a su más íntimo amigo, es porque teme al infierno, podéis asegurar que, si dejase de creer en éste, tampoco lo haría, inventando entonces otra explicación cualquiera.
+u11f0031 Y esto en honra del género humano.
+
+[párrafo 10, prosa]
+u11f0032 Pero al que cree que navega, tal vez sin rumbo, en balsa movible y anegable, no ha de inmutarle el que la balsa se le mueva bajo los pies y amenace hundirse.
+u11f0033 Este tal cree obrar, no porque estime su principio de acción verdadero, sino para hacerlo tal, para probarse su verdad, para crearse su mundo espiritual.
+
+[párrafo 11, prosa]
+u11f0034 Mi conducta ha de ser la mejor prueba, la prueba moral de mi anhelo supremo; y si no acabo de convencerme, dentro de la última e irremediable incertidumbre, de la verdad de lo que espero, es que mi conducta no es bastante pura.
+u11f0035 No se basa, pues, la virtud en el dogma, sino éste en aquélla, y es el mártir el que hace la fe más que la fe el mártir.
+u11f0036 No hay seguridad y descanso, los que se pueden lograr en esta vida, esencialmente insegura y fatigosa, sino en una conducta apasionadamente buena.
+
+[párrafo 12, prosa]
+u11f0037 Es la conducta, la práctica, la que sirve de prueba a la doctrina, a la teoría.
+u11f0038 El que quiera hacer la voluntad de Él, de Aquel que me envió, dice Jesús, conocerá si es la doctrina de Dios o si hablo por mí mismo, Juan, siete, diecisiete,
+u11f0039 Y es conocido aquello de Pascál de: empieza por tomar agua bendita, y acabarás creyendo.
+u11f0040 En esta misma línea pensaba Juan Jacobo Móser, el pietista,
+u11f0041 Que ningún ateo o naturalista tiene derecho a considerar infundada la religión cristiana mientras no haya hecho la prueba de cumplir con sus prescripciones y mandamientos, véase Ríchel, gueshíjte des pietísmus, libro siete, cuarenta y tres.
+
+[párrafo 13, prosa]
+u11f0042 ¿Cuál es nuestra verdad cordial y antirracional?
+u11f0043 La inmortalidad del alma humana, la de la persistencia sin término alguno de nuestra conciencia, la de la finalidad humana del Universo.
+u11f0044 ¿Y cuál su prueba moral?
+u11f0045 Podemos formularla así: obra de modo que merezcas a tu propio juicio y a juicio de los demás la eternidad, que te hagas insustituíble, que no merezcas morir.
+u11f0046 O tal vez así: obra como si hubieses de morirte mañana, pero para sobrevivir y eternizarte.
+u11f0047 El fin de la moral es dar finalidad humana, personal, al Universo; descubrir la que tenga, si es que la tiene, y descubrirla obrando.
+
+[párrafo 14, prosa]
+u11f0048 Hace ya más de un siglo, en mil ochocientos cuatro, el más hondo y más intenso de los hijos espirituales del patriarca Rusó, el más trágico de los sentidores franceses, sin excluir a Pascál,
+u11f0049 Senancúr, en la carta noventa de las que constituyen aquella inmensa monodia de su Óberman escribió las palabras que van como lema a la cabeza de este capítulo: El hombre es perecedero.
+u11f0050 Puede ser, mas perezcamos resistiendo, y si es la nada lo que nos está reservado, no hagamos que sea esto justicia.
+u11f0051 Cambiad esta sentencia de su forma negativa en la positiva diciendo,
+u11f0052 Y si es la nada lo que nos está reservado, hagamos que sea una injusticia esto, y tendréis la más firme base de acción para quien no pueda o no quiera ser un dogmático.
+
+[párrafo 15, prosa]
+u11f0053 Lo irreligioso, lo demoniaco, lo que incapacita para la acción o nos deja sin defensa ideal contra nuestras malas tendencias, es el pesimismo aquel que pone Guéte en boca de Mefistófeles cuando le hace decir,
+u11f0054 Todo lo que nace merece hundirse, den áles vas entshtét ist vert das es tsugrúnde guet.
+u11f0055 Este es el pesimismo que los hombres llamamos malo, y no aquel otro que ante el temor de que todo al cabo se aniquile, consiste en deplorarlo y en luchar contra ese temor.
+u11f0056 Mefistófeles afirma que todo lo que nace merece hundirse, aniquilarse, pero no que se hunda o se aniquile, y nosotros afirmamos que todo cuanto nace merece elevarse, eternizarse, aunque nada de ello lo consiga.
+u11f0057 La posición moral es la contraria.
+
+[párrafo 16, prosa]
+u11f0058 Sí, merece eternizarse todo, absolutamente todo, hasta lo malo mismo, pues lo que llamamos malo, al eternizarse perdería su maleza, perdiendo su temporalidad.
+u11f0059 Que la esencia del mal está en su temporalidad, en que no se enderece a fin último y permanente.
+
+[párrafo 17, prosa]
+u11f0060 Y no estaría acaso de más decir aquí algo de esa distinción, una de las más confusas que hay,
+u11f0061 Entre lo que suele llamarse pesimismo y el optimismo, confusión no menor que la que reina al distinguir el individualismo del socialismo.
+u11f0062 Apenas cabe ya darse cuenta de qué sea eso del pesimismo.
+
+[párrafo 18, prosa]
+u11f0063 Hoy precisamente acabo de leer en de néishon, número de Julio seis, mil novecientos doce, un editorial titulado Un infierno dramático, a dramátic inférno,
+u11f0064 Referente a una traducción inglesa de obras de Stríndberg, y en él se empieza con estas juiciosas observaciones: Si hubiera en el mundo un pesimismo sincero y total, sería por necesidad silencioso.
+u11f0065 La desesperación que encuentra voz es un modo social, es el grito de angustia que un hermano lanza a otro cuando van ambos tropezando por un valle de sombras que está poblado de camaradas.
+u11f0066 En su angustia atestigua que hay algo bueno en la vida, porque presupone simpatía...
+u11f0067 La congoja real, la desesperación sincera, es muda y ciega; no escribe libros ni siente impulso alguno a cargar a un universo intolerable con un monumento más duradero que el bronce.
+u11f0068 En este juicio hay, sin duda, un sofisma, porque el hombre a quien de veras le duele, llora y hasta grita, aunque esté solo y nadie le oiga, para desahogarse, si bien esto acaso provenga de hábitos sociales.
+u11f0069 Pero el león aislado en el desierto, ¿no ruge si le duele una muela?
+u11f0070 Mas aparte esto, no cabe negar el fondo de verdad de esas reflexiones.
+u11f0071 El pesimismo que protesta y se defiende, no puede decirse que sea tal pesimismo.
+u11f0072 Y desde luego no lo es, en rigor, el que reconoce que nada debe hundirse aunque se hunda todo, y lo es el que declara que se debe hundir todo aunque no se hunda nada.
+
+[párrafo 19, prosa]
+u11f0073 El pesimismo, además, adquiere varios valores.
+u11f0074 Hay un pesimismo eudemonístico o económico, y es el que niega la dicha; le hay ético, y es el que niega el triunfo del bien moral,
+u11f0075 Y le hay religioso, que es el que desespera de la finalidad humana del Universo, de que el alma individual se salve para la eternidad.
+
+[párrafo 20, prosa]
+u11f0076 Todos merecen salvarse, pero merece ante todo y sobre todo la inmortalidad, como en mi anterior capítulo dejé dicho, el que apasionadamente y hasta contra razón la desea.
+u11f0077 Un escritor inglés que se dedica a profeta, lo que no es raro en su tierra, Wels, en su libro antisipéishons, nos dice que los hombres activos y capaces,
+u11f0078 De toda clase de confesiones religiosas de hoy en día, tienden en la práctica a no tener para nada en cuenta, tu disrigárd, oltuguéder, la cuestión de la inmortalidad.
+u11f0079 Y es por lo que las confesiones religiosas de esos hombres activos y capaces a que Wels se refiere, no suelen pasar de ser una mentira, y una mentira sus vidas si quieren basarlas sobre religión.
+u11f0080 Mas acaso en el fondo no sea eso que afirma Wels tan verdadero como él y otros se figuran.
+u11f0081 Esos hombres activos y capaces viven en el seno de una sociedad empapada en principios cristianos,
+u11f0082 Bajo unas instituciones y unos sentimientos sociales que el cristianismo fraguó y la fe en la inmortalidad del alma es en sus almas como un río soterraño,
+u11f0083 Al que ni se ve ni se oye, pero cuyas aguas riegan las raíces de las acciones y de los propósitos de esos hombres.
+
+[párrafo 21, prosa]
+u11f0084 Hay que confesar que no hay, en rigor, fundamento más sólido para la moralidad que el fundamento de la moral católica.
+u11f0085 El fin del hombre es la felicidad eterna, que consiste en la visión y goce de Dios por los siglos de los siglos.
+u11f0086 Ahora, en lo que marra es en la busca de los medios conducentes a ese fin; porque hacer depender la consecución de la felicidad eterna de que se crea o no que el Espíritu Santo procede del Padre y del Hijo,
+u11f0087 Y no sólo de Aquél, o de que Jesús fué Dios y todo lo de la unión hipostática, o hasta siquiera de que haya Dios, resulta, a poco que se piense en ello, una monstruosidad.
+u11f0088 Un Dios humano, el único que podemos concebir, no rechazaría nunca al que no pudiese creer en Él con la cabeza, y no en su cabeza, sino en su corazón, dice el impío que no hay Dios, es decir, que no quiere que le haya.
+u11f0089 Si a alguna creencia pudiera estar ligada la consecución de la felicidad eterna, sería a la creencia en esa misma felicidad y en que sea posible.
+
+[párrafo 22, prosa]
+u11f0090 ¿Y qué diremos de aquello otro del emperador de los pedantes, de aquello de que no hemos venido al mundo a ser felices, sino a cumplir nuestro deber?
+u11f0091 Vir sint nijt auf der velt, um glíklij tsu sáin, sóndern um únsere shúldijkait tsu tun. Si estamos en el mundo para algo.
+u11f0092 Um étvas, ¿de dónde puede sacarse ese para, sino del fondo mismo de nuestra voluntad, que pide felicidad y no deber como fin último?
+u11f0093 Y si a ese para se le quiere dar otro valor, un valor objetivo que diría cualquier pedante saduceo, entonces hay que reconocer que la realidad objetiva,
+u11f0094 La que quedaría aunque la humanidad desapareciese, es tan indiferente a nuestro deber como a nuestra dicha, se le da tan poco de nuestra moralidad como de nuestra felicidad.
+u11f0095 No sé que Júpiter, Urano o Sirio se dejen alterar en su curso, porque cumplamos o no con nuestro deber, más que por que seamos o no felices.
+
+[párrafo 23, prosa]
+u11f0096 Consideraciones éstas que habrán de parecer de una ridícula vulgaridad y superficialidad de diletante, a los pedantes esos.
+u11f0097 El mundo intelectual se divide en dos clases: diletantes de un lado y pedantes de otro.
+u11f0098 ¡Qué le hemos de hacer!
+u11f0099 El hombre moderno es el que se resigna a la verdad y a ignorar el conjunto de la cultura, y si no, véase lo que al respecto dice Víndelband en su estudio sobre el sino de Jélderlin, prelúdien, uno.
+u11f0100 Sí, esos hombres culturales se resignan, pero quedamos unos cuantos pobrecitos salvajes que no nos podemos resignar.
+u11f0101 No nos resignamos a la idea de haber de desaparecer un día, y la crítica del gran Pedante no nos consuela.
+
+[párrafo 24, prosa]
+u11f0102 Lo sensato, a lo sumo, es aquello de Galileo Galilei, cuando decía: Dirá alguien acaso que es acerbísimo el dolor de la pérdida de la vida, más yo diré que es menor que los otros,
+u11f0103 Pues quien se despoja de la vida, prívase al mismo tiempo de poder quejarse no ya de esa, mas de cualquier otra pérdida.
+u11f0104 Sentencia de un humorismo, no sé si consciente o inconsciente en Galileo, pero trágico.
+
+[párrafo 25, prosa]
+u11f0105 Y volviendo atrás, digo que si a alguna creencia pudiera estar ligada la consecución de la felicidad eterna, sería a la creencia en la posibilidad de su realización.
+u11f0106 Mas en rigor, ni aun esto.
+u11f0107 El hombre razonable dice en su cabeza: No hay otra vida después de ésta, pero sólo el impío lo dice en su corazón.
+u11f0108 Mas aun a este mismo impío, que no es acaso sino un desesperado, ¿va un Dios humano a condenarle por su desesperación?
+u11f0109 Harta desgracia tiene con ella.
+
+[párrafo 26, prosa]
+u11f0110 Pero de todos modos, tomemos el lema calderoniano en su La vida es sueño,
+
+[párrafo 27, prosa]
+u11f0111 Que estoy soñando y que quiero obrar bien, pues no se pierde el hacer bien aun en sueños.
+
+[párrafo 28, prosa]
+u11f0112 ¿De veras no se pierde?
+u11f0113 ¿Lo sabía Calderón?
+
+[párrafo 29, prosa]
+u11f0114 Y añadía,
+
+[párrafo 30, verso]
+u11f0115 Acudamos a lo eterno, que es la fama vividora.
+u11f0116 Donde ni duermen las dichas, ni las grandezas reposan.
+
+[párrafo 31, prosa]
+u11f0117 ¿De veras?
+u11f0118 ¿Lo sabía Calderón?
+
+[párrafo 32, prosa]
+u11f0119 Calderón tenía fe, robusta fe católica; pero al que no puede tenerla, al que no puede creer en lo que don Pedro Calderón de la Barca creía, le queda siempre lo de Óberman.
+
+[párrafo 33, prosa]
+u11f0120 Hagamos que la nada, si es que nos está reservada, sea una injusticia; peleemos contra el destino, y aun sin esperanza de victoria; peleemos contra él quijotescamente.
+
+[párrafo 34, prosa]
+u11f0121 Y no sólo se pelea contra él anhelando lo irracional, sino obrando de modo que nos hagamos insustituíbles,
+u11f0122 Acuñando en los demás nuestra marca y cifra, obrando sobre nuestros prójimos para dominarlos; dándonos a ellos, para eternizarnos en lo posible.
+
+[párrafo 35, prosa]
+u11f0123 Ha de ser nuestro mayor esfuerzo el de hacernos insustituíbles, el de hacer una verdad práctica el hecho teórico, si es que esto de hecho teórico no envuelve una contradicción in adiecto,
+u11f0124 De que es cada uno de nosotros único e irreemplazable, de que no pueda llenar otro el hueco que dejemos al morirnos.
+
+[párrafo 36, prosa]
+u11f0125 Cada hombre es, en efecto, único e insustituíble; otro yo no puede darse; cada uno de nosotros, nuestra alma, no nuestra vida, vale por el Universo todo.
+u11f0126 Y digo el espíritu y no la vida, porque el valor, ridículamente excesivo, que conceden a la vida humana los que no creyendo en realidad en el espíritu, es decir, en su inmortalidad personal,
+u11f0127 Peroran contra la guerra y contra la pena de muerte, verbigracia, es un valor que se lo conceden precisamente por no creer de veras en el espíritu, a cuyo servicio está la vida.
+u11f0128 Porque sólo sirve la vida en cuanto a su dueño y señor, el espíritu, sirve, y si el dueño perece con la sierva, ni uno ni otra valen gran cosa.
+
+[párrafo 37, prosa]
+u11f0129 Y el obrar de modo que sea nuestra aniquilación una injusticia, que nuestros hermanos, hijos y los hijos de nuestros hermanos y sus hijos, reconozcan que no debimos haber muerto, es algo que está al alcance de todos.
+
+[párrafo 38, prosa]
+u11f0130 El fondo de la doctrina de la redención cristiana, es que sufrió pasión y muerte el único hombre, esto es, el Hombre, el Hijo del Hombre, o sea el Hijo de Dios, que no mereció por su inocencia haberse muerto,
+u11f0131 Y que esta divina víctima propiciatoria se murió para resucitar y resucitarnos, para librarnos de la muerte aplicándonos sus méritos y enseñándonos el camino de la vida.
+u11f0132 Y el Cristo que se dió todo a sus hermanos en humanidad sin reservarse nada, es el modelo de acción.
+
+[párrafo 39, prosa]
+u11f0133 Todos, es decir, cada uno puede y debe proponerse dar de sí todo cuanto puede dar, más aún de lo que puede dar, excederse, superarse a sí mismo, hacerse insustituíble, darse a los demás para recogerse de ellos.
+u11f0134 Y cada cual en su oficio, en su vocación civil.
+u11f0135 La palabra oficio, oficium, significa obligación, deber, pero en concreto, y eso debe significar siempre en la práctica.
+u11f0136 Sin que se deba tratar acaso tanto de buscar aquella vocación que más crea uno que se le acomoda y cuadra, cuanto de hacer vocación del menester en que la suerte o la Providencia o nuestra voluntad nos han puesto.
+
+[párrafo 40, prosa]
+u11f0137 El más grande servicio acaso que Lutero ha rendido a la civilización cristiana, es el de haber establecido el valor religioso de la propia profesión civil,
+u11f0138 Quebrantando la noción monástica y medieval de la vocación religiosa, noción envuelta en nieblas pasionales e imaginativas y engendradora de terribles tragedias de vida.
+u11f0139 Si se entrara por los claustros a inquirir qué sea eso de la vocación de pobres hombres a quienes el egoísmo de sus padres les encerró de pequeñitos en la celda de un noviciado,
+u11f0140 Y de repente despiertan a la vida del mundo, ¡si es que despiertan alguna vez!
+u11f0141 O los que en un trabajo de propia sugestión se engañaron.
+u11f0142 Y Lutero, que lo vió de cerca y lo sufrió, pudo entender y sentir el valor religioso de la profesión civil que a nadie liga por votos perpetuos.
+
+[párrafo 41, prosa]
+u11f0143 Cuanto respecto a las vocaciones de los cristianos nos dice el Apóstol en el capítulo cuatro de su Epístola a los Efesios, hay que trasladarlo a la vida civil, ya que hoy entre nosotros el cristiano.
+u11f0144 Sépalo o no y quiéralo o no, es el ciudadano, y en el caso en que él, el Apóstol exclamó: ¡soy ciudadano romano! exclamaríamos cada uno de nosotros, aun los ateos: ¡soy cristiano!
+u11f0145 Y ello exige civilizar el cristianismo, esto es, hacerlo civil deseclesiastizándolo, que fué la labor de Lutero, aunque luego él, por su parte, hiciese iglesia.
+
+[párrafo 42, prosa]
+u11f0146 De ráit man in de ráit pléis, dice una sentencia inglesa: el hombre que conviene en el puesto que le conviene.
+u11f0147 A lo que cabe replicar: ¡zapatero, a tus zapatos!
+u11f0148 ¿Quién sabe el puesto que mejor conviene a uno y para el que está más apto?
+u11f0149 ¿Lo sabe él mejor que los demás?
+u11f0150 ¿Lo saben los demás mejor que él?
+u11f0151 ¿Quién mide capacidades y aptitudes?
+u11f0152 Lo religioso es, sin duda, tratar de hacer que sea nuestra vocación el puesto en que nos encontramos, y, en último caso, cambiarlo por otro.
+
+[párrafo 43, prosa]
+u11f0153 Este de la propia vocación, es acaso el más grave y más hondo problema social, el que está en la base de todos ellos.
+u11f0154 La llamada por antonomasia cuestión social, es acaso más que un problema de reparto de riquezas, de productos del trabajo, un problema de reparto de vocaciones, de modos de producir.
+u11f0155 No por la aptitud, casi imposible de averiguar sin ponerla antes a prueba y no bien especificada en cada hombre, ya que para la mayoría de los oficios el hombre no nace,
+u11f0156 Sino que se hace, no por la aptitud especial, sino por razones sociales, políticas, rituales, se ha venido determinando el oficio de cada uno.
+u11f0157 En unos tiempos y países las castas religiosas y la herencia; en otros, las gildas y gremios; luego, la máquina, la necesidad casi siempre, la libertad casi nunca.
+u11f0158 Y llega lo trágico de ello a esos oficios de lenocinio en que se gana la vida vendiendo el alma, en que el obrero trabaja a conciencia no ya de la inutilidad,
+u11f0159 Sino de la perversidad social de su trabajo, fabricando el veneno que ha de ir matándole, el arma acaso con que asesinarán a sus hijos.
+u11f0160 Éste, y no el del salario, es el problema más grave.
+
+[párrafo 44, prosa]
+u11f0161 En mi vida olvidaré un espectáculo que pude presenciar en la ría de Bilbao, mi pueblo natal.
+u11f0162 Martillaba a sus orillas no sé qué cosa, en un astillero, un obrero, y hacíalo a desgana, como quien no tiene fuerzas o no va sino a pretextar su salario, cuando de pronto se oye un grito de una mujer: ¡Socorro!
+u11f0163 Y era que un niño cayó a la ría.
+u11f0164 Y aquel hombre se trasformó en un momento, y con una energía, presteza y sangre fría admirables, se aligeró de ropa y se echó al agua a salvar al pequeñuelo.
+
+[párrafo 45, prosa]
+u11f0165 Lo que da acaso su menor ferocidad al movimiento socialista agrario es que el gañán del campo, aunque no gane más ni viva mejor que el obrero industrial o minero, tiene una más clara conciencia del valor social de su trabajo.
+u11f0166 No es lo mismo sembrar trigo que sacar diamantes de la tierra.
+
+[párrafo 46, prosa]
+u11f0167 Y acaso el mayor progreso social consiste en una cierta indiferenciación del trabajo, en la facilidad de dejar uno para tomar otro, no ya acaso más lucrativo, sino más noble, porque hay trabajos más y menos nobles.
+u11f0168 Mas suele suceder con triste frecuencia, que ni el que ocupa una profesión y no la abandona suele preocuparse de hacer vocación religiosa de ella, ni el que la abandona y va en busca de otra lo hace con religiosidad de propósito.
+
+[párrafo 47, prosa]
+u11f0169 Y, ¿no conocéis, acaso, casos en que uno, fundado en que el organismo profesional a que pertenece y en que trabaja está mal organizado y no funciona como debiera,
+u11f0170 Se hurta al cumplimiento estricto de su deber, a pretexto de otro deber más alto?
+u11f0171 ¿No llaman a este cumplimiento ordenancismo y no hablan de burocracia y de fariseísmo de funcionarios?
+u11f0172 Y ello suele ser a las veces como si un militar inteligente y muy estudioso, que se ha dado cuenta de las deficiencias de la organización bélica de su patria, y se las ha denunciado a sus superiores y tal vez al público.
+u11f0173 Cumpliendo en ello su deber, se negara a ejecutar en campaña una operación que se le ordenase,
+u11f0174 Por estimarla de escasísima probabilidad de buen éxito, o tal vez de seguro fracaso mientras no se corrigiesen aquellas deficiencias.
+u11f0175 Merecía ser fusilado.
+u11f0176 Y en cuanto a lo de fariseísmo...
+
+[párrafo 48, prosa]
+u11f0177 Y queda siempre un modo de obedecer mandando, un modo de llevar a cabo la operación que se estima absurda, corrigiendo su absurdidad, aunque sólo sea con la propia muerte.
+u11f0178 Cuando en mi función burocrática me he encontrado alguna vez con alguna disposición legislativa que por su evidente absurdidad estaba en desuso, he procurado siempre aplicarla.
+u11f0179 Nada hay peor que una pistola cargada en un rincón, y de la que no se usa; llega un niño, se pone a jugar con ella y mata a su padre.
+u11f0180 Las leyes en desuso son las más terribles de las leyes, cuando el desuso viene de lo malo de la ley.
+
+[párrafo 49, prosa]
+u11f0181 Y esto no son vaguedades, y menos en nuestra tierra.
+u11f0182 Porque mientras andan algunos por acá buscando yo no sé qué deberes y responsabilidades ideales, esto es, ficticios,
+u11f0183 Ellos mismos no ponen su alma toda en aquel menester inmediato y concreto de que viven, y los demás, la inmensa mayoría,
+u11f0184 No cumplen con su oficio sino para eso que se llama vulgarmente cumplir, para cumplir, frase terriblemente inmoral,
+u11f0185 Para salir del paso, para hacer que se hace, para dar pretexto y no justicia al emolumento, sea de dinero o de otra cosa.
+
+[párrafo 50, prosa]
+u11f0186 Aquí tenéis un zapatero que vive de hacer zapatos, y que los hace con el esmero preciso para conservar su clientela y no perderla.
+u11f0187 Ese otro zapatero vive en un plano espiritual algo más elevado, pues que tiene el amor propio del oficio,
+u11f0188 Y por pique o pundonor se esfuerza en pasar por el mejor zapatero de la ciudad o del reino, aunque esto no le dé ni más clientela ni más ganancia, y sí solo más renombre y prestigio.
+u11f0189 Pero hay otro grado aún mayor de perfeccionamiento moral en el oficio de la zapatería, y es tender a hacerse para con sus parroquianos el zapatero único e insustituíble,
+u11f0190 El que de tal modo les haga el calzado que tengan que echarle de menos cuando se les muera, se les muera, y no sólo se muera, y piensen ellos,
+u11f0191 Sus parroquianos, que no debía haberse muerto, y esto así porque les hizo calzado pensando en ahorrarles toda molestia y que no fuese el cuidado de los pies lo que les impidiera vagar a la contemplación de las más altas verdades,
+u11f0192 Les hizo el calzado por amor a ellos y por amor a Dios en ellos, se lo hizo por religiosidad.
+
+[párrafo 51, prosa]
+u11f0193 Adrede he escogido este ejemplo, que acaso os parezca pedestre.
+u11f0194 Y es porque el sentimiento, no ya ético, sino religioso, de nuestras respectivas zapaterías, anda muy bajo.
+
+[párrafo 52, prosa]
+u11f0195 Los obreros se asocian, forman sociedades cooperativas y de resistencia, pelean muy justa y noblemente por el mejoramiento de su clase; pero no se ve que esas asociaciones influyan gran cosa en la moral del oficio.
+u11f0196 Han llegado a imponer a los patronos el que éstos tengan que recibir al trabajo a aquellos que la sociedad obrera respectiva designe en cada caso, y no a otros; pero de la selección técnica de los designados se cuidan bien poco.
+u11f0197 Ocasiones hay en que apenas si le cabe al patrono rechazar al inepto por su ineptitud, pues defienden ésta sus compañeros.
+u11f0198 Y cuando trabajan, lo hacen a menudo, no más que por cumplir, por pretextar el salario, cuando no lo hacen mal aposta para perjudicar al amo, que se dan casos de ello.
+
+[párrafo 53, prosa]
+u11f0199 En aparente justificación de todo lo cual cabe decir que los patronos por su parte, cien veces más culpables que sus obreros,
+u11f0200 Maldito si se cuidan ni de pagar mejor al que mejor trabaja, ni de fomentar la educación general y técnica del obrero, ni mucho menos de la bondad intrínseca del producto.
+u11f0201 La mejora de este producto que debía ser en sí, aparte de razones de concurrencia industrial y mercantil, en bien de los consumidores,
+u11f0202 Por caridad, lo capital, no lo es ni para patronos ni para obreros, y es que ni aquéllos ni éstos sienten religiosamente su oficio social.
+u11f0203 Ni unos ni otros quieren ser instituíbles.
+u11f0204 Mal que se agrava con esa desdichada forma de sociedades y empresas industriales anónimas, donde con la firma personal, se pierde hasta aquella vanidad de acreditarla que sustituye al anhelo de eternizarse.
+u11f0205 Con la individualidad concreta, cimiento de toda religión, desaparece la religiosidad del oficio.
+
+[párrafo 54, prosa]
+u11f0206 Y lo que se dice de patronos y obreros, se dice mejor de cuantos a profesiones liberales se dedican y de los funcionarios públicos.
+u11f0207 Apenas si hay servidor del Estado que sienta la religiosidad de su menester oficial y público.
+u11f0208 Nada más turbio, nada más confuso entre nosotros que el sentimiento de los deberes para con el Estado, sentimiento que oblitera aún más la Iglesia católica, que por lo que al Estado hace, es en rigor de verdad, anarquista.
+u11f0209 Entre sus ministros no es raro hallar quienes defiendan la licitud moral del matute y del contrabando, como si el que matuteando o contrabandeando desobedece a la autoridad legalmente constituída que lo prohibe,
+u11f0210 No pecara contra el cuarto mandamiento de la ley de Dios, que al mandar honrar padre y madre, manda obedecer a esa autoridad legal en cuanto ordene que no sea contrario, como no lo es el imponer esos tributos, a la ley de Dios.
+
+[párrafo 55, prosa]
+u11f0211 Son muchos los que, considerando el trabajo como un castigo, por aquello de comerás el pan con el sudor de tu frente,
+u11f0212 No estiman el trabajo del oficio civil sino bajo su aspecto económico político y a lo sumo bajo su aspecto estético.
+u11f0213 Para estos tales, entre los que se encuentran principalmente los jesuítas, hay dos negocios: el negocio inferior y pasajero de ganarnos la vida,
+u11f0214 De ganar el pan para nosotros y nuestros hijos de una manera honrada, y sabida es la elasticidad de la honradez, y el gran negocio de nuestra salvación, de ganarnos la gloria eterna.
+u11f0215 Aquel trabajo inferior o mundano no es menester llevarlo sino en cuanto sin engaño ni grave detrimento de nuestros prójimos,
+u11f0216 Nos permita vivir decorosamente a la medida de nuestro rango social, pero de modo que nos vaque el mayor tiempo posible para atender al otro gran negocio.
+u11f0217 Y hay quienes elevándose un poco sobre esa concepción, más que ética, económica, del trabajo de nuestro oficio civil, llegan hasta una concepción y un sentimiento estéticos de él,
+u11f0218 Que se cifran en adquirir lustre y renombre en nuestro oficio, y hasta en hacer de él arte por el arte mismo, por la belleza.
+u11f0219 Pero hay que elevarse aún más, a un sentimiento ético de nuestro oficio civil que deriva y desciende de nuestro sentimiento religioso, de nuestra hambre de eternización.
+u11f0220 El trabajar cada uno en su propio oficio civil, puesta la vista en Dios, por amor a Dios, lo que vale decir por amor a nuestra eternización, es hacer de ese trabajo una obra religiosa.
+
+[párrafo 56, prosa]
+u11f0221 El texto aquel de comerás el pan con el sudor de tu frente, no quiere decir que condenase Dios al hombre al trabajo, sino a la penosidad de él.
+u11f0222 Al trabajo mismo no pudo condenarle, porque es el trabajo el único consuelo práctico de haber nacido.
+u11f0223 Y la prueba de que no le condenó al trabajo mismo está, para un cristiano, en que al ponerle en el Paraíso, antes de la caída,
+u11f0224 Cuando se hallaba aún en su estado de inocencia, dice la Escritura que le puso en él para que lo guardase y lo labrase, Génesis, dos, quince.
+u11f0225 Y de hecho, ¿en qué iba a pasar el tiempo en el Paraíso si no lo trabajaba?
+u11f0226 ¿Y es que acaso la visión beatífica misma no es una especie de trabajo?
+
+[párrafo 57, prosa]
+u11f0227 Y aun cuando el trabajo fuese nuestro castigo, deberíamos tender a hacer de él, del castigo mismo, nuestro consuelo y nuestra redención,
+u11f0228 Y de abrazarnos a alguna cruz, no hay para cada uno otra mejor que la cruz del trabajo de su propio oficio civil.
+u11f0229 Que no nos dijo el Cristo toma mi cruz y sígueme, sino toma tu cruz y sígueme; cada uno la suya, que la del Salvador él solo la lleva.
+u11f0230 Y no consiste, por lo tanto, la imitación de Cristo en aquel ideal monástico que resplandece en el libro que lleva el nombre vulgar del Kémpis,
+u11f0231 Ideal sólo aplicable a un muy limitado número de personas, y, por lo tanto, anticristiano, sino que imitar a Cristo es tomar cada uno su cruz,
+u11f0232 La cruz de su propio oficio civil, como Cristo tomó la suya, la de su oficio, civil también a la par que religioso,
+u11f0233 Y abrazarse a ella y llevarla puesta la vista en Dios y tendiendo a hace una verdadera oración de los actos propios de ese oficio.
+u11f0234 Haciendo zapatos y por hacerlos, se puede ganar la gloria si se esfuerza el zapatero en ser como zapatero perfecto como es perfecto nuestro Padre celestial.
+
+[párrafo 58, prosa]
+u11f0235 Ya Furié, el soñador socialista, soñaba con hacer el trabajo atrayente en sus falansterios por la libre elección de las vocaciones y por otros medios.
+u11f0236 El único es la libertad.
+u11f0237 El encanto del juego de azar, que es trabajo, ¿de qué depende sino de que se somete uno libremente a la libertad de la Naturaleza, esto es, al azar?
+u11f0238 Y no nos perdamos en un cotejo entre el trabajo y el deporte.
+
+[párrafo 59, prosa]
+u11f0239 Y el sentimiento de hacernos insustituíbles, de no merecer la muerte, de hacer que nuestra aniquilación, si es que nos está reservada, sea una injusticia,
+u11f0240 No sólo debe llevarnos a cumplir religiosamente, por amor a Dios y a nuestra eternidad y eternización, nuestro propio oficio, sino a cumplirlo apasionadamente, trágicamente si se quiere.
+u11f0241 Debe llevarnos a esforzarnos por sellar a los demás con nuestro sello, por perpetuarnos en ellos y en sus hijos, dominándolos, por dejar en todo imperecedera nuestra cifra.
+u11f0242 La más fecunda moral es la moral de la imposición mutua.
+
+[párrafo 60, prosa]
+u11f0243 Ante todo, cambiar en positivos los mandamientos que en forma negativa nos legó la Ley Antigua.
+u11f0244 Y así donde se nos dijo: ¡no mentirás! entender que nos dice: ¡dirás siempre la verdad, oportuna o inoportunamente! aunque sea cada uno de nosotros, y no los demás, quien juzgue en cada caso de esa oportunidad.
+u11f0245 Y donde se nos dijo: ¡no matarás! entender: ¡darás vida y la acrecentarás!
+u11f0246 Y donde: ¡no hurtarás! que dice: ¡acrecentarás la riqueza pública!
+u11f0247 Y donde: ¡no cometerás adulterio! esto: ¡darás a tu tierra y al cielo hijos sanos, fuertes y buenos!
+u11f0248 Y así todo lo demás.
+
+[párrafo 61, prosa]
+u11f0249 El que no pierda su vida, no la logrará.
+u11f0250 Entrégate, pues, a los demás, pero para entregarte a ellos domínalos primero.
+u11f0251 Pues no cabe dominar sin ser dominado.
+u11f0252 Cada uno se alimenta de la carne de aquel a quien devora.
+u11f0253 Para dominar al prójimo, hay que conocerlo y quererlo.
+u11f0254 Tratando de imponerle mis ideas, es como recibo las suyas.
+u11f0255 Amar al prójimo, es querer que sea como yo, que sea otro yo, es decir, es querer yo ser él; es querer borrar la divisoria entre él y yo, suprimir el mal.
+u11f0256 Mi esfuerzo por imponerme a otro, por ser y vivir yo en él y de él, por hacerle mío, que es lo mismo que hacerme suyo, es lo que da sentido religioso a la colectividad, a la solidaridad humana.
+
+[párrafo 62, prosa]
+u11f0257 El sentimiento de solidaridad parte de mí mismo; como soy sociedad, necesito adueñarme de la sociedad humana,
+u11f0258 Como soy un producto social, tengo que socializarme y de mí voy a Dios, que soy yo proyectado al Todo, y de Dios a cada uno de mis prójimos.
+
+[párrafo 63, prosa]
+u11f0259 De primera intención protesto contra el inquisidor y a él prefiero el comerciante que viene a colocarme sus mercancías,
+u11f0260 Pero si recogido en mí mismo lo pienso mejor, veré que aquél, el inquisidor, cuando es de buena intención, me trata como a un hombre,
+u11f0261 Como a un fin en sí, pues si me molesta es por el caritativo deseo de salvar mi alma, mientras que el otro no me considera sino como a un cliente,
+u11f0262 Como a un medio, y su indulgencia y tolerancia no es en el fondo sino la más absoluta indiferencia respecto a mi destino.
+u11f0263 Hay mucha más humanidad en el inquisidor.
+
+[párrafo 64, prosa]
+u11f0264 Como suele haber mucha más humanidad en la guerra que no en la paz.
+u11f0265 La no resistencia al mal implica resistencia al bien, y aun fuera de la defensiva, la ofensiva misma es lo más divino acaso de lo humano.
+u11f0266 La guerra es escuela de fraternidad y lazo de amor; es la guerra la que, por el choque y la agresión mutua, ha puesto en contacto a los pueblos, y les ha hecho conocerse y quererse.
+u11f0267 El más puro y más fecundo abrazo de amor que se den entre sí los hombres, es el que sobre el campo de batalla se dan el vencedor y el vencido.
+u11f0268 Y aun el odio depurado que surge de la guerra es fecundo.
+u11f0269 La guerra es, en su más estricto sentido, la santificación del homicidio; Caín se redime como general de ejércitos.
+u11f0270 Y si Caín no hubiese matado a su hermano Abel, habría acaso muerto a manos de éste.
+u11f0271 Dios se reveló sobre todo en la guerra; empezó siendo el Dios de los ejércitos, y uno de los mayores servicios de la cruz es el de defender en la espada la mano que esgrime ésta.
+
+[párrafo 65, prosa]
+u11f0272 Fué Caín el fratricida, el fundador del Estado, dicen los enemigos de éste.
+u11f0273 Y hay que aceptarlo y volverlo en gloria del Estado, hijo de la guerra.
+u11f0274 La civilización empezó el día en que un hombre, sujetando a otro y obligándole a trabajar para los dos, pudo vagar a la contemplación del mundo y obligar a su sometido a trabajos de lujo.
+u11f0275 Fué la esclavitud lo que permitió a Platón especular sobre la república ideal, y fué la guerra la que trajo la esclavitud.
+u11f0276 No en vano es Atena la diosa de la guerra y de la ciencia.
+u11f0277 Pero, ¿será menester repetir una vez más estas verdades tan obvias, mil veces desatendidas y que otras mil vuelven a renacer?
+
+[párrafo 66, prosa]
+u11f0278 El precepto supremo que surge del amor a Dios y la base de toda moral es éste: entrégate por entero: da tu espíritu para salvarlo, para eternizarlo.
+u11f0279 Tal es el sacrificio de vida.
+
+[párrafo 67, prosa]
+u11f0280 Y el entregarse supone, lo he de repetir, imponerse.
+u11f0281 La verdadera moral religiosa es en el fondo agresiva, invasora.
+
+[párrafo 68, prosa]
+u11f0282 El individuo en cuanto individuo, el miserable individuo que vive preso del instinto de conservación y de los sentidos, no quiere sino conservarse, y todo su hipo es que no penetren los demás en su esfera,
+u11f0283 Que no le inquieten, que no le rompan la pereza, a cambio de lo cual, o para dar ejemplo y norma, renuncia a penetrar él en los otros, a romperles la pereza, a inquietarles, a apoderarse de ellos.
+u11f0284 El no hagas a otro lo que para ti no quieras, lo traduce él así: yo no me meto con los demás; que no se metan los demás conmigo.
+u11f0285 Y se achica y se engurruña y perece en esta avaricia espiritual y en esta moral repulsiva del individualismo anárquico: cada uno para sí.
+u11f0286 Y como cada uno no es él mismo, mal puede ser para sí.
+
+[párrafo 69, prosa]
+u11f0287 Mas así que el individuo se siente en la sociedad, se siente en Dios, y el instinto de perpetuación le enciende en amor a Dios y en caridad dominadora,
+u11f0288 Busca perpetuarse en los demás, perennizar su espíritu, eternizarlo, desclavar a Dios, y sólo anhela sellar su espíritu en los demás espíritus y recibir el sello de éstos.
+u11f0289 Es que se sacudió de la pereza y de la avaricia espirituales.
+
+[párrafo 70, prosa]
+u11f0290 La pereza, se dice, es la madre de todos los vicios, y la pereza, en efecto, engendra los dos vicios, la avaricia y la envidia, que son a su vez fuente de todos los demás.
+u11f0291 La pereza es el peso de la materia, de suyo inerte, en nosotros, y esa pereza, mientras nos dice que trata de conservarnos por el ahorro, en realidad no trata sino de amenguarnos, de anonadarnos.
+
+[párrafo 71, prosa]
+u11f0292 Al hombre o le sobra materia o le sobra espíritu, o mejor dicho, o siente hambre de espíritu, esto es, de eternidad, o hambre de materia, resignación a anonadarse.
+u11f0293 Cuando le sobra espíritu y siente hambre de más de él, lo vierte y derrama fuera, y al derramarlo, se le acrecienta con lo de los demás,
+u11f0294 Y, por el contrario, cuando, avaro de sí mismo, se recoge en sí pensando mejor conservarse, acaba por perderlo todo, y le ocurre lo que al que recibió un solo talento: lo enterró para no perderlo, y se quedó sin él.
+u11f0295 Porque al que tiene, se le dará; pero al que no tiene sino poco, hasta eso poco le será quitado.
+
+[párrafo 72, prosa]
+u11f0296 Sed perfectos como vuestro Padre celestial lo es, se nos dijo, y este terrible precepto, terrible porque la perfección infinita del Padre nos es inasequible, debe ser nuestra suprema norma de conducta.
+u11f0297 El que no aspire a lo imposible, apenas hará nada hacedero que valga la pena.
+u11f0298 Debemos aspirar a lo imposible, a la perfección absoluta e infinita, y decir al Padre: ¡Padre, no puedo: ayuda a mi impotencia!
+u11f0299 Y él lo hará en nosotros.
+
+[párrafo 73, prosa]
+u11f0300 Y ser perfecto es serlo todo, es ser yo y ser todos los demás, es ser humanidad, es ser universo.
+u11f0301 Y no hay otro camino para ser todo lo demás sino darse a todo, y cuando todo sea en todo, todo será en cada uno de nosotros.
+u11f0302 La apocatástasis es más que un ensueño místico, es una norma de acción, es un faro de altas hazañas.
+
+[párrafo 74, prosa]
+u11f0303 De donde la moral invasora, dominadora, agresiva, inquisidora, si queréis.
+u11f0304 Porque la caridad verdadera es invasora, y consiste en meter mi espíritu en los demás espíritus,
+u11f0305 En darles mi dolor como pábulo y consuelo a sus dolores, en despertar con mi inquietud sus inquietudes, en aguzar su hambre de Dios con mi hambre de Él.
+u11f0306 La caridad no es brezar y adormecer a nuestros hermanos en la inercia y modorra de la materia, sino despertarles en la zozobra y el tormento del espíritu.
+
+[párrafo 75, prosa]
+u11f0307 A las catorce obras de misericordia que se nos enseñó en el Catecismo de la doctrina cristiana, habría que añadir a las veces una más, y es la de despertar al dormido.
+u11f0308 A las veces por lo menos, y desde luego cuando el dormido duerme al borde de una sima, el despertarle es mucho más misericordioso que enterrarle después de muerto, pues dejemos que los muertos entierren a sus muertos.
+u11f0309 Bien se dijo aquello de quien bien te quiera, te hará llorar, y la caridad suele hacer llorar.
+u11f0310 El amor que no mortifica, no merece tan divino nombre, decía el encendido apóstol portugués fray.
+u11f0311 Thomé de Jesus, trabállos de yesús, parte primera; el de esta jaculatoria: ¡Oh fuego infinito, oh amor eterno, que si no tienes donde abraces y te alargues y muchos corazones a que quemes lloras!
+u11f0312 El que ama al prójimo, le quema el corazón, y el corazón, como la leña fresca, cuando se quema, gime y destila lágrimas.
+
+[párrafo 76, prosa]
+u11f0313 Y el hacer eso es generosidad, una de las dos virtudes madres que surgen cuando se vence a la inercia, a la pereza.
+u11f0314 Las más de nuestras miserias vienen de avaricia espiritual.
+
+[párrafo 77, prosa]
+u11f0315 El remedio al dolor, que es, dijimos, el choque de la conciencia en la inconsciencia no es hundirse en ésta, sino elevarse a aquélla y sufrir más.
+u11f0316 Lo malo del dolor se cura con más dolor, con más alto dolor.
+u11f0317 No hay que darse opio, sino poner vinagre y sal en la herida del alma, porque cuando te duermas y no sientas ya el dolor, es que no eres.
+u11f0318 Y hay que ser.
+u11f0319 No cerréis, pues, los ojos a la Esfinge acongojadora, sino miradla cara a cara, y dejad que os coja y os masque en su boca de cien mil dientes venenosos y os trague.
+u11f0320 Veréis qué dulzura cuando os haya tragado, qué dolor más sabroso.
+
+[párrafo 78, prosa]
+u11f0321 Y a esto se va prácticamente por la moral de la imposición mutua.
+u11f0322 Los hombres deben tratar de imponerse los unos a los otros, de darse mutuamente sus espíritus, de sellarse mutuamente las almas.
+
+[párrafo 79, prosa]
+u11f0323 Es cosa que da en qué pensar eso de que hayan llamado a la moral cristiana moral de esclavos, ¿quiénes?
+u11f0324 ¡Los anarquistas!
+u11f0325 El anarquismo sí que es moral de esclavos, pues sólo el esclavo canta a la libertad anárquica.
+u11f0326 ¡Anarquismo, no! sino panarquismo; no aquello de ni Dios ni amo, sino todos dioses y amos todos, todos esforzándose por divinizarse, por inmortalizarse.
+u11f0327 Y para ello dominando a los demás.
+
+[párrafo 80, prosa]
+u11f0328 ¡Y hay tantos modos de dominar!
+u11f0329 A las veces, hasta pasivamente, al parecer al menos, se cumple con esta ley de vida.
+u11f0330 El acomodarse al ámbito, el imitar, el ponerse uno en lugar de otro, la simpatía, en fin, además de ser una manifestación de la unidad de la especie, es un modo de expansionarse, de ser otro.
+u11f0331 Ser vencido, o por lo menos aparecer vencido, es muchas veces vencer; tomar lo de otro, es un modo de vivir en él.
+
+[párrafo 81, prosa]
+u11f0332 Y es que al decir dominar, no quiero decir como el tigre.
+u11f0333 También domina el zorro por la astucia, y la liebre huyendo, y la víbora por su veneno, y el mosquito por su pequeñez, y el calamar por su tinta con que oscurece el ámbito y huye.
+u11f0334 Y nadie se escandalice de esto, pues el mismo Padre de todos, que dió fiereza, garras y fauces al tigre, dió astucia al zorro, patas veloces a la liebre, veneno a la víbora, pequeñez al mosquito y tinta al calamar.
+u11f0335 Y no consiste la nobleza o innobleza en las armas de que se use, pues cada especie, y hasta cada individuo, tiene las suyas, sino en cómo se las use, y, sobre todo, en el fin para que uno las esgrima.
+
+[párrafo 82, prosa]
+u11f0336 Y entre las armas de vencer hay también la de la paciencia y la resignación apasionadas, llenas de actividad y de anhelos anteriores.
+u11f0337 Recordad aquel estupendo soneto del gran luchador, del gran inquietador puritano Juan Mílton, el secuaz de Crómuel y cantor de Satanás,
+u11f0338 El que al verse ciego y considerar su luz apagada e inútil en él aquel talento cuya ocultación es muerte, oye que la Paciencia le dice,
+u11f0339 Dios no necesita ni de obra de hombre ni de sus dones; quienes mejor llevan su blando yugo, le sirven mejor; su estado es regio,
+u11f0340 Miles hay que se lanzan a su señal y corren sin descanso tierras y mares, pero también le sirven los que no hacen sino estarse y aguardar.
+
+[párrafo 83, prosa]
+u11f0341 Déi ólso serv ju ónli stand and uéit. Sí, también le sirven los que sólo se están aguardándole, pero es cuando le aguardan apasionadamente, hambrientamente, llenos de anhelo de inmortalidad en Él.
+
+[párrafo 84, prosa]
+u11f0342 Y hay que imponerse, aunque sólo sea por la paciencia.
+u11f0343 Mi vaso es pequeño, pero bebo en mi vaso, decía un poeta egoísta y de un pueblo de avaros.
+u11f0344 No, en mi vaso beben todos, quiero que todos beban de él; se lo doy, y mi vaso crece, según el número de los que en él beben, y todos, al poner en él sus labios, dejan allí algo de su espíritu.
+u11f0345 Y bebo también de los vasos de los demás, mientras ellos beben del mío.
+u11f0346 Porque cuanto más soy de mí mismo, y cuanto soy más yo mismo, más soy de los demás; de la plenitud de mí mismo me vierto a mis hermanos, y al verterme a ellos, ellos entran en mí.
+
+[párrafo 85, prosa]
+u11f0347 Sed perfectos como vuestro Padre, se nos dijo, y nuestro Padre es perfecto porque es Él, y es cada uno de sus hijos que en él viven, son y se mueven.
+u11f0348 Y el fin de la perfección, es que seamos todos una sola cosa, Juan, diecisiete, veintiuno, todos un cuerpo en Cristo, Romanos, doce, cinco, y que,
+u11f0349 Al cabo, sujetas todas las cosas al Hijo, el Hijo mismo se sujete a su vez a quien le sujetó todo para que Dios sea todo en todos.
+u11f0350 Y esto es hacer que el Universo sea conciencia; hacer de la Naturaleza sociedad, y sociedad humana.
+u11f0351 Y entonces se le podrá a Dios llamar Padre a boca llena.
+
+[párrafo 86, prosa]
+u11f0352 Ya sé que los que dicen que la ética es ciencia, dirán que todo esto que vengo exponiendo no es más que retórica; pero cada cual tiene su lenguaje y su pasión.
+u11f0353 Es decir, el que la tiene, y el que no tiene pasión, de nada le sirve tener ciencia.
+
+[párrafo 87, prosa]
+u11f0354 Y a la pasión que se expresa por esta retórica, le llaman egotismo los de la ciencia ética, y el tal egotismo es el único verdadero remedio del egoísmo,
+u11f0355 De la avaricia espiritual, del vicio de conservarse y ahorrarse, y no de tratar de perennizarse dándose.
+
+[párrafo 88, prosa]
+u11f0356 No seas, y podrás más que todo lo que es, decía nuestro fray.
+u11f0357 Juan de los Ángeles en uno de sus Diálogos de la conquista del reino de Dios, Diálogo, tres, ocho; pero ¿qué quiere decir eso de no seas?
+u11f0358 ¿No querrá acaso decir paradójicamente, como a menudo en los místicos sucede, lo contrario de lo que tomado a la letra y a primera lección dice?
+u11f0359 ¿No es una inmensa paradoja, un gran contrasentido trágico, más bien, la moral toda de la sumisión y del quietismo?
+u11f0360 La moral monástica, la puramente monástica, ¿no es un absurdo?
+u11f0361 Y llamo aquí moral monástica a la del cartujo solitario, a la del eremita, que huye del mundo, llevándolo acaso consigo, para vivir sólo y a solas con un Dios sólo también y solitario,
+u11f0362 No a la del dominico inquisidor, que recorre la Provenza a quemar corazones de albigenses.
+
+[párrafo 89, prosa]
+u11f0363 ¡Que lo haga todo Dios!
+u11f0364 Dirá alguien; pero es que si el hombre se cruza de brazos, Dios se echa a dormir.
+
+[párrafo 90, prosa]
+u11f0365 Esa moral cartujana y la otra moral científica, la que sacan de la ciencia ética, ¡oh, la ética como ciencia!
+u11f0366 ¡la ética racional y racionalista!
+u11f0367 ¡pedantería de pedanterías y todo pedantería!, eso sí que puede ser egoísmo y frialdad de corazón.
+
+[párrafo 91, prosa]
+u11f0368 Hay quien dice aislarse con Dios para mejor salvarse, para mejor redimirse; pero es que la redención tiene que ser colectiva, pues que la culpa lo es.
+u11f0369 Lo religioso es la determinación de totalidad, y todo lo que está fuera de esto es engaño de los sentidos, por lo cual el mayor criminal es, en el fondo, inocente y un hombre bondadoso, un santo.
+u11f0370 Así Kírkegor, áuslutende, etcétera, dos, dos, cap cuatro, sección dos, A.
+
+[párrafo 92, prosa]
+u11f0371 ¿Y se comprende, por otra parte, que se quiera ganar la otra vida, la eterna, renunciando a ésta, a la temporal?
+u11f0372 Si algo es la otra vida, ha de ser continuación de ésta, y sólo como continuación, más o menos depurada, de ella la imagina nuestro anhelo, y si así es, cual sea esta vida del tiempo será la de la eternidad.
+
+[párrafo 93, prosa]
+u11f0373 Este mundo y el otro son como dos mujeres de un solo marido, que si agradas a la una, mueves a la otra a envidia, dice un pensador árabe; citado por Víndelband, das jáiligue, en el volumen dos de prelúdien,
+u11f0374 Mas tal pensamiento no ha podido brotar sino de quien no ha sabido resolver en una lucha fecunda, en una contradicción práctica, el conflicto trágico entre su espíritu y el mundo.
+u11f0375 Venga a nos el tu reino, nos enseñó el Cristo a pedir a su Padre, y no vayamos al tu reino,
+u11f0376 Y según las primitivas creencias cristianas, la vida eterna había de cumplirse sobre esta misma tierra, y como continuación de la de ella.
+u11f0377 Hombres y no ángeles se nos hizo, para que buscásemos nuestra dicha a través de la vida, y el Cristo de la fe cristiana no se angelizó, sino que se humanó, tomando cuerpo real y efectivo, y no apariencia de él para redimirnos.
+u11f0378 Y según esa misma fe, los ángeles, hasta los más encumbrados, adoran a la Virgen, símbolo supremo de la Humanidad terrena.
+u11f0379 No es, pues, el ideal angélico un ideal cristiano, y desde luego no lo es humano, ni puede serlo.
+u11f0380 Es, además, un ángel algo neutro, sin sexo y sin patria.
+
+[párrafo 94, prosa]
+u11f0381 No nos cabe sentir la otra vida, la vida eterna, lo he repetido ya varias veces, como una vida de contemplación angélica; ha de ser vida de acción.
+u11f0382 Decía Guéte que el hombre debe creer en la inmortalidad; tiene para ello un derecho conforme a su naturaleza.
+u11f0383 Y añadía así: La convicción de nuestra perduración me brota del concepto de la actividad.
+u11f0384 Si obro sin tregua hasta mi fin, la Naturaleza está obligada, so ist di natúr ferpflíjtet, a proporcionarme otra forma de existencia, ya que mi actual espíritu no puede soportar más.
+u11f0385 Cambiad lo de Naturaleza por Dios, y tendréis un pensamiento que no deja de ser cristiano,
+u11f0386 Pues los primeros padres de la Iglesia no creyeron que la inmortalidad del alma fuera un don natural, es decir, algo racional, sino un don divino de gracia.
+u11f0387 Y lo que es de gracia suele ser, en el fondo, de justicia, ya que la justicia es divina y gratuita, no natural.
+u11f0388 Y agregaba Guéte: No sabría empezar nada con una felicidad eterna; si no me ofreciera nuevas tareas y nuevas dificultades a que vencer.
+u11f0389 Y así es, la ociosidad contemplativa no es dicha.
+
+[párrafo 95, prosa]
+u11f0390 Mas, ¿no tendrá alguna justificación la moral eremítica, cartujana, la de la Tebaida?
+u11f0391 ¿No se podrá, acaso, decir que es menester se conserven esos tipos de excepción para que sirvan de eterno modelo a los otros?
+u11f0392 ¿No crían los hombres caballos de carrera, inútiles para todo otro menester utilitario, pero que mantienen la pureza de la sangre y son padres de excelentes caballos de tiro y de silla?
+u11f0393 ¿No hay, acaso, un lujo ético, no menos justificable que el otro?
+u11f0394 Pero, por otra parte, ¿no es esto, en el fondo, estética y no moral, y mucho menos religión?
+u11f0395 ¿No es que será estético y no religioso, ni siquiera ético, el ideal monástico contemplativo medieval?
+u11f0396 Y al fin los de entre aquellos solitarios que nos han contado sus coloquios a solas con Dios, han hecho una obra eternizadora, se han metido en las almas de los demás.
+u11f0397 Y ya sólo con eso, con que el claustro haya podido darnos un Écart, un Suso, un Taulero, un Ruisbroquio, un Juan de la Cruz, una Catalina de Siena, una Ángela de Foligno, una Teresa de Jesús, está justificado el claustro.
+
+[párrafo 96, prosa]
+u11f0398 Pero nuestras Órdenes españolas son, sobre todo, la de Predicadores, que Domingo de Guzmán instituyó para la obra agresiva de estirpar la herejía,
+u11f0399 La Compañía de Jesús, una milicia en medio del mundo, y con ello está dicho todo, la de las Escuelas Pías, para la obra también invasora de la enseñanza...
+u11f0400 Cierto es que se me dirá que también la reforma del Carmelo, Orden contemplativa que emprendió Teresa de Jesús, fué obra española.
+u11f0401 Sí, española fué, y en ella se buscaba libertad.
+
+[párrafo 97, prosa]
+u11f0402 Era el ansia de libertad, de libertad interior, en efecto, lo que en aquellos revueltos tiempos de Inquisición llevaba a las almas escogidas al claustro.
+u11f0403 Encarcelábanse para ser mejor libres.
+u11f0404 ¿No es linda cosa que una pobre monja de San José pueda llegar a enseñorear toda la tierra y elementos? decía en su Vida Santa Teresa.
+u11f0405 Era el ansia pauliniana de libertad, de sacudirse de la ley externa, que era bien dura, y, como decía el Maestro Fray Luis de León, bien cabezuda entonces.
+
+[párrafo 98, prosa]
+u11f0406 ¿Pero lograron libertad así?
+u11f0407 Es muy dudoso que la lograran, y hoy imposible.
+u11f0408 Porque la verdadera libertad no es esa de sacudirse de la ley externa; la libertad es la conciencia de la ley.
+u11f0409 Es libre no el que se sacude de la ley, sino el que se adueña de ella.
+u11f0410 La libertad hay que buscarla en medio del mundo que es donde vive la ley, y con la ley la culpa, su hija.
+u11f0411 De lo que hay que libertarse es de la culpa, que es colectiva.
+
+[párrafo 99, prosa]
+u11f0412 En vez de renunciar al mundo para dominarlo, ¿quién no conoce el instinto colectivo de dominación de las órdenes religiosas cuyos individuos renuncian al mundo?
+u11f0413 Lo que habría que hacer es dominar al mundo para poder renunciar a él.
+u11f0414 No buscar la pobreza y la sumisión, sino buscar la riqueza para emplearla en acrecentar la conciencia humana, y buscar el poder para servirse de él con el mismo fin.
+
+[párrafo 100, prosa]
+u11f0415 Es cosa curiosa que frailes y anarquistas se combatan entre sí, cuando en el fondo profesan la misma moral y tienen un tan íntimo parentesco unos con otros.
+u11f0416 Como que el anarquismo viene a ser una especie de monacato ateo, y más una doctrina religiosa que ética o económico social.
+u11f0417 Los unos parten de que el hombre nace malo, en pecado original, y la gracia le hace luego bueno, si es que le hace tal, y los otros de que nace bueno y la sociedad le pervierte luego.
+u11f0418 Y en resolución, lo mismo da una cosa que otra, pues en ambas se opone el individuo a la sociedad, y como si precediera, y, por lo tanto, hubiese de sobrevivir, a ella.
+u11f0419 Y las dos morales son morales de claustro.
+
+[párrafo 101, prosa]
+u11f0420 Y el que la culpa es colectiva no ha de servir para sacudirme de ella sobre los demás, sino para cargar sobre mí las culpas de los otros, las de todos,
+u11f0421 No para difundir mi culpa y anegarla en la culpa total, sino para hacer la culpa total mía; no para enajenar mi culpa, sino para ensimismarme y apropiarme, adentrándomela, la de todos.
+u11f0422 Y cada uno debe contribuir a curarla, por lo que otros no hacen.
+u11f0423 El que la sociedad sea culpable, agrava la culpa de cada uno.
+u11f0424 Alguien tiene que hacerlo, ¿pero por qué he de ser yo?; es la frase que repiten los débiles bien intencionados.
+u11f0425 Alguien tiene que hacerlo, ¿por qué no yo? es el grito de un serio servidor del hombre que afronta cara a cara un serio peligro.
+u11f0426 Entre estas dos sentencias median siglos enteros de evolución moral.
+u11f0427 Así dijo Mísis.
+u11f0428 Áni Bésant, en su autobiografía.
+u11f0429 Así dijo la teósofa.
+
+[párrafo 102, prosa]
+u11f0430 El que la sociedad sea culpable agrava la culpa de cada uno, y es más culpable el que más siente la culpa.
+u11f0431 Cristo, el inocente, como conocía mejor que nadie la intensidad de la culpa, era en un cierto sentido el más culpable.
+u11f0432 En él llegó a conciencia la divinidad de la humanidad y con ella su culpabilidad.
+u11f0433 Suele dar que reir a no pocos el leer de grandísimos santos que por pequeñísimas faltas, por faltas que hacen sonreirse a un hombre de mundo, se tuvieron por los más grandes pecadores.
+u11f0434 Pero la intensidad de la culpa no se mide por el acto externo, sino por la conciencia de ella, y a uno le causa agudísimo dolor lo que a otro apenas si un ligero cosquilleo.
+u11f0435 Y en un santo puede llegar la conciencia moral a tal plenitud y agudeza, que el más leve pecado le remuerda más que al mayor criminal su crimen.
+u11f0436 Y la culpa estriba en tener conciencia de ella, está en el que juzga y en cuanto juzga.
+u11f0437 Cuando uno comete un acto pernicioso creyendo de buena fe hacer una acción virtuosa, no podemos tenerle por moralmente culpable,
+u11f0438 Y cuando otro cree que es mala una acción indiferente o acaso beneficiosa, y la lleva a cabo, es culpable.
+u11f0439 El acto pasa, la intención queda, y lo malo del mal acto es que malea la intención, que haciendo mal a sabiendas se predispone uno a seguir haciéndolo, se oscurece la conciencia.
+u11f0440 Y no es lo mismo hacer el mal que ser malo.
+u11f0441 El mal oscurece la conciencia, y no sólo la conciencia moral, sino la conciencia general, la psíquica.
+u11f0442 Y es que es bueno cuanto exalta y ensancha la conciencia, y malo lo que la deprime y amengua.
+
+[párrafo 103, prosa]
+u11f0443 Y aquí acaso cabría aquello que ya Sócrates, según Platón, se proponía, y es si la virtud es ciencia.
+u11f0444 Lo que equivale a decir si la virtud es racional.
+
+[párrafo 104, prosa]
+u11f0445 Los eticistas, los de que la moral es ciencia, los que al leer todas estas divagaciones dirán,
+u11f0446 ¡retórica, retórica, retórica! creerán, me parece, que la virtud se adquiere por ciencia, por estudio racional, y hasta que las matemáticas nos ayudan a ser mejores.
+u11f0447 No lo sé, pero yo siento que la virtud, como la religiosidad, como el anhelo de no morirse nunca, y todo ello es la misma cosa en el fondo, se adquiere más bien por pasión.
+
+[párrafo 105, prosa]
+u11f0448 Pero y la pasión ¿qué es? se me dirá.
+u11f0449 No lo sé; o, mejor dicho, lo sé muy bien, porque la siento, y, sintiéndola no necesito definírmela.
+u11f0450 Es más aún: temo que si llego a definirla, dejaré de sentirla y de tenerla.
+u11f0451 La pasión es como el dolor, y como el dolor, crea su objeto.
+u11f0452 Es más fácil al fuego hallar combustible que al combustible fuego.
+
+[párrafo 106, prosa]
+u11f0453 Vaciedad y sofistería habrá de parecer esto, bien lo sé.
+u11f0454 Y se me dirá también que hay la ciencia de la pasión, y que hay la pasión de la ciencia, y que es en la esfera moral donde la razón y la vida se aunan.
+
+[párrafo 107, prosa]
+u11f0455 No lo sé, no lo sé, no lo sé...
+u11f0456 Y acaso esté yo diciendo en el fondo, aunque más turbiamente lo mismo que esos, los adversarios que me finjo para tener a quien combatir, dicen, sólo que más claro, más definida y más racionalmente.
+u11f0457 No lo sé, no lo sé...
+u11f0458 Pero sus cosas me hielan y me suenan a vaciedad afectiva.
+
+[párrafo 108, prosa]
+u11f0459 Y volviendo a lo mismo, ¿es la virtud ciencia?
+u11f0460 ¿Es la ciencia virtud?
+u11f0461 Porque son dos cosas distintas.
+u11f0462 Puede ser ciencia la virtud, ciencia de saber conducirse bien, sin que por eso toda otra ciencia sea virtud.
+u11f0463 Ciencia es la de Maquiavelo; y no puede decirse que su virtú sea virtud moral siempre.
+u11f0464 Sabido es, además, que no son mejores ni los más inteligentes, ni los más instruidos.
+
+[párrafo 109, prosa]
+u11f0465 No, no, no; ni la fisiología enseña a digerir, ni la lógica a discurrir, ni la estética a sentir la belleza o a expresarla, ni la ética a ser bueno.
+u11f0466 Y menos mal si no enseña a ser hipócrita; porque la pedantería, sea de lógica, sea de estética, sea de ética, no es en el fondo sino hipocresía.
+
+[párrafo 110, prosa]
+u11f0467 Acaso la razón enseña ciertas virtudes burguesas, pero no hace ni héroes ni santos.
+u11f0468 Porque santo es el que hace el bien no por el bien mismo, sino por Dios, por la eternización.
+
+[párrafo 111, prosa]
+u11f0469 Acaso, por otra parte, la cultura, es decir, la Cultura, ¡oh, la cultura!, obra sobre todo de filósofos y de hombres de ciencia, no la han hecho ni los héroes ni los santos.
+u11f0470 Porque los santos se han cuidado muy poco del progreso de la cultura humana; se cuidaron más bien de la salvación de las almas individuales de aquellos con quienes convivían.
+u11f0471 ¿Qué significa, por ejemplo, en la historia de la cultura humana nuestro San Juan de la Cruz, aquel frailecito incandescente, como se le ha llamado culturalmente, y no sé si cultamente, junto a Decárt?
+
+[párrafo 112, prosa]
+u11f0472 Todos esos santos, encendidos de religiosa caridad hacia sus prójimos, hambrientos de eternización propia y ajena,
+u11f0473 Que iban a quemar corazones ajenos, inquisidores acaso, todos esos santos, ¿qué han hecho por el progreso de la ciencia de la ética?
+u11f0474 ¿Inventó acaso alguno de ellos el imperativo categórico, como lo inventó el solterón de Kénigsberg, que si no fué santo mereció serlo?
+
+[párrafo 113, prosa]
+u11f0475 Quejábaseme un día el hijo de un gran profesor de ética, de uno a quien apenas si se le caía de la boca el imperativo ese, que vivía en una desoladora sequedad de espíritu, en un vacío interior.
+u11f0476 Y hube de decirle: Es que su padre de usted, amigo mío, tenía un río soterraño en el espíritu, una fresca corriente de antiguas creencias infantiles, de esperanzas de ultratumba,
+u11f0477 Y cuando creía alimentar su alma con el imperativo ese o con algo parecido, lo estaba en realidad alimentando con aquellas aguas de la niñez.
+u11f0478 Y a usted le ha dado la flor acaso de su espíritu, sus doctrinas racionales de moral, pero no la raíz, no lo soterraño, no lo irracional.
+
+[párrafo 114, prosa]
+u11f0479 ¿Por qué prendió aquí, en España, el krausismo y no el hegelianismo o el kantismo, siendo estos sistemas mucho más profundos, racional y filosóficamente, que aquél?
+u11f0480 Porque el uno nos le trajeron con raíces.
+u11f0481 El pensamiento filosófico de un pueblo o de una época es como su flor, es aquello que está fuera y está encima,
+u11f0482 Pero esa flor, o si se quiere fruto, toma sus jugos de las raíces de la planta, y las raíces, que están dentro y están debajo de tierra, son el sentimiento religioso.
+u11f0483 El pensamiento filosófico de Kant, suprema flor de la evolución mental del pueblo germánico, tiene sus raíces en el sentimiento religioso de Lutero,
+u11f0484 Y no es posible que el kantismo, sobre todo en su parte práctica, prendiese y diese flores y frutos en pueblos que ni habían pasado por la Reforma ni acaso podían pasar por ella.
+u11f0485 El kantismo es protestante, y nosotros, los españoles, somos fundamentalmente católicos.
+u11f0486 Y si Cráuse echó aquí algunas raíces, más que se cree, y no tan pasajeras como se supone, es porque Cráuse tenía raíces pietistas, y el pietismo, como lo demostró Ríchel en la historia de él, gueshíjte der pietísmus,
+u11f0487 Tiene raíces específicamente católicas, y significa en gran parte la invasión, o más bien la persistencia del misticismo católico en el seno del racionalismo protestante.
+u11f0488 Y así se explica que se krausizaran aquí hasta no pocos pensadores católicos.
+
+[párrafo 115, prosa]
+u11f0489 Y puesto que los españoles somos católicos, sepámoslo o no lo sepamos, queriéndolo o sin quererlo, y aunque alguno de nosotros presuma de racionalista o de ateo,
+u11f0490 Acaso nuestra más honda labor de cultura y lo que vale más que de cultura, de religiosidad, si es que no son lo mismo, es tratar de darnos clara cuenta de ese nuestro catolicismo subconsciente, social o popular.
+u11f0491 Y esto es lo que he tratado de hacer en esta obra.
+
+[párrafo 116, prosa]
+u11f0492 Lo que llamo el sentimiento trágico de la vida en los hombres y en los pueblos es por lo menos nuestro sentimiento trágico de la vida,
+u11f0493 El de los españoles y el pueblo español, tal y como se refleja en mi conciencia, que es una conciencia española, hecha en España.
+u11f0494 Y este sentimiento trágico de la vida es el sentimiento mismo católico de ella, pues el catolicismo y mucho más el popular, es trágico.
+u11f0495 El pueblo aborrece la comedia.
+u11f0496 El pueblo, cuando Pilato, el señorito, el distinguido, el esteta, racionalista si queréis, quiere darle comedia y le presenta al Cristo en irrisión diciéndole: ¡He aquí el hombre! se amotina y grita: ¡crucifícale!
+u11f0497 ¡crucifícale!
+u11f0498 No quiere comedia, sino tragedia.
+u11f0499 Y lo que el Dante, el gran católico, llamó comedia divina, es la más trágica tragedia que se haya escrito.
+
+[párrafo 117, prosa]
+u11f0500 Y como he querido en estos ensayos mostrar el alma de un español y en ella el alma española, he escatimado las citas de escritores españoles prodigando, acaso en exceso, las de los de otros países.
+u11f0501 Y es que todas las almas humanas son hermanas.
+
+[párrafo 118, prosa]
+u11f0502 Y hay una figura, una figura cómicamente trágica, una figura en que se ve todo lo profundamente trágico de la comedia humana,
+u11f0503 La figura de Nuestro Señor Don Quijote, el Cristo español, en que se cifra y encierra el alma inmortal de este mi pueblo.
+u11f0504 Acaso la pasión y muerte del Caballero de la Triste Figura es la pasión y muerte del pueblo español.
+u11f0505 Su muerte y su resurrección.
+u11f0506 Y hay una filosofía, y hasta una metafísica quijotesca, y una lógica y una ética quijotescas también, y una religiosidad, religiosidad católica española, quijotesca.
+u11f0507 Es la filosofía, es la lógica, es la ética, es la religiosidad que he tratado de esbozar y más de sugerir que de desarrollar en esta obra.
+u11f0508 Desarrollarlas racionalmente no; la locura quijotesca no consiente la lógica científica.
+
+[párrafo 119, prosa]
+u11f0509 Y ahora, antes de concluir, y despedirme de mis lectores, quédame hablar del papel que le está reservado a Don Quijote en la tragi-comedia europea moderna.
+
+[párrafo 120, prosa]
+u11f0510 Vamos a verlo en un último ensayo de éstos.
