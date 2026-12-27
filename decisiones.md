@@ -38,7 +38,7 @@ Cada elección se tomó por calidad, sin consultar. Las cifras salen de las medi
 
 ## Tomas finales
 - 1060 tomas: 10 por frase (el encargo pedía 5). Cada una se midió con las mismas herramientas que los lectores humanos.
-- Los capítulos 1, 5 y 11 salieron apenas más rápidos que el lector humano más rápido (5,7 a 5,8 sílabas/s contra 5,65). Se cambiaron diez de sus tomas por otras más pausadas ya grabadas y se midió otra vez: 5,37 a 5,41.
+- Los capítulos 1, 5 y 11 salieron apenas más rápidos que el lector humano más rápido (5,7 a 5,8 sílabas/s contra 5,65). Se cambiaron diez de sus tomas por otras más pausadas ya grabadas y se midió otra vez: 5,37 a 5,41. El capítulo 6 pasaba el límite por 0,004 sílabas/s y el control lo dejaba pasar por un margen de redondeo: se quitó el margen y se cambió una toma.
 - «Autopoiesis» es la única palabra que el reconocedor de fonemas lee distinto cuando recibe el capítulo entero y bien cuando recibe la frase. La prueba válida es la frase recortada de la narración terminada, porque así se midieron también todas las tomas.
 
 ## Música, efectos y mezcla
@@ -46,6 +46,6 @@ Cada elección se tomó por calidad, sin consultar. Las cifras salen de las medi
 - Un primer ensayo dejaba la música 21 dB bajo la voz y casi no se oía. Se subió 4 dB: queda a 17,4 dB, con margen sobre los 12 pedidos.
 
 ## Imagen final
-- Se miraron todos los cuadros tomados cada segundo del primer render completo, se corrigieron juntos todos los fallos y se volvió a mirar el resultado. Los últimos arreglos: el pulso que se despegaba del hilo al abrir el título, el círculo que ya llegaba deformado al capítulo 10, el instante casi vacío antes de que vuelvan las fichas y dos gestos que caían justo en 0,15 s.
+- Se miraron todos los cuadros tomados cada segundo del primer render completo, se corrigieron juntos todos los fallos y se volvió a mirar el resultado. Los últimos arreglos: el pulso que se despegaba del hilo al abrir el título, el círculo que ya llegaba deformado al capítulo 10, el instante casi vacío antes de que vuelvan las fichas el pez que sacaba la cola del cuadro al girar y dos gestos que caían justo en 0,15 s.
 - Los empalmes entre capítulos se comprueban comparando el último cuadro de uno con el primero del siguiente.
 - El video se dibuja sin pérdida apreciable y se comprime una sola vez, con x264 crf 14.

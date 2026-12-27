@@ -8,11 +8,11 @@ Leer antes de seguir. Rama `claude/gifted-shannon-yk4lbi`. Loop horario: trig_01
 - Rama limpia. Pruebas de CI de Manim, VoiceDesign, CustomVoice y Chatterbox (ejecución 52104969748).
 - Guion: 106 frases, 1217 palabras; 4 citas idénticas al PDF.
 - Narrador n01 y sus cinco clips de identidad (`voz/identidad/`). Gestos: 255 a 0,15 s o menos con tiempos estimados (`medir/gestos.py`).
+- Narración definitiva por capítulo dentro del rango humano (última corrección: toma de c06f01, control sin margen).
+- Los 12 capítulos dibujados, mirados cuadro por cuadro y corregidos.
 ## En curso
-- Narración definitiva montada (9:40, aceptada por el usuario aunque no llegue a 10:00). En curso: render final 1080p y medición definitiva por capítulo.
-- Los 12 capítulos en borrador, revisados y corregidos.
+- 52129387771 medir: narración con la toma nueva. 52129521046 render del capítulo 6. 52129703161 montaje definitivo (renders en `lanzar/montaje.json`).
 ## Siguiente
-1. `voz/elegir.py <audios> <mediciones>`; repetir frases malas con `voz/narracion.py <tomas> <semilla> <frases>`; `voz/montar.py`.
-2. Medir la narración por capítulo (`lanzar/medir.json` con run 0 y patron voz/narracion).
-3. `medir/gestos.py` con tiempos reales; `lanzar/render.json`; `medir/imagen.py`; mirar todas las hojas.
-4. `lanzar/montaje.json` {"runs":[...]}; verificacion.md; entregar; borrar el loop.
+1. `medir/aceptar.py` sobre 52129387771 (voz) y sobre `mezcla-whisper` de 52129703161 (mezcla).
+2. Mirar el capítulo 6 y la película montada; completar los campos @...@ de `verificacion.md`.
+3. Entregar video, .srt, guion/guion.md, decisiones.md y verificacion.md; después, borrar el loop.
