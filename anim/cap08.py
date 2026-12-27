@@ -54,6 +54,7 @@ def dibuja(t):
     o = entre(t, c - .1, d - 1.0, .4, .6)
     if o > .01:
         q = sale(t, c - .1, .7); xs = -1.25; an = .10 * entre(t, c3, d, .3); r.append(linea([(xs, -3.1 * q), (xs, 3.3 * q)], CREMA, 2, o * .8)); r += [linea([(xs + an * 1.8, -3.1 * q), (xs + an * 1.8, 3.3 * q)], CREMA, 2, o * .8)] if an > .005 else []
+        if c2 - .05 < t < c2 + 1.1: k = sale(t, c2 - .05, 1.1); r += [linea([(xs + sg * .9 * k, -3.1), (xs + sg * .9 * k, 3.3)], ORO, 2.4, .8 * (1 - k)) for sg in (-1, 1)]
         r += texto("fuera", -2.35, 2.95, .25, entre(t, c, d - .9, .4, .3), CREMA, True)
     # segundo orden: un trazo mayor que también rodea a quien observa
     o = entre(t, d2 - .1, e + .2, .5, .7)
