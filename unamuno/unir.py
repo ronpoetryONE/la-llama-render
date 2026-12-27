@@ -1,6 +1,6 @@
 """Une los trozos de un capítulo con su audio, revisa el resultado y hace la versión liviana. uso: unir.py <cap> <carpeta de trozos> <audio.wav> <tiempos.json> <salida>"""
 import sys, glob, json, subprocess, os
-n, D, au, tj, o = int(sys.argv[1]), *sys.argv[2:6]; os.makedirs(o, exist_ok=True); F = sorted(glob.glob(D + "/**/*.mp4", recursive=True)); J = [json.load(open(f[:-4] + ".json")) for f in F]; dur = json.load(open(tj))["dur"]
+n, D, au, tj, o = int(sys.argv[1]), *sys.argv[2:6]; os.makedirs(o, exist_ok=True); F = sorted(glob.glob(D + "/**/*.mp4", recursive=True), key=os.path.basename); J = [json.load(open(f[:-4] + ".json")) for f in F]; dur = json.load(open(tj))["dur"]
 assert J[0]["a"] == 0 and all(x["b"] == y["a"] for x, y in zip(J, J[1:])) and J[-1]["b"] == round(dur * 30), "faltan trozos"
 open("/tmp/l.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in F)); tit = json.load(open("unamuno/libro.json"))[n - 1]["titulo"]; g = f"{o}/unamuno_{n:02d}.mp4"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "/tmp/l.txt", "-i", au, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-metadata", f"title=Del sentimiento trágico de la vida, {n}. {tit}", "-metadata", "artist=Miguel de Unamuno", "-movflags", "+faststart", g], check=True)
