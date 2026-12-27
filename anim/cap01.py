@@ -17,7 +17,7 @@ def th(i, t):
 def dibuja(t):
     r = []; levanta = s(t, t_ult - 1.5, 1.3)            # las fichas se enderezan antes de cerrar el círculo
     x = s(t, t_ult - .1, max(1.0, t_pri - t_ult + .1)); abre = s(t, t_tit - 1.0, 1.7); fuera = s(t, t_tit - 1.1, 1.0)
-    dx = -1.2 * (1 - s(t, 0, 3.5)) - .5 * s(t, t_sig, 5) * (1 - levanta); z = mez(mez(2.3, 1.2, s(t, t_sig - .3, 2.2)), mez(1.2, 1.3, x), levanta) * (1 - .2 * abre)
+    dx = -1.2 * (1 - s(t, 0, 3.5)) - .5 * s(t, t_sig, 5) * (1 - levanta); z = mez(mez(2.3, 1.2, s(t, t_sig - .3, 2.2)), mez(1.2, 1.3, x), levanta) * (1 - (1 - 1 / 1.3) * abre)
     camara(z, mez(mez(-3.7, 0, s(t, t_sig - .3, 2.2)), 0, levanta), mez(-.75, mez(-.7, -.2, x), s(t, t_sig - .3, 2.2)) * (1 - abre))
     P = dobla(x * (1 - abre), L, Y, -.2)
     # el hilo: la línea entera, que se recoge en el círculo
@@ -61,7 +61,9 @@ def dibuja(t):
         for (ta, xa), (tb, xb) in zip(ks, ks[1:]):
             if t >= ta: xq = mez(xa, xb, s(t, max(ta, tb - 1.5) if tb < T.dur else tb - 1.3, 1.5 if tb < T.dur else 1.3))
         p = mez(p0, A(xq, Y), s(t, t_tit - .8, .9))
-    camara(); r += pulso(p if abre > 0 else (p0 - 0), op=1) if abre > .0 else []
+    camara()
+    if abre > 0:   # se apaga sobre el círculo que se abre y renace cuando el hilo ya es recto
+        camara(z, mez(mez(-3.7, 0, s(t, t_sig - .3, 2.2)), 0, levanta), mez(-.75, mez(-.7, -.2, x), s(t, t_sig - .3, 2.2)) * (1 - abre)); r += pulso(p0, op=1 - s(t, t_tit - 1.0, .5)); camara(); r += pulso(A(xq, Y), op=s(t, t_tit + .3, .5))
     if abre <= 0:
         camara(z, mez(mez(-3.7, 0, s(t, t_sig - .3, 2.2)), 0, levanta), mez(-.75, mez(-.7, -.2, x), s(t, t_sig - .3, 2.2))); r += pulso(p0); camara()
     # título

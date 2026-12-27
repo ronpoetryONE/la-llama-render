@@ -23,7 +23,7 @@ def arbol_nodos(x, y, e_, f_, t, op):
     return r
 def ocho(n=240, a_=3.0, h_=1.45): z = np.linspace(0, TAU, n); return np.stack([a_ * np.sin(z), h_ * np.sin(2 * z)], 1)
 def dibuja(t):
-    r = []; x = s(t, a - 1.6, 1.5); fin = s(t, T.dur - 1.7, 1.5); w0 = PI / 2 - .9 * t; oc = 1 - s(t, e - 1.5, .8)
+    r = []; ini = max(.1, a - 1.6); x = s(t, ini, max(.6, a - .1 - ini)); fin = s(t, T.dur - 1.7, 1.5); w0 = PI / 2 - .9 * t; oc = 1 - s(t, e - 1.5, .8)
     # el círculo se vuelve cabeza
     base = circ((0, 0), 2.0, 260, PI / 2, PI / 2 + TAU)[:-1]; H = Kc(CAB); H = np.roll(H, -int(np.argmax(H[:, 1])), 0); H = res(np.vstack([H, H[:1]]), 260)[:-1]
     if np.cross(H[20] - H[0], H[40] - H[0]) if False else False: H = H[::-1]
@@ -68,7 +68,7 @@ def dibuja(t):
             for m in range(4): k = (t * .45 + m / 4) % 1; r += pulso(en(X, k), .06, z * math.sin(PI * k))
         r += texto("externo", 4.1, -2.75, .24, entre(t, d, e - 1.0, .4), CREMA, True) + texto("interno", -3.2, -3.4, .24, entre(t, d2, e - 1.0, .4) * 0, CREMA, True) + texto("interno", CX - .05, 2.85, .24, entre(t, d2, e - 1.0, .4), ORO, True)
     # vivir ya es conocer: el pez come, caza y huye
-    z = entre(t, e - 1.05, f - .75, .6, .45)
+    z = entre(t, e - .9, f - .75, .5, .45)
     if z > .01:
         k = t - e; hu = s(t, e25 - .1, 1.0); pz = A(-1.6 + .55 * k + .5 * math.sin(k * .9), .35 * math.sin(k * 1.1) - .3) + hu * A(1.5, .6); an = .22 * math.cos(k * 1.1) + .15 * hu; PZ = pez(pz, an, t * (1 + .5 * hu), 2.5); boca = PZ["eje"][0]
         for m in range(8):   # alimento
@@ -77,11 +77,11 @@ def dibuja(t):
         if q > .01: r += dib_pez(pez(pz + A(2.7 + .5 * hu + .5 * math.sin(k * 2), .35 + .3 * math.sin(k * 2.3)), .2 * math.sin(k * 3), t * 1.6 + 2, .85), "#A9D9D2", z * q, w=2)
         r += dib_pez(PZ, VIVO, z)
         q = sale(t, e3 - .1, .9)
-        if t > e3 - .1: g_ = pez(pz + A(-3.75 - 2.6 * (1 - q) + .25 * math.sin(k * 1.4), -.25), .06 * math.sin(k), t * .8, 4.0); r += dib_pez(g_, GRIS, z * q, rel="#141A24", w=3)
+        if t > e3 - .1: g_ = pez(pz + A(-4.1 - 2.6 * (1 - q) + .25 * math.sin(k * 1.4), -.25), .06 * math.sin(k), t * .8, 4.0); r += dib_pez(g_, GRIS, z * q, rel="#141A24", w=3)
         o = entre(t, e4 - .1, f - .4, .4); r += pulso(PZ["centro"], .11, o) if o > .01 else []
         for m in range(3): v = (t * .7 + m / 3) % 1; r.append(aro(PZ["centro"], .2 + 1.6 * v, ORO, 2, o * (1 - v)))
     # todos los seres vivos
-    z = entre(t, f - .7, g1 - .8, .7, .6)
+    z = entre(t, f - .7, g1 - 1.05, .7, .55)
     if z > .01:
         Y = -1.75; xs = [-5.3, -2.1, 2.0, 5.3]; r.append(linea([(-7, Y), (7, Y)], CREMA, 1.8, .5 * z))
         w = np.linspace(0, TAU, 120, endpoint=False); am = A(xs[0], -.35) + (1.0 * (1 + .18 * np.sin(2 * w + t * .7) + .13 * np.sin(3 * w - t * .9) + .06 * np.sin(5 * w + t)))[:, None] * np.stack([np.cos(w), np.sin(w)], 1)

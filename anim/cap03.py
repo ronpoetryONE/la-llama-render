@@ -59,7 +59,7 @@ def dibuja(t):
                 for k in range(16):
                     v = (t * 1.6 + k * .37) % 1; an = 2.4 + 1.3 * math.sin(k * 5.1); q = pc + A(.42, 0) + A(math.cos(an) * 1.3 * v, math.sin(an) * .9 * v - 1.8 * v * v); r.append(forma(mov(A([0, 0], [.07, .02], [.03, .08]), *q, .9, k + t * 4), CREMA, tra * (1 - v)))
         elif cerca > .02:
-            pc = A(x, Y) + e * (m1 + A(.12, .05)); k = u(t, i3, 1.0); r += pulso(pc, .06 + .05 * (1 - k), cerca) + [aro(pc, .2 + 1.0 * k, ORO, 2.2, 1 - k)]
+            pc = A(x, Y) + e * (m1 + A(.12, .05)); k = u(t, i3, 1.0); r += pulso(pc, .06 + .05 * (1 - k), cerca * o2) + [aro(pc, .2 + 1.0 * k, ORO, 2.2, 1 - k)]
     # paso de la potencia al acto
     q = entre(t, h - .1, i - .3, .5, .5)
     if q > .01:

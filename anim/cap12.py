@@ -29,7 +29,7 @@ def dibuja(t):
     o = entre(t, a - .05, afin + .5, .4, .5)
     r += texto("«no hay movimiento del movimiento,", 0, 2.35, .27, o, CREMA, True, rev=u(t, a - .05, 1.7)) + texto("ni cambio del cambio»", 0, 1.62, .27, entre(t, a2 - .05, afin + .5, .4, .5), CREMA, True, rev=u(t, a2 - .05, 1.1))
     # 2. Aristóteles y la cibernética se encuentran en lo vivo
-    z = entre(t, c5 - .1, d0 - .7, .8, .6)
+    z = entre(t, c5 - .1, d0 - .7, .8, .75)
     if z > .01:
         j = s(t, c4 + .5, 1.3); sa = 1
         P = persona("aristoteles", (.98, 2.80 + .06 * math.sin(t)), (.40, 2.0), incl=.04, cab=.05 * math.sin(t * .7)); r += dib_persona(P, -5.3, -2.35, 1.02, op=z, f=sale(t, c5 - .1, 1.2)); mA = punto_de(P["mano"], -5.3, -2.35, 1.02) + A(.22, .18)
@@ -40,8 +40,8 @@ def dibuja(t):
         if j > .5: r += [aro(p, .35 + 1.3 * ((t * .5 + m / 3) % 1), ORO, 1.8, z * (j - .5) * 1.4 * (1 - (t * .5 + m / 3) % 1)) for m in range(3)]
         r += texto("causa final", -2.75, 2.15, .23, entre(t, c2, c4 + 1.0, .4) * z, ORO, True) + texto("círculo", 2.8, 2.15, .23, entre(t, c4, c4 + 1.6, .4, .5) * z, VIVO, True)
     # 3. las fichas del comienzo, ahora en círculo
-    if t > d0 - .3:
-        nace = s(t, d0 - .3, .9); x = s(t, f0 - .5, max(1.0, f - f0 + .8)); cr = s(t, CR - .9, 1.6)
+    if t > d0 - .45:
+        nace = s(t, d0 - .45, .8); x = s(t, f0 - .5, max(1.0, f - f0 + .8)); cr = s(t, CR - .9, 1.6)
         zc = mez(1.2, 1.38, x) * mez(1, .92, cr); camara(zc, mez(0, 3.0, cr), mez(-.55, mez(-.2, -.2, cr), x))
         P = dobla(x, L, Y, -.2); ext = 1 - x
         if ext > .01:
@@ -50,7 +50,7 @@ def dibuja(t):
         ln = sale(t, d - .1, .5)
         for i in range(N):
             p, ta = sobre(P, (i + .5) / N); fase = (giro * .24 - i / N) % 1; q = onda * .50 * math.exp(-((min(fase, 1 - fase)) / .085) ** 2)
-            sube = sale(t, d0 - .3 + .04 * i, .6); b_ = 0
+            sube = sale(t, d0 - .35 + .04 * i, .6); b_ = 0
             if i == 0: b_ = max(entre(t, d - .1, e - .2, .3), entre(t, f2 - .1, g - .2, .3))
             if i == N - 1: b_ = max(b_, entre(t, f3 - .1, g - .2, .3))
             b_ = max(b_, onda * math.exp(-((min(fase, 1 - fase)) / .09) ** 2), entre(t, e2 - .1 + .03 * i, f0 - .4, .25, .4) * .7)
