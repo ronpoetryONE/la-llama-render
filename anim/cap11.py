@@ -29,7 +29,7 @@ def par(x, y, h, lado, q, op, w=5):
     return r
 def dibuja(t):
     r = []; w0 = PI / 2 - .9 * t; fin = s(t, T.dur - 1.6, 1.4); ab = s(t, d - .15, 1.6); jun = s(t, f - 1.4, 1.2)
-    ap = s(t, a - .2, 1.0) * (1 - s(t, b - 1.4, 1.1))
+    ap = s(t, a - .1, .9) * (1 - s(t, b - 1.4, 1.1))
     R1 = 2.0
     # dos maneras: el círculo se desdobla y vuelve a ser uno
     if t < b - .1:
@@ -41,7 +41,7 @@ def dibuja(t):
     o = s(t, b - .4, .8) * (1 - ab)
     if o > .01 and t < d + 1.8: r += universo(A(0, .0), R1, t, o, 0, sale(t, b - .3, 1.3))
     r += pulso(R1 * A(math.cos(w0), math.sin(w0)), .085, s(t, b - .1, .3) * (1 - s(t, d - .4, .3))) if t > b - .1 else []
-    dentro = s(t, c2 - .7, 1.3); P = persona("observador", (.62, 2.35 + .06 * math.sin(t)), (.25, 1.8), incl=.03, cab=.05 * math.sin(t * .8), paso=.12 + .10 * math.sin(t * 6) * math.sin(PI * u(t, c2 - .7, 1.3)))
+    dentro = s(t, c2 - .1, 1.3); P = persona("observador", (.62, 2.35 + .06 * math.sin(t)), (.25, 1.8), incl=.03, cab=.05 * math.sin(t * .8), paso=.12 + .10 * math.sin(t * 6) * math.sin(PI * u(t, c2 - .1, 1.3)))
     ex = sale(t, b2 - .1, 1.0); x = mez(-4.6 - .9 * ex, -2.85, dentro); o = entre(t, b - .6, d - .2, .7, .6) * mez(1, .30, ex * (1 - dentro))
     if o > .01: r += dib_persona(P, x, -1.75, .86, op=o)
     z = entre(t, b2 - .1, c - .4, .4)
@@ -56,14 +56,14 @@ def dibuja(t):
         for m in range(7):
             k = s(t, d - .15 + .05 * m, 1.4); p = mez(A(0, 0), POS[m] * A(.90, 1), k) + .06 * A(math.sin(t * .8 + m * 2), math.cos(t * .7 + m)); Rr = mez(.4, RAD[m], k); z = min(1, k * 2)
             ce = 1.
-            if m == 5: ce = 1 - .97 * (s(t, e2 - .3, .8) - s(t, e3 + .25, .8)); 
+            if m == 5: ce = 1 - .97 * (s(t, e2 - .1, .8) - s(t, e3 + .25, .8)); 
             k2 = jun; p = mez(p, A(3.6, 0), k2); Rr = mez(Rr, 1.7, k2); z *= (1 - s(t, f - .6, .6))
             if z * ce < .01: continue
             r += universo(p, Rr, t, z * ce, m, sale(t, d + .1 + .06 * m, 1.2))
             oo = sale(t, d3 - .15 + .05 * m, .5) * z * (1 - (s(t, e - .1, .6) - s(t, e3 + .1, .6)) * (m == 5))
             if oo > .01: r.append(disco(p + A(.02, -.05) * Rr, Rr * .50, FONDO, .78 * oo)); r += dib_persona(_Q, p[0] - .02, p[1] - Rr * .52, Rr * .26, op=oo, w=2, espejo=m in (3, 6), col=CREMA)
         z = entre(t, e - .1, f - 1.0, .4)
-        if z > .01: r += [linea(circ(POS[5] * A(.9, 1), 1.42, 14, v, v + .10), ORO, 2, .8 * z * (s(t, e2 - .3, .8) - s(t, e3 + .25, .8))) for v in np.linspace(0, TAU, 24, endpoint=False)]
+        if z > .01: r += [linea(circ(POS[5] * A(.9, 1), 1.42, 14, v, v + .10), ORO, 2, .8 * z * (s(t, e2 - .1, .8) - s(t, e3 + .25, .8))) for v in np.linspace(0, TAU, 24, endpoint=False)]
     r += texto("multiverso", 0, .02, .28, entre(t, d2, e - .3, .4), ORO, rev=u(t, d2, .5))
     # cambio de lente
     z = sale(t, f - .15, .7) * (1 - s(t, T.dur - 1.5, .6))

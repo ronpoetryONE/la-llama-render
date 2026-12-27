@@ -70,7 +70,7 @@ def dibuja(t):
             if q > .98: r += flecha(None, None, ORO, 3, solo, 1, P=circ(cen, rad * 1.22, 160, PI / 2, PI / 2 - TAU * .97), t=.25)
     if t < b2: r += pulso(C0 + R * A(math.cos(w0), math.sin(w0)), .085, 1 - s(t, b2 - .4, .5))
     # --- el medio ---
-    med = sale(t, c2 - .3, 1.0) * (1 - s(t, g - .6, .9)) + .6 * entre(t, i2 - .2, j - .1, .5)
+    med = sale(t, c2 - .1, 1.0) * (1 - s(t, g - .6, .9)) + .6 * entre(t, i2 - .1, j - .1, .5)
     if med > .01:
         for u_ in range(9):
             y = -3.6 + .9 * u_; xx = np.linspace(-7.4, 7.4, 160); yy = y + .13 * np.sin(xx * 1.3 + t * 1.5 + u_ * .8); ds = np.hypot(xx - C0[0], yy - C0[1]); em = np.clip((rad * 1.42 - ds), 0, None); yy = yy + np.sign(y - C0[1] + 1e-6) * em * .95
@@ -151,4 +151,6 @@ def dibuja(t):
                 r += texto(tx, 0, -3.35 if sg > 0 else 2.72, .25, sale(t, tb, .4) * ab, cc, rev=u(t, tb, .7))
     # regreso al círculo
     if fin > 0: r.append(aro((0, 0), R * mez(1.6, 1, fin), CREMA, 2.4, .9 * fin)); w = PI / 2 - .9 * (t - T.dur); r += pulso(R * mez(1.6, 1, fin) * A(math.cos(w), math.sin(w)), .085, fin)
+    for tt, r0, dr, co in ((b, R, .45, ORO), (h1, .5, 1.5, ORO), (i, R * 1.06, .4, VIVO)):   # ondas al nombrar el círculo, la producción y la identidad
+        if tt - .05 < t < tt + 1.0: q = sale(t, tt - .05, 1.0); r.append(aro(C0, r0 + dr * q, co, 2.8, 1 - q))
     return r

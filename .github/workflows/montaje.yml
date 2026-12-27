@@ -1,0 +1,87 @@
+name: montaje
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/montaje.json]
+permissions: {actions: read, contents: read}
+jobs:
+  sonido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev ffmpeg pkg-config
+          uv venv v && . v/bin/activate && uv pip install -q manim==0.22.1 shapely scipy soundfile "setuptools<81"
+          (python sonido/musica.py musica.wav) & (python sonido/efectos.py efectos.wav) & wait
+          python sonido/mezcla.py musica.wav efectos.wav mezcla.wav
+          python - <<'P'
+          import json, soundfile as sf, os
+          C=json.load(open("voz/tiempos.json"))["capitulos"]; os.makedirs("trozos",exist_ok=True); y,sr=sf.read("mezcla.wav")
+          for c,v in C.items(): sf.write(f"trozos/mezcla{int(c):02d}.wav", y[int(v["ini"]*sr):int(v["fin"]*sr)].mean(1), sr, subtype="PCM_24")
+          P
+      - uses: actions/upload-artifact@v4
+        with: {name: sonido, path: "*.wav"}
+      - uses: actions/upload-artifact@v4
+        with: {name: trozos, path: trozos}
+  transcribe:
+    needs: sonido
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {k: [0, 1, 2]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: trozos, path: audios}
+      - uses: ./.github/actions/medidor
+        with: {tipo: whisper}
+      - run: . v/bin/activate && python medir/transcribir.py audios m_${{ matrix.k }}.json ${{ matrix.k }} 3
+      - uses: actions/upload-artifact@v4
+        with: {name: "mezcla-whisper-${{ matrix.k }}", path: "m_*.json"}
+  pelicula:
+    needs: sonido
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: sonido, path: son}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; mkdir r; python3 - <<'P'
+          import json, subprocess, os
+          from concurrent.futures import ThreadPoolExecutor
+          d=json.load(open("lanzar/montaje.json")); C=json.load(open("voz/tiempos.json"))["capitulos"]; R=os.environ["GITHUB_REPOSITORY"]; A={}
+          for run in d["runs"]:   # el último manda
+              p=1
+              while True:
+                  x=json.loads(subprocess.check_output(["gh","api",f"repos/{R}/actions/runs/{run}/artifacts?per_page=100&page={p}"]))["artifacts"]
+                  caps={int(a["name"].split("-")[1]) for a in x if a["name"].startswith("ren-")}
+                  if p==1: A={k:v for k,v in A.items() if k[0] not in caps}
+                  A.update({(int(a["name"].split("-")[1]),int(a["name"].split("-")[2])):a["id"] for a in x if a["name"].startswith("ren-")})
+                  if len(x)<100: break
+                  p+=1
+          def baja(k):
+              f=f"r/{k[0]}_{k[1]}"; os.makedirs(f)
+              for _ in range(4):
+                  if subprocess.call(f"gh api repos/{R}/actions/artifacts/{A[k]}/zip > {f}.zip && unzip -qo {f}.zip -d {f} && rm {f}.zip",shell=True)==0: return
+              raise SystemExit("no baja "+str(k))
+          with ThreadPoolExecutor(6) as e: list(e.map(baja,A))
+          L=[]; tot=0
+          for k in sorted(A):
+              f=f"r/{k[0]}_{k[1]}/c{k[0]:02d}_{k[1]:05d}.mp4"; n=int(subprocess.check_output(["ffprobe","-v","error","-select_streams","v","-count_packets","-show_entries","stream=nb_read_packets","-of","csv=p=0",f]).decode().strip().strip(",")); L.append(f"file '{f}'"); tot+=n; print(k,n)
+          esp=round(C["12"]["fin"]*30); print("cuadros",tot,"esperados",esp); assert tot==esp
+          open("lista.txt","w").write("\n".join(L))
+          P
+          ffmpeg -v error -stats_period 60 -f concat -safe 0 -i lista.txt -i son/mezcla.wav -map 0:v -map 1:a -vf format=yuv420p -c:v libx264 -preset slow -crf 14 -tune animation -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart pelicula.mp4
+          ffmpeg -v error -i pelicula.mp4 -c:v libx264 -preset slow -crf 23 -tune animation -c:a aac -b:a 160k -movflags +faststart liviana.mp4
+          ls -la *.mp4; ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of default=nk=0 pelicula.mp4
+          ffmpeg -hide_banner -i pelicula.mp4 -vn -af ebur128=peak=true -f null - 2>&1 | tail -12
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - uses: actions/upload-artifact@v4
+        with: {name: pelicula, path: pelicula.mp4, compression-level: 0, retention-days: 90}
+      - uses: actions/upload-artifact@v4
+        with: {name: liviana, path: liviana.mp4, compression-level: 0, retention-days: 90}

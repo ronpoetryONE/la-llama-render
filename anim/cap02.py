@@ -1,11 +1,11 @@
 from piezas import *; from figuras import *
 T = Tiempos(2)
-a_ari, a_nat, a_mov = T("c02f01", "Aristóteles"), T("c02f01", "naturaleza"), T("c02f01", "movimiento")
+a_ari, a_nat, a_mov = T("c02f01", "Aristóteles"), T("c02f01", "naturaleza"), T("c02f01", "movimiento", gesto=False)
 b_lin, b_cir, b_com = T("c02f02", "lineal"), T("c02f02", "circular"), T("c02f02", "combinación")
 c0, c_mue = T("c02f03"), T("c02f03", "mueva"); d0 = T("c02f04"); d_tod, d_movi = T("c02f04", "Todo"), T("c02f04", "movido"); d_fin = T.fin("c02f04")
 e_A, e_emp, e_B, e_mue = T("c02f05", "A"), T("c02f05", "empuja"), T("c02f05", "B"), T("c02f05", "mueve")
 f_pas, f_pre = T("c02f06", "pasado"), T("c02f06", "presente"); g_inf, g_sen, g_nun = T("c02f07"), T("c02f07", "sentido"), T("c02f07", "nunca")
-h_cau, h_efe = T("c02f08", "causa"), T("c02f08", "efecto"); i0, i_fle, i_nun = T("c02f09"), T("c02f09", "flecha"), T("c02f09", "nunca")
+h_cau, h_efe = T("c02f08", "causa"), T("c02f08", "efecto"); i0, i_fle, i_nun = T("c02f09"), T("c02f09", "flecha"), T("c02f09", "nunca", gesto=False)
 R = .8
 def paisaje(t, f, op):
     r = []; Y = -1.2

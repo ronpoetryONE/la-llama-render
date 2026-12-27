@@ -27,10 +27,10 @@ def dibuja(t):
         r += [linea([a - A(math.cos(ta), math.sin(ta)) * d, a], CREMA, 2.4, .85), linea([b, b + A(math.cos(tb), math.sin(tb)) * d], CREMA, 2.4, .85)]
     r.append(hilo(P))
     # preguntarse por la causa: la luz recorre las fichas hacia atrás hasta la primera
-    atras = N * (1 - s(t, t_preg - .5, max(.7, t_causa - t_preg + .5)))
+    atras = N * (1 - s(t, t_preg - .1, max(.7, t_causa - t_preg + .1)))
     for i in range(N):
         p, ta = sobre(P, (i + .5) / N); q = th(i, t) * (1 - levanta); op = 1 - s(t, t_tit - 1.1 + .03 * i, .5); bx = (p[0] - CAM["c"][0]) * CAM["z"]; op *= u(6.85 - .2 * CAM["z"] - bx, 0, 1.3) if x < .02 else 1
-        b = max(0, 1 - 1.2 * abs(i - atras)) if t_preg - .5 < t < t_causa + .1 else 0
+        b = max(0, 1 - 1.2 * abs(i - atras)) if t_preg - .1 < t < t_causa + .1 else 0
         if i == 0: b = max(b, entre(t, .0, t_emp + .3, .8) * .9, entre(t, t_causa, t_det, .25, .8), entre(t, t_pri, t_tit - .6, .12, .5))
         if i == N - 1: b = max(b, entre(t, t_ult, t_pri + .5, .25))
         b = max(b, .8 * entre(t, t_det + .1 * (N - i), t_ult - 1.2, .3, .6) * (i % 2 == 0), .8 * entre(t, t_otro + .06 * (N - i), t_ult - 1.2, .3, .6) * (i % 2))
@@ -51,7 +51,7 @@ def dibuja(t):
         p, _ = sobre(P, .5 / N); k = sale(t, t_causa, 1.0); r.append(aro(p + A(.25, .45), .55 + .5 * k, ORO, 2.2, o * (1 - .6 * k)))
         r += texto("¿una causa?", p[0] + 1.2, p[1] + 1.65, .22, o, ORO, it=True, cam=True)
     # pulso
-    if t < t_preg - .5: p = mez(A(-7.6, Y), en(P, min(1, .02 + max(0, (t - t_sig)) * .28 if t > t_sig else 0)), s(t, .0, max(.6, t_cae - .1)))
+    if t < t_preg - .1: p = mez(A(-7.6, Y), en(P, min(1, .02 + max(0, (t - t_sig)) * .28 if t > t_sig else 0)), s(t, .0, max(.6, t_cae - .1)))
     elif x < .02: p = en(P, (atras + .3) / N) if t < t_det else en(P, .02 + .96 * (.5 + .5 * math.cos((t - t_det) * .9 + PI)))
     else: p = en(P, ((t - t_ult) * .24 + .02) % 1)
     camara(z, *CAM["c"]); p0 = p

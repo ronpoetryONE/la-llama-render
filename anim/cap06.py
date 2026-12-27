@@ -21,7 +21,7 @@ def dibuja(t):
     # el pez: recorrido
     gira = s(t, f - .5, 2.0); w = -(t - f) * .95 + PI / 2; w0 = min(1, max(0, (t - a2 + .4)))
     lib = A(.5 + 2.3 * math.sin(t * .42 - .9), -1.75 + .42 * math.sin(t * .84)); vx = 2.3 * .42 * math.cos(t * .42 - .9); sg = 1 if vx >= 0 else -1
-    quieto = s(t, c4 - .8, 1.2); pos = mez(lib, A(.6, -1.45), quieto); ang = 0.
+    quieto = s(t, c4 - .1, .9); pos = mez(lib, A(.6, -1.45), quieto); ang = 0.
     # nado libre: el rumbo sigue la velocidad de una órbita ancha
     q = t * .62 - a2 * .62 + PI; orb = A(.8 + 2.7 * math.cos(q), -1.55 + .55 * math.sin(q)); rumbo = math.atan2(.55 * math.cos(q), -2.7 * math.sin(q))
     obj = 2 * PI * round((rumbo) / TAU); pos = mez(orb, A(.6, -1.45), quieto); ang = mez(rumbo, obj, quieto)
@@ -72,11 +72,12 @@ def dibuja(t):
         if z > .01:
             for m, w_ in enumerate((2.75, .4, -.4, -2.75)):
                 v = A(math.cos(w_), math.sin(w_)); n = A(-v[1], v[0]) * (1 if m % 2 else -1); q0 = A(0, .1) + v * 4.6; r += flecha(None, None, CREMA, 2.2, z * .85, sale(t, g1 - .15 + .06 * m, .9), P=curva([q0, A(0, .1) + v * 3.3, A(0, .1) + v * 2.8 + n * .7, A(0, .1) + v * 3.2 + n * 1.5]))
-        z = sale(t, g2 - .5, .9) * o
+        z = sale(t, g2 - .1, .7) * o
         if z > .01:
-            P2 = persona("aristoteles", (.90, 2.85 + .05 * math.sin(t)), (.40, 2.0), incl=.04, cab=.05 * math.sin(t * .7)); r += dib_persona(P2, -5.3, -2.35, 1.02, op=z, f=sale(t, g2 - .5, 1.2), rop=z)
+            P2 = persona("aristoteles", (.90, 2.85 + .05 * math.sin(t)), (.40, 2.0), incl=.04, cab=.05 * math.sin(t * .7)); r += dib_persona(P2, -5.3, -2.35, 1.02, op=z, f=sale(t, g2 - .1, 1.0), rop=z)
         z = sale(t, g3 - .1, .8) * o
         if z > .01: P2 = persona("maturana", (.88, 2.75 + .06 * math.sin(t * 1.1)), (.30, 1.85), incl=.03, cab=.04 * math.sin(t * .8 + 1)); r += dib_persona(P2, 5.3, -2.35, 1.02, espejo=True, op=z, f=sale(t, g3 - .1, 1.2), rop=z)
         r += texto("clausura operativa", 0, -3.2, .28, entre(t, g4, T.dur - 1.2, .4, .6), ORO, rev=u(t, g4, .8))
         z = s(t, T.dur - 1.2, .8); r += pulso((mez(-4, 0, z), mez(0, 0, z)), op=z)
+    if a3 - .05 < t < a3 + 1.1: q = sale(t, a3 - .05, 1.1); r.append(aro(P["centro"], .4 + 1.6 * q, VIVO, 2.4, 1 - q))
     return r

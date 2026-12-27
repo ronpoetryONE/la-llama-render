@@ -3,8 +3,8 @@ T = Tiempos(7)
 a, a2, a3 = T("c07f01", "final"), T("c07f01", "Wiener"), T("c07f01", "círculo")
 bA, bB, bC, bD = T("c07f02", "A"), T("c07f02", "B"), T("c07f02", "C"), T("c07f02", "D")
 c, c2 = T("c07f03", "curva"), T("c07f03", "vuelve"); d, d2 = T("c07f04", "retroalimentación"), T("c07f04", "acción")
-e, e2, e3 = T("c07f05", "uróboro"), T("c07f05", "serpiente"), T("c07f05", "cola"); f, f2, f3 = T("c07f06", "integran"), T("c07f06", "empuja"), T("c07f06", "fin")
-g, g2, g3, g4 = T("c07f07", "aprender"), T("c07f07", "aprender", 2), T("c07f07", "Cambiar"), T("c07f07", "cambio"); h, h2 = T("c07f08", "equilibrio"), T("c07f08", "biológicos"); h3 = T("c07f08", "circular")
+e, e2, e3 = T("c07f05", "uróboro"), T("c07f05", "serpiente", gesto=False), T("c07f05", "cola"); f, f2, f3 = T("c07f06", "integran"), T("c07f06", "empuja"), T("c07f06", "fin")
+g, g2, g3, g4 = T("c07f07", "aprender"), T("c07f07", "aprender", 2), T("c07f07", "Cambiar"), T("c07f07", "cambio", gesto=False); h, h2 = T("c07f08", "equilibrio"), T("c07f08", "biológicos"); h3 = T("c07f08", "circular")
 R = 2.0; L = TAU * R; W = .9
 def dobla2(x, n=240):
     """línea centrada que se curva hacia abajo hasta ser el círculo de radio R con centro 0; empieza en la izquierda"""
@@ -33,7 +33,7 @@ def dibuja(t):
     if ext > .01:
         for q, sg in ((P[0], -1), (P[-1], 1)):
             w = -x * PI * (1 if sg > 0 else -1); r.append(linea([q, q + sg * 9 * ext ** 2 * A(math.cos(w), math.sin(w) * 1)], CREMA, 2.4, .85))
-    base = (1 - serp) * (1 if am < .01 else 0); vivo = entre(t, h2 - .2, 1e9, .6) * (1 - fin)
+    base = (1 - serp) * (1 if am < .01 else 0); vivo = entre(t, h2 - .1, 1e9, .6) * (1 - fin)
     if am < .01: r.append(linea(P, color(CREMA, VIVO, vivo), 2.4 + 1.2 * vivo, .85 * max(.0, 1 - serp)))
     else: r.append(linea(bobina(0, am, t), color(CREMA, ORO, .5 * bob2), 2.2, .9))
     if serp > .01: r += serpiente(PI / 2 - (t - e) * .5, sale(t, e - .1, max(1.3, e3 - e)) , t, serp)
@@ -97,5 +97,6 @@ def dibuja(t):
         for q in (xx < -R, xx > R): r.append(linea(np.stack([xx[q], y[q]], 1), VIVO, 2.4, z * .85)); 
         for sg in (-1, 1): r += [linea([(sg * 2.3, .55 * k), (sg * 7.5, .55 * k)], CREMA, 1, .30 * z) for k in (-1, 1)]
         r += texto("equilibrio", 0, -.12, .25, entre(t, h, T.dur - 1.3, .4), CREMA, True)
+    if h3 - .05 < t < h3 + 1.0: q = sale(t, h3 - .05, 1.0); r.append(aro((0, 0), R * (1 + .28 * q), VIVO, 3, 1 - q))
     return r
 def en_ang(f): return PI * 1.5 - f * TAU

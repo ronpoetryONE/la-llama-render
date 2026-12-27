@@ -76,8 +76,8 @@ def dibuja(t):
         q = entre(t, e2 - .15, e25 + .3, .3, .8)
         if q > .01: r += dib_pez(pez(pz + A(2.7 + .5 * hu + .5 * math.sin(k * 2), .35 + .3 * math.sin(k * 2.3)), .2 * math.sin(k * 3), t * 1.6 + 2, .85), "#A9D9D2", z * q, w=2)
         r += dib_pez(PZ, VIVO, z)
-        q = sale(t, e3 - .25, .9)
-        if t > e3 - .25: g_ = pez(pz + A(-4.3 - 2.6 * (1 - q) + .25 * math.sin(k * 1.4), -.25), .06 * math.sin(k), t * .8, 4.6); r += dib_pez(g_, GRIS, z * q, rel="#141A24", w=3)
+        q = sale(t, e3 - .1, .9)
+        if t > e3 - .1: g_ = pez(pz + A(-4.3 - 2.6 * (1 - q) + .25 * math.sin(k * 1.4), -.25), .06 * math.sin(k), t * .8, 4.6); r += dib_pez(g_, GRIS, z * q, rel="#141A24", w=3)
         o = entre(t, e4 - .1, f - .4, .4); r += pulso(PZ["centro"], .11, o) if o > .01 else []
         for m in range(3): v = (t * .7 + m / 3) % 1; r.append(aro(PZ["centro"], .2 + 1.6 * v, ORO, 2, o * (1 - v)))
     # todos los seres vivos
@@ -100,7 +100,8 @@ def dibuja(t):
         if fin < .01:
             for m in range(3): r += pulso(en(Q, (t * .22 + m / 3) % 1), .08, s(dib, .9, .1) * (1 - s(t, T.dur - 2.2, .5)))
         w = PI / 2 - .9 * (t - T.dur); r += pulso(en(Q, ((PI / 2 - w) / TAU) % 1), .085, s(t, T.dur - 2.2, .5)) if t > T.dur - 2.2 else []
-        o = 1 - s(t, T.dur - 1.9, .5); h1, h2 = max(entre(t, g1, g2, .2), entre(t, g4, T.dur - 1.5, .2)), max(entre(t, g2, g4, .2), 0)
+        o = 1 - s(t, T.dur - 1.9, .5); h1, h2 = max(entre(t, g1, g2, .2), entre(t, g4, T.dur - 1.5, .2)), max(entre(t, g2, g2 + .45, .15, .25), entre(t, g3, g4, .15, .25))
         r += texto("conocer", 1.62, .43, .25, z * o, color(CREMA, ORO, h1), True) + texto("vivir", -1.62, .43, .25, z * o * sale(t, g2 - .1, .4), color(CREMA, VIVO, h2), True)
         r += texto("«conocer es vivir y vivir es conocer»", 0, -2.45, .28, entre(t, g1 - .1, T.dur - 1.9, .4, .5), CREMA, True, rev=u(t, g1 - .1, max(1.5, g4 - g1 + .5)))
+    if c2 - .05 < t < c2 + 1.0: q = sale(t, c2 - .05, 1.0); r.append(aro(A(CX, 1.35), .9 + .9 * q, ORO, 2.6, 1 - q))
     return r

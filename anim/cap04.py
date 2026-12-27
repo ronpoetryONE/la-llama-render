@@ -35,7 +35,7 @@ def rayos(p, q, t, n=12, r0=.28, r1=.62, op=1.):
     return [linea([p + r0 * A(math.cos(w), math.sin(w)), p + mez(r0, r1 * (1 + .15 * math.sin(t * 3 + m * 2)), q) * A(math.cos(w), math.sin(w))], ORO, 1.6, op * q * .8) for m, w in enumerate(np.linspace(0, TAU, n, endpoint=False) + t * .12)] if q > .01 else []
 def dibuja(t):
     r = []; Y = -2.6; sep = sale(t, b - .05, 1.3); fin = s(t, l + .1, 1.4)
-    jun = s(t, g3 - .9, 1.3)                     # materia y forma vuelven al centro
+    jun = s(t, g3 - .1, 1.2)                     # materia y forma vuelven al centro
     E0 = .98; E = mez(E0, .72, sep); E = mez(E, .98, jun); yb = Y + .2 * mez(E, 1, 0)
     hy = mez(Y, 0, s(t, T.dur - 1.9, 1.5)); r.append(hilo(recta(hy)))
     ap = 1 - s(t, l - .1, 1.2)
@@ -64,8 +64,8 @@ def dibuja(t):
     # causa eficiente: el escultor
     q = sale(t, e1 - .1, .8) * ap
     if q > .01 and t > e1 - .1:
-        x3 = mez(X[2] - 1.78, -3.0, s(t, g3 - 1.3, 1.1)); es = mez(.72, .98, s(t, g3 - 1.3, 1.1)); gol = max(0, math.sin((t - e2) * 7)) ** 3 * (entre(t, e2 - .05, f - .6, .2) + entre(t, h, i - .4, .2))
-        o = (1 - .92 * math.sin(PI * u(t, g3 - 1.3, 1.1)) ** 2) * q * max(act[2], .34 if t < h - .9 else mez(.34, 1, s(t, h - .9, .6)))
+        x3 = mez(X[2] - 1.78, -3.0, s(t, g3 - .5, 1.2)); es = mez(.72, .98, s(t, g3 - .5, 1.2)); gol = max(0, math.sin((t - e2) * 7)) ** 3 * (entre(t, e2 - .05, f - .6, .2) + entre(t, h, i - .4, .2))
+        o = (1 - .92 * math.sin(PI * u(t, g3 - .5, 1.2)) ** 2) * q * max(act[2], .34 if t < h - .9 else mez(.34, 1, s(t, h - .9, .6)))
         m1, m2 = A(.70 - .25 * gol, 2.95 + .18 * gol), A(.98, 2.62); r += dib_persona(persona("escultor", m1, m2, incl=.09 + .05 * gol), x3 - .5 * (1 - q), Y, es, op=o)
         ph = A(x3 - .5 * (1 - q), Y); r += cincel(ph + es * (m2 + A(.32, 0)), PI / 2 + .1, o, es) + mazo(ph + es * (m1 + A(.1, .1)), -.9 + .7 * gol, o, es)
         z = entre(t, e2, f - .6, .15) + entre(t, h, h2, .15); 
@@ -78,7 +78,7 @@ def dibuja(t):
         if q > 0: r += plaza(x4, Y, e4, q, t, o)
     if t > h2 - .5: r += pedestal(x4, Y, .52, sale(t, h2 - .5, .6) * ap * .8) + dib_estatua(x4, Y + .104, .52, op=sale(t, h2 - .5, .6) * ap * .8, w=1.6, t=t)
     # nombres de las cuatro causas
-    for n, (tx, tt) in enumerate((("materia", c), ("forma", d), ("motor", e1), ("fin", f))):
+    for n, (tx, tt) in enumerate((("materia", c), ("forma", d), ("motor", e), ("fin", f))):
         o = sale(t, tt, .4) * lab * max(.55, act[n]); r += texto(tx, X[n], -3.25, .25, o, ORO if act[n] > .3 else CREMA, rev=u(t, tt, .5))
     r += texto("¿para qué?", X[3] - .1, 2.05, .21, entre(t, f2 - .1, g - .9, .35), ORO, True)
     # intrínsecas y extrínsecas
@@ -107,4 +107,6 @@ def dibuja(t):
         y0 = L[-14][1]; r += texto("futuro", 5.1, p[1] + .62, .25, entre(t, k3, l - .4, .4), CREMA, True)
     # pulso del hilo
     if t < j: r += pulso((((t * 1.15 + 7) % 14) - 7, Y), op=1 - s(t, j - 1.2, .8))
+    for tt, x_, e_ in ((a, 0, E), (c2, X[0], .72), (d2, X[1], .72), (g2, X[1], .72)):   # destello del contorno al nombrarla
+        if tt - .05 < t < tt + 1.0: q = sale(t, tt - .05, .25) * (1 - s(t, tt + .2, .8)); r.append(linea(mov(np.vstack([C, C[:1]]), x_, yb, e_), ORO, 6, .55 * q))
     return r

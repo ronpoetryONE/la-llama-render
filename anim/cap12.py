@@ -1,17 +1,17 @@
 from piezas import *; from figuras import *; import cap01 as K1; from cap07 import bobina
 T = Tiempos(12)
 a, a1, a2 = T("c12f01", "no"), T("c12f01", "movimiento"), T("c12f01", "ni"); afin = T.fin("c12f01")
-b, b2, b3 = T("c12f02", "posible"), T("c12f02", "cambio"), T("c12f02", "cambiar"); c, c2, c3, c4 = T("c12f03", "dos"), T("c12f03", "final"), T("c12f03", "Aristóteles"), T("c12f03", "círculo"); c5 = T("c12f03", "encuentran")
+b, b2, b3 = T("c12f02", "posible"), T("c12f02", "cambio"), T("c12f02", "cambiar"); c, c2, c3, c4 = T("c12f03", "dos", gesto=False), T("c12f03", "final"), T("c12f03", "Aristóteles"), T("c12f03", "círculo"); c5 = T("c12f03", "encuentran")
 d0, d = T("c12f04"), T("c12f04", "causa"); e, e2 = T("c12f05", "Mira"), T("c12f05", "fichas"); f, f2, f3 = T("c12f06", "círculo"), T("c12f06", "comienzo"), T("c12f06", "final"); f0 = T("c12f06")
 g, g2, g3, g4 = T("c12f07", "principio"), T("c12f07", "fin"), T("c12f07", "tiempo"), T.fin("c12f07")
 N = 15; R = 2.0; L = SEP * N; Y = -1.2; CR = g4 + 1.1
 def dibuja(t):
     r = []; W0 = PI / 2 - .9 * t
     # 1. el círculo se abre en flecha: la causalidad que no vuelve
-    ab = s(t, a - 1.7, 1.5); ci = s(t, b - .9, 1.2); mz = s(t, b2 - .15, 1.2); mz2 = s(t, b3 - .15, 1.2); am = .22 * mz + .30 * mz2; o1 = 1 - s(t, c5 - .9, .8)
+    ab = s(t, a - 1.7, 1.5); ci = s(t, b - .1, 1.0); mz = s(t, b2 - .15, 1.2); mz2 = s(t, b3 - .15, 1.2); am = .22 * mz + .30 * mz2; o1 = 1 - s(t, c5 - .8, .7)
     if t < c5 + .2:
         yr = -.6
-        if t < b - .95:
+        if t < b - .15:
             C = circ((0, 0), R, 220, -PI / 2, -PI / 2 - TAU); H = np.stack([np.linspace(-5.6, 5.6, 220), np.full(220, yr)], 1); Q = morf(C, H, ab, 220); r.append(linea(Q, color(CREMA, ORO, ab), mez(2.4, 4, ab), mez(.9, 1, ab)))
             if ab > .9: r += [linea([A(5.2, yr + .2), A(5.6, yr), A(5.2, yr - .2)], ORO, 4, (ab - .9) * 10)]
             if ab < .4: r += pulso(en(Q, ((-PI / 2 - W0) / TAU) % 1), .085, 1 - ab * 2.5)
@@ -29,11 +29,11 @@ def dibuja(t):
     o = entre(t, a - .05, afin + .5, .4, .5)
     r += texto("«no hay movimiento del movimiento,", 0, 2.35, .27, o, CREMA, True, rev=u(t, a - .05, 1.7)) + texto("ni cambio del cambio»", 0, 1.62, .27, entre(t, a2 - .05, afin + .5, .4, .5), CREMA, True, rev=u(t, a2 - .05, 1.1))
     # 2. Aristóteles y la cibernética se encuentran en lo vivo
-    z = entre(t, c5 - .7, d0 - .5, .8, .8)
+    z = entre(t, c5 - .1, d0 - .5, .8, .8)
     if z > .01:
         j = s(t, c4 + .5, 1.3); sa = 1
-        P = persona("aristoteles", (.98, 2.80 + .06 * math.sin(t)), (.40, 2.0), incl=.04, cab=.05 * math.sin(t * .7)); r += dib_persona(P, -5.3, -2.35, 1.02, op=z, f=sale(t, c5 - .7, 1.2)); mA = punto_de(P["mano"], -5.3, -2.35, 1.02) + A(.22, .18)
-        P = persona("maturana", (.94, 2.75 + .06 * math.sin(t * 1.1)), (.30, 1.85), incl=.03, cab=.04 * math.sin(t * .8 + 1)); r += dib_persona(P, 5.3, -2.35, 1.02, espejo=True, op=z, f=sale(t, c5 - .7, 1.2)); mB = punto_de(P["mano"], 5.3, -2.35, 1.02, True) + A(-.6, .45)
+        P = persona("aristoteles", (.98, 2.80 + .06 * math.sin(t)), (.40, 2.0), incl=.04, cab=.05 * math.sin(t * .7)); r += dib_persona(P, -5.3, -2.35, 1.02, op=z, f=sale(t, c5 - .1, 1.2)); mA = punto_de(P["mano"], -5.3, -2.35, 1.02) + A(.22, .18)
+        P = persona("maturana", (.94, 2.75 + .06 * math.sin(t * 1.1)), (.30, 1.85), incl=.03, cab=.04 * math.sin(t * .8 + 1)); r += dib_persona(P, 5.3, -2.35, 1.02, espejo=True, op=z, f=sale(t, c5 - .1, 1.2)); mB = punto_de(P["mano"], 5.3, -2.35, 1.02, True) + A(-.6, .45)
         q = sale(t, c2 - .1, .6); p = mez(mA, A(0, .1), j); r += pulso(p, .13 + .04 * j, z * q); r += [aro(mA, .15 + .7 * u(t, c2, .8), ORO, 2, z * (1 - u(t, c2, .8)))] if t > c2 else []
         q = sale(t, c4 - .1, .8); p = mez(mB, A(0, .1), j); Rr = mez(.42, 1.75, j); w = np.linspace(0, TAU, 150); vv = j * (.03 * np.sin(3 * w + t) + .02 * np.sin(5 * w - t * 1.4)); X = p + (Rr * (1 + vv))[:, None] * np.stack([np.cos(PI / 2 - w), np.sin(PI / 2 - w)], 1)
         r += traza(X, q, VIVO, 3 + j, z); ww = -t * 1.4; r += pulso(p + Rr * A(math.cos(ww), math.sin(ww)), .06, z * q)
@@ -67,6 +67,7 @@ def dibuja(t):
             for m in range(3): k = (t * .35 + m / 3) % 1; r.append(aro(en(P, 0) * 0 + A(0, -.2 + L / TAU - L / TAU), 1.48 + 1.3 * k, ORO, 1.8, .5 * q * (1 - k)))
         z = entre(t, g - .1, CR - .7, .4, .6)
         camara(); r += texto("principio", 0, .17, .24, z, ORO, True) + texto("y fin", 0, -.42, .24, entre(t, g2 - .1, CR - .7, .3, .6), ORO, True)
+    if g3 - .05 < t < g3 + 1.2: q = sale(t, g3 - .05, 1.2); r.append(aro((0, -.2), 1.9 + 1.5 * q, ORO, 2.6, 1 - q))
     # 4. créditos
     def cr_(t0, t1, filas):
         o = entre(t, t0, t1, .6, .6)

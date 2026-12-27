@@ -16,4 +16,4 @@ for _ in range(3):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/_x.wav", "-af", f"volume={g}dB,aresample=192000:resampler=soxr,alimiter=limit=0.80:attack=4:release=70:level=0:latency=1,aresample=48000:resampler=soxr", "-c:a", "pcm_s24le", sys.argv[3]], check=True); Y, _ = sf.read(sys.argv[3], dtype="float32"); I, p = lufs(Y, "y")
     if abs(I + 16) < .15: break
     g += -16 - I
-r.update(final_lufs=I, pico_dbtp=p, dura=len(Y) / SR); json.dump(r, open("sonido/medidas.json", "w"), indent=1); print(r)
+r.update(final_lufs=I, pico_dbtp=p, dura=len(Y) / SR); json.dump(r, open("sonido/medidas.json", "w"), indent=1); print("MEDIDAS", json.dumps(r))

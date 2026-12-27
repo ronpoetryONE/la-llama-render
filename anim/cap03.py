@@ -4,7 +4,7 @@ a = T("c03f01", "semilla"); b, b2 = T("c03f02", "árbol"), T("c03f02", "todavía
 d, d2 = T("c03f04", "cumple"), T("c03f04", "acto"); e, e2, e3, e4 = T("c03f05", "potencia"), T("c03f05", "futuro"), T("c03f05", "acto"), T("c03f05", "presente")
 f = T("c03f06", "mármol"); g, g2, g3, g4 = T("c03f07", "escultor"), T("c03f07", "potencia"), T("c03f07", "sale"), T("c03f07", "acto")
 h, h2 = T("c03f08", "paso"), T("c03f08", "movimiento"); i, i2, i3 = T("c03f09", "mármol"), T("c03f09", "esculpirse"), T("c03f09", "mueva"); i1 = T("c03f09", "Necesita")
-E0 = .98
+E0 = .98; E1 = e
 def dibuja(t):
     zz = s(t, a - 1.6, 1.8) * (1 - s(t, b - .5, 1.6)); camara(mez(1, 2.6, zz), 0, mez(0, -2.45, zz) * (1 if zz < 1 else 1))
     r = []; Y = mez(-2.2, -2.6, s(t, f - 1.6, 1.4)); r.append(hilo(recta(Y)))
@@ -15,7 +15,7 @@ def dibuja(t):
         for k in range(5):  # raíces
             q = (k - 2) * .42; P = curva([ps + A(q * .1, -.1), ps + A(q * .9, -.35 - .1 * (k % 2)), ps + A(q * 1.9, -.55 - .12 * ((k + 1) % 2))]); r += traza(P, .55 * sale(t, a + .3 + .1 * k, 2) + .45 * sale(t, d, 2), CREMA, 1.4, .6 * o)
     # árbol en potencia: puntos; en acto: trazo
-    og = sale(t, b, .8) * mez(1, .62, s(t, b2, .8)) * (1 - s(t, d + .4, 1.5)) * (.8 + .2 * math.sin(t * 2.4))
+    og = sale(t, b, .8) * mez(1, .62, s(t, b2, .8)) * (1 - s(t, d + .4, 1.5)) * (.8 + .2 * math.sin(t * 2.4)) * (1 + .9 * entre(t, c2 - .05, d, .4, .6))
     if og > .01: r += dib_arbol(0, Y, sale(t, b, 1.3), t, 1.02, og, CREMA, punteado=True)
     cre = sale(t, d, 2.4) * (1 - s(t, f - 1.5, 1.4))
     if t > d and cre > .01: r += dib_arbol(0, Y, cre, t, 1.02, 1, CREMA)
@@ -26,6 +26,8 @@ def dibuja(t):
     r += texto("futuro", -4.3, -1.72, .2, sale(t, e2, .4) * oo, CREMA, True); r += texto("presente", 4.5, .33, .2, sale(t, e4, .4) * oo, CREMA, True)
     if t > c: r += traza(curva([(-3.2, -1.25), (-1.6, -1.6), (-.35, ps[1] + .15)]), sale(t, c, .7), ORO, 1.4, .6 * oo)
     if t > d2: r += traza(curva([(3.75, .85), (3.0, 1.0), (2.35, .75)]), sale(t, d2, .6), ORO, 1.4, .6 * oo)
+    for tt, p, co in ((E1, ps, ORO), (e3, A(0, 1.0), VIVO)):   # potencia y acto, nombrados otra vez
+        if tt - .05 < t < tt + 1.1: q = sale(t, tt - .05, 1.1); r.append(aro(p, .35 + (1.0 if co == ORO else 2.2) * q, co, 2.4, (1 - q) * oo))
     # el mármol
     C, I, S = estatua(); yb = Y + .2 * E0
     if t > f - .35:
@@ -67,7 +69,7 @@ def dibuja(t):
     # el mármol solo no puede: herramientas quietas que caen
     q = entre(t, i - .1, i1 + .1, .4, .5)
     if q > .01:
-        k = u(t, i2 - .2, .75) ** 2; flo = .08 * math.sin(t * 3) * (1 - k)
+        k = u(t, i2 - .1, .75) ** 2; flo = .08 * math.sin(t * 3) * (1 - k)
         r += cincel(A(2.6, mez(.6 + flo, Y + .06, k)), mez(.5, PI / 2, k), q) + mazo(A(3.4, mez(1.1 - flo, Y + .18, k)), mez(.4, -PI / 2, k), q)
     # pulso
     if t < a - .05: r += pulso(ps if t > a - .75 else (0, -2.2), op=1 - s(t, a - .35, .3))

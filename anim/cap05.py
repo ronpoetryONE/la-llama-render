@@ -6,14 +6,14 @@ f = T("c05f06", "mundo"); g, g2, g3, g4, g5 = T("c05f07", "universo"), T("c05f07
 h, h2, h3 = T("c05f08", "fenómeno"), T("c05f08", "causa"), T("c05f08", "antes")
 NOM = ["materia", "forma", "eficiente", "final"]; ALT = 2.9; LH = 3.6; RB = .46
 def dibuja(t):
-    r = []; arma = s(t, a - .8, 1.6); y0 = mez(0, ALT, arma); mundo = s(t, f - .3, 1.6); fin = s(t, T.dur - 1.6, 1.3)
+    r = []; arma = s(t, a - .1, 1.3); y0 = mez(0, ALT, arma); mundo = s(t, f - .3, 1.6); fin = s(t, T.dur - 1.6, 1.3)
     # riel del péndulo: es el mismo hilo
     yy = mez(mez(y0, 5.2, mundo), -1.0, fin); 
     if fin < .01 or fin > .3: r.append(hilo(recta(yy if fin < .3 else mez(-4.6, -1., s(t, T.dur - 1.3, 1.0)))))
     # cuatro causas colgadas como esferas que se transmiten el impulso
     tn = t - a2; per = 1.9
     for n in range(4):
-        x = mez(LUZ[n], (n - 1.5) * 2 * RB * 1.01, arma); fase = (tn % per) / per; am = .62 * u(t, a2 - .02, .15) * (1 - s(t, d - .6, 1.4))
+        x = mez(LUZ[n], (n - 1.5) * 2 * RB * 1.01, arma); fase = (tn % per) / per; am = .62 * u(t, a2 - .02, .15) * (1 - s(t, d - .1, .9))
         th = 0
         if tn > 0:
             v = math.sin(fase * TAU)
@@ -87,4 +87,5 @@ def dibuja(t):
             p0 = .62 * A(math.cos(ph(0)), math.sin(ph(0))); q = sale(t, h3, .4); r += [aro(p0, .1 + .22 * q, ORO, 2.2, o * q)]
         r += texto("antes", 5.3, -3.0, .24, entre(t, h3, T.dur - 1.9, .4) * o, ORO, True)
     if fin > .3: r += pulso((mez(-7, 0, s(t, T.dur - 1.4, 1.25)), mez(-4.6, -1., s(t, T.dur - 1.3, 1.0))), op=fin)
+    if d3 - .05 < t < d3 + .9: q = sale(t, d3 - .05, .9); r.append(aro(A(2 * RB, y0 - LH), .3 + .8 * q, ORO, 2.6, 1 - q))
     return r
