@@ -262,7 +262,7 @@ u02f0257: i.android-mask ; i.sea-star @evolucionarían ; -> ; i.tropical-fish @e
 u02f0258: i.android-mask *1.1 ; != ; i.sheep @rebaño ; i.sheep @rebaños ; i.grass @pastos | i.hummingbird~flota @golondrina ; i.dove~flota @golondrinas ; i.sun~oro @verano
 u02f0259: i.measure-tape~tacha *1.4 ; p.firme @escala ; i.t.shape-3~tacha @dimensión
 u02f0260: circulo(i.galaxy) *1.4 ; != @estaría ; circulo(p.firme)~oro *1.4 @universo
-u02f0261: i.cow~flota~oro *.8 | i.cow *.7 @vaca ; i.moon *.75 @luna ; i.cow~espejo *.7 @vacas | i.pig *.7 @cerdo ; i.pig *.7 @cerdos ; i.pig~flota *.8 @alas ; i.feathered-wing~flota *.7 @alas
+u02f0261: i.cow ; i.cow~espejo @vacas ; i.cow~flota~sube~oro *1.1 @salta ; -> ; i.moon @luna | i.pig @cerdo ; i.pig @cerdos ; i.pig~flota~sube *1.1 @alas ; i.feathered-wing~flota @alas
 u02f0262: i.cow ; i.high-grass~apaga @pastos ; -> ; i.hand-saw @construyera ; i.barn~oro *1.4 @establos | i.hummingbird @golondrina ; i.sun~apaga @verano ; -> ; i.medieval-pavilion *1.3 @cenador
 u02f0263: i.nest-eggs *1.4 ; = @semejanzas ; i.family-house @semejanzas ; -> ; i.earth-crack~oro *1.2 @diferencia
 u02f0264: i.nest-birds *1.4 ; i.barrier~oro @lejos ; i.castle *1.2 @mente | i.tree-branch~apaga @construyera ; ? @nada

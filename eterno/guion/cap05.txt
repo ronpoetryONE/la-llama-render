@@ -63,12 +63,12 @@ u05f0060: i.three-friends~apaga ; p.camina.tunica.barba.baston~oro *1.3 @insóli
 u05f0061: i.t.menorah~oro *1.2 ; i.globe *1.3 @internacional ; i.scroll-unfurled @cultura | p.camina.tunica.barba @esparcida ; p.camina.falda.pelo @países ; i.diamond-hard @indestructible
 u05f0062: p.escribe.gafas ; i.checklist *1.2 @lista ; i.desert-camp @nómadas ; p.camina.tunica.barba.baston~oro @judío
 u05f0063: p.escribe.gafas ; i.checklist @procedimiento ; i.camel~oro @plausible ; i.stairs @bajando | i.teapot @distintas ; i.umbrella @metidas ; -> ; i.cardboard-box @completar
-u05f0064: i.checklist ; i.t.menorah @judíos ; i.old-wagon~oro *1.4 @gitanos ; p.baila.falda.pelo @gitanos | i.guitar @nómadas#2 ; i.campfire @nación
+u05f0064: i.checklist ; i.t.menorah @judíos ; i.old-wagon~oro *1.4 @gitanos | p.camina.falda.pelo @nómadas#2 ; p.carga.sombrero @nómadas#2 ; i.campfire @nación
 u05f0065: p.predica.gafas.birrete *1.2 ; i.globe @Nomádica ; -> ; i.umbrella~oro *1.2 @diferente#2
 u05f0066: p.senala.gafas.birrete ; i.union-jack @ingleses ; i.caravel *1.3 @colonias ; i.at-sea @mares | p.camina.sombrero.baston~oro @llamarlos ; i.camping-tent @nómadas
 u05f0067: p.camina.sombrero ; p.camina.sombrero~espejo @ingleses ; i.union-jack @inquietos ; i.compass~oro @Inglaterra
 u05f0068: p.huye.sombrero ; i.robber-mask~oro @dejado ; p.corre.casco @bien ; p.saluda~espejo @patria#2
-u05f0069: i.caravel ; i.union-jack @ingleses ; vs ; i.shamrock~oro *1.2 @irlandeses ; i.bindle @desterrado ; p.camina.sombrero @irlandeses
+u05f0069: i.caravel ; i.union-jack @ingleses ; vs @extraño ; p.pie.sombrero @desterrado ; i.bindle @desterrado ; i.shamrock~oro *1.2 @irlandeses
 u05f0070: p.lee.gafas ; i.white-book @literatura ; i.imperial-crown~oro @imperial
 u05f0071: i.globe ; i.footsteps @inquietud | i.union-jack ; p.conquista @triunfo ; i.trophy-cup~oro @ingleses | i.shamrock @futilidad ; p.abatido.sombrero @fracaso ; i.trophy-cup~tacha @irlandeses
 u05f0072: p.piensa.gafas.birrete ; nube(p.da.sombrero ; i.beer-stein~oro) @camareros
@@ -180,7 +180,7 @@ u05f0177: i.throne-king ; i.night-sky @Cielo ; <- @destronado ; i.scythe @Saturn
 u05f0178: p.camina.tunica.barba.baston~oro *1.3 ; ... @destierro ; p.clama~nino~espejo *1.2 @paternidad
 u05f0179: i.mountaintop ; p.pie.tunica.corona @hubo ; <- @antes ; i.colombian-statue @antes ; <- ; i.t.brightness-up~oro *1.4 @dioses#2
 u05f0180: i.maze~apaga ; -> @sencillez ; i.menhir~oro *1.4 @antiguo
-u05f0181: i.t.meeple ; -> @proceso ; i.t.friends ; -> @propagación ; i.organigram~oro *1.2 @históricos
+u05f0181: i.person ; -> @proceso ; i.t.friends ; -> @propagación ; i.organigram~oro *1.2 @históricos
 u05f0182: i.t.fish ; i.t.friends @héroes ; i.school-of-fish~oro *1.4 @arenques | i.organigram *1.2 @familia ; <- ; i.t.brightness-up @fundador
 u05f0183: i.plain-circle ; -> ; i.t.spiral @complica ; -> ; i.maze *1.2 @complicación | <- @principio ; i.plain-circle~oro *1.2 @simple
 u05f0184: p.senala.gafas ; i.t.microscope @científicas | i.t.brightness-up~oro *1.2 @monoteísmo ; -> @desarrollara ; i.crumbling-ball @degenerara ; i.t.stars @politeísmo
@@ -229,7 +229,7 @@ u05f0226: p.cae.corona ; i.trident~cae @dioses ; p.cae.falda.corona @diosas ; i.
 u05f0227: p.senala.sombrero *1.1 ; i.t.footsteps @paso ; i.open-gate~oro @proceso
 u05f0228: i.sunrise~oro *1.5 ; p.rey.tunica.barba @Júpiter ; i.pan-flute @Pan ; i.lyre @Apolo
 u05f0229: i.t.sun ; i.t.star~oro *1.4 @solitaria ; i.t.menorah @Jehová ; i.t.mosque @Alá
-u05f0230: i.t.star ; + ; i.crescent-blade @solitaria ; + ; i.trident @señalar ; -> ; i.cauldron~oro *1.4 @amalgama ; i.spoon @sincretismo
+u05f0230: i.t.star ; + ; i.moon @solitaria ; + ; i.trident @señalar ; -> ; i.cauldron~oro *1.4 @amalgama ; i.spoon @sincretismo
 u05f0231: i.greek-temple *1.6 ; p.martilla.tunica @construir ; p.carga.tunica~espejo @construir ; t.PANTEÓN~oro *1.2 @Panteón
 u05f0232: i.open-gate *1.2 ; p.camina.tunica.corona @dioses ; i.trident @griegos ; p.carga.casco.barba @bárbaros | i.european-flag @Europa ; i.lotus-flower @Asia ; i.africa @África ; i.egyptian-bird~oro
 u05f0233: p.baila.tunica.corona ; i.party-popper @alegría ; p.alegre.corona | i.anubis~oro @África ; i.cobra @alegres

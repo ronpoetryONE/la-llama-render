@@ -56,10 +56,10 @@ u01f0050: i.heavy-rain ; p.brazoscruzados~triste @enfurruñamiento ; i.donkey @t
 u01f0051: i.h.church-outline *1.6 ; p.sentado.sombrero~triste @sombra ; i.candle-flame~apaga~oro *1.2 @luz
 u01f0052: p.abraza ; i.family-house~oro *1.4 @hogar ; corazon(i.crucifix) @amarlo
 u01f0053: p.mira.baston ; i.horizon-road *1.2 @lejos ; i.family-house *.8 @odiarlo
-u01f0054: i.gavel ; p.reza.cruz @cristiano ; ... @segundo ; p.pie.tunica.barba.sombrero @parecido ; r.confucio~oro @confuciano
+u01f0054: i.gavel ; p.reza.cruz @cristiano ; ... @segundo ; p.pie.tunica.barba.sombrero @parecido ; p.saluda.tunica.barba.sombrero~oro @confuciano
 u01f0055: p.sentado.sombrero ; i.gavel @juicios ; i.open-book~tacha @instruido ; -> @convirtiendo ; p.brazoscruzados.sombrero.gafas~triste~oro @malhumorado
 u01f0056 +: p.lucha *.9 ; i.rope-coil @Enredado ; ? @principio | i.cobweb @marchito ; p.sentado~triste @aburrimiento ; p.tapaoidos~oro @cansado
-u01f0057: p.grita.sombrero ; != ; r.confucio @calma ; i.gavel~oro @confuciano ; i.yin-yang @confucianismo
+u01f0057: p.grita.sombrero ; != ; p.saluda.tunica.barba.sombrero @calma ; i.gavel~oro @confuciano ; i.yin-yang @confucianismo
 u01f0058: p.empuja.sombrero ; i.church @Iglesia ; -> @miles ; i.sunrise~oro *1.2 @amanecer | i.scales @imparcialidad ; i.pagoda *1.3 @pagoda
 u01f0059: r.javier ; i.caravel @cerca ; i.pagoda @alzara ; i.church~oro *1.9 @torre ; i.pagoda @pagodas
 u01f0060 +: p.cae.habito ; p.senala.habito.cruz~espejo @acusaron ; p.firme.tunica.barba.sombrero @doce ; p.firme.tunica.barba.sombrero @apóstoles ; i.kimono~oro @ropas ; i.handheld-fan @atributos
