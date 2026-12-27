@@ -1,0 +1,43 @@
+u14f9001: i.scroll-unfurled *1.5 ; p.lee.gafas @cinco
+u14f9002: p.huye.tunica *1.4 ; i.greek-temple~oro *1.6 @paganismo
+u14f0001: p.camina.sombrero.libro *1.3 ; i.umbrella *1.1 @paraguas ; i.palm-tree *1.2 @convertido ; p.alegre~espejo @cómica
+u14f0002: p.alegre.sombrero ; globo(p.pie.sombrero.libro) @bromas ; i.camp-cooking-pot~oro *1.4 @comer ; p.brazoscruzados.sombrero.libro @estrechez ; i.totem-mask @caníbal
+u14f0003: p.alegre.sombrero ; p.senala.sombrero~espejo @hombres ; i.mirror-mirror~oro *1.3 @costa
+u14f0004: p.habla.sombrero.gafas ; globo(i.shaking-hands) @ridículo ; p.duda.sombrero~miedo @hombre ; i.camp-cooking-pot~oro *1.5 @olla | i.totem-mask *.9 @banquete ; p.baila @religioso ; p.baila @fraternales
+u14f0005: p.predica.sombrero.libro *1.2 ; circulo(i.t.mosque ; i.tribal-mask) *1.2 @generaliza ; p.senala.gafas~espejo @atención ; i.t.moon~oro @Mahoma ; != ; i.tribal-mask @Mumbo
+u14f0006: i.scales ; i.backward-time @pasado ; -> @presente ; i.unbalanced~oro *1.4 @contrario ; p.empuja.gafas~espejo @contrario
+u14f0007: p.escribe.birrete.gafas ; i.lyre @mitologías ; -> ; i.rule-book~oro *1.2 @teologías ; p.piensa.birrete @fondo
+u14f0008: p.lee.gafas ; i.magnifying-glass *1.2 @finos ; i.lotus-flower @escuelas ; i.smoking-orb~oro~flota @metafísica ; p.alegre~espejo @irresponsable
+u14f0009: r.tomas *1.2 ; <-> @Gentiles ; i.greek-temple @Gentiles ; p.firme.tunica.barba.mitra~oro *1.2 @Atanasio ; vs @contra#2 ; i.world *1.2 @múndum
+u14f0010: p.firme.sombrero.cruz~oro *1.2 ; <-> @cristiano ; circulo(p.pie.tunica ; p.pie.falda.pelo ; p.pie.tunica.barba) *1.2 @resto ; i.check-mark @razón
+u14f0011: p.grita.sombrero.cruz ; corazon(i.heavy-lightning) *1.2 @espíritu ; i.cross-mark @equivocado
+u14f0012: p.lee.sombrero.cruz ; i.t.lamp~oro *1.2 @fría ; i.scroll-unfurled @historia ; cabeza(i.check-mark) *1.2 @intelectual
+u14f0013: p.brazoscruzados.sombrero.cruz ; corazon(i.cross-mark) @intención ; cabeza(i.check-mark~oro) *1.2 @razón
+u14f0014: p.miraabajo.sombrero.cruz ; i.stamper~tacha @derecho ; cabeza(i.check-mark~oro) *1.3 @tiene
+u14f0015: p.camina.sombrero.cruz ; -> ; i.world~oro *1.4 @exterior ; circulo(i.totem ; i.greek-temple ; i.pagoda) *1.2 @generalizaciones ; != @mera ; i.t.books @credos
+u14f0016: p.senala.sombrero~espejo ; i.t.label @llamarlo ; p.brazoscruzados.corona *1.2 @orgullo ; i.duality-mask~oro @hipocresía
+u14f0017: p.abraza ; p.pie.falda.pelo~nino @llamarlo ; p.pie.tunica.barba~oro @humanidad ; p.saluda~espejo @humanidad
+u14f0018: circulo(p.siembra.sombrero ; p.abraza.falda.pelo ; p.baila.tunica) *1.2 ; i.greek-temple @permanece ; p.mira.tunica~oro @paganismo
+u14f0019: p.reza.tunica ; i.scales @malas ; p.saluda.sombrero.cruz~espejo @respeto ; i.greek-temple @absorbidas ; -> @transfiguradas ; i.church~oro *1.2 @sustancia
+u14f0020: i.waves *1.5 ; i.sailboat~oro~flota *1.1 @barca ; i.waves *1.5 @alrededor
+u14f0021: i.big-wave *1.5 ; p.pie~sereno @fuerte ; i.water-drop~oro @sabor ; p.saluda.tunica~espejo @universal
+u14f0022: p.lee.birrete.gafas ; p.lee.birrete.barba @eruditos ; i.greek-temple @griega ; i.coliseum @romana ; globo(i.thumb-up)~oro @misma
+u14f0023: p.reza.tunica ; i.fire-shrine *1.1 @religión ; != @cosa ; p.piensa.tunica.barba~oro @filosofía ; i.t.geometry @distinta
+u14f0024: p.piensa.tunica.barba ; i.gears~apaga @razonar ; <-> ; i.zeus-sword @dioses ; i.t.unlink~oro *1.2 @realidad
+u14f0025: p.pensador.tunica.barba ; p.alegre.tunica.barba~espejo @pretensión ; nube(i.zeus-sword~tacha) @creencia ; i.scroll-unfurled @filósofos
+u14f0026: p.pie.tunica.barba ; i.t.swords~tacha *1.1 @pasión ; p.pie.tunica.vela~espejo @poder ; ... @perseguir ; i.primitive-torch~apaga @salvo
+u14f0027: marco(p.piensa.tunica.barba ; i.scroll-unfurled) @filósofo ; marco(p.reza.tunica ; i.greek-temple) @sacerdote ; i.world~tacha~oro *1.3 @mundo
+u14f0028: p.arrodilla.tunica ; i.deer @Ártemis ; i.fire-bowl @Calidón ; i.waves *1.2 @Isis | i.ankh *.9~oro @mar ; p.arrodilla.tunica.pelo~espejo *.9 @lado
+u14f0029: r.pitagoras ; i.grapes @vegetariana ; i.steak~tacha @regla ; ... @impondría | r.epicteto @Epicteto ; r.epicuro @Epicuro
+u14f0030: p.abraza.tunica ; i.scales~apaga @liberalidad ; i.fluffy-cloud~oro~flota *1.5 @atmósfera ; p.mira @atmósfera
+u14f0031: p.lee.birrete ; p.aplaude.birrete.gafas @admiten ; p.saluda.birrete.barba~espejo @eruditos
+u14f0032: p.duda.birrete ; p.duda.sombrero~espejo @indoctos ; i.greek-temple @descripción ; = @exacta ; i.pagoda~oro *1.3 @civilización
+u14f0033: i.earth-asia-oceania *1.4 ; i.indian-palace @grandes ; i.pagoda~oro *1.1 @Oriente
+u14f0034: i.rolled-cloth~oro *1.3 ; <-> @igual ; i.t.wall *1.2 @antiguo ; p.senala.gafas @pieza#2 ; i.puzzle~tacha @críticos
+u14f0035: i.rolled-cloth *1.2 ; <-> ; i.t.grid-4x4 *1.2 @pavimento | i.earth-crack~tiembla *1.4 @grieta ; i.crucifix~oro *1.5 @Crucifixión
+u14f0036: p.lee.sombrero.gafas *1.1 ; i.earth-asia-oceania @Asia ; i.mirror-mirror~oro *1.3 @leyendo ; i.church~flota @propia
+u14f0037: p.reza.tunica ; i.fluffy-cloud @diferente ; i.t.plus~oro @más ; i.t.minus @menos
+u14f0038: p.senala.sombrero ; i.t.map *1.2 @mapa ; i.waves *1.3 @mar | p.trepa.sombrero~oro @tierra ; i.big-wave *1.3 @olas ; = ; i.mountains *1.2 @montañas
+u14f0039: i.indian-palace~oro *1.3 ; p.firme.tunica.barba @dignidad ; p.escribe.tunica @poesía ; i.pagoda @civilización
+u14f0040: i.earth-asia-oceania *1.2 ; i.t.map~tacha @dominios ; p.duda.sombrero @definidos ; i.scales~apaga @moral
+u14f0041: p.firme.sombrero ; i.scales @moralidad ; i.shamrock~oro *1.1 @Irlanda ; i.church @católica ; p.reza.sombrero @Nueva ; i.pilgrim-hat @puritana

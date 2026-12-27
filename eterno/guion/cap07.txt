@@ -358,15 +358,15 @@ u07f0354: i.ouroboros~gira~oro *1.8 ; i.pagoda ; i.t.repeat @repetición ; i.med
 u07f0355: i.ouroboros *1.4 ; circulo(i.galaxy) @todo ; vs @otro ; i.plain-circle~apaga~oro @nada
 u07f0356: p.habla.tunica.barba ; i.clockwise-rotation *1.2 @razonamiento ; p.camina.tunica ; i.footsteps ; i.clockwise-rotation~oro @círculo
 u07f0357: i.t.wheel ; i.meditation @Buda ; i.t.plus *1.2 @esvástica ; -> ; i.clockwise-rotation~oro *1.2
-u07f0358: i.t.cross~oro *1.3 @cruz ; i.divert *1.3 @direcciones | i.t.plus~gira *1.2 @esvástica ; -> ; i.clockwise-rotation @volver
+u07f0358: i.t.cross~oro *1.3 @cruz ; i.move *1.3 @direcciones | i.t.plus~gira *1.2 @esvástica ; -> ; i.clockwise-rotation @volver
 u07f0359: i.t.plus~gira *1.3 ; -> @convirtiendo ; i.t.wheel~gira~oro *1.3 @rueda
 u07f0360: i.ouroboros ; i.t.cross @símbolos ; i.trash-can~tacha @arbitrarios | p.escribe.tunica @imaginativo ; i.pagoda @Oriente ; i.church~oro @Occidente
-u07f0361: i.crucifix ; i.t.geometry @diagrama ; p.arrodilla @comunica | i.t.cross *1.2 @verdad ; i.divert *1.4 @conflicto ; i.infinity~oro *1.2 @eternidad
+u07f0361: i.crucifix ; i.t.geometry @diagrama ; p.arrodilla @comunica | i.t.cross *1.2 @verdad ; i.move *1.4 @conflicto ; i.infinity~oro *1.2 @eternidad
 u07f0362: i.t.cross~oro *1.5 ; i.crossroad *1.2 @crucial ; ! @asunto
 u07f0363: i.t.cross *1.4 ; -> @romper ; i.ring ; i.breaking-chain~oro *1.2 @círculo ; i.plain-circle~apaga @nada
 u07f0364: cabeza(i.clockwise-rotation) ; p.corre @Escapa ; i.exit-door~oro @termina
 u07f0365: p.habla.sombrero ; i.open-book @parábola ; r.francisco *1.2 @Francisco ; i.dove~oro @pájaros ; i.hummingbird
-u07f0366: r.francisco ; i.dove~sube @volar ; i.peace-dove~sube ; i.divert *1.2 @vientos ; i.t.cross~sube~oro *1.6 @cruz
+u07f0366: r.francisco ; i.dove~sube @volar ; i.peace-dove~sube ; i.move *1.2 @vientos ; i.t.cross~sube~oro *1.6 @cruz
 u07f0367: i.dove~flota *1.2 ; vs @libertad ; i.t.plus~gira @esvástica ; = ; i.cat~gira~oro *1.3 @gatito ; i.t.loop @cola
 u07f0368: i.mounted-knight *1.5 @popular ; -> ; i.ouroboros~oro *1.5 @monstruo | i.dragon-head @serpiente ; i.spears @morder ; i.snake~apaga @cola
 u07f0369: p.predica.sombrero ; i.dove @figuras ; i.mounted-knight ; -> ; i.t.candle~oro *1.2 @absoluta ; p.escribe @resumirla
@@ -396,4 +396,4 @@ u07f0392: p.escribe.tunica.barba ; i.plain-circle~lleno *1.2 @negro ; p.abatido.
 u07f0393: i.t.contrast~oro *1.6 ; p.duda.tunica.barba @dualista ; p.reza.tunica.barba @místicos ; i.fire-shrine @persas
 u07f0394: p.duda.tunica.barba ; ? @entender ; i.pencil @dibujar | marco(p.pie)~oro *1.2 @reales ; p.senala.gafas~espejo @matemático ; i.t.ruler @desproporcionada
 u07f0395: i.cave-entrance *1.3 ; p.escribe.falda @artista ; i.deer ; p.mira.tunica~miedo @ojos | i.sparkles @propósito ; i.t.spiral~oro @torcido
-u07f0396: i.t.contrast ; i.t.spiral @deformando ; i.pencil @trazar ; -> ; marco(p.predica.tunica.pelo.barba)~oro *1.7 @Rostro
+u07f0396: i.t.contrast ; i.t.spiral @deformando ; i.pencil @diagrama ; -> ; marco(p.predica.tunica.pelo.barba)~oro *1.7 @empezó
