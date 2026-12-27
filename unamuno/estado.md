@@ -8,3 +8,10 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `unamuno/`. Loop horario: trig_01LA
 - Texto de dominio público en `texto/gutenberg59852.txt`.
 ## Siguiente
 1. Partir el texto en frases y normalizar la lectura (`preparar.py`).
+## Proceso (28 pasos resumidos)
+- Texto y lectura: `preparar.py` + `lectura.py` → `libro.json`. Voz: flujo u_voz (lanzar/u_voz.json, 60 partes, cada parte se mide y repite lo que falla); ejecución 52139952152.
+- Guiones gráficos: 13 agentes escriben `guion/capNN.txt` (cap 10 en dos partes: cap10a.txt.parte + cap10b.txt.parte → unir en cap10.txt); se validan con `validar.py`; objetos con `objetos.py`; retratos con u_retratos (52140276990) + `lineas.py`.
+- Capítulo completo: `lanzar/u_capNN.json` {"cap":N,"voz":[ejecuciones],"trozos":16} → flujo u_capitulo → artefacto capitulo-N. Revisar la hoja y revision_NN.json, entregar al usuario y anotar aquí.
+- Al final: unir los 12 en un solo video (versión entera).
+## Capítulos entregados
+(ninguno todavía)
