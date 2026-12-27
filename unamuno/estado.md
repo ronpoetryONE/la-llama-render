@@ -29,3 +29,6 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `unamuno/`. Loop horario: trig_01LA
 
 ## Falta grave
 - Decirle la hora al usuario en UTC. Las horas van siempre en su hora local (regla en el AGENTS.md del proyecto de animaciones).
+
+## CAMBIO DE VOZ (orden del usuario): voz rápida
+- Todo el libro se narra con Kokoro em_alex (`u_voz_rapida.yml`, 60 partes). La voz anterior queda descartada: no mezclar ejecuciones viejas en "voz". Prioridad del usuario: lo visual y la rapidez.
