@@ -33,7 +33,7 @@ for c in G["capitulos"]:
         t += .35; hab = t; t += CEDE if c["n"] == 12 else 0; t = np.ceil(t * 30) / 30; y = np.zeros(int(round(t * SR)), "float32")
         for p, x in zip(P, X): i = int(round(p * SR)); y[i:i + len(x[0])] += x[0]
         ps, tot = pausas(y, SR); prop = sum(ps) / tot
-        if prop <= .205 or k < .45: break
+        if (prop <= .205 and np.median(ps) <= .455 and 60 * len(ps) / tot <= 33) or k < .3: break
         k -= .03
     print(f"cap {c['n']:2d} {t:6.1f} s  escala de pausa {k:.2f}  proporción {prop:.3f}  mediana {np.median(ps):.2f}  máx {max(ps):.2f}  por minuto {60*len(ps)/tot:.1f}")
     for f, p, x in zip(L, P, X):

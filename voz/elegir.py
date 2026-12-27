@@ -10,7 +10,7 @@ AC, WH, AL = lee("acustica"), lee("whisper"), lee("alinear"); RUTA = {os.path.ba
 # formas que Whisper escribe distinto y suenan igual
 EQ = {"wíner": "wiener", "winer": "wiener", "viner": "wiener", "jainz": "heinz", "hainz": "heinz", "fon": "von", "forster": "foerster", "ferster": "foerster", "niuton": "newton", "autopoyesis": "autopoiesis", "autopoyeticos": "autopoieticos", "be": "b", "ce": "c", "de": "d", "ve": "b", "ouroboro": "uroboro", "eidos": "eidos", "1": "uno", "2": "dos", "3": "tres"}
 def norma(x):
-    x = "".join(c for c in unicodedata.normalize("NFD", x.lower()) if unicodedata.category(c) != "Mn"); return [EQ.get(w, w) for w in re.findall(r"[a-z0-9]+", x)]
+    x = "".join(c for c in unicodedata.normalize("NFD", x.lower()) if unicodedata.category(c) != "Mn"); return [EQ.get(w, w) for w in re.findall(r"[a-z0-9]+", x.replace("eleidos", "el eidos"))]
 def errores(a, b):
     r = []; n = 0
     for op, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -28,6 +28,7 @@ def ficha_toma(n):
     return dict(n=n, err=e, dif=dif, mal=mal, **{k: a[k] for k in ("mos", "f0", "f0_sd", "f0_rango", "db", "vel", "vel_total", "clics", "cola", "pausas", "ini", "fin", "dur", "ruido", "pico", "voz", "silabas")}, al=min((x[2] for x in AL[n]["palabras"]), default=0) if n in AL and "palabras" in AL[n] else 0)
 # blancos por emoción, en desvíos respecto de la media del narrador: tono, amplitud de tono, velocidad
 OBJ = dict(calma=(-.7, -.6, .0), curiosidad=(.7, .5, .3), asombro=(.1, .3, -.5), duda=(-.2, .1, -.7), énfasis=(.6, .3, -.1))
+LENTO = float(os.environ.get('LENTO', .35))   # preferencia por las tomas pausadas
 def elige():
     T = collections.defaultdict(list)
     for n in AC:
@@ -44,7 +45,8 @@ def elige():
             if F[f]["ritmo"] == "lento": o2 = (o[0], o[1], o[2] - .3)
             else: o2 = o
             larga = max([p for _, p in x["pausas"]], default=0)
-            x["nota"] = 1.6 * x["mos"] + 3 * x["sim"] - .22 * sum(abs(a - b) for a, b in zip(z, o2)) - 1.2 * x["err"] - 2.5 * len(x["mal"]) - .3 * max(0, x["clics"] - 6) / 6 - (1.5 if x["cola"] < .03 else 0) - 2 * max(0, larga - .75) - (1. if x["al"] < .25 else 0) - (.8 if x["pico"] > .99 else 0)
+            x["habla"] = x["fin"] - x["ini"]; x["lenta"] = (x["habla"] - np.mean([q["fin"] - q["ini"] for q in v])) / (np.std([q["fin"] - q["ini"] for q in v]) + .05)
+            x["nota"] = LENTO * min(1.5, x["lenta"]) + 1.6 * x["mos"] + 3 * x["sim"] - .22 * sum(abs(a - b) for a, b in zip(z, o2)) - 1.2 * x["err"] - 2.5 * len(x["mal"]) - .3 * max(0, x["clics"] - 6) / 6 - (1.5 if x["cola"] < .03 else 0) - 2 * max(0, larga - .75) - (1. if x["al"] < .25 else 0) - (.8 if x["pico"] > .99 else 0)
         v.sort(key=lambda x: -x["nota"]); V[f] = v
     return V
 if __name__ == "__main__":
