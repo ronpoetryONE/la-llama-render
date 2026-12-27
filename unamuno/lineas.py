@@ -24,11 +24,12 @@ def caminos(sk):
             L = L[::-1]
         R.append(np.array(L, float)[:, ::-1])
     return R
-FONDO = dict(ritschl=(.48, .36, .15), tomas=(.42, .48, .17), pablo=(.42, .4, .16), wordsworth=(.48, .42, .17), browning=(.5, .32, .14), plinio=(.5, .42, .14), agustin=(.3, .34, .13))   # clave: centro y radio de la cara (fracciones)
+FONDO = dict(ritschl=(.48, .36, .15), tomas=(.42, .48, .17), pablo=(.42, .4, .16), wordsworth=(.48, .42, .17), browning=(.5, .32, .14), plinio=(.5, .42, .14), agustin=(.3, .34, .13), leibniz=(.53, .45, .2), velazquez=(.48, .45, .2), pascal=(.5, .4, .17), savonarola=(.27, .45, .11), voltaire=(.53, .42, .19), lope=(.55, .42, .17), boccaccio=(.47, .3, .1), ruysbroeck=(.58, .42, .19))   # clave: centro y radio de la cara (fracciones)
+OSCUROS = set('leibniz velazquez pascal savonarola voltaire lope'.split())   # pintura oscura: se aclara antes de trazar
 def linea(f):
     k = os.path.basename(f)[:-4]; im = cv2.imread(f)
     if im is None: return k, None
-    im = recorta(im, k); e = 520 / im.shape[0]; im = cv2.resize(im, None, fx=e, fy=e, interpolation=cv2.INTER_AREA if e < 1 else cv2.INTER_CUBIC); g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+    im = recorta(im, k); im = np.clip((im / 255.) ** (.42 if k in OSCUROS else 1) * 255, 0, 255).astype(np.uint8); e = 520 / im.shape[0]; im = cv2.resize(im, None, fx=e, fy=e, interpolation=cv2.INTER_AREA if e < 1 else cv2.INTER_CUBIC); g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
     g = cv2.createCLAHE(2.6, (6, 6)).apply(cv2.bilateralFilter(g, 9, 38, 7)).astype(np.float32) / 255; H, W = g.shape; T = np.zeros((H, W), bool)
     for s, u in ((2.1, .022), (3.6, .03)):
         d = cv2.GaussianBlur(g, (0, 0), s) - .985 * cv2.GaussianBlur(g, (0, 0), s * 1.6); T |= d < np.minimum(-u + .015, np.percentile(d, 13))
