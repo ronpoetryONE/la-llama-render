@@ -15,4 +15,8 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `unamuno/`. Loop horario: trig_01LA
 - Al final: unir los 12 en un solo video (versión entera).
 ## Capítulos entregados
 (ninguno todavía)
-- Voz: la parte 11 de 52139952152 murió (137); relanzada sola en la tanda 2 (ver la última ejecución de u_voz). Si otra falla, relanzar solo esa con "partes".
+- Voz: la primera ejecución se ahogó por memoria (generador + medidores juntos). Ahora `voz.py` genera y mide en procesos separados. Ejecución vigente: 52142561544 (tanda 3, 60 partes de 18 en 18). Si una parte falla, relanzar solo esa con "partes" y añadir la ejecución nueva a "voz" del capítulo.
+- Guiones gráficos: los 12 completos y APROBADOS (con tiempos estimados; volver a validar con los reales).
+- Cadena probada en local con un tramo: render.py, unir.py. Pendiente de ver: sonido.py con duración real, retratos (lineas.py + hoja).
+## Capítulos entregados
+(ninguno todavía)

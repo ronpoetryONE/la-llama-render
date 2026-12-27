@@ -2,7 +2,7 @@
 u07f9003: t.VII *2.2 ; i.lovers~oro *1.5
 u07f9004: i.hearts~oro *1.2 @amor ; p.llora @dolor ; p.abraza @compasión ; cabeza(i.candle-flame) @personalidad
 u07f0001: p.pie.barba.tunica *1.2 ; t.Caín *1.5
-u07f0002: p.pide.barba.tunica ; nube(i.infinity~oro) @antísipeit | p.alegre @jápi ; vs ; p.abatido~triste @anjápi
+u07f0002: p.pide.barba.tunica ; nube(i.infinity~oro) @antísipeit | p.alegre @jápi ; t.o ; p.abatido~triste @anjápi
 u07f0003: p.brazoscruzados.alas *1.2 ; t.Lucifer *1.5
 u07f0004: p.senala.alas ; -> ; p.pie.barba.tunica~espejo @kéim ; i.fetus~tacha @bifór
 u07f0005: t.Caín *1.3 ; p.duda.barba.tunica *1.2

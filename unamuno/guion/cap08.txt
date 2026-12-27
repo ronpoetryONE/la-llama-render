@@ -397,14 +397,14 @@ u08f0333: p.camina.vela ; i.fog *1.2 @misterio ; i.invisible~oro *1.3 @cerca ; i
 u08f0334: p.duerme~nino ; nube(i.lotus-flower~oro) *1.4 @hermoso ; ? @aclara ; i.wind-slap @pasa ; p.abatido @desolación
 u08f0335 +: i.feathered-wing~oro *1.2 @alas ; i.grim-reaper @Muerte ; p.tapaoidos~miedo @aterrados ; p.sentado @soledad ; i.nailed-foot @vivo ; i.h.nerve-outline @agonía
 u08f0336 +: i.pierced-heart ; -> ; p.pide @aspiraciones ; i.summits~oro @nobleza ; i.mountaintop @excelencia
-u08f0337: t.Ello *1.5 ; vs ; t.Él~oro *1.6 @Él ; ?
-u08f0338: t.It *1.4 ; vs ; t.He *1.4 @ji ; ? ; i.rock @Ello
+u08f0337: t.Ello *1.5 ; t.o ; t.Él~oro *1.6 @Él ; ?
+u08f0338: t.It *1.4 ; t.o ; t.He *1.4 @ji ; ? ; i.rock @Ello
 u08f0339: ? ; i.beams-aura~oro *1.4
 u08f0340: p.duda ; nube(i.infinity ; i.t.sunrise) *1.5 @inmortalidad ; ? @qué
 u08f0341: p.manocorazon *1.1 ; corazon(i.flame) *1.1 @corazón ; -> ; i.shadow-follower @algo ; ?
 u08f0342: p.grita *1.1 ; i.echo-ripples~oro @anhelos ; -> ; i.hole *1.6 @vacío ; ?
 u08f0343: i.beams-aura @Dios ; p.pie.barba @Padre ; i.dove @Espíritu ; i.hearts~oro *1.2 @Amor
-u08f0344: corazon(i.candlebright) ; vs ; i.candlebright~oro *1.2 @fuera ; ?
+u08f0344: corazon(i.candlebright) ; t.o ; i.candlebright~oro *1.2 @fuera ; ?
 u08f0345: p.clama *1.2 ; i.love-mystery~oro *1.4 @misterio ; !
 u08f0346: p.lucha *1.3 ; i.angel-wings *1.2 @vida ; i.hourglass @vida
 // 62
@@ -430,7 +430,7 @@ u08f0361: i.life-buoy @salva ; i.beams-aura @personal ; circulo(p.pie ; p.pie.fa
 u08f0362: i.magnifying-glass *1.3 ; i.scroll-unfurled~oro *1.3 @pruebas ; ?
 // 69
 u08f0363: p.piensa ; t.existencia~oro *1.6 @existencia ; i.magnifying-glass
-u08f0364: i.rock *1.1 @existir ; vs ; i.unicorn~apaga *1.2 @existen ; ?
+u08f0364: i.rock *1.1 @existir ; t.o ; i.unicorn~apaga *1.2 @existen ; ?
 // 70
 u08f0365: t.ex-sistere~oro *1.3 ; cabeza(i.plain-circle) *1.2 @mente ; -> @fuera ; i.oak *1.2 @fuera#2
 u08f0366: cabeza(i.world ; i.oak ; i.night-sky) *1.45 @mente ; -> ; ? *1.3 @algo

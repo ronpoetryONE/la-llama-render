@@ -19,6 +19,7 @@ def pose(n, x):
     a, b = P[n]; f = (1 - math.cos(2 * math.pi * x)) / 2; return [p + (q - p) * f for p, q in zip(a, b)]
 def cuerpo(n, x=0., ropa=(), nino=False, cara=None):
     """devuelve (partes, anclas): partes = [(polígono, relleno negro, trazo)], anclas = cabeza, manos, piso"""
+    ropa = tuple(ropa) + (("corona",) if n == "rey" and "corona" not in ropa else ()) + (("mazo",) if n == "martilla" else ()) + (("cadena",) if n == "encadenado" else ())
     t, h, a1, a2, b1, b2, c1, c2, e1, e2 = pose(n, x); H = np.array([0., 0.]); up = d(180 - t); N = H + up * 31; K = N + d(180 - t - h) * 15.5; r = 12 if not nino else 15
     S = N - up * 4.5; A1 = S + d(a1) * 16; A2 = A1 + d(a2) * 15; B1 = S + d(b1) * 16; B2 = B1 + d(b2) * 15; C1 = H + d(c1) * 21; C2 = C1 + d(c2) * 21; E1 = H + d(e1) * 21; E2 = E1 + d(e2) * 21
     q = d(90 - t); T = Polygon([S + q * 9, S - q * 9, H - q * 6.5, H + q * 6.5]).buffer(2.4, quad_segs=6); cab = Point(*K).buffer(r, quad_segs=10)
@@ -26,7 +27,11 @@ def cuerpo(n, x=0., ropa=(), nino=False, cara=None):
     atras = [unary_union([cap(S, A1, 3.8), cap(A1, A2, 3.4), Point(*A2).buffer(4.1)])]; ab = [unary_union([cap(H, C1, 4.6), cap(C1, C2, 4.3), pie(C2, c2)]), unary_union([cap(H, E1, 4.6), cap(E1, E2, 4.3), pie(E2, e2)])]
     if "tunica" in ropa or "falda" in ropa or "habito" in ropa:
         ex = [C2, E2, C1, E1]; m = "falda" in ropa; pts = [S + q * 8, S - q * 8] if not m else [H + up * 6 + q * 6, H + up * 6 - q * 6]
-        fal = unary_union([Point(*z).buffer(9 if i < 2 and not m else 8.5) for i, z in enumerate(ex if not m else ex[2:])] + [Point(*z).buffer(1.5) for z in pts]).convex_hull; ab = [unary_union(ab)] if m else ab; cen = unary_union([T, fal])
+        fal = unary_union([Point(*z).buffer(9 if i < 2 and not m else 8.5) for i, z in enumerate(ex if not m else ex[2:])] + [Point(*z).buffer(1.5) for z in pts]).convex_hull; dob = max(abs((c1 - c2 + 180) % 360 - 180), abs((e1 - e2 + 180) % 360 - 180)) > 38
+        if dob and not m:   # con las rodillas dobladas la tela sigue el muslo y luego la pierna; asoman los pies
+            hu = lambda Z: unary_union([Point(*z).buffer(w) for z, w in Z]).convex_hull; fal = unary_union([hu([(H, 9), (C1, 8), (E1, 8)] + [(z, 1.5) for z in pts]), hu([(C1, 8), (C1 + (C2 - C1) * .78, 7.5)]), hu([(E1, 8), (E1 + (E2 - E1) * .78, 7.5)])]).buffer(3).buffer(-3)
+        ab = [unary_union(ab)] if m or dob else ab; cen = unary_union([T, fal])
+        if cen.geom_type != "Polygon": cen = cen.convex_hull
     else: cen = unary_union([T] + ab); ab = []
     bra = unary_union([cap(S, B1, 3.8), cap(B1, B2, 3.4), Point(*B2).buffer(4.1)])
     L = [("p", x) for x in atras + ab + [cen]] + [("p", bra), ("p", cab)]; an = dict(cabeza=K, r=r, mano=B2, mano2=A2, cuello=N, q=d(90 - t - h), up=d(180 - t - h), codo=B1)
@@ -52,6 +57,12 @@ def cuerpo(n, x=0., ropa=(), nino=False, cara=None):
         for s in (-1, 1): z = [S + np.array(v) * [s, 1] for v in ((4,0),(20,-22),(40,-30),(36,-12),(28,4),(14,12),(4,8))]; L.insert(0, ("p", Polygon(z).buffer(1.2))); L.insert(1, ("l", np.array([z[1] + [0, 6], z[4]])))
     if "casco" in ropa: L.append(("p", Polygon(o((-1.05,-.1),(-1.05,.5),(-.6,1.05),(0,1.2),(.6,1.05),(1.05,.5),(1.25,.2),(.5,.2))))); L.append(("l", o((0,1.2),(-.3,1.9),(-1.2,1.6))))
     if "baston" in ropa: g = max(C2[1], E2[1]) + 3; L.append(("l", np.array([B2 + [-3, -5], B2 + [1, -7], B2 + [3, -4], [B2[0] + 4, g]])))
+    if "cadena" in ropa:   # eslabones de la muñeca a la bola de hierro
+        g = max(C2[1], E2[1]) + 3; Z = np.array([B2 + (np.array([B2[0] + 34, g - 9]) - B2) * u + np.array([0, 9 * math.sin(math.pi * u)]) for u in np.linspace(.04, .9, 7)]); v = Z[-1] - Z[0]; k = math.atan2(v[1], v[0])
+        for i, z in enumerate(Z): L.append(("l", np.array([z + [5.2 * math.cos(w) * math.cos(k) - (2.8 if i % 2 else 1.) * math.sin(w) * math.sin(k), 5.2 * math.cos(w) * math.sin(k) + (2.8 if i % 2 else 1.) * math.sin(w) * math.cos(k)] for w in np.linspace(0, 6.2832, 13)])))
+        L.append(("p", Point(B2[0] + 38, g - 9).buffer(9)))
+    if "mazo" in ropa:   # el martillo prolonga el antebrazo
+        v = (B2 - B1) / np.hypot(*(B2 - B1)); w = np.array([-v[1], v[0]]); L.append(("l", np.array([B2 - v * 4, B2 + v * 17]))); L.append(("p", Polygon([B2 + v * 14 - w * 8, B2 + v * 14 + w * 8, B2 + v * 23 + w * 8, B2 + v * 23 - w * 8])))
     if "lanza" in ropa: L.insert(0, ("l", np.array([B2 + [-3, 40], B2 + [4, -52]]))); L.insert(1, ("l", np.array([B2 + [0, -46], B2 + [4.4, -58], B2 + [8, -46], B2 + [0, -46]])))
     if "libro" in ropa: L.append(("p", Polygon([B2 + [-2, -8], B2 + [7, -5], B2 + [16, -8], B2 + [16, 4], B2 + [7, 7], B2 + [-2, 4]]))); L.append(("l", np.array([B2 + [7, -5], B2 + [7, 7]])))
     if "cruz" in ropa: L.append(("l", np.array([B2 + [0, 8], B2 + [0, -18]]))); L.append(("l", np.array([B2 + [-6, -11], B2 + [6, -11]])))

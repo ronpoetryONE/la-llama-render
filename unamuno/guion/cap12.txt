@@ -16,7 +16,7 @@ u12f0013: p.firme.casco.lanza.barba ; nube(r.boehme) @alemán ; = ; p.reza.gafas
 u12f0014: p.grita.gafas.barba *1.2 ; i.sound-waves @voz ; -> ; i.desert @desierto | i.byzantin-temple *1.2 @Universidad ; i.crown~oro @arrogantemente ; t.scientiarum_princeps @princeps
 u12f0015: r.carlyle @Carláil ; -> ; i.castle @fortaleza ; i.dunce-cap @ignorancia | p.senala.pluma @francés ; -> ; marco(i.t.ghost ; i.t.school)~apaga @fantasma
 u12f0016: i.spain *1.3 ; nube(i.night-sky) @ensueños ; -> ; i.castle~oro @realidades | i.shield @defensora ; i.earth-africa-europe @Europa ; i.mounted-knight @caballeresco
-u12f0017 +: i.love-letter ; p.escribe.pluma @poeta | i.spain @España ; <-> ; i.church @cabeza ; <-> ; i.stabbed-note @ContraReforma ; t.siglo_XVI @siglo
+u12f0017 +: i.love-letter ; p.escribe.pluma @poeta | i.spain @España ; -> ; i.church @cabeza ; <-> ; i.stabbed-note @ContraReforma ; t.siglo_XVI @siglo
 u12f0018: p.senala~espejo ; p.brazoscruzados.gafas.barba ; i.locked-chest~oro @guardan
 u12f0019: p.habla.gafas.barba ; globo(i.church ; i.jeweled-chalice) @esencia ; p.sentado @os
 u12f0020: i.church~apaga @desesenciarlo ; <- ; i.vitruvian-man @Renacimiento ; i.stabbed-note @Reforma ; i.guillotine @Revolución | i.infinity~tacha @eterna ; -> ; i.steam-locomotive @progreso ; i.brain @razón ; i.microscope @ciencia
@@ -296,10 +296,10 @@ u12f0293 +: i.soul ; <- @finalidad ; i.galaxy @Universo | cabeza(i.brain) @razó
 u12f0294: i.abacus *1.2 ; i.sword-clash~oro *1.3 @teleológico ; i.archery-target *1.2 @teleológico ; i.galaxy @Universo
 u12f0295: r.windelband ; <- ; r.kant @kantianos | i.check-mark @verdadero ; i.cross-mark @falso ; i.rose @bello ; i.toad-teeth @feo ; i.healing~oro @bueno ; i.robber @malo
 u12f0296 +: i.philosopher-bust ; -> ; i.brain @lógica ; i.palette @estética ; i.scales~oro @ética
-u12f0297: i.closed-doors ; i.fruit-bowl~oro *1.2 @grato ; vs ; i.cactus @ingrato ; p.alegre @agradable ; p.llora @desagradable
+u12f0297: i.closed-doors ; i.fruit-bowl~oro *1.2 @grato ; t.o ; i.cactus @ingrato ; p.alegre @agradable ; p.llora @desagradable
 u12f0298 +: i.fruit-bowl ; i.t.world~tacha @universal ; i.measure-tape~tacha @normativo
-u12f0299: r.windelband ; i.philosopher-bust @filosofía ; <- ; p.carga~oro *1.2 @carga | i.sunrise @optimismo ; vs ; i.raining @pesimismo
-u12f0300 +: i.gavel ; i.t.world @mundo ; -> ; i.broken-heart @dolor ; vs ; i.fruit-bowl~oro @placer
+u12f0299: r.windelband ; i.philosopher-bust @filosofía ; <- ; p.carga~oro *1.2 @carga | i.sunrise @optimismo ; t.o ; i.raining @pesimismo
+u12f0300 +: i.gavel ; i.t.world @mundo ; -> ; i.broken-heart @dolor ; t.o ; i.fruit-bowl~oro @placer
 u12f0301 +: p.corre ; -> ; i.t.ghost~oro~flota *1.2 @fantasma ; i.desert @terreno ; p.brazoscruzados.gafas~espejo @razonable
 u12f0302: p.duda.gafas.barba ; i.t.eye @claro ; ? @claro | p.baila.gafas.barba @diletantescamente ; i.palette @diletantescamente ; -> ; i.ancient-ruins~oro *1.2 @desolación
 u12f0303: r.croce ; i.dove @espíritu | i.palette @estética ; i.chat-bubble @expresión ; + ; i.brain @lógica ; i.cube~oro @concepto
@@ -318,7 +318,7 @@ u12f0315: p.habla.habito ; i.t.briefcase @negocio ; -> ; i.life-buoy~oro *1.3 @s
 u12f0316 +: i.shaking-hands *1.2 ; i.coins @económico ; i.heaven-gate~oro @trascendente
 u12f0317: i.sun ; i.open-book~tacha @verdad ; i.rose~tacha @belleza ; i.gavel~tacha @castigos | i.hand-of-god~oro *1.3 @salve ; p.cae @salve ; i.tombstone~tacha @morir
 u12f0318: p.pide ; p.pide.falda @todos ; p.pide.sombrero~nino @uno | -> ; i.infinity~oro *1.3 @universal
-u12f0319: i.church ; = @trascendente ; i.bank~oro *1.2 @trascendente ; i.t.cloud~flota @metafísica
+u12f0319: i.church ; = @trascendente ; i.open-treasure-chest~oro *1.2 @trascendente ; i.t.cloud~flota @metafísica
 u12f0320: i.galaxy ; i.brain @lógico ; i.palette @estético ; i.scales @ético ; + ; i.coins @económico ; -> ; i.church~oro @religioso
 u12f0321: i.check-mark ; i.rose @belleza ; i.healing @bondad ; -> ; p.pie @individuo ; i.life-buoy @salvación ; i.infinity~oro *1.2 @perpetuación
 u12f0322: i.chart ; p.sentado @necesidades ; i.meal @satisfacer | i.rose @bellas ; i.scales @morales ; i.shaking-hands @negocio ; i.robber~oro *1.2 @estafa
@@ -326,7 +326,7 @@ u12f0323 +: i.coins ; -> ; i.death-skull @muerte ; != ; p.alegre @gozar ; i.infi
 u12f0324: i.jeweled-chalice ; circulo(i.t.cross)~oro *1.4 @hostia ; -> ; circulo(i.t.cross) @cada ; circulo(i.t.cross) @parte
 u12f0325 +: i.sunbeams *1.2 ; i.galaxy @Universo ; -> ; corazon(i.sun)~oro @uno ; corazon(i.sun) @individuos
 u12f0326: i.brain~tacha ; i.palette~tacha @estético ; i.scales~tacha @ético ; -> ; i.coins @económico ; i.church~oro @religioso
-u12f0327: i.philosopher-bust ; i.gavel @juzgar ; i.sunrise~oro @optimismo ; vs ; i.raining @pesimismo
+u12f0327: i.philosopher-bust ; i.gavel @juzgar ; i.sunrise~oro @optimismo ; t.o ; i.raining @pesimismo
 u12f0328: i.soul ; i.infinity~oro @inmortal ; -> ; i.t.world @mundo ; i.thumb-up *1.2 @bueno
 u12f0329 +: i.tombstone ; -> ; i.thumb-down @malo | i.scales~tacha @ético ; -> ; i.coins~oro @económico ; i.fruit-bowl @hedonístico
 u12f0330: p.pide ; i.water-fountain~oro *1.2 @satisface ; i.thumb-up @satisface | p.pide~triste @malo ; i.desert @satisface#2 ; i.thumb-down @satisface#2
@@ -449,7 +449,7 @@ u12f0446 +: i.fog~oro *1.3 ; p.camina.sombrero @imprecisión
 u12f0447: i.moon ; i.heartburn @romanticismo ; <- ; i.greek-temple @clasicista ; p.senala.birrete.gafas~espejo~grito @pedantería ; i.france~oro @Francia
 u12f0448: p.llora.pluma ; i.rose @sentimental ; = ; i.diploma~oro @pedantería#2 ; ? @sentimental
 u12f0449 +: i.shrug
-u12f0450: p.duda ; i.crossroad~oro *1.2 @mundo ; i.palette @diletante ; vs ; p.brazoscruzados.birrete.gafas @pedante
+u12f0450: p.duda ; i.crossroad~oro *1.2 @mundo ; i.palette @diletante ; t.o ; p.brazoscruzados.birrete.gafas @pedante
 u12f0451 +: p.abatido ; p.pensador @Adolfo ; p.miraabajo.sombrero @Óberman ; p.llora.pluma @Lara
 u12f0452: p.abatido ; i.cactus @consuelo ; -> ; i.cactus-pot~oro *1.2 @desconsuelo ; p.manocorazon @desconsuelo
 u12f0453: r.bergson ; i.dove~flota @espiritualista ; i.castle @medieval ; i.mounted-knight~oro *1.2 @quijotesca | p.senala.birrete~espejo @llamado ; globo(i.top-hat) @demimondén

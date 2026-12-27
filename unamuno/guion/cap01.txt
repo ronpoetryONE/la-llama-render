@@ -176,7 +176,7 @@ u01f0140: i.t.fish ; -> @dar ; i.big-egg @engendre ; -> ; i.sparrow @ave | i.t.f
 
 u01f0141: i.sand-castle ; <- @conspire ; i.wrecking-ball @romper ; i.puzzle~tiembla @unidad | i.broken-wall @destruirme ; -> ; i.tower-fall~oro @destruirse
 u01f0142: p.empuja.capucha ; i.village*1.2 @pueblo ; i.linked-rings~tiembla @unidad | i.broken-bone @tiende ; i.castle-ruins*1.2 @destruirlo ; p.cae~oro @destruirse
-u01f0143: i.village~apaga ; vs ; i.modern-city @pueblo ; ? @mejor
+u01f0143: i.village~apaga ; t.o ; i.modern-city @pueblo ; ? @mejor
 u01f0144: p.brazoscruzados.sombrero ; i.t.scale~tiembla*1.2 @bien ; ? @mejor
 u01f0145: i.modern-city ; i.coins-pile @rico
 u01f0146 +: i.t.check~oro

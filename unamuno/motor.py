@@ -239,7 +239,7 @@ class Capitulo:
         c.scale(q, q)
         if "espejo" in m: c.scale(-1, 1)
         op = s.op * (1 - .72 * sua((t - 1.4) / 1.2) if "apaga" in m else 1); col = ORO if "oro" in m else AZUL if "azul" in m else TIZA; g = 1.55 * esc
-        getattr(s, "_" + e.tipo)(c, e, t, col, op, g)
+        c.save(); getattr(s, "_" + e.tipo)(c, e, t, col, op, g); c.restore()
         if "tacha" in m and t > .9:
             f = sal((t - .9) / .35); a, b = e.w * .46, e.h * .46; s.tra(c, [np.array([[-a, -b], [a, b]]), np.array([[a, -b], [-a, b]])], f, ORO, s.op, 2.6 * esc)
         c.restore()
@@ -296,10 +296,11 @@ class Capitulo:
             if n != "->": L.append(np.array([[-a + 8, -6.5], [-a, -1.3], [-a + 8.5, 7]]))
         elif n in ("=", "!="):
             L = [np.array([[-a, -5], [a, -5]]), np.array([[-a, 5], [a, 5]])] + ([np.array([[a * .55, -b], [-a * .55, b]])] if n == "!=" else [])
+        elif n == "vs": L = [np.array([[4, -19], [-7, 2], [5, -3], [-5, 19]])]
         elif n == "+": L = [np.array([[-a, 0], [a, 0]]), np.array([[0, -a], [0, a]])]
         elif n == "...": [(c.arc(x, 0, 2.2, 0, 7), c.set_source_rgba(*col, op * sua(t * 3 - i)), c.fill()) for i, x in enumerate((-a * .7, 0, a * .7))]; return
         else:
-            G, w = letras({"vs": "o"}.get(n, n), 30.); c.translate(-w / 2, 15)
+            G, w = letras(n, 30.); c.translate(-w / 2, 15)
             for P in (P for q in G for P in q): c.move_to(*P[0]); [c.line_to(*z) for z in P[1:]]
             c.set_source_rgba(*col, op * sua(t * 3)); c.fill(); return
         s.tra(c, L, t / .5, col, op, g)
@@ -311,7 +312,7 @@ class Capitulo:
             q = .82; P = np.stack([a * .97 * np.sign(np.cos(w)) * np.abs(np.cos(w)) ** .55, b * q * np.sign(np.sin(w)) * np.abs(np.sin(w)) ** .55 - b * .16], 1); k = int(73 * .31); X = [np.vstack([P[:k], [[-a * .52, b]], P[k + 5:]])]; dy = -b * .16
         elif n == "marco": q = .97; X = [np.array([[-a, -b], [a, -b], [a, b], [-a, b], [-a, -b]]) * q, np.array([[-a + 4, -b + 4], [a - 4, -b + 4], [a - 4, b - 4], [-a + 4, b - 4], [-a + 4, -b + 4]]) * q]
         elif n == "circulo": X = [np.stack([a * .97 * np.cos(w * 1.04), a * .97 * np.sin(w * 1.04)], 1)]
-        elif n == "corazon": x = 16 * np.sin(w) ** 3; y = -(13 * np.cos(w) - 5 * np.cos(2 * w) - 2 * np.cos(3 * w) - np.cos(4 * w)); X = [np.stack([x / 16.5 * a, (y + 2) / 16 * b], 1)]; dy = -b * .16
+        elif n == "corazon": x = 16 * np.sin(w) ** 3; y = -(13 * np.cos(w) - 5 * np.cos(2 * w) - 2 * np.cos(3 * w) - np.cos(4 * w)); X = [np.stack([x / 16.5 * a, (y + 2) / 16 * b], 1)]; dy = b * .07
         elif n == "cabeza":
             Z = np.array([(-.62, 1), (-.6, .62), (-.86, .2), (-.9, -.3), (-.62, -.8), (-.05, -1), (.5, -.86), (.8, -.45), (.8, -.12), (1, .2), (.82, .3), (.86, .48), (.76, .56), (.78, .74), (.55, .84), (.25, .78), (.22, 1)]); from numpy import vstack
             N = len(Z); H = []
