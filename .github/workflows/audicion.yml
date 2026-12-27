@@ -1,0 +1,53 @@
+name: audicion
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/audicion.txt]
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        include:
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 0, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 1, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 2, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 3, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 4, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 5, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 6, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 7, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 8, n: 10}
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, k: 9, n: 10}
+          - {motor: custom, repo: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, k: 0, n: 2}
+          - {motor: custom, repo: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, k: 1, n: 2}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - uses: ./.github/actions/motor
+        with: {motor: "${{ matrix.motor }}", repo: "${{ matrix.repo }}"}
+      - run: . v/bin/activate && python voz/generar.py ${{ matrix.motor }} /mnt/modelo voz/tareas_audicion.json ${{ matrix.k }} ${{ matrix.n }} salida
+      - uses: actions/upload-artifact@v4
+        with: {name: "aud-${{ matrix.motor }}-${{ matrix.k }}", path: salida}
+  medir:
+    needs: voz
+    if: always()
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {tipo: [acustica, whisper], k: [0, 1]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "aud-*", merge-multiple: true, path: audios}
+      - uses: ./.github/actions/medidor
+        with: {tipo: "${{ matrix.tipo }}"}
+      - run: |
+          . v/bin/activate
+          if [ ${{ matrix.tipo }} = whisper ]; then python medir/transcribir.py audios m_${{ matrix.k }}.json ${{ matrix.k }} 2; else python medir/acustica.py audios m_${{ matrix.k }}.json ${{ matrix.k }} 2; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "medaud-${{ matrix.tipo }}-${{ matrix.k }}", path: "m_*.json"}
