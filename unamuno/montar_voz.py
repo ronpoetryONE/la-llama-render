@@ -21,7 +21,7 @@ for p, f, ult in F:
     if ult: s = 1.5 if p["tipo"] == "titulo" else .95
     if p["tipo"] == "titulo" and not ult: s = 1.0
     t += len(y) / SR + max(.05, s + v - .18)
-dur = np.ceil((t + 3.2) * 30) / 30; Z = np.zeros(int(round(dur * SR)), "float32")
+dur = np.ceil((t + 8) * 30) / 30; Z = np.zeros(int(round(dur * SR)), "float32")
 for p, y in X: i = int(round(p * SR)); Z[i:i + len(y)] += y
 sf.write(out + ".w.wav", Z, SR, subtype="FLOAT"); mide = lambda p: float(subprocess.run(["ffmpeg", "-hide_banner", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr.rsplit("I:", 1)[1].split()[0])
 g = -16 - mide(out + ".w.wav"); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out + ".w.wav", "-af", f"volume={g}dB,aresample=192000:resampler=soxr,alimiter=limit=0.8:attack=4:release=60:level=0:latency=1,aresample=48000:resampler=soxr", "-sample_fmt", "s32", out], check=True); os.remove(out + ".w.wav")

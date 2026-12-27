@@ -336,7 +336,7 @@ u05f0332: p.predica.gafas ; cabeza(i.light-bulb @razón) *1.2 ; i.stop-sign @des
 u05f0333: p.brazoscruzados.gafas ; i.t.infinity~tacha @eterna ; i.carrot @alicientes ; <- ; p.duda~espejo @pensar
 u05f0334: i.t.blind~oro *1.4 @ciego ; i.sunrise @visión ; i.rose @mundo ; i.h.low-vision-outline @angustia
 u05f0335 +: p.saluda ; i.envelope @desconocido ; t.nihil_volitum *1.1 @nihil
-u05f0336: p.camina~triste ; <- ; p.reza~nino @mocedades ; i.sunrise~oro @inmortalidad | p.sentado @aquiete ; i.wanted-reward~apaga ; corazon(i.t.infinity @ella) *1.2
+u05f0336: p.camina~triste ; <- ; p.reza~nino @mocedades ; i.sunrise~oro @inmortalidad | p.sentado @aquiete ; corazon(i.t.infinity @ella) *1.2
 u05f0337: i.h.low-vision-outline *1.2 ; ? ; i.new-born~tacha @nacimiento
 u05f0338: i.artificial-intelligence~oro *1.5 @aberración ; p.huye~espejo~miedo @hombre
 u05f0339: i.silenced *1.2 ; p.manocorazon @sinceros ; globo(i.hourglass @tiempo) *1.2 ; p.cae @enervar
@@ -368,9 +368,9 @@ u05f0364: i.steam-locomotive @nólech ; ... ; p.camina.barba.baston *1.2 @uísdo
 u05f0365: r.tennyson~oro *1.4 ; p.escribe.barba ; t.Locksley_Hall @lócsli
 u05f0366: p.camina *1.1 ; i.owl @sabiduría ; -> ; i.lyre~oro *1.2 @poetas ; i.erlenmeyer~apaga @ciencia ; ?
 u05f0367: t.Matthew_Arnold ; p.escribe ; r.wordsworth @Uérdsuerz | i.lyre~oro @poesía ; = ; i.earth-africa-europe @realidad ; i.philosopher-bust @filosofía ; = ; i.crystal-ball @ilusión
-u05f0368: i.gears ; = ; i.gears @razón#2 ; i.stone-wall @realidad | p.senala.gafas @probar ; p.alegre @consuélenos ; p.llora @desespérenos
+u05f0368: i.frontal-lobe ; = ; i.frontal-lobe @razón#2 ; i.stone-wall @realidad | p.senala.gafas @probar ; p.alegre @consuélenos ; p.llora @desespérenos
 u05f0369: t.Brunetière ; p.grita.sombrero @Brunetiér ; i.piggy-bank~tacha *1.2 @bancarrota ; p.tapaoidos ; p.grita.falda @ciencia
-u05f0370: i.microscope ; -> ; i.church @religión ; i.gears ; -> ; i.t.pray @fe | i.tower-fall~oro *1.3 @fracasado
+u05f0370: i.microscope ; -> ; i.church @religión ; i.frontal-lobe ; -> ; i.t.pray @fe | i.tower-fall~oro *1.3 @fracasado
 u05f0371: i.erlenmeyer ; -> ; cabeza(i.meal @lógicas) *1.4 ; i.magnifying-glass @saber ; i.t.sun~oro @verdad
 u05f0372: i.erlenmeyer ; -> ; corazon(i.meal~tacha @afectivas) *1.4 ; p.pide~oro *1.2 @hambre ; i.infinity @inmortalidad
 u05f0373: i.t.sun *1.2 ; <-> ; i.sprout~oro *1.2 @vida ; p.empuja ; p.empuja~espejo @contraposición
@@ -386,7 +386,7 @@ u05f0382: i.stomach~oro *1.5 ; i.t.loop @digerirse
 u05f0383: i.brain ; -> ; i.t.sun~apaga @verdad ; i.crumbling-ball~oro *1.1 @destruir ; i.chained-heart~apaga @necesidad
 u05f0384: i.t.sun ; i.injustice~oro *1.2 @relativos ; i.anvil @necesidad
 u05f0385: i.jigsaw-piece~oro @verdadero ; -> ; i.puzzle *1.2 @sistema | i.t.eye @percepción ; -> ; i.mesh-network *1.2 @percepciones ; t.coherencia @coherencia
-u05f0386: circulo(i.puzzle) *1.6 ; i.t.question-mark ; p.duda~espejo @verdadero
+u05f0386: circulo(i.puzzle) *1.6 ; ? ; p.duda~espejo @verdadero
 u05f0387: i.galaxy *1.2 ; <-> ; i.t.eye @nosotros#2 ; p.mira~espejo | nube(i.kaleidoscope-pearls~oro @modo) *1.4 ; p.piensa @suposición
 u05f0388: i.anvil *1.2 ; ? ; p.duda @absoluta
 u05f0389: i.stone-pile ; = ; i.stone-pile @cuanto | i.solar-system~oro *1.2 @universo ; <-> ; i.plain-circle @haya ; p.duda~espejo @cosa ; ?

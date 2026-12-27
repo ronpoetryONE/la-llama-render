@@ -30,6 +30,7 @@ jobs:
           uv pip install -q torch==2.6.0 torchaudio==2.6.0 qwen-tts==0.1.1 faster-whisper==1.2.0 speechbrain==1.0.3 "huggingface_hub<0.36" librosa soundfile num2words requests "setuptools<81"
           for i in 1 2 3 4 5; do git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS ~/mos && break; sleep 5; done
           python herramientas/descargar.py Qwen/Qwen3-TTS-12Hz-1.7B-Base /mnt/modelo & python herramientas/descargar.py Systran/faster-whisper-large-v3 /mnt/whisper --hf Systran/faster-whisper-large-v3 & wait
+          sudo fallocate -l 10G /mnt/mas.swap && sudo chmod 600 /mnt/mas.swap && sudo mkswap -q /mnt/mas.swap && sudo swapon /mnt/mas.swap || true
           df -h / /mnt; free -g
       - run: . v/bin/activate && SOLO="${{ needs.plan.outputs.solo }}" python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida
       - uses: actions/upload-artifact@v4

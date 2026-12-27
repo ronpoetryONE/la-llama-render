@@ -275,11 +275,11 @@ u04f0272: ... ; p.escribe.birrete ; t.Herrmann @Jérman | p.reza ; i.t.binary-tr
 u04f0273: corazon(i.yin-yang~oro~gira) *1.4 ; i.church @catolicismo
 u04f0274 +: i.injustice ; ?~oro @costa
 u04f0275: i.oppression~oro *1.4  ; cabeza(i.gears) @mentales ; p.encadenado.gafas @creyentes
-u04f0276: p.senala.mitra ; i.full-metal-bucket @todo ; <-> ; i.empty-metal-bucket @nada | i.book-pile *1.2 @totalidad ; i.scissors @rechaza ; i.falling-rocks~oro @pierda
+u04f0276: p.senala.mitra ; i.cornucopia @todo ; <-> ; i.meal @nada | i.book-pile *1.2 @totalidad ; i.scissors @rechaza ; i.falling-rocks~oro @pierda
 u04f0277: r.channing ; p.predica.birrete @predicador ; i.france @Francia ; i.spain @España | i.pope-crown~tacha @papismo ; p.salta ; -> ; i.hole~oro @ateísmo
 u04f0278: i.pisa-tower~tiembla *1.3 ; i.sand-castle~oro @absurdas
 u04f0279: p.predica.birrete ; -> @expuestas ; p.duda.sombrero @escepticismo ; i.fizzing-flask~oro @engendrar ; p.brazoscruzados @reciben
-u04f0280: p.carga ; i.stone-stack *1.4 @demasiado ; i.falling-rocks | p.miraabajo ; -> @empezaron ; p.brazoscruzados @creer#2 ; i.empty-wood-bucket~oro @bilíving
+u04f0280: p.carga ; i.stone-stack *1.4 @demasiado ; i.falling-rocks | p.miraabajo ; -> @empezaron ; p.brazoscruzados @creer#2 ; i.meal~oro @bilíving
 u04f0281: i.tightrope *1.3 ; i.hazard-sign~oro *1.2 @peligro ; i.weight-crush @demasiado
 u04f0282: i.hazard-sign~tacha ; p.senala | i.brain @razón ; -> ; i.candle-light~apaga ; != ; corazon(i.candle-light~oro) @vida
 u04f0283: i.pope-crown *1.2 ; i.key @solución ; p.pide @inmortalidad ; i.soul @alma | i.revolt @voluntad ; + ; corazon(i.sprout~late~oro) *1.4 @vida ; i.thumb-up
