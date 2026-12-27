@@ -30,7 +30,8 @@ for c in G["capitulos"]:
     while True:
         t = ENTRA; P = []
         for f, x in zip(L, X): P.append(t); t += len(x[0]) / SR + max(.12, f["pausa"] * k - .23)
-        t += .35; hab = t; t += CEDE if c["n"] == 12 else 0; t = np.ceil(t * 30) / 30; y = np.zeros(int(round(t * SR)), "float32")
+        # respiro musical entre capítulos: ahí se completa la transición de la imagen
+        t += 2.4; t += CEDE if c["n"] == 12 else 0; t = np.ceil(t * 30) / 30; y = np.zeros(int(round(t * SR)), "float32")
         for p, x in zip(P, X): i = int(round(p * SR)); y[i:i + len(x[0])] += x[0]
         ps, tot = pausas(y, SR); prop = sum(ps) / tot
         if (prop <= .205 and np.median(ps) <= .455 and 60 * len(ps) / tot <= 33) or k < .3: break

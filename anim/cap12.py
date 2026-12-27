@@ -8,8 +8,8 @@ N = 15; R = 2.0; L = SEP * N; Y = -1.2; CR = g4 + 1.1
 def dibuja(t):
     r = []; W0 = PI / 2 - .9 * t
     # 1. el círculo se abre en flecha: la causalidad que no vuelve
-    ab = s(t, a - 1.7, 1.5); ci = s(t, b - .1, 1.0); mz = s(t, b2 - .1, 1.2); mz2 = s(t, b3 - .15, 1.2); am = .22 * mz + .30 * mz2; o1 = 1 - s(t, c5 - .8, .7)
-    if t < c5 + .2:
+    ab = s(t, a - 1.7, 1.5); ci = s(t, b - .1, 1.0); mz = s(t, b2 - .1, 1.2); mz2 = s(t, b3 - .15, 1.2); am = .22 * mz + .30 * mz2; o1 = 1 - s(t, c5 - .4, .7)
+    if t < c5 + .4:
         yr = -.6
         if t < b - .15:
             C = circ((0, 0), R, 220, -PI / 2, -PI / 2 - TAU); H = np.stack([np.linspace(-5.6, 5.6, 220), np.full(220, yr)], 1); Q = morf(C, H, ab, 220); r.append(linea(Q, color(CREMA, ORO, ab), mez(2.4, 4, ab), mez(.9, 1, ab)))
@@ -29,7 +29,7 @@ def dibuja(t):
     o = entre(t, a - .05, afin + .5, .4, .5)
     r += texto("«no hay movimiento del movimiento,", 0, 2.35, .27, o, CREMA, True, rev=u(t, a - .05, 1.7)) + texto("ni cambio del cambio»", 0, 1.62, .27, entre(t, a2 - .05, afin + .5, .4, .5), CREMA, True, rev=u(t, a2 - .05, 1.1))
     # 2. Aristóteles y la cibernética se encuentran en lo vivo
-    z = entre(t, c5 - .1, d0 - .5, .8, .8)
+    z = entre(t, c5 - .1, d0 - .7, .8, .6)
     if z > .01:
         j = s(t, c4 + .5, 1.3); sa = 1
         P = persona("aristoteles", (.98, 2.80 + .06 * math.sin(t)), (.40, 2.0), incl=.04, cab=.05 * math.sin(t * .7)); r += dib_persona(P, -5.3, -2.35, 1.02, op=z, f=sale(t, c5 - .1, 1.2)); mA = punto_de(P["mano"], -5.3, -2.35, 1.02) + A(.22, .18)
@@ -40,8 +40,8 @@ def dibuja(t):
         if j > .5: r += [aro(p, .35 + 1.3 * ((t * .5 + m / 3) % 1), ORO, 1.8, z * (j - .5) * 1.4 * (1 - (t * .5 + m / 3) % 1)) for m in range(3)]
         r += texto("causa final", -2.75, 2.15, .23, entre(t, c2, c4 + 1.0, .4) * z, ORO, True) + texto("círculo", 2.8, 2.15, .23, entre(t, c4, c4 + 1.6, .4, .5) * z, VIVO, True)
     # 3. las fichas del comienzo, ahora en círculo
-    if t > d0 - .7:
-        nace = s(t, d0 - .7, 1.2); x = s(t, f0 - .5, max(1.0, f - f0 + .8)); cr = s(t, CR - .9, 1.6)
+    if t > d0 - .3:
+        nace = s(t, d0 - .3, .9); x = s(t, f0 - .5, max(1.0, f - f0 + .8)); cr = s(t, CR - .9, 1.6)
         zc = mez(1.2, 1.38, x) * mez(1, .92, cr); camara(zc, mez(0, 3.0, cr), mez(-.55, mez(-.2, -.2, cr), x))
         P = dobla(x, L, Y, -.2); ext = 1 - x
         if ext > .01:
@@ -50,7 +50,7 @@ def dibuja(t):
         ln = sale(t, d - .1, .5)
         for i in range(N):
             p, ta = sobre(P, (i + .5) / N); fase = (giro * .24 - i / N) % 1; q = onda * .50 * math.exp(-((min(fase, 1 - fase)) / .085) ** 2)
-            sube = sale(t, d0 - .7 + .05 * i, .6); b_ = 0
+            sube = sale(t, d0 - .3 + .04 * i, .6); b_ = 0
             if i == 0: b_ = max(entre(t, d - .1, e - .2, .3), entre(t, f2 - .1, g - .2, .3))
             if i == N - 1: b_ = max(b_, entre(t, f3 - .1, g - .2, .3))
             b_ = max(b_, onda * math.exp(-((min(fase, 1 - fase)) / .09) ** 2), entre(t, e2 - .1 + .03 * i, f0 - .4, .25, .4) * .7)
@@ -66,7 +66,7 @@ def dibuja(t):
         if q > .01:
             for m in range(3): k = (t * .35 + m / 3) % 1; r.append(aro(en(P, 0) * 0 + A(0, -.2 + L / TAU - L / TAU), 1.48 + 1.3 * k, ORO, 1.8, .5 * q * (1 - k)))
         z = entre(t, g - .1, CR - .7, .4, .6)
-        camara(); r += texto("principio", 0, .17, .24, z, ORO, True) + texto("y fin", 0, -.42, .24, entre(t, g2 - .1, CR - .7, .3, .6), ORO, True)
+        camara(); r += texto("principio", -3.0 * cr * zc, .17, .24, z, ORO, True) + texto("y fin", -3.0 * cr * zc, -.42, .24, entre(t, g2 - .1, CR - .7, .3, .6), ORO, True)
     if g3 - .05 < t < g3 + 1.2: q = sale(t, g3 - .05, 1.2); r.append(aro((0, -.2), 1.9 + 1.5 * q, ORO, 2.6, 1 - q))
     # 4. créditos
     def cr_(t0, t1, filas):

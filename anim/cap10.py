@@ -68,7 +68,7 @@ def dibuja(t):
             for m in range(4): k = (t * .45 + m / 4) % 1; r += pulso(en(X, k), .06, z * math.sin(PI * k))
         r += texto("externo", 4.1, -2.75, .24, entre(t, d, e - 1.0, .4), CREMA, True) + texto("interno", -3.2, -3.4, .24, entre(t, d2, e - 1.0, .4) * 0, CREMA, True) + texto("interno", CX - .05, 2.85, .24, entre(t, d2, e - 1.0, .4), ORO, True)
     # vivir ya es conocer: el pez come, caza y huye
-    z = entre(t, e - .7, f - .4, .8, .6)
+    z = entre(t, e - 1.05, f - .75, .6, .45)
     if z > .01:
         k = t - e; hu = s(t, e25 - .1, 1.0); pz = A(-1.6 + .55 * k + .5 * math.sin(k * .9), .35 * math.sin(k * 1.1) - .3) + hu * A(1.5, .6); an = .22 * math.cos(k * 1.1) + .15 * hu; PZ = pez(pz, an, t * (1 + .5 * hu), 2.5); boca = PZ["eje"][0]
         for m in range(8):   # alimento
@@ -77,11 +77,11 @@ def dibuja(t):
         if q > .01: r += dib_pez(pez(pz + A(2.7 + .5 * hu + .5 * math.sin(k * 2), .35 + .3 * math.sin(k * 2.3)), .2 * math.sin(k * 3), t * 1.6 + 2, .85), "#A9D9D2", z * q, w=2)
         r += dib_pez(PZ, VIVO, z)
         q = sale(t, e3 - .1, .9)
-        if t > e3 - .1: g_ = pez(pz + A(-4.3 - 2.6 * (1 - q) + .25 * math.sin(k * 1.4), -.25), .06 * math.sin(k), t * .8, 4.6); r += dib_pez(g_, GRIS, z * q, rel="#141A24", w=3)
+        if t > e3 - .1: g_ = pez(pz + A(-3.75 - 2.6 * (1 - q) + .25 * math.sin(k * 1.4), -.25), .06 * math.sin(k), t * .8, 4.0); r += dib_pez(g_, GRIS, z * q, rel="#141A24", w=3)
         o = entre(t, e4 - .1, f - .4, .4); r += pulso(PZ["centro"], .11, o) if o > .01 else []
         for m in range(3): v = (t * .7 + m / 3) % 1; r.append(aro(PZ["centro"], .2 + 1.6 * v, ORO, 2, o * (1 - v)))
     # todos los seres vivos
-    z = entre(t, f - .7, g - .3, .7, .8)
+    z = entre(t, f - .7, g1 - .8, .7, .6)
     if z > .01:
         Y = -1.75; xs = [-5.3, -2.1, 2.0, 5.3]; r.append(linea([(-7, Y), (7, Y)], CREMA, 1.8, .5 * z))
         w = np.linspace(0, TAU, 120, endpoint=False); am = A(xs[0], -.35) + (1.0 * (1 + .18 * np.sin(2 * w + t * .7) + .13 * np.sin(3 * w - t * .9) + .06 * np.sin(5 * w + t)))[:, None] * np.stack([np.cos(w), np.sin(w)], 1)
@@ -98,7 +98,7 @@ def dibuja(t):
         O = ocho() + A(0, .55); C2 = circ((0, 0), 2.0, 240, PI / 2, PI / 2 - TAU); qt = np.roll(O[:-1], 0, 0); Q = mez(np.vstack([qt, qt[:1]]), C2, fin); dib = sale(t, g1 - .7, 1.5)
         r += traza(Q, dib, color(ORO, CREMA, fin), mez(3.2, 2.4, fin), mez(1, .9, fin)) if fin <= 0 else [linea(Q, color(ORO, CREMA, fin), mez(3.2, 2.4, fin), 1)]
         if fin < .01:
-            for m in range(3): r += pulso(en(Q, (t * .22 + m / 3) % 1), .08, s(dib, .9, .1) * (1 - s(t, T.dur - 2.2, .5)))
+            for m in range(3): r += pulso(en(Q, (t * .22 + m / 3) % 1), .08, s(dib, .9, .1) * (1 - s(t, T.dur - 1.9, .4)))
         w = PI / 2 - .9 * (t - T.dur); r += pulso(en(Q, ((PI / 2 - w) / TAU) % 1), .085, s(t, T.dur - 2.2, .5)) if t > T.dur - 2.2 else []
         o = 1 - s(t, T.dur - 1.9, .5); h1, h2 = max(entre(t, g1, g2, .2), entre(t, g4, T.dur - 1.5, .2)), max(entre(t, g2, g2 + .45, .15, .25), entre(t, g3, g4, .15, .25))
         r += texto("conocer", 1.62, .43, .25, z * o, color(CREMA, ORO, h1), True) + texto("vivir", -1.62, .43, .25, z * o * sale(t, g2 - .1, .4), color(CREMA, VIVO, h2), True)

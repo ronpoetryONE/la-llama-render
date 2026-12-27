@@ -50,7 +50,7 @@ def dibuja(t):
     fr = [.125, .375, .625, .875]; on = 1 - s(t, e - .7, .7); nod = [en(P, z) for z in fr]; tt = [bA, bB, bC, bD]
     if t > bA - .1 and on > .01:
         for n in range(4):
-            q = sale(t, tt[n], .4); v = nod[n] / (np.linalg.norm(nod[n]) + 1e-6); of = mez(A(0, .52), v * .58, x); hot = entre(t, tt[n], tt[n] + .9, .1, .6)
+            q = sale(t, tt[n], .4); v = nod[n] / (np.linalg.norm(nod[n]) + 1e-6); of = mez(A(0, .52), v * .58, x); of = of / (np.linalg.norm(of) + 1e-6) * .56; hot = entre(t, tt[n], tt[n] + .9, .1, .6)
             r += [disco(nod[n], .15 * q, FONDO, on), aro(nod[n], .15 * q, color(CREMA, ORO, max(hot, .0)), 2.8, on * q)] + texto("abcd"[n], *(nod[n] + of), .27, on * q, color(CREMA, ORO, hot), True)
         for n in range(3):
             q = sale(t, tt[n + 1] - .28, .32)

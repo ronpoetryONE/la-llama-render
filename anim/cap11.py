@@ -57,7 +57,7 @@ def dibuja(t):
             k = s(t, d - .15 + .05 * m, 1.4); p = mez(A(0, 0), POS[m] * A(.90, 1), k) + .06 * A(math.sin(t * .8 + m * 2), math.cos(t * .7 + m)); Rr = mez(.4, RAD[m], k); z = min(1, k * 2)
             ce = 1.
             if m == 5: ce = 1 - .97 * (s(t, e2 - .1, .8) - s(t, e3 + .25, .8)); 
-            k2 = jun; p = mez(p, A(3.6, 0), k2); Rr = mez(Rr, 1.7, k2); z *= (1 - s(t, f - .6, .6))
+            k2 = jun; p = mez(p, A(3.6, 0), k2); Rr = mez(Rr, 1.7, k2); z *= (1 - s(t, f - .4, .6))
             if z * ce < .01: continue
             r += universo(p, Rr, t, z * ce, m, sale(t, d + .1 + .06 * m, 1.2))
             oo = sale(t, d3 - .15 + .05 * m, .5) * z * (1 - (s(t, e - .1, .6) - s(t, e3 + .1, .6)) * (m == 5))

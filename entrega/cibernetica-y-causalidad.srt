@@ -41,616 +41,616 @@ y de ahí, a la biología
 cognitiva de Humberto Maturana.
 
 10
-00:00:34,777 --> 00:00:40,137
+00:00:36,810 --> 00:00:42,170
 Aristóteles mira la naturaleza,
 y encuentra movimiento en todas partes.
 
 11
-00:00:40,187 --> 00:00:42,485
+00:00:42,220 --> 00:00:44,518
 Un movimiento puede ser lineal,
 
 12
-00:00:42,535 --> 00:00:46,091
+00:00:44,568 --> 00:00:48,124
 puede ser circular, o una
 combinación de los dos.
 
 13
-00:00:46,141 --> 00:00:48,308
+00:00:48,174 --> 00:00:50,341
 Pero, ¿qué hace que algo se mueva?
 
 14
-00:00:48,358 --> 00:00:50,614
+00:00:50,391 --> 00:00:52,647
 Su respuesta cabe en una frase:
 
 15
-00:00:50,886 --> 00:00:54,520
+00:00:52,919 --> 00:00:56,553
 «Todo lo que está en movimiento
 es movido por algo o por otro».
 
 16
-00:00:54,570 --> 00:01:00,558
+00:00:56,603 --> 00:01:02,591
 Imagina dos cuerpos.
 A empuja, y B se mueve.
 
 17
-00:01:00,629 --> 00:01:05,901
+00:01:02,662 --> 00:01:07,934
 A comienza en el pasado.
 B aparece en el presente.
 
 18
-00:01:05,951 --> 00:01:11,199
+00:01:07,984 --> 00:01:13,232
 Y la influencia va en un solo sentido:
 de A hacia B, nunca al revés.
 
 19
-00:01:11,249 --> 00:01:15,960
+00:01:13,282 --> 00:01:17,993
 Primero, la causa. Después, el efecto.
 
 20
-00:01:16,010 --> 00:01:19,328
+00:01:18,043 --> 00:01:21,361
 De esta idea nació la causalidad lineal:
 
 21
-00:01:19,600 --> 00:01:22,958
+00:01:21,633 --> 00:01:24,991
 una flecha que avanza, y nunca regresa.
 
 22
-00:01:24,213 --> 00:01:26,877
+00:01:28,280 --> 00:01:30,944
 Ahora, mira esta semilla.
 
 23
-00:01:26,953 --> 00:01:30,460
+00:01:31,020 --> 00:01:34,527
 En ella ya hay un árbol. Pero todavía no.
 
 24
-00:01:30,702 --> 00:01:34,861
+00:01:34,769 --> 00:01:38,928
 A eso, Aristóteles lo llama potencia:
 
 25
-00:01:34,972 --> 00:01:39,371
+00:01:39,039 --> 00:01:43,438
 la posibilidad de ser, algo
 que aún no se ha realizado.
 
 26
-00:01:39,527 --> 00:01:43,112
+00:01:43,594 --> 00:01:47,179
 Y cuando esa posibilidad
 se cumple, la llama acto.
 
 27
-00:01:43,197 --> 00:01:47,425
+00:01:47,264 --> 00:01:51,492
 La potencia es futuro.
 El acto es presente.
 
 28
-00:01:47,587 --> 00:01:50,157
+00:01:51,654 --> 00:01:54,224
 Lo mismo ocurre con un bloque de mármol.
 
 29
-00:01:50,207 --> 00:01:54,129
+00:01:54,274 --> 00:01:58,196
 Entra en el taller del escultor
 como una estatua en potencia,
 
 30
-00:01:54,179 --> 00:01:56,595
+00:01:58,246 --> 00:02:00,662
 y sale como una estatua en acto.
 
 31
-00:01:56,677 --> 00:02:02,165
+00:02:00,744 --> 00:02:06,232
 Para Aristóteles, ese paso, de la
 potencia al acto, es el movimiento.
 
 32
-00:02:02,276 --> 00:02:07,285
+00:02:06,343 --> 00:02:11,352
 Pero el mármol no puede esculpirse a
 sí mismo. Necesita que algo lo mueva.
 
 33
-00:02:08,746 --> 00:02:12,084
+00:02:14,880 --> 00:02:18,218
 Entonces, ¿por qué existe esta estatua?
 
 34
-00:02:12,134 --> 00:02:16,441
+00:02:18,268 --> 00:02:22,575
 Aristóteles no da una
 sola respuesta. Da cuatro.
 
 35
-00:02:16,494 --> 00:02:20,614
+00:02:22,628 --> 00:02:26,748
 La primera es la materia:
 el mármol del que está hecha.
 
 36
-00:02:20,664 --> 00:02:26,075
+00:02:26,798 --> 00:02:32,209
 La segunda es la forma: su apariencia,
 sus dimensiones, su color.
 
 37
-00:02:26,125 --> 00:02:30,845
+00:02:32,259 --> 00:02:36,979
 La tercera es la causa eficiente,
 el motor: la mano del escultor.
 
 38
-00:02:30,895 --> 00:02:34,633
+00:02:37,029 --> 00:02:40,767
 Y la cuarta, la causa
 final, es el para qué:
 
 39
-00:02:34,885 --> 00:02:37,963
+00:02:41,019 --> 00:02:44,097
 el propósito de ponerla
 en una plaza pública.
 
 40
-00:02:38,074 --> 00:02:40,892
+00:02:44,208 --> 00:02:47,026
 Las dos primeras, la materia y la forma,
 
 41
-00:02:40,942 --> 00:02:44,913
+00:02:47,076 --> 00:02:51,047
 están en la propia estatua.
 Son causas intrínsecas.
 
 42
-00:02:44,963 --> 00:02:47,160
+00:02:51,097 --> 00:02:53,294
 Las otras dos, el motor y el fin,
 
 43
-00:02:47,210 --> 00:02:51,104
+00:02:53,344 --> 00:02:57,238
 se encuentran fuera de ella.
 Son causas extrínsecas.
 
 44
-00:02:51,154 --> 00:02:54,941
+00:02:57,288 --> 00:03:01,075
 Es la misma estatua, vista cuatro veces.
 
 45
-00:02:55,098 --> 00:02:57,503
+00:03:01,232 --> 00:03:03,637
 ¿Y cuál de las cuatro es la fundamental?
 
 46
-00:02:57,553 --> 00:03:02,902
+00:03:03,687 --> 00:03:09,036
 Para Aristóteles, la última: ese
 para qué, que mira hacia el futuro.
 
 47
-00:03:02,965 --> 00:03:06,571
+00:03:09,099 --> 00:03:12,705
 Recuerda esa causa, porque
 está a punto de desaparecer.
 
 48
-00:03:07,978 --> 00:03:10,877
+00:03:16,144 --> 00:03:19,043
 Esta manera de pensar
 trascendió su tiempo,
 
 49
-00:03:11,009 --> 00:03:13,340
+00:03:19,175 --> 00:03:21,506
 y llegó hasta la mecánica de Newton.
 
 50
-00:03:13,390 --> 00:03:15,775
+00:03:21,556 --> 00:03:23,941
 Pero, en el camino, algo se perdió.
 
 51
-00:03:15,888 --> 00:03:20,018
+00:03:24,054 --> 00:03:28,184
 La ciencia clásica quiso,
 sobre todo, medir.
 
 52
-00:03:20,068 --> 00:03:22,165
+00:03:28,234 --> 00:03:30,331
 Y del rico aporte de Aristóteles,
 
 53
-00:03:22,215 --> 00:03:26,276
+00:03:30,381 --> 00:03:34,442
 se quedó con una sola causa:
 la eficiente, la que empuja.
 
 54
-00:03:26,330 --> 00:03:29,969
+00:03:34,496 --> 00:03:38,135
 Las otras se fueron apagando.
 Y más que ninguna,
 
 55
-00:03:30,020 --> 00:03:32,790
+00:03:38,186 --> 00:03:40,956
 la causa final, relegada y olvidada.
 
 56
-00:03:32,840 --> 00:03:34,544
+00:03:41,006 --> 00:03:42,710
 ¿Qué mundo resulta de ahí?
 
 57
-00:03:34,628 --> 00:03:41,956
+00:03:42,794 --> 00:03:50,122
 Un único universo. Una sola verdad.
 Un mundo preciso, medible y ordenado.
 
 58
-00:03:42,008 --> 00:03:47,456
+00:03:50,174 --> 00:03:55,622
 Un mundo donde todo fenómeno tiene
 su causa en otro, que ocurrió antes.
 
 59
-00:03:48,925 --> 00:03:52,865
+00:03:59,159 --> 00:04:03,099
 Sin embargo, Aristóteles
 también miró a los seres vivos.
 
 60
-00:03:53,377 --> 00:03:55,652
+00:04:03,611 --> 00:04:05,886
 Y ahí encontró algo distinto.
 
 61
-00:03:55,863 --> 00:04:00,551
+00:04:06,097 --> 00:04:10,785
 Un ser vivo no es dirigido desde
 fuera. Se mueve por sí mismo.
 
 62
-00:04:00,721 --> 00:04:04,663
+00:04:10,955 --> 00:04:14,897
 ¿Qué lo mantiene unido? El alma, el Eidos:
 
 63
-00:04:04,713 --> 00:04:07,510
+00:04:14,947 --> 00:04:17,744
 un principio que unifica
 desde el interior.
 
 64
-00:04:07,712 --> 00:04:11,372
+00:04:17,946 --> 00:04:21,606
 «El alma es el Eidos,
 la forma específica del viviente,
 
 65
-00:04:11,422 --> 00:04:15,061
+00:04:21,656 --> 00:04:25,295
 también su entidad y su
 entelequia, el alma es la vida».
 
 66
-00:04:15,232 --> 00:04:21,340
+00:04:25,466 --> 00:04:31,574
 Entelequia, es decir, su actualización:
 lo posible, hecho realidad.
 
 67
-00:04:21,575 --> 00:04:24,100
+00:04:31,809 --> 00:04:34,334
 Y aquí llega el giro del artículo.
 
 68
-00:04:24,381 --> 00:04:26,034
+00:04:34,615 --> 00:04:36,268
 De la Cruz Gil plantea que,
 
 69
-00:04:26,084 --> 00:04:29,741
+00:04:36,318 --> 00:04:39,975
 al pensar lo vivo como algo cerrado
 a las instrucciones externas,
 
 70
-00:04:29,791 --> 00:04:34,749
+00:04:40,025 --> 00:04:44,983
 Aristóteles fue precursor de una idea
 de Maturana: la clausura operativa.
 
 71
-00:04:36,467 --> 00:04:41,387
+00:04:48,733 --> 00:04:53,653
 La causa final vuelve a la ciencia
 con la cibernética de Wiener.
 
 72
-00:04:41,980 --> 00:04:45,347
+00:04:54,246 --> 00:04:57,613
 Y esta vez, llega de
 la mano de un círculo.
 
 73
-00:04:45,397 --> 00:04:52,320
+00:04:57,663 --> 00:05:04,586
 Mira esta línea. A causa
 B, B causa C, C causa D.
 
 74
-00:04:52,370 --> 00:04:57,496
+00:05:04,636 --> 00:05:09,762
 Y entonces la línea se
 curva, y D vuelve sobre A.
 
 75
-00:04:57,548 --> 00:05:01,867
+00:05:09,814 --> 00:05:14,133
 Eso es la retroalimentación:
 la acción sobre su propio resultado.
 
 76
-00:05:01,917 --> 00:05:06,548
+00:05:14,183 --> 00:05:18,814
 Como el uróboro, la mítica serpiente
 que se come su propia cola.
 
 77
-00:05:06,598 --> 00:05:09,698
+00:05:18,864 --> 00:05:21,964
 En ese círculo se integran
 la causa que empuja,
 
 78
-00:05:09,750 --> 00:05:11,706
+00:05:22,016 --> 00:05:23,972
 y la causa que busca un fin.
 
 79
-00:05:11,798 --> 00:05:17,998
+00:05:24,064 --> 00:05:30,264
 Y algo nuevo se vuelve posible:
 aprender a aprender. Cambiar el cambio.
 
 80
-00:05:18,048 --> 00:05:22,190
+00:05:30,314 --> 00:05:34,456
 Así mantienen su equilibrio
 los sistemas biológicos:
 
 81
-00:05:22,240 --> 00:05:24,735
+00:05:34,506 --> 00:05:37,001
 gracias a la causalidad circular.
 
 82
-00:05:25,844 --> 00:05:28,055
+00:05:40,177 --> 00:05:42,388
 Pero falta alguien en este dibujo.
 
 83
-00:05:28,105 --> 00:05:29,490
+00:05:42,438 --> 00:05:43,823
 ¿Quién lo está mirando?
 
 84
-00:05:29,540 --> 00:05:32,980
+00:05:43,873 --> 00:05:47,313
 Hasta aquí, el observador estaba fuera,
 
 85
-00:05:33,032 --> 00:05:35,522
+00:05:47,365 --> 00:05:49,855
 ajeno y separado de lo que observa.
 
 86
-00:05:35,572 --> 00:05:39,741
+00:05:49,905 --> 00:05:54,074
 Con Heinz Von Foerster nace la
 cibernética de segundo orden.
 
 87
-00:05:39,791 --> 00:05:42,978
+00:05:54,124 --> 00:05:57,311
 Y quien mira, aparece
 dentro de lo que mira.
 
 88
-00:05:43,031 --> 00:05:48,994
+00:05:57,364 --> 00:06:03,327
 Ya no es un espectador: participa.
 Y todo lo que observa lleva su huella.
 
 89
-00:05:49,044 --> 00:05:52,541
+00:06:03,377 --> 00:06:06,874
 ¿Puede conocer cómo es realmente el mundo?
 
 90
-00:05:52,591 --> 00:05:56,172
+00:06:06,924 --> 00:06:10,505
 No. Los modelos que
 elabora son construcciones,
 
 91
-00:05:56,222 --> 00:05:58,639
+00:06:10,555 --> 00:06:12,972
 no reflejos de una realidad exterior.
 
 92
-00:05:58,722 --> 00:06:03,609
+00:06:13,055 --> 00:06:17,942
 Observador y observado forman
 un solo sistema. Un bucle.
 
 93
-00:06:04,758 --> 00:06:07,769
+00:06:21,158 --> 00:06:24,169
 En ese contexto piensa Humberto Maturana.
 
 94
-00:06:07,819 --> 00:06:11,663
+00:06:24,219 --> 00:06:28,063
 Y en sus manos, el círculo cobra vida.
 
 95
-00:06:11,801 --> 00:06:16,849
+00:06:28,201 --> 00:06:33,249
 Todo ser vivo está acoplado a su
 medio, en interacción constante.
 
 96
-00:06:16,960 --> 00:06:20,597
+00:06:33,360 --> 00:06:36,997
 El medio lo perturba,
 pero no le da instrucciones.
 
 97
-00:06:20,647 --> 00:06:23,812
+00:06:37,047 --> 00:06:40,212
 Es el propio organismo quien
 determina su respuesta.
 
 98
-00:06:23,905 --> 00:06:29,227
+00:06:40,305 --> 00:06:45,627
 Eso es la clausura operativa:
 el organismo intercambia con su medio,
 
 99
-00:06:29,277 --> 00:06:32,135
+00:06:45,677 --> 00:06:48,535
 pero sus operaciones dependen solo de él.
 
 100
-00:06:32,185 --> 00:06:37,153
+00:06:48,585 --> 00:06:53,553
 No puede importar sus estructuras.
 Tiene que construirlas.
 
 101
-00:06:37,226 --> 00:06:40,385
+00:06:53,626 --> 00:06:56,785
 A esa capacidad de producir
 sus propios componentes,
 
 102
-00:06:40,437 --> 00:06:42,893
+00:06:56,837 --> 00:06:59,293
 Maturana la llama autopoiesis.
 
 103
-00:06:42,965 --> 00:06:47,012
+00:06:59,365 --> 00:07:03,412
 Así conserva su identidad,
 y se distingue del medio.
 
 104
-00:06:47,062 --> 00:06:53,110
+00:07:03,462 --> 00:07:09,510
 Aquí, la causa ya no va antes del
 efecto. Suceden al mismo tiempo.
 
 105
-00:06:53,341 --> 00:06:56,670
+00:07:09,741 --> 00:07:13,070
 Y hay tres niveles de
 sistemas autopoiéticos.
 
 106
-00:06:56,720 --> 00:07:02,648
+00:07:13,120 --> 00:07:19,048
 El primero: una ameba, con la membrana
 que separa el adentro del afuera.
 
 107
-00:07:02,737 --> 00:07:07,418
+00:07:19,137 --> 00:07:23,818
 El segundo: un ser humano,
 a quien el entorno ya no solo
 
 108
-00:07:07,468 --> 00:07:11,886
+00:07:23,868 --> 00:07:28,286
 lo afecta con estímulos,
 sino también con el significado.
 
 109
-00:07:11,967 --> 00:07:18,456
+00:07:28,367 --> 00:07:34,856
 Y el tercero: la familia, la sociedad,
 compuestas por seres humanos.
 
 110
-00:07:18,591 --> 00:07:22,971
+00:07:34,991 --> 00:07:39,371
 Entre esos niveles, la causalidad
 viaja en dos direcciones.
 
 111
-00:07:23,021 --> 00:07:26,767
+00:07:39,421 --> 00:07:43,167
 De las partes al todo:
 causalidad ascendente.
 
 112
-00:07:27,203 --> 00:07:30,708
+00:07:43,603 --> 00:07:47,108
 Y del todo hacia las partes:
 causalidad descendente.
 
 113
-00:07:32,147 --> 00:07:36,524
+00:07:50,614 --> 00:07:54,991
 ¿Y qué es conocer? ¿Guardar una
 copia del mundo en la cabeza?
 
 114
-00:07:36,574 --> 00:07:40,554
+00:07:55,041 --> 00:07:59,021
 No. El sistema nervioso no
 recibe el mundo tal como es:
 
 115
-00:07:40,646 --> 00:07:43,001
+00:07:59,113 --> 00:08:01,468
 construye un mundo de significados.
 
 116
-00:07:43,094 --> 00:07:47,622
+00:08:01,561 --> 00:08:06,089
 Cada organismo percibe solo
 aquello para lo que está preparado.
 
 117
-00:07:47,740 --> 00:07:52,106
+00:08:06,207 --> 00:08:10,573
 El mundo externo y el mundo
 interno emergen juntos.
 
 118
-00:07:52,238 --> 00:07:56,679
+00:08:10,705 --> 00:08:15,146
 Alimentarse, buscar a la
 presa, huir del depredador:
 
 119
-00:07:56,810 --> 00:07:59,266
+00:08:15,277 --> 00:08:17,733
 en todo eso ya hay conocimiento.
 
 120
-00:07:59,352 --> 00:08:04,820
+00:08:17,819 --> 00:08:23,287
 Todos los seres vivos son seres
 cognitivos. No hay vida sin cognición.
 
 121
-00:08:04,912 --> 00:08:07,609
+00:08:23,379 --> 00:08:26,076
 O, como escribieron Maturana y Varela:
 
 122
-00:08:07,821 --> 00:08:10,980
+00:08:26,288 --> 00:08:29,447
 «conocer es vivir y vivir es conocer».
 
 123
-00:08:12,488 --> 00:08:17,794
+00:08:33,021 --> 00:08:38,327
 Maturana distingue, entonces, dos
 maneras de entender la objetividad.
 
 124
-00:08:17,844 --> 00:08:20,079
+00:08:38,377 --> 00:08:40,612
 En la objetividad sin paréntesis,
 
 125
-00:08:20,171 --> 00:08:24,352
+00:08:40,704 --> 00:08:44,885
 el observador está excluido.
 Existe un solo universo.
 
 126
-00:08:24,513 --> 00:08:27,475
+00:08:45,046 --> 00:08:48,008
 Pero si ponemos la
 objetividad entre paréntesis,
 
 127
-00:08:27,525 --> 00:08:29,762
+00:08:48,058 --> 00:08:50,295
 el observador vuelve a entrar.
 
 128
-00:08:29,923 --> 00:08:32,881
+00:08:50,456 --> 00:08:53,414
 Y el universo se abre en un multiverso:
 
 129
-00:08:32,973 --> 00:08:36,212
+00:08:53,506 --> 00:08:56,745
 hay tantas realidades como observadores.
 
 130
-00:08:36,590 --> 00:08:39,976
+00:08:57,123 --> 00:09:00,509
 Ninguna puede existir
 independiente de quien la observa.
 
 131
-00:08:40,118 --> 00:08:44,519
+00:09:00,651 --> 00:09:05,052
 Es un cambio de lente:
 de una causalidad lineal,
 
 132
-00:08:44,871 --> 00:08:47,046
+00:09:05,404 --> 00:09:07,579
 a una causalidad circular.
 
 133
-00:08:48,622 --> 00:08:52,205
+00:09:11,222 --> 00:09:14,805
 Aristóteles afirmó: «no hay
 movimiento del movimiento,
 
 134
-00:08:52,255 --> 00:08:53,789
+00:09:14,855 --> 00:09:16,389
 ni cambio del cambio».
 
 135
-00:08:54,010 --> 00:08:56,489
+00:09:16,610 --> 00:09:19,089
 Para Maturana, y para la cibernética,
 
 136
-00:08:56,539 --> 00:09:00,239
+00:09:19,139 --> 00:09:22,839
 sí es posible: también
 el cambio puede cambiar.
 
 137
-00:09:00,510 --> 00:09:05,510
+00:09:23,110 --> 00:09:28,110
 Y sin embargo, según el artículo,
 en Maturana se encuentran los dos:
 
 138
-00:09:05,561 --> 00:09:09,880
+00:09:28,161 --> 00:09:32,480
 la causa final de Aristóteles,
 y el círculo de la cibernética.
 
 139
-00:09:10,234 --> 00:09:14,502
+00:09:32,834 --> 00:09:37,102
 Entonces, ¿todo lo que ocurre
 tiene, antes, una causa?
 
 140
-00:09:14,643 --> 00:09:16,688
+00:09:37,243 --> 00:09:39,288
 Mira otra vez las fichas.
 
 141
-00:09:16,892 --> 00:09:21,280
+00:09:39,492 --> 00:09:43,880
 En el círculo no existe
 un comienzo, ni un final.
 
 142
-00:09:21,431 --> 00:09:25,199
+00:09:44,031 --> 00:09:47,799
 Todo es principio y fin, al mismo tiempo.
