@@ -158,12 +158,27 @@ class Capitulo:
             for e in el: e.t = min(e.t, max(f["ini"], f["fin"] - .75))   # lo de la última palabra alcanza a trazarse
             for e in el:
                 if e.tipo == "cont" and e.hijos: e.t = min([e.t] + [h.t for h in plano(e.hijos)])
+            suma = suma or f["fin"] - f["ini"] < 1.25   # una frase brevísima se dibuja junto a la anterior: no hay tiempo de viajar
             if suma and s.V and s.V[-1]["par"] == par[fid] and len(s.V[-1]["filas"]) < 4: s.V[-1]["filas"] += filas; s.V[-1]["fin"] = f["fin"]
             else: s.V.append(dict(filas=filas, ini=max(f["ini"] - .1, min([e.t for e in el])) if el else f["ini"], fin=f["fin"], par=par[fid], id=fid))
         for a, b in zip(s.V, s.V[1:]): a['fin'] = max(a['fin'], b['ini'] - .3)   # la mirada no se va hasta que hay algo nuevo que ver
-        for v in s.V:   # nada queda a medio trazar: si la frase acaba pronto, el dibujo va más rápido
+        s.ritmo(); s.sinpal = sinpal; s.coloca(); s.camino(); s.espera(); s.ritmo()
+    def ritmo(s):   # nada queda a medio trazar: si la frase acaba pronto, el dibujo va más rápido
+        for v in s.V:
             for e in plano(v["filas"]): e.q = max(1., (s.tarda(e) + (.4 if "tacha" in e.mod else 0)) / max(.45, v["fin"] - .3 - e.t))
-        s.sinpal = sinpal; s.coloca(); s.camino()
+    def espera(s):
+        """el trazo empieza cuando la cámara ya lo tiene en pantalla, nunca fuera de cuadro"""
+        s.fuera = []; X, Y, M = s.cam[:, 0], s.cam[:, 1], np.exp(s.cam[:, 2]) / 2
+        for v in s.V:
+            for f in v["filas"]:
+                for e in f:
+                    t0 = min(h.t for h in plano([[e]])); a = max(0, int(t0 * 30)); b = min(len(X), max(a + 2, int((v["fin"] - .35) * 30))); h = M[a:b]
+                    dx = np.abs(v["x"] + e.x - X[a:b]) + e.w / 2 - h * 16 / 9; dy = np.abs(v["y"] + e.y - Y[a:b]) + e.h / 2 - h; ok = (dx <= .06 * e.w + 2) & (dy <= .06 * e.h + 2)
+                    if ok[0]: continue
+                    if not ok.any(): s.fuera.append((v["id"], e.tipo + "." + str(e.n))); k = int(np.argmin(np.maximum(dx, dy)))
+                    else: k = int(np.argmax(ok))
+                    d = k / 30
+                    for z in plano([[e]]): z.t += d
     def tarda(s, e):
         if e.tipo == "i": f = FIG.get(e.n); return min(2.2, .55 + sum(np.hypot(*np.diff(np.array(P, float), axis=0).T).sum() for P in f["p"]) * 78 / 700) if f else .5
         if e.tipo == "t": n = len(e.n); return n * min(.055, 1.1 / n) + .28
@@ -194,18 +209,20 @@ class Capitulo:
                     if t - ult < .9 and j: continue
                     ult = t; Q = [q for q in El[:j + 1] if q[2] >= r - 1] + [q for q in El[j + 1:] if q[0] < t + 2. or (El[-1][0] - El[0][0] < 3.4 and len(v['filas']) < 3)]
                     x0, x1 = min(q[1].x - q[1].w / 2 for q in Q), max(q[1].x + q[1].w / 2 for q in Q); y0, y1 = min(q[1].y - q[1].h / 2 for q in Q), max(q[1].y + q[1].h / 2 for q in Q)
-                    K.append((t + .3 if j == 0 else max(t - .35, K[-1][0] + .2), v["x"] + (x0 + x1) / 2, v["y"] + (y0 + y1) / 2, max((y1 - y0) * 1.36, (x1 - x0) * 1.24 / 16 * 9, 150)))
+                    K.append((t + .12 if j == 0 else max(t - .35, K[-1][0] + .2), v["x"] + (x0 + x1) / 2, v["y"] + (y0 + y1) / 2, max((y1 - y0) * 1.36, (x1 - x0) * 1.24 / 16 * 9, 150)))
                 x, y, z = K[-1][1:]; sg = 1 if (li + i) % 2 else -1
-                sg_ = min(v["fin"] + .1, (sigue[id(v)] or v["fin"] + 9) - .25)   # se queda hasta que la frase termina
+                sg_ = min(v["fin"] + .1, (sigue[id(v)] or v["fin"] + 9) - .4)   # se queda hasta que la frase termina
                 if sg_ > K[-1][0] + .15: d = min(1., (sg_ - K[-1][0]) / 2.5); K.append((sg_, x + sg * z * .04 * d, y - 2 * d, z * (1 - .05 * d)))
-            if len(L["V"]) > 2:
+            if len(L["V"]) > 2 and not (li + 1 < len(s.L) and s.L[li + 1]["V"][0]["fin"] - s.L[li + 1]["V"][0]["ini"] < 1.9):
                 w, h = L["x1"] - L["x0"], L["y1"] - L["y0"]; sig = s.L[li + 1]["ini"] if li + 1 < len(s.L) else s.dur; t = L["fin"] + .15
                 K.append((min(t + .5, (t + sig) / 2 + .2), (L["x0"] + L["x1"]) / 2, (L["y0"] + L["y1"]) / 2, max(h * 1.2, w * 1.12 / 16 * 9)))
         K.sort(key=lambda k: k[0]); s.K = K; s.kt = np.array([k[0] for k in K]); s.kv = np.array([[k[1], k[2], math.log(k[3])] for k in K])
         # se recorre con un filtro de segundo orden: nunca se detiene en seco
         n = int(s.dur * 30) + 2; t = np.arange(n) / 30; obj = np.stack([np.interp(t, s.kt, s.kv[:, j]) for j in range(3)], 1); pos = np.zeros_like(obj); x = obj[0].copy(); v = np.zeros(3); w = 4.4
-        ad = np.minimum(np.arange(n) + 10, n - 1)
-        for i in range(n): a = w * w * (obj[ad[i]] - x) - 2 * w * v; v = v + a / 30; q = math.hypot(v[0], v[1]) / math.exp(x[2]); v[:2] *= min(1., 2.6 / max(q, 1e-9)); x = x + v / 30; pos[i] = x
+        ad = np.minimum(np.arange(n) + 10, n - 1); tope = np.full(n, 2.6); wn = np.full(n, 4.4)
+        for v_ in s.V:   # a una frase corta hay que llegar antes
+            if v_["fin"] - v_["ini"] < 1.9: a, b = max(0, int((v_["ini"] - .5) * 30)), int((v_["ini"] + .7) * 30); tope[a:b] = 4.2; wn[a:b] = 6.4
+        for i in range(n): w = wn[i]; a = w * w * (obj[ad[i]] - x) - 2 * w * v; v = v + a / 30; q = math.hypot(v[0], v[1]) / math.exp(x[2]); v[:2] *= min(1., tope[i] / max(q, 1e-9)); x = x + v / 30; pos[i] = x
         s.cam = pos
     # ---------- dibujo ----------
     def cuadro(s, t, W=1920):
