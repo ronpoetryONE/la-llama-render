@@ -255,7 +255,7 @@ u03f0252: p.duda.pelo.barba.lanza ; p.duda.tunica.barba @creído ; p.duda.capuch
 u03f0253: p.miraabajo ; i.shiny-apple @pecado ; -> ; i.loincloth @ropa ; i.stone-tablet~oro @leyes
 u03f0254: p.firme.barba *1.2 ; p.firme.falda.pelo~espejo *1.2 @madre ; i.shining-heart~oro ; i.stone-tablet @leyes | i.stone-throne~apaga @tronos ; i.capitol~apaga @repúblicas ; <- @anterior
 u03f0255: circulo(p.abraza.barba ; p.alegre~nino ; p.abraza.falda.pelo~espejo)~oro *1.6
-u03f0256: i.mountains *1.6 ; i.fluffy-cloud~flota @nubes ; i.dust-cloud~flota @modificaciones | p.pie.barba @normal ; p.pie~nino ; p.pie.falda.pelo~espejo~oro
+u03f0256 +: i.mountains *1.6 @enormes ; i.dust-cloud~flota @modificaciones ; i.fluffy-cloud~flota @nubes
 u03f0257: p.empuja.barba ; p.camina.falda.pelo @familia ; p.camina~nino ; i.big-wave *1.2 @anarquías | -> @sobrevivió ; i.family-house~oro *1.2 @sobrevivió ; <- @precediera
 u03f0258: i.camping-tent ; i.curled-tentacle~apaga @comunismo ; i.stone-tower *1.2 @fija | i.stone-block~oro @forma ; <- @antes ; i.dust-cloud~apaga @informe
 u03f0259: i.dust-cloud ; -> @forma ; i.family-house~oro *1.4 @importante ; p.pie.barba @humanidad ; p.pie.falda.pelo~espejo @tomado
