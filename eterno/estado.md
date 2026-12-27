@@ -18,4 +18,4 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `eterno/`. Loop horario: trig_014bb
 - Retratos: 226 listos (`retratos.json`).
 - Guiones gráficos: los 16 escritos y APROBADOS. Capítulos lanzados a dibujar: ver `lanzar/e_cap*.json`; corridas: 1=52177131691, 3=52177772827, 5=52177820876, 4=52177890146, 2=52178008184.
 - Luego: `lanzar/e_capNN.json` con {"cap":N,"voz":[[52175759410,60]],"trozos":16}, revisar y entregar uno a uno; al final el libro entero.
-- Entregados: partes 1, 3, 4, 5, 6, 7 y 10. Los capítulos 13 a 16 se relanzaron: la música solo tenía tonos para 12.
+- Entregados: partes 1, 3, 4, 5, 6, 7, 10 y 11. Los capítulos 13 a 16 se relanzaron: la música solo tenía tonos para 12.
