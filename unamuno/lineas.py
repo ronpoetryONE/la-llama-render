@@ -40,7 +40,7 @@ def linea(f):
 if __name__ == "__main__":
     from multiprocessing import Pool
     J = json.load(open(sys.argv[1] + "/licencias.json"))
-    MAL = set("agustin boecio origenes lucrecio virgilio atanasio".split())   # imágenes sin rostro legible
+    MAL = set("homero ciceron agustin boecio origenes lucrecio virgilio atanasio".split())   # imágenes sin rostro legible
     F = [f for f in sorted(glob.glob(sys.argv[1] + "/*.jpg")) if os.path.basename(f)[:-4] not in MAL and (len(sys.argv) < 4 or os.path.basename(f)[:-4] in sys.argv[3].split(","))]
     F = [f for f in F if J.get(os.path.basename(f)[:-4], {}).get("usable")]
     with Pool() as p: R = {k: v for k, v in p.map(linea, F) if v}

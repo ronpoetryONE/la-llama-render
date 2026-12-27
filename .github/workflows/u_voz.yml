@@ -1,4 +1,5 @@
 name: u_voz
+permissions: {contents: read, actions: read}
 on:
   push:
     branches: [claude/gifted-shannon-yk4lbi]
@@ -6,19 +7,20 @@ on:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {m: "${{ steps.p.outputs.m }}", n: "${{ steps.p.outputs.n }}", solo: "${{ steps.p.outputs.solo }}", par: "${{ steps.p.outputs.par }}"}
+    outputs: {m: "${{ steps.p.outputs.m }}", n: "${{ steps.p.outputs.n }}", solo: "${{ steps.p.outputs.solo }}", par: "${{ steps.p.outputs.par }}", prev: "${{ steps.p.outputs.prev }}"}
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
           python3 -c "
           import json
-          d=json.load(open('lanzar/u_voz.json')); print('m='+json.dumps(d.get('partes') or list(range(d['n'])))); print('n=%d'%d['n']); print('solo='+d.get('solo','')); print('par=%d'%d.get('par',18))" >> $GITHUB_OUTPUT
+          d=json.load(open('lanzar/u_voz.json')); print('m='+json.dumps(d.get('partes') or list(range(d['n'])))); print('n=%d'%d['n']); print('solo='+d.get('solo','')); print('par=%d'%d.get('par',18)); print('prev='+' '.join('%d:%d'%tuple(x) for x in d.get('previas',[])))" >> $GITHUB_OUTPUT
   voz:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.par) }}", matrix: {k: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    env: {GH_TOKEN: "${{ github.token }}", SOLO: "${{ needs.plan.outputs.solo }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -30,9 +32,33 @@ jobs:
           uv pip install -q torch==2.6.0 torchaudio==2.6.0 qwen-tts==0.1.1 faster-whisper==1.2.0 speechbrain==1.0.3 "huggingface_hub<0.36" librosa soundfile num2words requests "setuptools<81"
           for i in 1 2 3 4 5; do git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS ~/mos && break; sleep 5; done
           python herramientas/descargar.py Qwen/Qwen3-TTS-12Hz-1.7B-Base /mnt/modelo & python herramientas/descargar.py Systran/faster-whisper-large-v3 /mnt/whisper --hf Systran/faster-whisper-large-v3 & wait
-          sudo fallocate -l 10G /mnt/mas.swap && sudo chmod 600 /mnt/mas.swap && sudo mkswap -q /mnt/mas.swap && sudo swapon /mnt/mas.swap || true
+          for X in ${{ needs.plan.outputs.prev }}; do R=${X%:*}; M=${X#*:}
+            for J in $(python -c "k,n,m=${{ matrix.k }},${{ needs.plan.outputs.n }},$M; print(*range(k*m//n, min(m, ((k+1)*m+n-1)//n)))"); do gh run download $R -p "uvoz-$J" -p "uvoz-$J-e*" -D ~/previas/$R-$J || echo "sin previas $R $J"; done
+          done
+          mkdir -p ~/previas; python unamuno/previas.py ~/previas ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida
           df -h / /mnt; free -g
-      - run: . v/bin/activate && SOLO="${{ needs.plan.outputs.solo }}" python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "uvoz-${{ matrix.k }}", path: salida, retention-days: 90, compression-level: 0}
+      - {name: etapa 1, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e1}
+      - {name: guarda 1, if: "always() && steps.e1.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e01", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 2, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e2}
+      - {name: guarda 2, if: "always() && steps.e2.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e02", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 3, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e3}
+      - {name: guarda 3, if: "always() && steps.e3.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e03", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 4, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e4}
+      - {name: guarda 4, if: "always() && steps.e4.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e04", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 5, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e5}
+      - {name: guarda 5, if: "always() && steps.e5.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e05", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 6, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e6}
+      - {name: guarda 6, if: "always() && steps.e6.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e06", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 7, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e7}
+      - {name: guarda 7, if: "always() && steps.e7.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e07", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 8, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e8}
+      - {name: guarda 8, if: "always() && steps.e8.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e08", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 9, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e9}
+      - {name: guarda 9, if: "always() && steps.e9.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e09", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 10, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e10}
+      - {name: guarda 10, if: "always() && steps.e10.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e10", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 11, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e11}
+      - {name: guarda 11, if: "always() && steps.e11.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e11", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: etapa 12, if: "!cancelled() && hashFiles('salida/LISTO') == ''", run: ". v/bin/activate && python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida", id: e12}
+      - {name: guarda 12, if: "always() && steps.e12.outcome != 'skipped'", uses: actions/upload-artifact@v4, with: {name: "uvoz-${{ matrix.k }}-e12", path: salida, retention-days: 90, compression-level: 0}}
+      - {name: comprueba, if: always(), run: test -f salida/LISTO}
