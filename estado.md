@@ -1,5 +1,5 @@
 # Estado
-Leer antes de seguir. Rama `claude/gifted-shannon-yk4lbi`. Loop horario: trig_01XhCRVYtUEkSYKArBgJZmtZ (se borra solo tras entregar el video final y verificacion.md aprobada).
+Leer antes de seguir. Rama `claude/gifted-shannon-yk4lbi`. Loop horario eliminado tras la entrega.
 ## Cómo funciona
 - `lanzar/*`: al cambiar un archivo ahí y hacer push se dispara su workflow. `herramientas/bajar.sh <run> <carpeta> [patrón]` baja resultados.
 - `anim/capNN.py`: `dibuja(t)`; `anim/ver.py <cap> salida.png t1 t2|cadaN` para revisar (entorno local ~/ma: manim 0.22.1, shapely, scipy).
@@ -12,4 +12,4 @@ Leer antes de seguir. Rama `claude/gifted-shannon-yk4lbi`. Loop horario: trig_01
 - Los 12 capítulos dibujados, mirados cuadro por cuadro y corregidos.
 - Película montada y verificada: ejecución 52130330930, artefactos `pelicula` (140 MB) y `liviana` (56 MB). Todos los criterios aprobados en verificacion.md.
 ## Siguiente
-1. Entregar los archivos y borrar el loop.
+Nada pendiente: entregado.
