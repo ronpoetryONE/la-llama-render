@@ -24,8 +24,10 @@ def caminos(sk):
             L = L[::-1]
         R.append(np.array(L, float)[:, ::-1])
     return R
-FONDO = dict(ritschl=(.48, .36, .15), tomas=(.42, .48, .17), pablo=(.42, .4, .16), wordsworth=(.48, .42, .17), browning=(.5, .32, .14), plinio=(.5, .42, .14), agustin=(.3, .34, .13), leibniz=(.53, .45, .2), velazquez=(.48, .45, .2), pascal=(.5, .4, .17), savonarola=(.27, .45, .11), voltaire=(.53, .42, .19), lope=(.55, .42, .17), boccaccio=(.47, .3, .1), ruysbroeck=(.58, .42, .19), tacito=(.49, .3, .1), spener=(.47, .45, .19), francisco=(.5, .45, .2), tolstoi=(.52, .5, .2))   # clave: centro y radio de la cara (fracciones)
-OSCUROS = set('leibniz velazquez pascal savonarola voltaire lope'.split())   # pintura oscura: se aclara antes de trazar
+FONDO = dict(chesterton=(.42, .39, .16), confucio=(.4, .53, .17), ritschl=(.48, .36, .15), tomas=(.42, .48, .17), pablo=(.42, .4, .16), wordsworth=(.48, .42, .17), browning=(.5, .32, .14), plinio=(.5, .42, .14), agustin=(.3, .34, .13), leibniz=(.53, .45, .2), velazquez=(.48, .45, .2), pascal=(.5, .4, .17), savonarola=(.27, .45, .11), voltaire=(.53, .42, .19), lope=(.55, .42, .17), boccaccio=(.47, .3, .1), ruysbroeck=(.58, .42, .19), tacito=(.49, .3, .1), spener=(.47, .45, .19), francisco=(.5, .45, .2), tolstoi=(.52, .5, .2))   # clave: centro y radio de la cara (fracciones)
+OSCUROS = set('chesterton leibniz velazquez pascal savonarola voltaire lope'.split())   # pintura oscura: se aclara antes de trazar
+TRAZOS = dict(chesterton=[[(0.3857, 0.4155), (0.3865, 0.4257), (0.3825, 0.4363), (0.3742, 0.4464), (0.3623, 0.4549), (0.348, 0.4611), (0.3328, 0.4643), (0.318, 0.4642), (0.3052, 0.4608), (0.2956, 0.4545), (0.2901, 0.4459), (0.2893, 0.4357), (0.2933, 0.4251), (0.3016, 0.415), (0.3135, 0.4065), (0.3278, 0.4003), (0.3431, 0.3971), (0.3578, 0.3972), (0.3706, 0.4006), (0.3802, 0.4069), (0.3857, 0.4155)], [(0.5363, 0.3637), (0.537, 0.3739), (0.5327, 0.3846), (0.524, 0.3948), (0.5115, 0.4036), (0.4966, 0.4099), (0.4807, 0.4133), (0.4653, 0.4134), (0.4521, 0.4102), (0.4422, 0.404), (0.4366, 0.3953), (0.4359, 0.3852), (0.4402, 0.3744), (0.449, 0.3642), (0.4614, 0.3555), (0.4763, 0.3491), (0.4922, 0.3457), (0.5076, 0.3456), (0.5208, 0.3489), (0.5307, 0.3551), (0.5363, 0.3637)], [(0.3816, 0.4072), (0.3969, 0.3817), (0.4187, 0.3753), (0.4384, 0.3881)], [(0.2986, 0.4542), (0.3052, 0.5117), (0.3052, 0.5864), (0.2899, 0.6716), (0.2833, 0.7676), (0.2855, 0.8635)], [(0.3707, 0.6034), (0.3751, 0.565), (0.3969, 0.5309), (0.4231, 0.5181), (0.4537, 0.516), (0.4886, 0.5203), (0.5192, 0.5373), (0.5411, 0.565), (0.528, 0.5736), (0.493, 0.5608), (0.4581, 0.5522), (0.4275, 0.5586), (0.4013, 0.5778), (0.3794, 0.6077)], [(0.4187, 0.5821), (0.4493, 0.5906), (0.4843, 0.5778)], [(0.3925, 0.565), (0.4056, 0.5458)], [(0.4712, 0.5309), (0.4886, 0.548)], [(0.3183, 0.4435), (0.3379, 0.4328), (0.3619, 0.4371)], [(0.4668, 0.3881), (0.4908, 0.3795), (0.5127, 0.3817)], [(0.3903, 0.4968), (0.4056, 0.5139), (0.4362, 0.5139), (0.4668, 0.4968), (0.4755, 0.4755)]])   # rasgos propios que la foto no deja: quevedos, cordón y bigote; en fracción del recorte
+TAPA = dict(chesterton=(.21, .3, .53, .56))   # zona donde mandan esos trazos
 def linea(f):
     k = os.path.basename(f)[:-4]; im = cv2.imread(f)
     if im is None: return k, None
@@ -38,12 +40,13 @@ def linea(f):
         cv2.ellipse(m, (int(cx[0] * W), H), (int(.42 * W), int(H - (cx[1] * H + cx[2] * W * 1.5))), 0, 180, 360, cv2.GC_PR_FGD, -1); cv2.ellipse(m, (int(cx[0] * W), H), (int(.2 * W), int(.16 * H)), 0, 180, 360, cv2.GC_FGD, -1); cv2.grabCut(im, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
         F_ = np.isin(m, (1, 3)).astype(np.uint8); F_ = cv2.morphologyEx(F_, cv2.MORPH_OPEN, np.ones((9, 9))); n_, l_, st, _ = cv2.connectedComponentsWithStats(F_); F_ = (l_ == 1 + st[1:, 4].argmax()).astype(np.uint8); T &= cv2.dilate(F_, np.ones((7, 7))) > 0
         b_ = cv2.morphologyEx(F_, cv2.MORPH_GRADIENT, np.ones((3, 3))) > 0; b_[-6:] = b_[:, :6] = b_[:, -6:] = False; T |= b_
+    if k in TAPA: a_, b_, c_, d_ = TAPA[k]; T[int(b_ * H):int(d_ * H), int(a_ * W):int(c_ * W)] = False
     T = remove_small_objects(T, 70 if k not in FONDO else 110); sk = skeletonize(T); C = [p for p in caminos(sk) if len(p) > 11]; C.sort(key=lambda p: -len(p)); R = []; ac = 0
     from objetos_simple import simple
     for p in C:
         if ac > 7200: break
         ac += len(p); q = np.stack([np.convolve(np.pad(p[:, j], 3, "edge"), np.ones(7) / 7, "valid") for j in (0, 1)], 1); q = simple(q, .55); R.append(np.round((q - [W / 2, H / 2]) / H, 4).tolist())
-    R.sort(key=lambda p: min(z[1] for z in p)); return k, dict(w=W, h=H, p=R)
+    R += [[[round((x * W - W / 2) / H, 4), round(y - .5, 4)] for x, y in l] for l in TRAZOS.get(k, [])]; R.sort(key=lambda p: min(z[1] for z in p)); return k, dict(w=W, h=H, p=R)
 if __name__ == "__main__":
     from multiprocessing import Pool
     J = json.load(open(sys.argv[1] + "/licencias.json"))
