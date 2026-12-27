@@ -245,7 +245,7 @@ class Capitulo:
     def creditos(s, c, W, H, t):
         """cierre: se apaga la lámina y quedan los créditos (la licencia de los íconos pide nombrar a sus autores)"""
         c.identity_matrix(); c.set_source_rgba(*NEGRO, sua(t / 1.)); c.paint(); u = H / 1080; op = sua((t - .7) / .8) * (1 - sua((t - 5.6) / .7)); y = 372
-        for tx, h, col, d in (("El hombre eterno", 46, ORO, 110), ("G. K. Chesterton, 1925", 30, TIZA, 122), ("Texto: Proyecto Gutenberg. Retratos: Wikimedia Commons, dominio público.", 19, TIZA, 46), ("Dibujos: game-icons.net, de Lorc, Delapouite y colaboradores, CC BY 3.0, adaptados;", 19, TIZA, 38), ("Tabler Icons y Health Icons, licencia MIT. Voz sintética y música original.", 19, TIZA, 40)):
+        for tx, h, col, d in (("El hombre eterno", 46, ORO, 110), ("G. K. Chesterton, 1925", 30, TIZA, 122), ("Texto original: Proyecto Gutenberg; traducción nueva. Retratos: Wikimedia Commons, dominio público.", 19, TIZA, 46), ("Dibujos: game-icons.net, de Lorc, Delapouite y colaboradores, CC BY 3.0, adaptados;", 19, TIZA, 38), ("Tabler Icons y Health Icons, licencia MIT. Voz sintética y música original.", 19, TIZA, 40)):
             G, w = letras(tx, h); c.save(); c.scale(u, u); c.translate(960 - w / 2, y); y += d
             for L in G:
                 for P in L: c.move_to(*P[0]); [c.line_to(*z) for z in P[1:]]
