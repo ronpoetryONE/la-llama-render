@@ -8,7 +8,7 @@ DF = os.environ.get("FONEMAS", "/mnt/modelo")
 from transformers import Wav2Vec2ForCTC, Wav2Vec2FeatureExtractor
 fe = Wav2Vec2FeatureExtractor.from_pretrained(DF); fon = Wav2Vec2ForCTC.from_pretrained(DF).eval()
 voc = {v: k for k, v in json.load(open(DF + "/vocab.json")).items()}
-mos = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True).eval()
+mos = torch.hub.load(os.path.expanduser("~/mos"), "utmos22_strong", source="local").eval()
 from speechbrain.inference.speaker import EncoderClassifier
 spk = EncoderClassifier.from_hparams("speechbrain/spkrec-ecapa-voxceleb", savedir=os.path.expanduser("~/ecapa"))
 VOC = set("aeiouɐɑɒɔəɛɜɪʊʌæøœyɨ")

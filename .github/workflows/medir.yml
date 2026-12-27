@@ -1,0 +1,39 @@
+name: medir
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/medir.json]
+permissions: {actions: read, contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}", run: "${{ steps.p.outputs.run }}", patron: "${{ steps.p.outputs.patron }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'P'
+          import json
+          d=json.load(open("lanzar/medir.json"))
+          print("m="+json.dumps([dict(tipo=t,k=k,n=n) for t,n in d["partes"].items() for k in range(n)]))
+          print("run="+str(d["run"])); print("patron="+d["patron"])
+          P
+  medir:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {x: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {run-id: "${{ needs.plan.outputs.run }}", github-token: "${{ github.token }}", pattern: "${{ needs.plan.outputs.patron }}", merge-multiple: true, path: audios}
+      - uses: ./.github/actions/medidor
+        with: {tipo: "${{ matrix.x.tipo }}"}
+      - run: |
+          . v/bin/activate
+          S=$([ ${{ matrix.x.tipo }} = whisper ] && echo transcribir || echo acustica)
+          python medir/$S.py audios m_${{ matrix.x.k }}.json ${{ matrix.x.k }} ${{ matrix.x.n }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "med-${{ matrix.x.tipo }}-${{ matrix.x.k }}", path: "m_*.json"}

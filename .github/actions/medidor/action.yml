@@ -13,5 +13,6 @@ runs:
           python herramientas/descargar.py Systran/faster-whisper-large-v3 /mnt/modelo --hf Systran/faster-whisper-large-v3
         else
           uv pip install -q torch==2.6.0 torchaudio==2.6.0 transformers==4.57.3 speechbrain==1.0.3 "huggingface_hub<0.36" praat-parselmouth librosa soundfile requests "setuptools<81"
+          for i in 1 2 3 4 5; do git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS ~/mos && break; sleep 5; done
           python herramientas/descargar.py facebook/wav2vec2-lv-60-espeak-cv-ft /mnt/modelo --sin "*.h5"
         fi
