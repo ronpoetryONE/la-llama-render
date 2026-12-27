@@ -17,7 +17,7 @@ def errores(a, b):
         if op != "equal": r.append((" ".join(a[i:j]), " ".join(b[k:l]))); n += max(j - i, l - k)
     return n, r
 # fonemas aceptados de los nombres (el reconocedor usa símbolos IPA)
-NOM = {"autopoiesis": r"a(ʊ|u|w)?tθ?opo(i|j|ɪ|ʝ|ʎ|dʒ|ɟ|ʒ)*es(i|ɪ)s", "autopoieticos": r"a(ʊ|u|w)?topo(i|j|ɪ|ʝ|ʎ)*etikos", "eidos": r"e(i|j|ɪ)?(ð|d)os", "entelequia": r"entelek(i|j)a", "uroboro": r"u(ɾ|r)o(b|β)o(ɾ|r)o", "foerster": r"f(e|ɛ|ø)(ɾ|r)st(e|ɛ)(ɾ|r)", "von": r"(f|v)(o|ɔ)(n|ɱ|m)", "wiener": r"(w|ɡw|ɣw|u)(i|ɪ)n(e|ɛ)(ɾ|r)", "maturana": r"matu(ɾ|r)ana"}
+NOM = {"autopoiesis": r"a(ʊ|u|w)*topo(i|j|ɪ|ʝ|ʎ|dʒ|ɟ|ʒ)+es(i|ɪ)s", "autopoieticos": r"a(ʊ|u|w)*topo(i|j|ɪ|ʝ|ʎ|dʒ|ɟ|ʒ)+etikos", "eidos": r"e(i|j|ɪ)?(ð|d)os", "entelequia": r"entelek(i|j)a", "uroboro": r"u(ɾ|r)o(b|β)o(ɾ|r)o", "foerster": r"f(e|ɛ|ø)(ɾ|r)st((e|ɛ)(ɾ|r)|ɚ)", "von": r"(f|v)(o|ɔ)(n|ɱ|m)", "wiener": r"(w|ɡw|ɣw|u)(i|ɪ)n(e|ɛ)(ɾ|r)", "maturana": r"matu(ɾ|r)ana"}
 def plano(f): return "".join(s for s, _, _ in f).replace("ː", "").replace("aʊ", "au").replace("eɪ", "ei").replace("oɪ", "oi")
 def ficha_toma(n):
     a, w = AC[n], WH.get(n); f = F[n[:6]]
