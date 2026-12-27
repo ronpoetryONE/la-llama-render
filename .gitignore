@@ -1,2 +1,5 @@
-realista/recursos/
 __pycache__/
+*.pyc
+media/
+_tmp/
+.venv*/
