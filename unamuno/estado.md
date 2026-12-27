@@ -26,3 +26,6 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `unamuno/`. Loop horario: trig_01LA
 - La tanda de 60 partes murió por memoria (6 frases de 119 letras = 13,9 GB de 16) y no había guardado nada. Ahora: 240 partes en orden de capítulo, tandas de hasta 420 letras, 12 min de generar + medir por etapa, y un artefacto `uvoz-K-eNN` por etapa.
 - Si algo muere: relanzar `lanzar/u_voz.json` con `"partes":[las que faltan]` y añadir la ejecución a `"previas":[[ejecución,partes],...]`; no se repite nada de lo aprobado.
 - Las notas rehechas ya van incluidas en esta tanda; "extra" no hace falta. Capítulo: `{"cap":N,"voz":[[ejecución,240],...],"trozos":16}`.
+
+## Falta grave
+- Decirle la hora al usuario en UTC. Las horas van siempre en su hora local (regla en el AGENTS.md del proyecto de animaciones).
