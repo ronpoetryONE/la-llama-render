@@ -5,6 +5,7 @@ from manim import *
 AQUI = os.path.dirname(os.path.abspath(__file__))
 for f in ("Regular", "Italic", "Medium", "MediumItalic", "SemiBold"): manimpango.register_font(f"{AQUI}/fuentes/EBGaramond-{f}.otf")
 FONDO, CREMA, ORO, VIVO, SOMBRA, GRIS = "#0D1117", "#F3EAD7", "#E8B04A", "#4FB8AE", "#1B2431", "#6F7684"
+import tempfile; config.media_dir = tempfile.mkdtemp(prefix="manim_")  # cada proceso con su caché de texto
 config.background_color = FONDO; config.frame_height = 8.0; config.frame_width = 8.0 * 16 / 9
 PI, TAU = math.pi, 2 * math.pi
 A = lambda *p: np.array(p, dtype=float)
@@ -151,15 +152,3 @@ def plano(L):
     return r
 def cuadro(mod, t):
     camara(); TEXTOS.clear(); q = t + mod.T.c["ini"]; CAM["d"] = A(.045 * math.sin(.71 * q), .03 * math.sin(.53 * q + 1)); g = ambiente(t + mod.T.c["ini"]); return g + plano(mod.dibuja(t))
-class Tramo(Scene):
-    """INI y FIN en cuadros del capítulo CAP"""
-    def construct(self):
-        import importlib
-        mod = importlib.import_module(f"cap{int(os.environ['CAP']):02d}"); a, b = int(os.environ["INI"]), int(os.environ["FIN"])
-        cont = VGroup(); self.i = a
-        def paso(m, dt): m.submobjects = cuadro(mod, self.i / 30); self.i += 1
-        fps = config.frame_rate
-        cont.submobjects = cuadro(mod, a / 30); self.add(cont)
-        for i in range(a, b):
-            cont.submobjects = cuadro(mod, i / 30); self.renderer.update_frame(self); self.renderer.file_writer  # dibuja
-            self.renderer.add_frame(self.renderer.get_frame())

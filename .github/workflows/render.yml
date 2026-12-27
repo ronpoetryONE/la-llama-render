@@ -1,0 +1,36 @@
+name: render
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/render.json]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'P'
+          import json
+          d=json.load(open("lanzar/render.json")); C=json.load(open("voz/tiempos.json"))["capitulos"]; M=[]
+          for c in d["caps"]:
+              n=round((C[str(c)]["fin"]-C[str(c)]["ini"])*30); k=max(1,round(n/d.get("trozo",1200)))
+              M+=[dict(cap=c,a=n*i//k,b=n*(i+1)//k) for i in range(k)]
+          print("m="+json.dumps(M))
+          P
+  dibuja:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {x: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev ffmpeg pkg-config
+          uv venv v && . v/bin/activate && uv pip install -q manim==0.22.1 shapely scipy "setuptools<81"
+          python anim/render.py ${{ matrix.x.cap }} ${{ matrix.x.a }} ${{ matrix.x.b }} c$(printf "%02d_%05d" ${{ matrix.x.cap }} ${{ matrix.x.a }})
+      - uses: actions/upload-artifact@v4
+        with: {name: "ren-${{ matrix.x.cap }}-${{ matrix.x.a }}", path: "c*_*", compression-level: 0}
