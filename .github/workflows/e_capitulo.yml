@@ -1,0 +1,71 @@
+name: e_capitulo
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: ["lanzar/e_cap*.json"]
+permissions: {contents: read, actions: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {c: "${{ steps.p.outputs.c }}", m: "${{ steps.p.outputs.m }}", v: "${{ steps.p.outputs.v }}", e: "${{ steps.p.outputs.e }}", ar: "${{ steps.p.outputs.ar }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        run: |
+          F=$(git diff --name-only HEAD~1 HEAD -- 'lanzar/e_cap*.json' | head -1); python3 -c "
+          import json,sys
+          d=json.load(open('$F')); print('c=%d'%d['cap']); print('m='+json.dumps(list(range(d.get('trozos',16))))); print('v='+' '.join('%d:%d'%tuple(x) for x in d['voz'])); print('e='+' '.join(map(str,d.get('extra',[])))); print('ar=%s'%d.get('audio',''))" >> $GITHUB_OUTPUT
+  audio:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.12"}
+      - if: needs.plan.outputs.ar != ''
+        run: gh run download ${{ needs.plan.outputs.ar }} -n audio-${{ needs.plan.outputs.c }} -D a && ls -la a
+      - if: needs.plan.outputs.ar == ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          uv venv v && . v/bin/activate && uv pip install -q numpy scipy soundfile librosa pycairo shapely fonttools
+          C=${{ needs.plan.outputs.c }}; mkdir -p voz_u a
+          for X in ${{ needs.plan.outputs.v }}; do R=${X%:*}; for K in $(python eterno/partes.py $C ${X#*:}); do for i in 1 2 3; do gh run download $R -p "evoz-$K" -p "evoz-$K-e*" -D voz_u/$R-$K && break; sleep 4; done; done; done
+          for R in ${{ needs.plan.outputs.e }}; do gh run download $R -p 'evoz-*' -D voz_u/extra-$R; done
+          python eterno/montar_voz.py $C voz_u a/voz.flac
+          cp eterno/tiempos/cap$(printf %02d $C).json a/tiempos.json
+          python eterno/sonido.py $C a/voz.flac a/tiempos.json a/audio.wav a/medidas.json
+      - uses: actions/upload-artifact@v4
+        with: {name: "audio-${{ needs.plan.outputs.c }}", path: a, retention-days: 90}
+  dibuja:
+    needs: [plan, audio]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: {k: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {name: "audio-${{ needs.plan.outputs.c }}", path: a}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          uv venv v && . v/bin/activate && uv pip install -q numpy pycairo shapely fonttools
+          M='${{ needs.plan.outputs.m }}'; N=$(python -c "import json;print(len(json.loads('$M')))"); python eterno/render.py ${{ needs.plan.outputs.c }} a/tiempos.json ${{ matrix.k }} $N t$(printf %03d ${{ matrix.k }}).mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: "trozo-${{ matrix.k }}", path: "t*.*", retention-days: 5, compression-level: 0}
+  une:
+    needs: [plan, audio, dibuja]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: "audio-${{ needs.plan.outputs.c }}", path: a}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "trozo-*", path: t, merge-multiple: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && python3 eterno/unir.py ${{ needs.plan.outputs.c }} t a/audio.wav a/tiempos.json fin
+      - uses: actions/upload-artifact@v4
+        with: {name: "capitulo-${{ needs.plan.outputs.c }}", path: fin, retention-days: 90, compression-level: 0}
