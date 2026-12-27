@@ -13,7 +13,7 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", g, "-vf", f"fps=1/{max(4, d
 T = json.load(open(tj))["frases"]; h = lambda t: f"{int(t//3600):02d}:{int(t//60%60):02d}:{int(t%60):02d},{int(t*1000%1000):03d}"; S = []
 for p in json.load(open("unamuno/libro.json"))[n - 1]["parrafos"]:
     for f in p["frases"]:
-        a, b = T[f["id"]]["ini"], T[f["id"]]["fin"]; W = f["texto"].split(); C = [[]]
+        a, b = T[f["id"]]["ini"], T[f["id"]]["fin"]; W = f["texto"].replace("_", "").split(); C = [[]]
         for w in W:
             if len(" ".join(C[-1] + [w])) > 84: C.append([])
             C[-1].append(w)
