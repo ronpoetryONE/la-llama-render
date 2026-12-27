@@ -36,7 +36,13 @@ for t in tareas:
         else:
             if t["ref"] not in prompts:
                 prompts[t["ref"]] = m.create_voice_clone_prompt(ref_audio=t["ref"], ref_text=t["ref_texto"])
-            ws, sr = m.generate_voice_clone(text=T, language=E, voice_clone_prompt=prompts[t["ref"]] * L, **kw)
+            pr = prompts[t["ref"]]
+            if t.get("mezcla"):   # huella común: mitad del clip de la emoción, mitad del promedio de los cinco clips
+                import dataclasses, glob
+                if "medio" not in prompts:
+                    prompts["medio"] = torch.stack([m.create_voice_clone_prompt(ref_audio=r, x_vector_only_mode=True)[0].ref_spk_embedding for r in sorted(glob.glob("voz/identidad/*.wav"))]).mean(0)
+                w = t["mezcla"]; pr = [dataclasses.replace(pr[0], ref_spk_embedding=(1 - w) * pr[0].ref_spk_embedding + w * prompts["medio"])]
+            ws, sr = m.generate_voice_clone(text=T, language=E, voice_clone_prompt=pr * L, **kw)
     dur = 0
     for s, w in zip(faltan, ws):
         w = np.asarray(w, dtype=np.float32); sf.write(f"{out}/{t['id']}__{s}.wav", w, sr, subtype="PCM_24"); dur += len(w) / sr

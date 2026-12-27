@@ -1,0 +1,3182 @@
+[
+ {
+  "motor": "base",
+  "id": "c01f01",
+  "texto": "Una ficha cae, y empuja a otra.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c01f01",
+  "texto": "Una ficha cae, y empuja a otra.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c01f02",
+  "texto": "Y esa, a la siguiente.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c01f02",
+  "texto": "Y esa, a la siguiente.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c01f03",
+  "texto": "¿Todo lo que ocurre tiene, antes, una causa?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c01f03",
+  "texto": "¿Todo lo que ocurre tiene, antes, una causa?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c01f04",
+  "texto": "La ciencia clásica respondió que sí: detrás de cada fenómeno, hay otro que ocurrió primero.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c01f04",
+  "texto": "La ciencia clásica respondió que sí: detrás de cada fenómeno, hay otro que ocurrió primero.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c01f05",
+  "texto": "Pero, ¿y si la última ficha pudiera empujar a la primera?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c01f05",
+  "texto": "Pero, ¿y si la última ficha pudiera empujar a la primera?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c01f06",
+  "texto": "Ese es el viaje que propone Ricardo de la Cruz Gil, en la Revista Mad.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c01f06",
+  "texto": "Ese es el viaje que propone Ricardo de la Cruz Gil, en la Revista Mad.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c01f07",
+  "texto": "De la causalidad de Aristóteles, a la cibernética, y de ahí, a la biología cognitiva de Humberto Maturana.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c01f07",
+  "texto": "De la causalidad de Aristóteles, a la cibernética, y de ahí, a la biología cognitiva de Humberto Maturana.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f01",
+  "texto": "Aristóteles mira la naturaleza, y encuentra movimiento en todas partes.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f01",
+  "texto": "Aristóteles mira la naturaleza, y encuentra movimiento en todas partes.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f02",
+  "texto": "Un movimiento puede ser lineal, puede ser circular, o una combinación de los dos.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f02",
+  "texto": "Un movimiento puede ser lineal, puede ser circular, o una combinación de los dos.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f03",
+  "texto": "Pero, ¿qué hace que algo se mueva?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f03",
+  "texto": "Pero, ¿qué hace que algo se mueva?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f04",
+  "texto": "Su respuesta cabe en una frase: Todo lo que está en movimiento es movido por algo o por otro.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f04",
+  "texto": "Su respuesta cabe en una frase: Todo lo que está en movimiento es movido por algo o por otro.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f05",
+  "texto": "Imagina dos cuerpos. A, empuja; y Be, se mueve.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f05",
+  "texto": "Imagina dos cuerpos. A, empuja; y Be, se mueve.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f06",
+  "texto": "A, comienza en el pasado. Be, aparece en el presente.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f06",
+  "texto": "A, comienza en el pasado. Be, aparece en el presente.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f07",
+  "texto": "Y la influencia va en un solo sentido: de A hacia Be, nunca al revés.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f07",
+  "texto": "Y la influencia va en un solo sentido: de A hacia Be, nunca al revés.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f08",
+  "texto": "Primero, la causa. Después, el efecto.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f08",
+  "texto": "Primero, la causa. Después, el efecto.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c02f09",
+  "texto": "De esta idea nació la causalidad lineal: una flecha que avanza, y nunca regresa.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c02f09",
+  "texto": "De esta idea nació la causalidad lineal: una flecha que avanza, y nunca regresa.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f01",
+  "texto": "Ahora, mira esta semilla.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f01",
+  "texto": "Ahora, mira esta semilla.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f02",
+  "texto": "En ella ya hay un árbol. Pero todavía no.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f02",
+  "texto": "En ella ya hay un árbol. Pero todavía no.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f03",
+  "texto": "A eso, Aristóteles lo llama potencia: la posibilidad de ser, algo que aún no se ha realizado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f03",
+  "texto": "A eso, Aristóteles lo llama potencia: la posibilidad de ser, algo que aún no se ha realizado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f04",
+  "texto": "Y cuando esa posibilidad se cumple, la llama acto.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f04",
+  "texto": "Y cuando esa posibilidad se cumple, la llama acto.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f05",
+  "texto": "La potencia es futuro. El acto es presente.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f05",
+  "texto": "La potencia es futuro. El acto es presente.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f06",
+  "texto": "Lo mismo ocurre con un bloque de mármol.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f06",
+  "texto": "Lo mismo ocurre con un bloque de mármol.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f07",
+  "texto": "Entra en el taller del escultor como una estatua en potencia, y sale como una estatua en acto.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f07",
+  "texto": "Entra en el taller del escultor como una estatua en potencia, y sale como una estatua en acto.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f08",
+  "texto": "Para Aristóteles, ese paso, de la potencia al acto, es el movimiento.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f08",
+  "texto": "Para Aristóteles, ese paso, de la potencia al acto, es el movimiento.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c03f09",
+  "texto": "Pero el mármol no puede esculpirse a sí mismo. Necesita que algo lo mueva.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c03f09",
+  "texto": "Pero el mármol no puede esculpirse a sí mismo. Necesita que algo lo mueva.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f01",
+  "texto": "Entonces, ¿por qué existe esta estatua?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f01",
+  "texto": "Entonces, ¿por qué existe esta estatua?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f02",
+  "texto": "Aristóteles no da una sola respuesta. Da cuatro.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f02",
+  "texto": "Aristóteles no da una sola respuesta. Da cuatro.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f03",
+  "texto": "La primera es la materia: el mármol del que está hecha.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f03",
+  "texto": "La primera es la materia: el mármol del que está hecha.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f04",
+  "texto": "La segunda es la forma: su apariencia, sus dimensiones, su color.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f04",
+  "texto": "La segunda es la forma: su apariencia, sus dimensiones, su color.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f05",
+  "texto": "La tercera es la causa eficiente, el motor: la mano del escultor.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f05",
+  "texto": "La tercera es la causa eficiente, el motor: la mano del escultor.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f06",
+  "texto": "Y la cuarta, la causa final, es el para qué: el propósito de ponerla en una plaza pública.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f06",
+  "texto": "Y la cuarta, la causa final, es el para qué: el propósito de ponerla en una plaza pública.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f07",
+  "texto": "Las dos primeras, la materia y la forma, están en la propia estatua. Son causas intrínsecas.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f07",
+  "texto": "Las dos primeras, la materia y la forma, están en la propia estatua. Son causas intrínsecas.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f08",
+  "texto": "Las otras dos, el motor y el fin, se encuentran fuera de ella. Son causas extrínsecas.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f08",
+  "texto": "Las otras dos, el motor y el fin, se encuentran fuera de ella. Son causas extrínsecas.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f09",
+  "texto": "Es la misma estatua, vista cuatro veces.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f09",
+  "texto": "Es la misma estatua, vista cuatro veces.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f10",
+  "texto": "¿Y cuál de las cuatro es la fundamental?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f10",
+  "texto": "¿Y cuál de las cuatro es la fundamental?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f11",
+  "texto": "Para Aristóteles, la última: ese para qué, que mira hacia el futuro.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f11",
+  "texto": "Para Aristóteles, la última: ese para qué, que mira hacia el futuro.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c04f12",
+  "texto": "Recuerda esa causa, porque está a punto de desaparecer.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c04f12",
+  "texto": "Recuerda esa causa, porque está a punto de desaparecer.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f01",
+  "texto": "Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Níuton.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f01",
+  "texto": "Esta manera de pensar trascendió su tiempo, y llegó hasta la mecánica de Níuton.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f02",
+  "texto": "Pero, en el camino, algo se perdió.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f02",
+  "texto": "Pero, en el camino, algo se perdió.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f03",
+  "texto": "La ciencia clásica quiso, sobre todo, medir.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f03",
+  "texto": "La ciencia clásica quiso, sobre todo, medir.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f04",
+  "texto": "Y del rico aporte de Aristóteles, se quedó con una sola causa: la eficiente, la que empuja.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f04",
+  "texto": "Y del rico aporte de Aristóteles, se quedó con una sola causa: la eficiente, la que empuja.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f05",
+  "texto": "Las otras se fueron apagando. Y más que ninguna, la causa final, relegada y olvidada.",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f05",
+  "texto": "Las otras se fueron apagando. Y más que ninguna, la causa final, relegada y olvidada.",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f06",
+  "texto": "¿Qué mundo resulta de ahí?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f06",
+  "texto": "¿Qué mundo resulta de ahí?",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f07",
+  "texto": "Un único universo. Una sola verdad. Un mundo preciso, medible y ordenado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f07",
+  "texto": "Un único universo. Una sola verdad. Un mundo preciso, medible y ordenado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c05f08",
+  "texto": "Un mundo donde todo fenómeno tiene su causa en otro, que ocurrió antes.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c05f08",
+  "texto": "Un mundo donde todo fenómeno tiene su causa en otro, que ocurrió antes.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c06f01",
+  "texto": "Sin embargo, Aristóteles también miró a los seres vivos. Y ahí encontró algo distinto.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c06f01",
+  "texto": "Sin embargo, Aristóteles también miró a los seres vivos. Y ahí encontró algo distinto.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c06f02",
+  "texto": "Un ser vivo no es dirigido desde fuera. Se mueve por sí mismo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c06f02",
+  "texto": "Un ser vivo no es dirigido desde fuera. Se mueve por sí mismo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c06f03",
+  "texto": "¿Qué lo mantiene unido? El alma, el Éidos: un principio que unifica desde el interior.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c06f03",
+  "texto": "¿Qué lo mantiene unido? El alma, el Éidos: un principio que unifica desde el interior.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c06f04",
+  "texto": "El alma es el Éidos, la forma específica del viviente, también su entidad y su entelequia, el alma es la vida.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c06f04",
+  "texto": "El alma es el Éidos, la forma específica del viviente, también su entidad y su entelequia, el alma es la vida.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c06f05",
+  "texto": "Entelequia, es decir, su actualización: lo posible, hecho realidad.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c06f05",
+  "texto": "Entelequia, es decir, su actualización: lo posible, hecho realidad.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c06f06",
+  "texto": "Y aquí llega el giro del artículo.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c06f06",
+  "texto": "Y aquí llega el giro del artículo.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c06f07",
+  "texto": "De la Cruz Gil plantea que, al pensar lo vivo como algo cerrado a las instrucciones externas, Aristóteles fue precursor de una idea de Maturana: la clausura operativa.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c06f07",
+  "texto": "De la Cruz Gil plantea que, al pensar lo vivo como algo cerrado a las instrucciones externas, Aristóteles fue precursor de una idea de Maturana: la clausura operativa.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f01",
+  "texto": "La causa final vuelve a la ciencia con la cibernética de Wíner. Y esta vez, llega de la mano de un círculo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f01",
+  "texto": "La causa final vuelve a la ciencia con la cibernética de Wíner. Y esta vez, llega de la mano de un círculo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f02",
+  "texto": "Mira esta línea. A, causa be; be, causa ce; ce, causa de.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f02",
+  "texto": "Mira esta línea. A, causa be; be, causa ce; ce, causa de.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f03",
+  "texto": "Y entonces la línea se curva, y De, vuelve sobre A.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f03",
+  "texto": "Y entonces la línea se curva, y De, vuelve sobre A.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f04",
+  "texto": "Eso es la retroalimentación: la acción sobre su propio resultado.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f04",
+  "texto": "Eso es la retroalimentación: la acción sobre su propio resultado.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f05",
+  "texto": "Como el uróboro, la mítica serpiente que se come su propia cola.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f05",
+  "texto": "Como el uróboro, la mítica serpiente que se come su propia cola.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f06",
+  "texto": "En ese círculo se integran la causa que empuja, y la causa que busca un fin.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f06",
+  "texto": "En ese círculo se integran la causa que empuja, y la causa que busca un fin.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f07",
+  "texto": "Y algo nuevo se vuelve posible: aprender a aprender. Cambiar el cambio.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f07",
+  "texto": "Y algo nuevo se vuelve posible: aprender a aprender. Cambiar el cambio.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c07f08",
+  "texto": "Así mantienen su equilibrio los sistemas biológicos: gracias a la causalidad circular.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c07f08",
+  "texto": "Así mantienen su equilibrio los sistemas biológicos: gracias a la causalidad circular.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f01",
+  "texto": "Pero falta alguien en este dibujo.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f01",
+  "texto": "Pero falta alguien en este dibujo.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f02",
+  "texto": "¿Quién lo está mirando?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f02",
+  "texto": "¿Quién lo está mirando?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f03",
+  "texto": "Hasta aquí, el observador estaba fuera, ajeno y separado de lo que observa.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f03",
+  "texto": "Hasta aquí, el observador estaba fuera, ajeno y separado de lo que observa.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f04",
+  "texto": "Con Jáinz Fon Férster nace la cibernética de segundo orden.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f04",
+  "texto": "Con Jáinz Fon Férster nace la cibernética de segundo orden.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f05",
+  "texto": "Y quien mira, aparece dentro de lo que mira.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f05",
+  "texto": "Y quien mira, aparece dentro de lo que mira.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f06",
+  "texto": "Ya no es un espectador: participa. Y todo lo que observa lleva su huella.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f06",
+  "texto": "Ya no es un espectador: participa. Y todo lo que observa lleva su huella.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f07",
+  "texto": "¿Puede conocer cómo es realmente el mundo?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f07",
+  "texto": "¿Puede conocer cómo es realmente el mundo?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f08",
+  "texto": "No. Los modelos que elabora son construcciones, no reflejos de una realidad exterior.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f08",
+  "texto": "No. Los modelos que elabora son construcciones, no reflejos de una realidad exterior.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c08f09",
+  "texto": "Observador y observado forman un solo sistema. Un bucle.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c08f09",
+  "texto": "Observador y observado forman un solo sistema. Un bucle.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f01",
+  "texto": "En ese contexto piensa Humberto Maturana.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f01",
+  "texto": "En ese contexto piensa Humberto Maturana.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f02",
+  "texto": "Y en sus manos, el círculo cobra vida.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f02",
+  "texto": "Y en sus manos, el círculo cobra vida.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f03",
+  "texto": "Todo ser vivo está acoplado a su medio, en interacción constante.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f03",
+  "texto": "Todo ser vivo está acoplado a su medio, en interacción constante.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f04",
+  "texto": "El medio lo perturba, pero no le da instrucciones.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f04",
+  "texto": "El medio lo perturba, pero no le da instrucciones.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f05",
+  "texto": "Es el propio organismo quien determina su respuesta.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f05",
+  "texto": "Es el propio organismo quien determina su respuesta.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f06",
+  "texto": "Eso es la clausura operativa: el organismo intercambia con su medio, pero sus operaciones dependen solo de él.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f06",
+  "texto": "Eso es la clausura operativa: el organismo intercambia con su medio, pero sus operaciones dependen solo de él.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f07",
+  "texto": "No puede importar sus estructuras. Tiene que construirlas.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f07",
+  "texto": "No puede importar sus estructuras. Tiene que construirlas.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f08",
+  "texto": "A esa capacidad de producir sus propios componentes, Maturana la llama autopoyésis.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f08",
+  "texto": "A esa capacidad de producir sus propios componentes, Maturana la llama autopoyésis.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f09",
+  "texto": "Así conserva su identidad, y se distingue del medio.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f09",
+  "texto": "Así conserva su identidad, y se distingue del medio.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f10",
+  "texto": "Aquí, la causa ya no va antes del efecto. Suceden al mismo tiempo.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f10",
+  "texto": "Aquí, la causa ya no va antes del efecto. Suceden al mismo tiempo.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f11",
+  "texto": "Y hay tres niveles de sistemas autopoiéticos.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f11",
+  "texto": "Y hay tres niveles de sistemas autopoiéticos.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f12",
+  "texto": "El primero: una ameba, con la membrana que separa el adentro del afuera.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f12",
+  "texto": "El primero: una ameba, con la membrana que separa el adentro del afuera.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f13",
+  "texto": "El segundo: un ser humano, a quien el entorno ya no solo lo afecta con estímulos, sino también con el significado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f13",
+  "texto": "El segundo: un ser humano, a quien el entorno ya no solo lo afecta con estímulos, sino también con el significado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f14",
+  "texto": "Y el tercero: la familia, la sociedad, compuestas por seres humanos.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f14",
+  "texto": "Y el tercero: la familia, la sociedad, compuestas por seres humanos.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f15",
+  "texto": "Entre esos niveles, la causalidad viaja en dos direcciones.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f15",
+  "texto": "Entre esos niveles, la causalidad viaja en dos direcciones.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f16",
+  "texto": "De las partes al todo: causalidad ascendente.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f16",
+  "texto": "De las partes al todo: causalidad ascendente.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c09f17",
+  "texto": "Y del todo hacia las partes: causalidad descendente.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c09f17",
+  "texto": "Y del todo hacia las partes: causalidad descendente.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c10f01",
+  "texto": "¿Y qué es conocer? ¿Guardar una copia del mundo en la cabeza?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c10f01",
+  "texto": "¿Y qué es conocer? ¿Guardar una copia del mundo en la cabeza?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c10f02",
+  "texto": "No. El sistema nervioso no recibe el mundo tal como es: construye un mundo de significados.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c10f02",
+  "texto": "No. El sistema nervioso no recibe el mundo tal como es: construye un mundo de significados.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c10f03",
+  "texto": "Cada organismo percibe solo aquello para lo que está preparado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c10f03",
+  "texto": "Cada organismo percibe solo aquello para lo que está preparado.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c10f04",
+  "texto": "El mundo externo y el mundo interno emergen juntos.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c10f04",
+  "texto": "El mundo externo y el mundo interno emergen juntos.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c10f05",
+  "texto": "Alimentarse, buscar a la presa, huir del depredador: en todo eso ya hay conocimiento.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c10f05",
+  "texto": "Alimentarse, buscar a la presa, huir del depredador: en todo eso ya hay conocimiento.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c10f06",
+  "texto": "Todos los seres vivos son seres cognitivos. No hay vida sin cognición.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c10f06",
+  "texto": "Todos los seres vivos son seres cognitivos. No hay vida sin cognición.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c10f07",
+  "texto": "O, como escribieron Maturana y Varela: conocer es vivir y vivir es conocer.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c10f07",
+  "texto": "O, como escribieron Maturana y Varela: conocer es vivir y vivir es conocer.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c11f01",
+  "texto": "Maturana distingue, entonces, dos maneras de entender la objetividad.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c11f01",
+  "texto": "Maturana distingue, entonces, dos maneras de entender la objetividad.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c11f02",
+  "texto": "En la objetividad sin paréntesis, el observador está excluido. Existe un solo universo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c11f02",
+  "texto": "En la objetividad sin paréntesis, el observador está excluido. Existe un solo universo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c11f03",
+  "texto": "Pero si ponemos la objetividad entre paréntesis, el observador vuelve a entrar.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c11f03",
+  "texto": "Pero si ponemos la objetividad entre paréntesis, el observador vuelve a entrar.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c11f04",
+  "texto": "Y el universo se abre en un multiverso: hay tantas realidades como observadores.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c11f04",
+  "texto": "Y el universo se abre en un multiverso: hay tantas realidades como observadores.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c11f05",
+  "texto": "Ninguna puede existir independiente de quien la observa.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c11f05",
+  "texto": "Ninguna puede existir independiente de quien la observa.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c11f06",
+  "texto": "Es un cambio de lente: de una causalidad lineal, a una causalidad circular.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c11f06",
+  "texto": "Es un cambio de lente: de una causalidad lineal, a una causalidad circular.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c12f01",
+  "texto": "Aristóteles afirmó: no hay movimiento del movimiento, ni cambio del cambio.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c12f01",
+  "texto": "Aristóteles afirmó: no hay movimiento del movimiento, ni cambio del cambio.",
+  "ref": "voz/identidad/enfasis.wav",
+  "ref_texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c12f02",
+  "texto": "Para Maturana, y para la cibernética, sí es posible: también el cambio puede cambiar.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c12f02",
+  "texto": "Para Maturana, y para la cibernética, sí es posible: también el cambio puede cambiar.",
+  "ref": "voz/identidad/curiosidad.wav",
+  "ref_texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c12f03",
+  "texto": "Y sin embargo, según el artículo, en Maturana se encuentran los dos: la causa final de Aristóteles, y el círculo de la cibernética.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c12f03",
+  "texto": "Y sin embargo, según el artículo, en Maturana se encuentran los dos: la causa final de Aristóteles, y el círculo de la cibernética.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c12f04",
+  "texto": "Entonces, ¿todo lo que ocurre tiene, antes, una causa?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c12f04",
+  "texto": "Entonces, ¿todo lo que ocurre tiene, antes, una causa?",
+  "ref": "voz/identidad/duda.wav",
+  "ref_texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c12f05",
+  "texto": "Mira otra vez las fichas.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c12f05",
+  "texto": "Mira otra vez las fichas.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c12f06",
+  "texto": "En el círculo no existe un comienzo, ni un final.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c12f06",
+  "texto": "En el círculo no existe un comienzo, ni un final.",
+  "ref": "voz/identidad/asombro.wav",
+  "ref_texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ },
+ {
+  "motor": "base",
+  "id": "c12f07",
+  "texto": "Todo es principio y fin, al mismo tiempo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mezcla": 0.0
+ },
+ {
+  "motor": "base",
+  "id": "c12f07",
+  "texto": "Todo es principio y fin, al mismo tiempo.",
+  "ref": "voz/identidad/calma.wav",
+  "ref_texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "tomas": [
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "mezcla": 0.5
+ }
+]
