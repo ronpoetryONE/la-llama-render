@@ -1,0 +1,13 @@
+# Estado del videolibro «El hombre eterno» (G. K. Chesterton)
+Rama `claude/gifted-shannon-yk4lbi`, carpeta `eterno/`. Loop horario: trig_014bbcSK6FLrKyw78w3eMQmU (se borra al entregar todo).
+## Encargo
+- Libro completo en español, sin resumir ni añadir; traducción propia desde el original de 1925 (el usuario la aprobó). Todo lo demás, como el de Unamuno: líneas blancas sobre negro, sin mano, voz em_alex, cada capítulo apenas esté comprobado y al final el libro entero.
+- Trabajo autónomo hasta el final. Español, sin emojis, commits sin firmas de IA. Horas en la hora local del usuario.
+## Unidades (16)
+1 nota preliminar e introducción · 2-9 primera parte, I-VIII · 10-15 segunda parte, I-VI · 16 conclusión y apéndices.
+## Pasos
+1. Traducción: `texto/orig/NN.txt` -> `texto/es/NN.txt` según `GUIA_TRADUCCION.md`; `revisa_traduccion.py NN` debe decir APROBADO. Luego revisión cruzada.
+2. Herramientas: copiar las de `unamuno/` a `eterno/`, preparar `libro.json` y pronunciaciones.
+3. Voz (Actions). 4. Guiones gráficos. 5. Encuadre con tiempos reales. 6. Dibujo. 7. Comprobar y entregar. 8. Libro entero.
+## Avance
+- Paso 1 en curso.
