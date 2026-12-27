@@ -204,9 +204,9 @@ class Capitulo:
         K = []; prim = lambda v: min([e.t for e in plano(v['filas'])], default=v['ini']); sigue = {id(a): prim(b) for a, b in zip(s.V, s.V[1:])}; sigue[id(s.V[-1])] = None; breve = {id(a): b['fin'] - b['ini'] < 1.9 for a, b in zip(s.V, s.V[1:])}
         for li, L in enumerate(s.L):
             for i, v in enumerate(L["V"]):
-                El = sorted(((min(h.t for h in plano([[e]])), e, r) for r, f in enumerate(v["filas"]) for e in f), key=lambda q: q[0]); ult = -9
+                El = sorted(((min(h.t for h in plano([[e]])), e, r) for r, f in enumerate(v["filas"]) for e in f), key=lambda q: q[0]); ult = -9; Q = []
                 for j, (t, e, r) in enumerate(El):   # encuadra lo ya trazado en esta fila y la anterior, y lo que viene enseguida
-                    if t - ult < .9 and j: continue
+                    if t - ult < .9 and j and any(q[1] is e for q in Q): continue   # ya está en el encuadre
                     ult = t; Q = [q for q in El[:j + 1] if q[2] >= r - 1] + [q for q in El[j + 1:] if q[0] < t + 2. or (El[-1][0] - El[0][0] < 3.4 and len(v['filas']) < 3)]
                     x0, x1 = min(q[1].x - q[1].w / 2 for q in Q), max(q[1].x + q[1].w / 2 for q in Q); y0, y1 = min(q[1].y - q[1].h / 2 for q in Q), max(q[1].y + q[1].h / 2 for q in Q)
                     K.append((t + (.12 if v['fin'] - v['ini'] < 1.9 else .3) if j == 0 else max(t - .35, K[-1][0] + .2), v["x"] + (x0 + x1) / 2, v["y"] + (y0 + y1) / 2, max((y1 - y0) * 1.36, (x1 - x0) * 1.24 / 16 * 9, 150)))
