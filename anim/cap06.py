@@ -23,8 +23,8 @@ def dibuja(t):
     lib = A(.5 + 2.3 * math.sin(t * .42 - .9), -1.75 + .42 * math.sin(t * .84)); vx = 2.3 * .42 * math.cos(t * .42 - .9); sg = 1 if vx >= 0 else -1
     quieto = s(t, c4 - .1, .9); pos = mez(lib, A(.6, -1.45), quieto); ang = 0.
     # nado libre: el rumbo sigue la velocidad de una órbita ancha
-    q = t * .62 - a2 * .62 + PI; orb = A(.8 + 2.7 * math.cos(q), -1.50 + .42 * math.sin(q)); rumbo = math.atan2(.42 * math.cos(q), -2.7 * math.sin(q))
-    obj = 2 * PI * round((rumbo) / TAU); pos = mez(orb, A(.6, -1.45), quieto); ang = mez(rumbo, obj, quieto)
+    q = t * .62 - a2 * .62 + PI; orb = A(2.7 * math.cos(q), -1.50 + .42 * math.sin(q)); rumbo = math.atan2(.42 * math.cos(q), -2.7 * math.sin(q))
+    obj = 2 * PI * round((rumbo) / TAU); pos = mez(orb + A(0, .5 * math.sin(rumbo) ** 2), A(.6, -1.45), quieto); ang = mez(rumbo, obj, quieto)
     pos = pos + A(0, .10 * math.sin(t * 1.1)) * quieto
     RC = 1.5; pc = A(0, .1) + RC * A(math.cos(w), math.sin(w)); L = mez(2.7, 2.5, gira); curv = 0 + 1.55 * gira
     if gira > 0: pos = mez(pos, pc, gira); ang = mez(ang, (w - PI / 2 - PI * 0), gira) if True else ang
@@ -59,7 +59,7 @@ def dibuja(t):
     o = entre(t, b - .25, c4 - 1.0, .4)
     if o > .01:
         for m in range(4):
-            w_ = [2.95, .2, -.75, -2.4][m]; k = sale(t, b - .25 + .08 * m, 1.0); v = A(math.cos(w_), .8 * math.sin(w_)); n = A(-v[1], v[0]) * (1 if m % 2 else -1); q0 = pos + v * 3.1; r += flecha(None, None, CREMA, 2.2, o * (1 - s(t, b2 - .1, .8)) * .8, k, P=curva([q0, pos + v * 2.2, pos + v * 1.75 + n * .65, pos + v * 2.1 + n * 1.5]))
+            w_ = [2.95, .2, -.75, -2.4][m]; k = sale(t, b - .25 + .08 * m, 1.0); v = A(math.cos(w_), .8 * math.sin(w_)); n = A(-v[1], v[0]) * (1 if m % 2 else -1); ce = pos + A([0, 1.25, 1.45, 0][m], 0); q0 = ce + v * (2.85 if m in (1, 2) else 3.1); r += flecha(None, None, CREMA, 2.2, o * (1 - s(t, b2 - .1, .8)) * .8, k, P=curva([q0, ce + v * 2.2, ce + v * 1.75 + n * .65, ce + v * 2.1 + n * 1.5]))
         r += pulso(P["centro"], .07, entre(t, b2, c4 - .8, .3)); z = u(t, b2, .9); r.append(aro(P["centro"], .15 + .9 * z, ORO, 2, 1 - z)) if 0 < z < 1 else None
     # el círculo se cierra; las órdenes de fuera no entran; Aristóteles y Maturana a los lados
     o = 1 - s(t, T.dur - 1.6, .8)
