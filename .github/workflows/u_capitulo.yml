@@ -7,7 +7,7 @@ permissions: {contents: read, actions: read}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {c: "${{ steps.p.outputs.c }}", m: "${{ steps.p.outputs.m }}", v: "${{ steps.p.outputs.v }}"}
+    outputs: {c: "${{ steps.p.outputs.c }}", m: "${{ steps.p.outputs.m }}", v: "${{ steps.p.outputs.v }}", e: "${{ steps.p.outputs.e }}"}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
@@ -15,7 +15,7 @@ jobs:
         run: |
           F=$(git diff --name-only HEAD~1 HEAD -- 'lanzar/u_cap*.json' | head -1); python3 -c "
           import json,sys
-          d=json.load(open('$F')); print('c=%d'%d['cap']); print('m='+json.dumps(list(range(d.get('trozos',16))))); print('v='+' '.join(map(str,d['voz'])))" >> $GITHUB_OUTPUT
+          d=json.load(open('$F')); print('c=%d'%d['cap']); print('m='+json.dumps(list(range(d.get('trozos',16))))); print('v='+' '.join(map(str,d['voz']))); print('e='+' '.join(map(str,d.get('extra',[]))))" >> $GITHUB_OUTPUT
   audio:
     needs: plan
     runs-on: ubuntu-latest
@@ -30,8 +30,9 @@ jobs:
           uv venv v && . v/bin/activate && uv pip install -q numpy scipy soundfile librosa pycairo shapely fonttools
           C=${{ needs.plan.outputs.c }}; mkdir -p voz_u a
           for R in ${{ needs.plan.outputs.v }}; do
-            for K in $(python unamuno/partes.py $C $(python -c "import json;print(json.load(open('lanzar/u_voz.json'))['n'])")); do for i in 1 2 3; do gh run download $R -n uvoz-$K -D voz_u/$R-$K && break; sleep 4; done; done
+            for K in $(python unamuno/partes.py $C 60); do for i in 1 2 3; do gh run download $R -n uvoz-$K -D voz_u/$R-$K && break; sleep 4; done; done
           done
+          for R in ${{ needs.plan.outputs.e }}; do gh run download $R -p 'uvoz-*' -D voz_u/extra-$R; done
           python unamuno/montar_voz.py $C voz_u a/voz.flac
           cp unamuno/tiempos/cap$(printf %02d $C).json a/tiempos.json
           python unamuno/sonido.py $C a/voz.flac a/tiempos.json a/audio.wav a/medidas.json

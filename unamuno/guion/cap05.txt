@@ -395,12 +395,12 @@ u05f0391: corazon(p.abraza) *1.3 ; != ; i.t.sun @verdad | cabeza(i.t.sun @razón
 u05f0392: p.cava.gafas ; i.t.sun @verdad ; i.dig-hole @realidad ; -> ; i.falling~oro *1.2 @hundirse ; i.hole @escepticismo
 u05f0393: i.cave-entrance *1.1 ; p.abraza.gafas~oro *1.3 @racional ; p.llora~espejo *1.3 @desesperación | i.stone-block @base ; -> ; i.ground-sprout~crece *1.2 @consuelo
 u05f0394: p.camina.vela~oro *1.5 ; i.horizon-road *1.2
-u05f9101: i.book-cover *1.2 ; t.Pragmatism~oro *1.3 @Pragmatism ; i.tinker @new ; i.thought-bubble @thinking
-u05f9102 +: r.james *1.2 @Yéims ; p.predica ; i.theater @philosophy ; t.1907 @siete
-u05f9103: i.book-cover ; t.A._P._Stanley *1.2 @Arthur ; p.escribe.gafas ; i.byzantin-temple~oro *1.2 @Eastern
-u05f9104: r.unamuno ; p.escribe.gafas @Traduzco ; t.esprit~oro *1.3 @esprit ; <-> ; cabeza(i.light-bulb @inteligencia) *1.2
-u05f9105 +: i.h.face-happy-outline ; = ; t.bonheur *1.2 @bonheur | i.meal ; = ; t.besoin @besoin
-u05f9106: r.flaubert *1.2 ; i.love-letter~oro *1.2 @Correspondance ; i.quill-ink
+u05f9101: i.book-cover *1.2 ; t.Pragmatism~oro *1.3 @Pragmatism ; i.tinker @niú ; i.thought-bubble @zínking
+u05f9102 +: r.james *1.2 @Yéims ; p.predica ; i.theater @lécchurs ; t.1907 @siete
+u05f9103: i.book-cover ; t.A._P._Stanley *1.2 @Árzur ; p.escribe.gafas ; i.byzantin-temple~oro *1.2 @ístern
+u05f9104: r.unamuno ; p.escribe.gafas @Traduzco ; t.esprit~oro *1.3 @esprí ; <-> ; cabeza(i.light-bulb @inteligencia) *1.2
+u05f9105 +: i.h.face-happy-outline ; = ; t.bonheur *1.2 @bonér | i.meal ; = ; t.besoin @besuán
+u05f9106: r.flaubert *1.2 ; i.love-letter~oro *1.2 @Correspondáns ; i.quill-ink
 u05f9107 +: i.book-pile ; t.1854_-_1869 @cincuenta ; i.calendar @sesenta
-u05f9108 +: t.París ; i.book-cover ; t.MDCCCCX @MDCCCCX
+u05f9108 +: t.París ; i.book-cover ; t.MDCCCCX @novecientos
 u05f9109: r.unamuno *1.3 ; p.escribe.gafas @traducción ; i.open-book~oro *1.2 @tomo ; i.lyre @Poesías

@@ -288,14 +288,14 @@ u04f0285: i.throne-king ; cabeza(i.cog)~oro *1.2 @imperiosas ; = ; corazon(i.spr
 u04f0286: p.empuja.gafas *1.2 ; i.brick-wall~oro *1.2 @forzarse ; <- ; cabeza(i.cog) @contra-racional | p.pie.birrete.gafas @sirve#2 ; i.coal-pile~tacha @carbonero ; p.carga.sombrero
 u04f0287: i.templar-shield *1.2 ; <- ; i.t.alphabet-greek @helénico ; = ; i.brain~oro @racionalista
 u04f0288: p.senala *1.2 ; -> ; cabeza(i.gears) @solución | i.soul @disolución ; -> ; i.melting-ice-cube~oro *1.3 @racionalista ; i.erlenmeyer @científica
-u04f9101: r.rohde ; i.book-cover ; t.Psyche~oro @Psyche
-u04f9102 +: i.soul ; i.greek-temple @Griechen
+u04f9101: r.rohde ; i.book-cover ; t.Psyche~oro @Psíje
+u04f9102 +: i.soul ; i.greek-temple @gríjen
 u04f9103 +: i.bookmark ; i.quill
 u04f9104 +: p.lee.barba ; i.t.alphabet-greek @griegos ; i.infinity @inmortalidad
 u04f9105: r.harnack~oro *1.2 ; i.black-book ; t.Dogmengeschichte @dógmenguéshijte ; i.bookmark @capítulo
 u04f9106: p.lee.habito ; i.book-pile @conversión ; p.llora.falda.pelo~oro *1.2 @Magdalena ; i.bookmark @parte
 u04f9107: r.lutero ; i.archive-register @exposición ; i.stone-tablet @dogmática | i.newspaper~oro @Berlín ; i.bookshelf *1.2 @colección ; p.escribe.gafas @publicada
 u04f9108: p.brazoscruzados.sombrero ; i.shrug~oro @landiferáns ; i.t.bible @religión ; i.bookmark @parte
-u04f9109: r.maistre ; i.saint-basil-cathedral~oro *1.2 @Saint-Pétersbourg ; i.discussion @entretien
-u04f9110: p.escribe.birrete ; t.Pohle~oro @Póle ; i.book-cover @Katholische | i.pope-crown @dogmátik ; i.t.bible @religuión ; i.bookshelf @colección
-u04f9111: r.channing ; i.triquetra~tacha @unitarian ; i.scroll-quill @Christianity ; -> ; i.book-pile~oro *1.2 @works | i.quill @William ; i.clock-tower @London
+u04f9109: r.maistre ; i.saint-basil-cathedral~oro *1.2 @Petersbúr ; i.discussion @conversación
+u04f9110: p.escribe.birrete ; t.Pohle~oro @Póle ; i.book-cover @católishe | i.pope-crown @dogmátik ; i.t.bible @religuión ; i.bookshelf @colección
+u04f9111: r.channing ; i.triquetra~tacha @iunitérian ; i.scroll-quill @cristiániti ; -> ; i.book-pile~oro *1.2 @uorks | i.quill @Wíliam ; i.clock-tower @Londres

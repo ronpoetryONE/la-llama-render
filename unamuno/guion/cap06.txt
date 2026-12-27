@@ -376,6 +376,6 @@ u06f0373: i.stone-wheel *1.2 ; p.empuja~miedo~oro @obrar ; i.stone-wheel *1.2 @m
 u06f0374: p.saluda ; -> ; i.pegasus~oro *1.2 @fantasías ; i.gears @razón ; i.tree-roots @fundadas ; i.heart-organ @sentimiento
 u06f0375: i.telescope ; i.sparkles @verdad#2 ; i.t.logic-and~tacha @lógica ; i.heart-organ~tacha @cardíaca | p.mira @eso ; ?~oro *1.5 @quién
 u06f9101: i.quill-ink ; i.book-pile @colección ; i.crucifix @crístlije ; i.newspaper @cultúr
-u06f9102: p.escribe ; i.papers @traducir ; t.Existents-Consequents @existents-consequents
+u06f9102: p.escribe ; i.papers @traducir ; t.Existents-Consequents @Éksistents-Cónsecuents
 u06f9103: i.footsteps~oro *1.2 ; != @no ; i.gears @razón
-u06f9104: r.ritschl ; i.book-cover @gueshíjte ; t.Pietismus @pietísmus ; i.scroll-quill @bonn ; i.bookmark @página
+u06f9104: r.ritschl ; i.book-cover @gueshíjte ; t.Pietismus @pietísmus ; i.scroll-quill @Bon ; i.bookmark @página

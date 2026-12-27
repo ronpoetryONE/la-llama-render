@@ -1,12 +1,15 @@
 """Une las frases narradas de un capítulo con pausas naturales y escribe unamuno/tiempos/capNN.json y la voz del capítulo (FLAC 48 kHz, -16 LUFS).
 uso: montar_voz.py <cap> <carpeta con los audios y datos_*.json> <salida.flac>"""
 import sys, json, glob, os, subprocess, zlib, numpy as np, soundfile as sf, librosa
-n, D, out = int(sys.argv[1]), sys.argv[2], sys.argv[3]; SR = 48000; M = {}
-for f in glob.glob(f"{D}/**/datos_*.json", recursive=True): M.update({k: v for k, v in json.load(open(f)).items() if k not in M or v["nota"] > M[k]["nota"]})
+n, D, out = int(sys.argv[1]), sys.argv[2], sys.argv[3]; SR = 48000; M = {}; REH = set(json.load(open("unamuno/rehechas.json")))   # frases cuya lectura cambió: solo valen las tomas de las ejecuciones «extra»
+vale = lambda k, f: k not in REH or "/extra-" in f
+for f in glob.glob(f"{D}/**/datos_*.json", recursive=True): M.update({k: v for k, v in json.load(open(f)).items() if vale(k, f) and (k not in M or v["nota"] > M[k]["nota"])})
 RU = {}
 for f in glob.glob(f"{D}/**/u{n:02d}f*.flac", recursive=True):
-    k = os.path.basename(f)[:-5]; d = json.load(open(glob.glob(os.path.dirname(f) + "/datos_*.json")[0])).get(k)
-    if d and d["nota"] >= M[k]["nota"]: RU[k] = f
+    k = os.path.basename(f)[:-5]
+    if not vale(k, f): continue
+    d = json.load(open(glob.glob(os.path.dirname(f) + "/datos_*.json")[0])).get(k)
+    if d and vale(k, f) and d["nota"] >= M[k]["nota"]: RU[k] = f
 c = json.load(open("unamuno/libro.json"))[n - 1]; F = [(p, f, i == len(p["frases"]) - 1) for p in c["parrafos"] for i, f in enumerate(p["frases"])]; falta = [f["id"] for _, f, _ in F if f["id"] not in RU]; assert not falta, f"faltan {falta}"
 def activo(y):
     h = int(.01 * SR); e = 20 * np.log10(librosa.feature.rms(y=y, frame_length=2 * h, hop_length=h)[0] + 1e-7); return 10 * np.log10(np.mean(10 ** (e[e > e.max() - 32] / 10)))

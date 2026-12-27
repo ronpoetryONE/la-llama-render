@@ -490,6 +490,6 @@ u08f0408: i.t.bowl @hambre ; -> ; i.anchor @esperanza ; i.candlebright @fe ; i.h
 u08f0409: p.senala *1.3 ; i.horizon-road~oro *1.3
 // notas
 u08f9101: i.quill-ink ; t.18 *1.3 @dieciocho ; i.book-cover~oro @Sermons
-u08f9102 +: p.predica.habito.libro @Róbertson ; i.bookshelf @Collection
-u08f9103 +: i.village ; t.Leipzig @Leipzig
-u08f9104 +: i.newspaper ; t.Tauchnitz,_I,_46 @Tauchnitz
+u08f9102 +: p.predica.habito.libro @Róbertson ; i.bookshelf @Colécshon
+u08f9103 +: i.village ; t.Leipzig @Láiptsij
+u08f9104 +: i.newspaper ; t.Tauchnitz,_I,_46 @Táujnits

@@ -267,4 +267,4 @@ u02f0264: i.carnival-mask *1.3 ; i.mirror-mirror @engañarse ; p.senala @engaña
 u02f0265 +: p.habla ; i.t.masks-theater @demás ; -> ; i.blindfold~oro *1.2 @mismo
 u02f0266: i.position-marker *1.2 ; i.classical-knowledge @filosofía ; i.church @religión ; corazon(i.drama-masks)~oro *1.6 @sentimiento | t.sentimiento_trágico *1.8 @trágico
 u02f0267 +: p.mira ; i.binoculars @verlo
-u02f9101: t.The_Foundations_of_Belief *1.4 ; i.open-book @being ; i.church @theology | t.Arthur_James_Balfour~oro *1.4 @Arthur ; i.union-jack
+u02f9101: t.The_Foundations_of_Belief *1.4 ; i.open-book @bíing ; i.church @zióloyi | t.Arthur_James_Balfour~oro *1.4 @Árzur ; i.union-jack

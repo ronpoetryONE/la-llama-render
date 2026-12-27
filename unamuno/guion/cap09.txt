@@ -413,6 +413,6 @@ u09f0410: p.camina ; nube(i.t.sparkles ; i.dove) @doctrinas ; i.scales @lógica 
 u09f0411: p.lee.gafas ; i.magnifying-glass @buscado ; i.microscope @científico ; i.philosopher-bust @filosófico ; -> @sistema ; corazon(i.fire)~oro *1.2 @irracional
 u09f0412: p.habla ; i.open-book @vez ; t.VI *1.6 @sexto ; i.t.spiral~oro *1.4 @abismo | p.trepa @acercamos ; i.stairs @práctica ; p.siembra @tratado
 u09f0413: p.mira ; i.tombstone @concretarse ; -> @sentimiento ; i.heaven-gate~oro *1.4 @visión ; i.sunrise @vida
-u09f9101: i.quill-ink ; t.Seeberg @Séberg ; i.t.books ; t.Ethik *1.3 @Ethik | i.church @sistemátishe ; t.Die_Kultur_der_Gegenwart @cultúr
-u09f9102: r.tomas ; t.Summa *1.5 @Summa ; i.book-pile @Secunda ; t.II-II,_q.4,_a.2 @quaestio
+u09f9101: i.quill-ink ; t.Seeberg @Séberg ; i.t.books ; t.Ethik *1.3 @étik | i.church @sistemátishe ; t.Die_Kultur_der_Gegenwart @cultúr
+u09f9102: r.tomas ; t.Summa *1.5 @Suma ; i.book-pile @Secunda ; t.II-II,_q.4,_a.2 @cuéstio
 u09f9103: r.unamuno ; globo(i.scales ; ?)~oro *1.2 @Qué ; i.scroll-quill @publicado ; t.La_España_Moderna @España ; i.calendar @Marzo ; t.1906 *1.3 @mil

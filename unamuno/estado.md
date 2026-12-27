@@ -16,6 +16,7 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `unamuno/`. Loop horario: trig_01LA
 ## Capítulos entregados
 (ninguno todavía)
 - Voz: la primera ejecución se ahogó por memoria (generador + medidores juntos). Ahora `voz.py` genera y mide en procesos separados. Ejecución vigente: 52142561544 (tanda 3, 60 partes de 18 en 18). Si una parte falla, relanzar solo esa con "partes" y añadir la ejecución nueva a "voz" del capítulo.
+- 25 notas al pie con títulos extranjeros se regraban aparte (rehechas.json, tanda 4, n=1): esa ejecución va en "extra" al lanzar cada capítulo con notas (2,4,5,6,8,9,12).
 - Guiones gráficos: los 12 completos y APROBADOS (con tiempos estimados; volver a validar con los reales).
 - Cadena probada en local con un tramo: render.py, unir.py. Pendiente de ver: sonido.py con duración real, retratos (lineas.py + hoja).
 ## Capítulos entregados
