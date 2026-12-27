@@ -107,17 +107,22 @@
   },
   "6": {
    "palabras": 107,
-   "diferencias": 0,
-   "detalle": [],
-   "variación de tono (st)": 4.0,
-   "rango de tono (st)": 13.803,
-   "sílabas/s hablando": 5.652,
-   "sílabas/s total": 4.513,
+   "diferencias": 1,
+   "detalle": [
+    [
+     "",
+     "interior"
+    ]
+   ],
+   "variación de tono (st)": 3.999,
+   "rango de tono (st)": 13.88,
+   "sílabas/s hablando": 5.622,
+   "sílabas/s total": 4.487,
    "proporción de pausa": 0.202,
-   "pausa mediana (s)": 0.425,
-   "pausa máxima (s)": 0.84,
-   "pausas por minuto": 26.287,
-   "mos": 3.97
+   "pausa mediana (s)": 0.44,
+   "pausa máxima (s)": 0.85,
+   "pausas por minuto": 24.713,
+   "mos": 3.98
   },
   "7": {
    "palabras": 107,
@@ -214,17 +219,17 @@
   }
  },
  "fallos": [],
- "coincidencia": 99.67,
+ "coincidencia": 99.59,
  "nombres": {
   "maturana": [
    8,
    8
   ],
-  "eidos": [
+  "entelequia": [
    2,
    2
   ],
-  "entelequia": [
+  "eidos": [
    2,
    2
   ],
@@ -236,11 +241,11 @@
    1,
    1
   ],
-  "foerster": [
+  "von": [
    1,
    1
   ],
-  "von": [
+  "foerster": [
    1,
    1
   ],

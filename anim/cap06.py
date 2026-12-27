@@ -24,7 +24,7 @@ def dibuja(t):
     quieto = s(t, c4 - .1, .9); pos = mez(lib, A(.6, -1.45), quieto); ang = 0.
     # nado libre: el rumbo sigue la velocidad de una órbita ancha
     q = t * .62 - a2 * .62 + PI; orb = A(2.7 * math.cos(q), -1.50 + .42 * math.sin(q)); rumbo = math.atan2(.42 * math.cos(q), -2.7 * math.sin(q))
-    obj = 2 * PI * round((rumbo) / TAU); pos = mez(orb + A(0, .5 * math.sin(rumbo) ** 2), A(.6, -1.45), quieto); ang = mez(rumbo, obj, quieto)
+    obj = 2 * PI * round((rumbo) / TAU); pos = mez(orb + A(0, .5 * math.sin(rumbo) ** 2 * (max(0, math.cos(q)) ** 2 - .6 * max(0, -math.cos(q)) ** 2)), A(.6, -1.45), quieto); ang = mez(rumbo, obj, quieto)
     pos = pos + A(0, .10 * math.sin(t * 1.1)) * quieto
     RC = 1.5; pc = A(0, .1) + RC * A(math.cos(w), math.sin(w)); L = mez(2.7, 2.5, gira); curv = 0 + 1.55 * gira
     if gira > 0: pos = mez(pos, pc, gira); ang = mez(ang, (w - PI / 2 - PI * 0), gira) if True else ang

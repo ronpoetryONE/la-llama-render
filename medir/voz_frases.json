@@ -11,7 +11,7 @@
   "pares_bajo_umbral": 0,
   "media_par": 0.643,
   "minimo_al_centro": 0.683,
-  "maximo_con_otras_personas": 0.396,
+  "maximo_con_otras_personas": 0.395,
   "maximo_entre_personas_distintas": 0.512
  },
  "emociones": {
@@ -24,10 +24,10 @@
   },
   "curiosidad": {
    "frases": 17,
-   "f0": -0.33,
-   "f0_sd": 3.46,
-   "db": -22.5,
-   "vel": 5.36
+   "f0": -0.42,
+   "f0_sd": 3.45,
+   "db": -22.57,
+   "vel": 5.35
   },
   "asombro": {
    "frases": 17,
@@ -53,9 +53,9 @@
  },
  "prueba_kruskal_p": {
   "f0": 4.7e-16,
-  "f0_sd": 6.3e-11,
-  "db": 9.6e-13,
-  "vel": 0.00052
+  "f0_sd": 6.7e-11,
+  "db": 8.1e-13,
+  "vel": 0.00056
  },
  "clics_max": 10
 }
