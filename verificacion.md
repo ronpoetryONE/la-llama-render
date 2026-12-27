@@ -12,19 +12,21 @@ Resultado medido de cada criterio sobre la película entregada. Las herramientas
 ## Voz
 | Criterio | Exigido | Medido | Estado |
 |---|---|---|---|
-| Coincidencia con Whisper large-v3 | 98 % | 99,67 % (4 diferencias en 1217 palabras, ejecución 52126621295) | aprobado |
+| Coincidencia con Whisper large-v3 | 98 % | 99,59 % (5 diferencias en 1217 palabras, ejecución 52129387771) | aprobado |
 | Diferencias restantes | error del transcriptor | ver abajo | aprobado |
 | Nombres en el reconocedor de fonemas | todas las apariciones | 17 de 17, ver abajo | aprobado |
 | Variación de tono, ritmo y pausas por capítulo | dentro del rango humano | 96 de 96 valores (8 medidas en 12 capítulos) | aprobado |
 | Naturalidad UTMOS | 3,157 o más (mejor lector humano, 3,357, menos 0,2) | media 4,236; frase más baja 3,833 | aprobado |
-| Misma persona en todas las frases (ECAPA) | todos los pares sobre 0,25 | 5565 pares, mínimo 0,36, ninguno por debajo; con otras personas, 0,396 como máximo | aprobado |
-| Emociones con diferencias medibles | tono, energía y velocidad | p de Kruskal: tono 5e-16, variación de tono 6e-11, energía 1e-12, velocidad 0,0005 | aprobado |
+| Misma persona en todas las frases (ECAPA) | todos los pares sobre 0,25 | 5565 pares, mínimo 0,36, ninguno por debajo; con otras personas, 0,395 como máximo | aprobado |
+| Emociones con diferencias medibles | tono, energía y velocidad | p de Kruskal: tono 5e-16, variación de tono 7e-11, energía 8e-13, velocidad 0,0006 | aprobado |
 | Clics, cortes y ruido | ninguno | ver abajo | aprobado |
 | Volumen y pico de la narración | -16 LUFS ±1, -1 dBTP | -16,3 LUFS, -1,7 dBTP | aprobado |
 
 ### Diferencias de transcripción
-- Capítulo 9, «del afuera» transcrito «d la fuera»: suena igual. En la frase recortada, los fonemas son `ðel afweɾa`, los del guion@W12@.
-- Capítulo 9, «gracias» al final: no hay voz en ese lugar. Después de «descendente» la narración queda en silencio digital hasta el fin del capítulo. Whisper inventa agradecimientos en los silencios. La frase recortada, con ese mismo silencio, da los fonemas de «descendente» y nada más@W17@.
+- Capítulo 9, «del afuera» transcrito «d la fuera»: suena igual. En la frase recortada, los fonemas son `ðel afweɾa`, los del guion.
+- Capítulo 9, «gracias» al final: no hay voz en ese lugar. Después de «descendente» la narración queda en silencio digital hasta el fin del capítulo. Whisper inventa agradecimientos en los silencios. La frase recortada, con ese mismo silencio, da los fonemas de «descendente» y nada más (ejecución 52127872977, donde Whisper tampoco escribe «gracias»).
+
+- Capítulo 6, «interior» escrito dos veces: el segundo dura 0,08 s según Whisper y tiene confianza 0,11; no cabe una palabra. En la frase recortada aparece una sola vez, en Whisper y en los fonemas.
 
 ### Nombres
 | Palabra | Apariciones | Fonemas medidos |
@@ -43,7 +45,16 @@ Resultado medido de cada criterio sobre la película entregada. Las herramientas
 ### Prosodia por capítulo
 Rango humano: 24 tramos de cuatro lectores de LibriVox, 20 minutos.
 
-@TABLA@
+| Medida | Rango humano | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Variación de tono (st) | 2,16 a 4,41 | 3,02 | 3,65 | 3,62 | 3,50 | 3,54 | 4,00 | 3,48 | 3,70 | 3,56 | 3,49 | 3,44 | 3,95 |
+| Rango de tono (st) | 6,95 a 14,07 | 9,95 | 11,72 | 12,21 | 11,82 | 11,84 | 13,88 | 11,40 | 11,83 | 11,54 | 11,24 | 11,26 | 13,12 |
+| Sílabas/s hablando | 4,04 a 5,65 | 5,39 | 5,15 | 5,40 | 5,15 | 5,41 | 5,62 | 5,06 | 5,58 | 5,35 | 5,45 | 5,37 | 5,27 |
+| Sílabas/s total | 3,38 a 4,53 | 4,30 | 4,08 | 4,31 | 4,11 | 4,31 | 4,49 | 3,99 | 4,45 | 4,27 | 4,42 | 4,46 | 4,21 |
+| Proporción de pausa | 0,13 a 0,22 | 0,20 | 0,21 | 0,20 | 0,20 | 0,20 | 0,20 | 0,21 | 0,20 | 0,20 | 0,19 | 0,17 | 0,20 |
+| Pausa mediana (s) | 0,31 a 0,47 | 0,39 | 0,37 | 0,42 | 0,38 | 0,34 | 0,44 | 0,37 | 0,35 | 0,43 | 0,45 | 0,45 | 0,39 |
+| Pausa máxima (s) | 0,61 a 1,53 | 0,62 | 0,70 | 0,73 | 0,63 | 0,72 | 0,85 | 0,75 | 0,78 | 0,73 | 0,83 | 0,74 | 0,68 |
+| Pausas por minuto | 19,22 a 33,89 | 29,67 | 32,60 | 26,69 | 32,36 | 32,89 | 24,71 | 30,07 | 30,55 | 26,64 | 24,95 | 21,61 | 28,05 |
 
 La variación de tono de los tres lectores más sobrios va de 2,16 a 2,60 semitonos; la narración va de 3,02 a 4,00, más cerca de Villarraza, que interpreta (3,84 a 4,41).
 
@@ -51,7 +62,7 @@ La variación de tono de los tres lectores más sobrios va de 2,16 a 2,60 semito
 | Emoción | Frases | Tono (semitonos respecto de la media) | Variación | Energía (dB) | Velocidad (sílabas/s) |
 |---|---|---|---|---|---|
 | calma | 45 | -1,80 | 2,54 | -24,1 | 5,21 |
-| curiosidad | 17 | -0,33 | 3,46 | -22,5 | 5,36 |
+| curiosidad | 17 | -0,42 | 3,45 | -22,6 | 5,35 |
 | asombro | 17 | 0,95 | 3,54 | -20,8 | 5,21 |
 | duda | 7 | 0,37 | 3,33 | -21,9 | 5,53 |
 | énfasis | 20 | 2,74 | 3,33 | -22,5 | 5,75 |
@@ -66,7 +77,7 @@ La variación de tono de los tres lectores más sobrios va de 2,16 a 2,60 semito
 | Criterio | Medido | Estado |
 |---|---|---|
 | Cuadros mirados | uno por segundo, los 12 capítulos completos | aprobado |
-| Texto encimado, cortado o fuera de cuadro | 0 en los 18302 cuadros (`medir/imagen.py`) | aprobado |
+| Texto encimado, cortado o fuera de cuadro | 0 en los 18324 cuadros (`medir/imagen.py`) | aprobado |
 | Cuadros vacíos | 0 | aprobado |
 | Saltos | 0. Dos avisos del detector en el capítulo 11 (22,5 y 30,3 s) son las transformaciones rápidas del universo al multiverso y del multiverso a la lente, miradas cuadro por cuadro | aprobado |
 | Empalmes entre capítulos | diferencia media de 0,02 a 0,23 sobre 255 en los 11 | aprobado |
@@ -75,7 +86,7 @@ La variación de tono de los tres lectores más sobrios va de 2,16 a 2,60 semito
 | Gestos a menos de 0,15 s de su palabra | 255 gestos: máximo 0,10 s, media 0,036 s (`medir/gestos_final.json`) | aprobado |
 | Transformación propia por capítulo | tabla siguiente | aprobado |
 
-Los avisos de «toca el borde» corresponden al hilo, que cruza la pantalla entera a propósito, y a acercamientos de cámara. Ninguno afecta a un texto.
+Los avisos de «toca el borde» corresponden al hilo, que cruza la pantalla entera a propósito, al mar, la cuadrícula y las partículas, a acercamientos de cámara y a figuras que entran en escena (`medir/bordes.py`, todos los cuadros). Ninguno afecta a un texto.
 
 | Capítulo | Transformación |
 |---|---|
