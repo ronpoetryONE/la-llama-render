@@ -1,7 +1,7 @@
 """Revisa un guion gráfico. uso: validar.py <cap> <guion.txt> [desde hasta]. Debe terminar en «APROBADO»."""
 import sys, json, re, os, collections; sys.path.insert(0, "eterno"); import motor, subprocess
 len(sys.argv) < 3 and sys.argv.append(f"eterno/guion/cap{int(sys.argv[1]):02d}.txt"); n, g = int(sys.argv[1]), sys.argv[2]; motor.FALTA_OK = True; a, b = (sys.argv[3:5] + ["", "~"])[:2] if len(sys.argv) > 4 else ("", "~")
-O = set(open("eterno/objetos.txt").read().split()); R = set(re.findall(r"[|\"]([a-z]+):", open("eterno/retratos.py").read())); V, er = motor.lee_guion(g); mal = [f"línea {l}: {x} {y}" for l, x, y in er]
+O = set(open("eterno/objetos.txt").read().split()); R = set(json.load(open("eterno/retratos.json"))); V, er = motor.lee_guion(g); mal = [f"línea {l}: {x} {y}" for l, x, y in er]
 T = json.load(open(f"eterno/tiempos/cap{n:02d}.json" if os.path.exists(f"eterno/tiempos/cap{n:02d}.json") else (subprocess.run([sys.executable, "eterno/estimar.py", str(n), f"/tmp/est{n}.json"], check=True), f"/tmp/est{n}.json")[1]))["frases"]
 B = json.load(open("eterno/libro.json"))[n - 1]; F = [f["id"] for p in B["parrafos"] for f in p["frases"] if a <= f["id"] <= b]; ids = [v[0] for v in V]; falta = [f for f in F if f not in set(ids)]
 if falta: mal.append(f"faltan {len(falta)} frases: {falta[:12]}")
@@ -14,7 +14,7 @@ for fid, suma, filas in V:
     if not el: mal.append(f"{fid} vacía"); continue
     for e in el:
         if e.tipo == "i": us[e.n] += 1; O and e.n not in O and mal.append(f"{fid} objeto desconocido i.{e.n}")
-        if e.tipo == "r": ret[e.n] += 1; e.n not in R and mal.append(f"{fid} retrato desconocido r.{e.n}")
+        if e.tipo == "r": ret[e.n] += 1; e.n not in R and mal.append(f"{fid} retrato sin dibujo r.{e.n}: usa una persona p.*, un objeto o un rótulo")
         if e.tipo == "p": pos[e.n] += 1
         if e.tipo == "t" and len(e.n) > 26: mal.append(f"{fid} rótulo demasiado largo «{e.n}»")
         if e.pal:

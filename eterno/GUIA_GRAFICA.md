@@ -7,7 +7,7 @@ Una línea por frase del capítulo, en orden, sin saltarse ninguna. La voz lee e
 - `u01f0006 +: ...` suma a la viñeta anterior (misma idea que sigue; solo dentro del mismo párrafo).
 - `p.<pose>[.ropa][.ropa]` persona. Poses: pie camina corre piensa duda habla senala predica grita clama mira reza arrodilla postrado llora sentado lee escribe pensador abatido yace duerme cae empuja carga trepa lucha abraza da pide alegre baila salta huye firme brazoscruzados manocorazon miraabajo tapaoidos saluda cava siembra martilla rey conquista encadenado aplaude rema. Ropa: tunica falda habito barba pelo corona sombrero birrete halo mitra capucha gafas alas casco baston lanza libro cruz vela pluma. Caras (modificador): ~alegre ~triste ~sereno ~miedo ~grito. `~nino` = niño. Miran a la derecha; `~espejo` = a la izquierda.
 - `i.<nombre>` objeto. Los nombres, en inglés, están en `eterno/objetos.txt` (búscalos con grep; `python eterno/ver_objetos.py a,b,c hoja.png` para mirarlos). Mira siempre los que no conozcas: el nombre engaña.
-- `r.<clave>` retrato a línea de la persona real. Claves: en `eterno/retratos.py` (antes de los dos puntos).
+- `r.<clave>` retrato a línea de la persona real. Claves: las que tiene `eterno/retratos.json` (`python -c "import json;print(*json.load(open('eterno/retratos.json')))"`). Si la persona no está, dibújala con `p.*` y su atributo.
 - `t.<texto_con_guiones>` rótulo corto a mano (palabra clave, nombre, latín o griego; máximo 26 letras).
 - Relaciones: `->` `<-` `<->` `=` `!=` `vs` `+` `...` `?` `!`
 - Contenedores: `nube(...)` pensamiento o sueño, `globo(...)` lo que alguien dice, `marco(...)` cuadro o escena, `corazon(...)`, `cabeza(...)`, `circulo(...)`. Dentro van pocos dibujos (1 a 3).

@@ -1,0 +1,86 @@
+u05f9001: t.4 *2 ; i.sunbeams~oro *1.3 @cuatro
+u05f9002: i.sun~oro *1.4 ; != @religión ; i.t.grid-4x4 *1.2 @religión ; i.magnifying-glass @comparada
+u05f0001: p.camina.gafas.birrete ; p.camina.sombrero ; i.ancient-ruins *1.4 @cimientos | i.lantern-flame @británica ; p.habla.gafas.birrete @profesor ; globo(i.drama-masks~oro) @sátira
+u05f0002: p.firme.gafas.birrete *1.2 ; i.anvil @hierro ; ? @sé | globo(i.jester-hat~oro) @broma#2 ; -> ; i.files @religión
+u05f0003: p.senala.sombrero ; i.heraldic-sun *1.4 @sol ; + ; i.beard~oro *1.2 @barbuda | i.lyre @Apolo ; p.pie.tunica.pelo ; != ; p.firme.tunica.barba.corona @Neptuno ; i.trident ; i.thunderball @Júpiter
+u05f0004: p.habla.gafas.birrete ; globo(i.heraldic-sun~oro ; t.Sul @Sul)
+u05f0005: p.lee.gafas.birrete ; t.Sul @Sul ; = @identifican ; p.firme.falda.pelo.casco.lanza @Minerva ; i.owl | i.beard~oro *1.2 @demuestra ; != @completa
+u05f0006: p.duda.gafas.birrete ; i.measure-tape~oro *1.3 @quedarse
+u05f0007: i.world~tiembla *1.2 ; r.belloc @Belók ; p.predica.gafas.birrete @catedrático | i.t.microscope @investigación ; p.firme.falda.pelo @Ariadna ; = @era ; p.baila.barba~oro @Sileno ; i.booze
+u05f0008: i.theater-curtains *1.3 ; p.firme.falda.pelo.casco.lanza.barba~oro *1.4 @Barbuda ; p.aplaude.sombrero~espejo @señor
+u05f0009: p.senala.gafas.birrete ; i.heraldic-sun @cosas ; = @parecen ; i.owl @identificaciones | p.lee.gafas.birrete @autoridades ; i.book-pile @religión
+u05f0010: i.t.bible~apaga ; = @identifican ; i.fish-monster~apaga @mitos ; p.brazoscruzados.sombrero *1.2 @río | p.saluda.sombrero @decoro ; i.gothic-cross~oro @identificación ; != @completa
+u05f0011: r.comte ; i.vitruvian-man @Humanidad ; p.arrodilla.sombrero @adoraban ; -> ; i.human-pyramid~oro *1.4 @conjunto
+u05f0012: p.pie~nino ; p.senala.sombrero~espejo @despreciar ; i.triquetra~tacha *1.3 @Trinidad ; ? @contradicción
+u05f0013: p.arrodilla.sombrero *1.1 ; -> ; circulo(i.t.friends ; i.three-friends ; i.t.friends)~oro *1.2 @millones | t.100.000.000 @personas ; = ; t.1 *1.5 @solo
+u05f0014: i.octoman *1.4 ; i.hydra @monstruoso ; != ; p.reza.tunica~oro *1.2 @humanidad
+u05f0015: i.vitruvian-man ; -> ; i.campfire @derecho
+u05f0016: i.stone-bust~tacha ; p.pie @hombre#2 ; -> | i.world *1.2 @partes ; p.arrodilla~oro @idólatra ; i.totem @idólatra
+u05f0017: p.baila ; i.totem *1.3 @idolatrías ; p.aplaude~espejo @humano ; corazon(i.campfire) @simpático | != @abstracciones ; cabeza(i.cube~apaga) @metafísicas
+u05f0018: p.postrado ; i.octoman *1.5 @tres ; <- @encarnación ; i.t.stars~oro @desconocido ; p.mira~espejo @acerca
+u05f0019: p.camina.sombrero ; p.camina.sombrero.baston @Yóuns ; p.camina.sombrero.gafas @Róbinson ; i.park-bench @domingo | -> @fundieran ; i.octoman~oro *1.4 @ídolo ; ... @lejanos ; p.huye~espejo @lejanos
+u05f0020: p.saluda.sombrero ; + ; p.salta.sombrero @piernas ; = ; i.octoman~tiembla *1.3 @compuesto ; i.rolling-suitcase @despedida
+u05f0021: i.two-shadows *1.5 ; i.top-hat @sonriendo ; p.duda.sombrero~espejo @dudaríamos ; globo(?)~oro @nombre
+u05f0022: i.octoman *1.4 ; i.candles @misterios ; cabeza(i.light-bulb~oro) @inteligibles
+u05f0023: i.big-wave ; i.tornado @fuerzas ; -> @toman ; i.octoman @material | i.two-shadows~tacha *1.2 @hombre
+u05f0024: i.three-friends ; -> ; i.human-pyramid~tiembla~apaga @separados | p.pensador~oro *1.2 @solos ; i.candle-flame @solos
+u05f0025: i.face-to-face ; ? @inteligibles ; p.habla @cerca ; p.tapaoidos~espejo @tenemos ; <-> ; i.telescope~oro @lejos
+u05f0026: i.musical-score ; i.white-book @himnario ; p.escribe.gafas @seleccionado | i.scissors @expurgado ; i.vitruvian-man @humano ; i.sun-cloud~tacha~oro @divino
+u05f0027: p.clama.libro ; i.sun-cloud~tacha @enmienda ; -> ; i.three-friends~oro @humanidad ; p.abraza @ti
+u05f0028: i.subway-train *1.6 ; p.saluda.sombrero~oro @colgado ; p.empuja.sombrero @apreturas ; p.empuja.sombrero~espejo @apreturas
+u05f0029: marco(p.pie.sombrero ; p.pie.falda ; p.pie.sombrero~espejo) ; corazon(i.t.star) @lejos ; ... @almas ; corazon(i.t.star~oro) @hombres
+u05f0030: circulo(p.abraza ; p.abraza~espejo)~oro ; != @confundirse ; i.factory *1.2 @industria ; i.canned-fish @congestión | i.sliced-bread @comunión ; i.wine-glass
+u05f0031: i.desert-camp ; p.arrodilla.tunica @grupos ; p.reza @individuos ; i.world @partes ; corazon(i.compass~oro) @instinto
+u05f0032: i.t.trees ; i.fruit-tree @sanas ; i.oak @variado ; i.palm-tree @variado | circulo(i.sprout~oro) @límites
+u05f0033: i.village *1.4 ; p.siembra @libertad ; i.field @tierra | i.factory~apaga @industrial ; i.manacles @servil
+u05f0034: i.factory *1.2 ; i.t.bottle @productos ; i.t.bottle @mismo ; i.t.bottle @modelo | i.island @Jamaica ; i.wax-seal @sello ; i.japan @Japón ; i.booze~oro @uíski
+u05f0035: i.igloo ; p.pie.capucha @hombre ; i.canned-fish~oro *1.2 @etiqueta ; p.pie.capucha~espejo @otro ; i.penguin @Sur
+u05f0036: i.hand-of-god ; i.grapes~oro @dioses ; p.alegre @hombres | i.wine-bottle @valle ; i.wine-glass @viñedo ; i.jeweled-chalice @cien ; i.amphora @vinos ; i.booze~tacha @uíski
+u05f0037: i.cheese-wedge~oro *1.2 ; i.t.cheese @condado ; != @confunda ; p.escribe.gafas @queso ; i.t.chalkboard @tiza
+u05f0038: p.habla.sombrero ; i.totem @abarca ; i.greek-temple @diferencias ; i.menhir @grandes | t.1~oro *2 @una
+u05f0039: i.maze ; p.duda.gafas @enredos ; -> @vienen ; t.1~oro *2 @una
+u05f0040: p.predica.sombrero ; i.files @religión ; i.t.grid-4x4 @comparada ; ... ; p.habla.tunica.barba @fundadores
+u05f0041: circulo(p.reza ; i.campfire ; p.arrodilla.tunica~espejo)~oro *1.2 ; i.world *1.2 @comunidad ; i.sprout @nativo
+u05f0042: i.greek-temple~oro *1.3 ; t.paganismo @paganismo ; <-> @rival ; i.church *1.3 @Iglesia
+u05f0043: p.lee.gafas.birrete ; i.scales *1.2 @comparativa ; i.magnifying-glass
+u05f0044: i.scales ; i.stairs @grado ; i.path-distance @distancia ; != @diferencia | p.duda.gafas.birrete~oro @éxito
+u05f0045: p.mira.gafas ; i.magnifying-glass @cerca ; i.whale-tail @compara ; != @incomparables ; i.teapot~oro @incomparables
+u05f0046: p.lee.gafas ; i.ancient-columns~oro *1.5 @tabla ; i.checklist @religiones ; i.ancient-columns *1.5 @paralelas
+u05f0047: i.checklist ; p.predica.tunica.pelo.barba~oro @Cristo ; i.t.mosque @Mahoma ; r.buda @Buda ; r.confucio @Confucio | t.en_fila @fila
+u05f0048: i.magick-trick *1.3 ; i.eyeball~oro @ópticas ; i.cube @objetos ; i.barrel @conjunto ; i.anchor @relación | p.mira @moverse ; i.telescope @vista
+u05f0049: i.church ; != ; i.t.mosque @fundadores ; != ; i.pagoda @amontonar ; != ; i.lotus @carácter | t.¿?~oro *1.6 @común
+u05f0050: i.church *1.2 ; -> @viene ; i.t.mosque~oro *1.2 @viene | i.t.bible @cristianismo#2 ; -> ; i.t.book @imitación
+u05f0051: i.lotus ; != @parecen ; i.church~oro @Iglesia ; != @sino ; i.pagoda @entre
+u05f0052: r.confucio ; i.pagoda @lista ; ... ; nube(i.orbit)~oro *1.2 @mundo
+u05f0053: i.church ; vs ; r.confucio @confuciana ; = @comparar | p.reza @teísta ; vs ; p.firme.sombrero.baston~oro @hacendado ; ? @preguntar ; i.t.infinity @inmortalidad ; i.usa-flag @americano
+u05f0054: r.confucio ; i.pagoda~oro @civilización ; != @religión ; i.church @religión
+u05f0055: i.church~oro *1.6 ; t.1 *2 @única
+u05f0056: i.railway *1.2 ; = @paralelo ; i.church~oro *1.3 @paralelo#2 ; ... @hay ; ?
+u05f0057: p.duda.gafas ; i.files @falacia ; i.drowning @ahogar ; i.church~oro *1.2 @única ; i.t.lifebuoy @única#2
+u05f0058: i.finger-print~oro *1.4 ; != ; i.finger-print *1.4 @misma ; i.misdirection @falacia
+u05f0059: p.senala.sombrero ; i.island~oro *1.2 @solitario ; i.big-wave @ahoga ; i.blender @asimila
+u05f0060: i.three-friends~apaga ; p.camina.tunica.barba.baston~oro *1.3 @insólito ; i.t.menorah *1.2 @judíos
+u05f0061: i.t.menorah~oro *1.2 ; i.world *1.3 @internacional ; i.scroll-unfurled @cultura | p.camina.tunica.barba @esparcida ; p.camina.falda.pelo @países ; i.diamond-hard @indestructible
+u05f0062: p.escribe.gafas ; i.checklist *1.2 @lista ; i.desert-camp @nómadas ; p.camina.tunica.barba.baston~oro @judío
+u05f0063: p.escribe.gafas ; i.checklist @procedimiento ; i.camel~oro @plausible ; i.stairs @bajando | i.teapot @distintas ; i.umbrella @metidas ; -> ; i.cardboard-box @completar
+u05f0064: i.checklist ; i.t.menorah @judíos ; i.old-wagon~oro *1.4 @gitanos ; p.baila.falda.pelo @gitanos | i.guitar @nómadas#2 ; i.campfire @nación
+u05f0065: p.predica.gafas.birrete *1.2 ; i.globe @Nomádica ; -> ; i.umbrella~oro *1.2 @diferente#2
+u05f0066: p.senala.gafas.birrete ; i.union-jack @ingleses ; i.caravel *1.3 @colonias ; i.at-sea @mares | p.camina.sombrero.baston~oro @llamarlos ; i.camping-tent @nómadas
+u05f0067: p.camina.sombrero ; p.camina.sombrero~espejo @ingleses ; i.union-jack @inquietos ; i.barefoot~oro @Inglaterra
+u05f0068: p.huye.sombrero ; i.robber-mask~oro @dejado ; p.corre.casco @bien ; p.saluda~espejo @patria#2
+u05f0069: i.caravel ; i.union-jack @ingleses ; vs ; i.shamrock~oro *1.2 @irlandeses ; i.bindle @desterrado ; p.camina.sombrero @irlandeses
+u05f0070: p.lee.gafas ; i.white-book @literatura ; i.imperial-crown~oro @imperial
+u05f0071: i.globe ; i.footsteps @inquietud | i.union-jack ; p.conquista @triunfo ; i.trophy-cup~oro @ingleses | i.shamrock @futilidad ; p.abatido.sombrero @fracaso ; i.trophy-cup~tacha @irlandeses
+u05f0072: p.piensa.gafas.birrete ; nube(p.da.sombrero ; i.beer-stein~oro) @camareros
+u05f0073: i.scissors ; p.sentado.barba @alemanes ; p.escribe.gafas @oficinistas | i.t.e-passport~oro @nacionalizaban ; i.union-jack @Inglaterra ; i.usa-flag @Estados ; i.south-america @sudamericanas
+u05f0074: p.escribe.gafas.birrete ; t.5 *1.6 @quinta ; p.camina.baston @nómada ; t.Wanderlust~oro @vánderlust ; i.knapsack ; i.boot-prints @migración
+u05f0075: p.camina.casco.lanza ; i.jerusalem-cross @Cruzadas ; ? @halló | p.senala.sombrero~oro @policía ; i.magnifying-glass ; p.duda.casco~espejo @vecindad ; i.palm-tree @Palestina
+u05f0076: p.corre.gafas.birrete ; p.salta.gafas.birrete~oro *1.2 @salto ; i.sea-cliff *1.3 @desesperada
+u05f0077: r.napoleon *1.1 ; i.france @francés ; i.european-flag @Europa ; i.cannon @conquistadas | r.carlomagno~oro @Carlomagno ; i.cavalry *1.2 @Napoleón
+u05f0078 +: p.senala.gafas.birrete ; i.bindle~oro *1.2 @vánderlust ; i.t.rubber-stamp @marca
+u05f0079: i.t.menorah ; i.old-wagon @seis ; i.union-jack @naciones ; i.shamrock @nómadas ; i.beer-stein @compactas ; i.france @completas | p.aplaude.gafas.birrete @sentiría ; p.camina.tunica.barba.baston~oro~apaga @excepción
+u05f0080: p.brazoscruzados ; p.duda.falda @gente ; i.expand @extendido ; t.nómada~crece~oro *1.4 @significado
+u05f0081: t.nómada *1.4 ; t.n_ó_m_a_d_a~apaga *1.6 @extendido ; i.crumbling-ball @significado
+u05f0082: p.camina.casco ; p.camina.casco ; p.camina.casco @soldado ; i.boot-prints~oro @marchas ; i.trumpet-flag @militar
+u05f0083: i.france ; p.cava.sombrero *1.3 @campesino ; i.tree-roots~oro *1.4 @arraigada ; i.oak @arraigada#2
+u05f0084: p.cava.sombrero ; = ; i.camping-tent @nómada ; -> ; i.world~oro *1.2 @nadie ; ? @nómada#2
