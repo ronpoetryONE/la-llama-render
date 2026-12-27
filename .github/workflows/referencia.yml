@@ -1,0 +1,21 @@
+name: referencia
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/referencia.txt]
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {tipo: [acustica, whisper]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 && bash medir/bajar_referencias.sh
+      - uses: ./.github/actions/medidor
+        with: {tipo: "${{ matrix.tipo }}"}
+      - run: |
+          . v/bin/activate
+          if [ ${{ matrix.tipo }} = whisper ]; then python medir/transcribir.py ref m.json; else python medir/acustica.py ref m.json; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "ref-${{ matrix.tipo }}", path: m.json}
