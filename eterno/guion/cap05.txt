@@ -66,13 +66,13 @@ u05f0063: p.escribe.gafas ; i.checklist @procedimiento ; i.camel~oro @plausible 
 u05f0064: i.checklist ; i.t.menorah @judíos ; i.old-wagon~oro *1.4 @gitanos ; p.baila.falda.pelo @gitanos | i.guitar @nómadas#2 ; i.campfire @nación
 u05f0065: p.predica.gafas.birrete *1.2 ; i.globe @Nomádica ; -> ; i.umbrella~oro *1.2 @diferente#2
 u05f0066: p.senala.gafas.birrete ; i.union-jack @ingleses ; i.caravel *1.3 @colonias ; i.at-sea @mares | p.camina.sombrero.baston~oro @llamarlos ; i.camping-tent @nómadas
-u05f0067: p.camina.sombrero ; p.camina.sombrero~espejo @ingleses ; i.union-jack @inquietos ; i.barefoot~oro @Inglaterra
+u05f0067: p.camina.sombrero ; p.camina.sombrero~espejo @ingleses ; i.union-jack @inquietos ; i.compass~oro @Inglaterra
 u05f0068: p.huye.sombrero ; i.robber-mask~oro @dejado ; p.corre.casco @bien ; p.saluda~espejo @patria#2
 u05f0069: i.caravel ; i.union-jack @ingleses ; vs ; i.shamrock~oro *1.2 @irlandeses ; i.bindle @desterrado ; p.camina.sombrero @irlandeses
 u05f0070: p.lee.gafas ; i.white-book @literatura ; i.imperial-crown~oro @imperial
 u05f0071: i.globe ; i.footsteps @inquietud | i.union-jack ; p.conquista @triunfo ; i.trophy-cup~oro @ingleses | i.shamrock @futilidad ; p.abatido.sombrero @fracaso ; i.trophy-cup~tacha @irlandeses
 u05f0072: p.piensa.gafas.birrete ; nube(p.da.sombrero ; i.beer-stein~oro) @camareros
-u05f0073: i.scissors ; p.sentado.barba @alemanes ; p.escribe.gafas @oficinistas | i.t.e-passport~oro @nacionalizaban ; i.union-jack @Inglaterra ; i.usa-flag @Estados ; i.south-america @sudamericanas
+u05f0073: i.scissors ; p.sentado.barba @alemanes ; p.escribe.gafas @oficinistas | i.passport~oro @nacionalizaban ; i.union-jack @Inglaterra ; i.usa-flag @Estados ; i.south-america @sudamericanas
 u05f0074: p.escribe.gafas.birrete ; t.5 *1.6 @quinta ; p.camina.baston @nómada ; t.Wanderlust~oro @vánderlust ; i.knapsack ; i.boot-prints @migración
 u05f0075: p.camina.casco.lanza ; i.jerusalem-cross @Cruzadas ; ? @halló | p.senala.sombrero~oro @policía ; i.magnifying-glass ; p.duda.casco~espejo @vecindad ; i.palm-tree @Palestina
 u05f0076: p.corre.gafas.birrete ; p.salta.gafas.birrete~oro *1.2 @salto ; i.sea-cliff *1.3 @desesperada

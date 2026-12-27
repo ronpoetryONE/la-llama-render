@@ -3,14 +3,14 @@ u01f9002: r.chesterton *1.6 ; i.fountain-pen @Chésterton
 u01f9003: p.saluda ; i.open-book *1.4 @preliminar
 u01f0001: p.lee ; ? @necesita ; -> ; p.senala~espejo @nota ; i.light-bulb~oro *1.2 @malentienda
 u01f0002: i.scroll-unfurled *1.2 ; vs @histórico ; i.gothic-cross @teológico | p.camina @directa ; -> @cambio ; i.church~oro *1.2 @religioso ; corazon(i.candle-flame) @vida
-u01f0003 +: p.escribe @escribiendo ; i.white-book @volumen ; i.crossed-swords @polémico
+u01f0003 +: p.escribe ; i.white-book @volumen ; i.crossed-swords @polémico
 u01f0004: p.escribe ; i.book-pile *1.1 @libro ; -> @tema ; globo(i.crucifix~oro) @note ; p.senala.sombrero~espejo @católico#2
 u01f0005: p.habla.cruz ; <-> @ocupa ; p.habla.libro~espejo @diferencias ; i.t.wall~apaga @protestante
 u01f0006: p.baila.tunica.corona ; i.greek-temple *1.2 @dedicada ; p.arrodilla.tunica @muchas ; i.totem *1.3 @paganos | p.reza *.8 @cristianos
 u01f0007: p.senala.gafas ; marco(p.pie.tunica.casco ; p.pie.tunica.corona ; p.predica.tunica.pelo.barba~oro) @Cristo | globo(i.back-forth) @repetir ; i.broken-tablet @gastada ; != @contradice ; i.meteor-impact *1.2 @hecho
 u01f0008: p.camina ; i.house @sabemos ; i.book-pile~tacha @erudito | p.pide *1.1 @depender ; <- @moda ; p.da.birrete.barba~espejo @saben
 u01f0009: r.chesterton ; != @discrepado ; r.wells @Uéls ; i.scroll-unfurled~oro @historia
-u01f0010 +: p.aplaude *1.1 @felicite ; i.laurel-crown~oro @valor ; i.bookshelf *1.3 @obra ; i.earth-africa-europe @vasta
+u01f0010 +: p.aplaude *1.1 ; i.laurel-crown~oro @valor ; i.bookshelf *1.3 @obra ; i.earth-africa-europe @vasta
 u01f0011: p.da.birrete.gafas ; i.stone-pile @razonable ; -> @derecho ; p.martilla.sombrero @aficionado ; i.stone-tower~oro *1.3 @hechos
 u01f9004: i.open-gate *1.5 ; p.camina *1.2
 u01f9005: i.treasure-map *1.6~oro ; p.mira *1.1 @libro
@@ -22,15 +22,15 @@ u01f0016: p.brazoscruzados ; i.fountain-pen~tacha @escriba ; i.book-aura @usaré
 u01f0017: nube(i.treasure-map) @novela ; i.valley *1.3 @valles ; i.hills *1.5 @laderas | circulo(i.t.horse)~oro *1.2 @Caballos ; circulo(i.t.horse) @garabateados ; p.mira @colinas
 u01f0018: i.hills *1.4 ; i.house @granja ; p.camina.baston~nino @salía ; i.trail @viaje | i.giant~oro *1.5 @efigie ; i.tombstone *1.2 @tumba
 u01f0019: p.camina.baston~nino ; i.horizon-road *1.2 @lejos ; p.mira~nino~espejo @miraba ; i.house~oro *.9 @granja ; i.fruit-tree *.9 @huerto
-u01f0020 +: i.checked-shield *1.1 @escudo ; i.giant~oro *2 @gigantescas
-u01f0021: i.giant~oro *2.2 ; p.duerme~nino *.8 @vivido ; i.house *.7 @siempre ; i.t.eye-off *.8 @viera
+u01f0020 +: i.checked-shield ; i.fruit-tree *.8 @colores ; i.giant~oro *2 @partes
+u01f0021: i.giant~oro *2.2 ; p.duerme~nino *.8 @vivido ; i.house *.7 @siempre ; i.blindfold *.8 @viera
 u01f0022: p.camina ; cabeza(i.light-bulb) @inteligencia ; i.horizon-road *1.2 @independiente ; p.mira~espejo @imagen ; i.giant~oro *1.4 @libro
-u01f0023: marco(p.reza ; i.crucifix~oro) *1.2 @dentro ; ... @realmente#2 ; p.mira @fuera ; i.binoculars @ella
-u01f0024: i.church *1.4 ; p.grita.sombrero~espejo @críticos ; i.t.wall @cristianismo ; p.pie~apaga @fuera
+u01f0023: p.senala ; i.open-book @libro ; marco(p.reza ; i.crucifix~oro) *1.2 @dentro | p.mira.baston @fuera ; i.binoculars @ella
+u01f0024: i.church *1.4 ; p.grita.sombrero~espejo @críticos ; i.t.wall @cristianismo ; i.exit-door~tacha @fuera
 u01f0025: p.pie.sombrero~miedo ; i.earth-crack~tiembla *1.4 @discutible ; i.crossed-swords @sentidos
 u01f0026: p.duda *1.2 ; nube(? ; ?) @dudas
 u01f0027: p.predica ; i.discussion~apaga @crítica ; p.grita.sombrero~espejo @interrumpe ; i.megaphone~tiembla *1.1 @gritos ; ? @letras
-u01f0028: p.habla.sombrero ; globo(i.church~tacha) @anticlerical ; p.habla.falda.pelo~espejo @charla ; i.armchair @salón
+u01f0028: p.habla.sombrero ; globo(i.gothic-cross~tacha) @anticlerical ; p.habla.falda.pelo~espejo @charla ; i.armchair @salón
 u01f0029: p.senala.sombrero ; p.pie.habito.cruz~espejo @curas | p.huye *.9 @libres ; i.police-officer-head @policías ; -> @fueran ; p.corre.sombrero.gafas~oro @paisano
 u01f0030: p.tapaoidos ; p.predica.habito.libro~espejo @sermón ; i.castle *1.3 @castillo | p.sentado.gafas @aunque ; i.desk *1.2 @despacho ; i.newspaper @periódico
 u01f0031: i.unbalanced *1.3 ; p.escribe.sombrero @periodistas ; p.pie.habito.cruz @sacerdotes ; i.newspaper~oro @periodistas#2
@@ -39,9 +39,9 @@ u01f0033: p.escribe.gafas ; i.newspaper @artículos ; i.envelope @cartas ; nube(
 u01f0034: p.habla.gafas ; globo(i.empty-hourglass) @huecas ; i.theater-curtains *1.2 @farsa ; p.miraabajo.habito.cruz @vicario ; p.abraza~espejo @consolarlo
 u01f0035: i.white-book ; p.miraabajo.habito.cruz @vicario ; cabeza(i.plain-circle)~oro @mente ; p.pie.sombrero~espejo @Pórter
 u01f0036: p.senala ; globo(i.heart-beats) @verdad ; p.pie.habito.cruz~espejo~triste @endeble
-u01f0037 +: cabeza(i.candle-flame)~oro @mente ; vs @blanco ; p.grita.sombrero @Indignado ; p.pie.barba @Sencillo ; p.camina.sombrero @Calle | cabeza(i.plain-circle) @cualquiera ; i.newspaper @periódicos
+u01f0037 +: cabeza(i.candle-flame)~oro @mente ; vs @blanco ; p.grita.sombrero @Indignado ; p.siembra.barba @Sencillo ; p.camina.sombrero @Calle | cabeza(i.plain-circle) @cualquiera ; i.newspaper @periódicos
 u01f0038: p.grita~espejo ; p.duda.sombrero @remota ; ? @quieren ; p.da.habito.cruz~espejo @deberías ; i.gift-trap~apaga @darles
-u01f0039: p.senala.sombrero *1.1 ; i.church *1.1 @Iglesia ; i.great-war-tank *1.3~oro @Guerra ; p.brazoscruzados.sombrero @mismos
+u01f0039: p.senala.sombrero *1.1 ; i.h.church-outline *1.1 @Iglesia ; i.great-war-tank *1.3~oro @Guerra ; p.brazoscruzados.sombrero @mismos
 u01f0040 +: p.firme ; i.cannon~tacha @impedir ; p.predica.birrete.gafas @progresistas ; i.globe @cosmopolitas ; i.h.church-outline @enemigos
 u01f0041: p.predica.birrete ; globo(i.peace-dove) @paz ; -> @advenimiento#2 ; i.mushroom-cloud~oro *1.4 @guerra | p.miraabajo.birrete @avergonzado ; i.broken-tablet @confundido
 u01f0042: i.great-war-tank ; vs @desacreditó ; i.church @Iglesia ; = @mismo | i.big-wave *1.2 @Diluvio ; i.caravel~oro~tiembla *1.5 @Arca ; i.dove~flota @desacreditó#2
@@ -49,75 +49,75 @@ u01f0043: i.earth-crack~tiembla *1.2 ; <-> @prueba ; i.church~oro *1.3 @Iglesia 
 u01f0044: i.h.church-outline *1.4 ; p.reza~apaga @porque ; != @pequen ; p.cae @sino ; p.llora~oro @pecan
 u01f0045: p.empuja~triste *1.1 ; i.crucifix *1.2 @religiosa ; i.back-forth @reacción ; p.brazoscruzados.sombrero @contra
 u01f0046: p.abraza~nino ; p.pie.barba.sombrero~espejo @padre ; i.house @tierra | p.mira~nino @lejos ; i.horizon-road @volver ; i.giant~oro *1.4 @entera
-u01f0047: i.hills ; p.cae.sombrero @caído ; i.valley *1.5 @valle ; p.duda.sombrero @medio#2 ; i.hills~apaga @alturas#2
+u01f0047: i.hills ; p.cae.sombrero @caído ; i.valley *1.5 @valle ; p.duda.sombrero @medio ; i.hills~apaga @alturas#2
 u01f0048: p.camina.sombrero~miedo ; i.fog~apaga *1.4 @penumbra ; i.maze *1.2 @controversia ; i.gothic-cross @cristiana
-u01f0049: i.church~apaga ; <- @cristianos ; p.lucha.sombrero *1.2 @dejar ; i.chain-lightning~apaga @ser#2 ; -> ; i.crucifix~tacha @anticristianos
+u01f0049: i.byzantin-temple~apaga ; <- @cristianos ; p.lucha.sombrero *1.2 @dejar ; i.chain-lightning~apaga @ser#2 ; -> ; i.crucifix~tacha @anticristianos
 u01f0050: i.heavy-rain ; p.brazoscruzados~triste @enfurruñamiento ; i.donkey @terquedad ; p.senala.gafas @crítica ; i.magnifying-glass @mezquina
 u01f0051: i.h.church-outline *1.6 ; p.sentado.sombrero~triste @sombra ; i.candle-flame~apaga~oro *1.2 @luz
-u01f0052: p.abraza ; i.house~oro *1.4 @hogar ; corazon(i.crucifix) @amarlo
-u01f0053: p.mira.baston ; i.horizon-road *1.2 @lejos ; i.house *.8 @odiarlo
-u01f0054: i.scales ; p.reza.cruz @cristiano ; ... @segundo ; p.pie.tunica.barba.sombrero @parecido ; r.confucio~oro @confuciano
+u01f0052: p.abraza ; i.family-house~oro *1.4 @hogar ; corazon(i.crucifix) @amarlo
+u01f0053: p.mira.baston ; i.horizon-road *1.2 @lejos ; i.family-house *.8 @odiarlo
+u01f0054: i.gavel ; p.reza.cruz @cristiano ; ... @segundo ; p.pie.tunica.barba.sombrero @parecido ; r.confucio~oro @confuciano
 u01f0055: p.sentado.sombrero ; i.gavel @juicios ; i.open-book~tacha @instruido ; -> @convirtiendo ; p.brazoscruzados.sombrero.gafas~triste~oro @malhumorado
-u01f0056 +: p.lucha *.9 @querella ; ? @principio ; i.cobweb @marchito | p.sentado~triste @aburrimiento ; p.tapaoidos~oro @cansado
-u01f0057: p.grita.sombrero ; != ; r.confucio @calma ; i.scales~oro @confuciano ; i.yin-yang @confucianismo
+u01f0056 +: p.lucha *.9 ; i.rope-coil @Enredado ; ? @principio | i.cobweb @marchito ; p.sentado~triste @aburrimiento ; p.tapaoidos~oro @cansado
+u01f0057: p.grita.sombrero ; != ; r.confucio @calma ; i.gavel~oro @confuciano ; i.yin-yang @confucianismo
 u01f0058: p.empuja.sombrero ; i.church @Iglesia ; -> @miles ; i.sunrise~oro *1.2 @amanecer | i.scales @imparcialidad ; i.pagoda *1.3 @pagoda
 u01f0059: r.javier ; i.caravel @cerca ; i.pagoda @alzara ; i.church~oro *1.9 @torre ; i.pagoda @pagodas
-u01f0060 +: p.senala.habito.cruz @acusaron ; p.pie.tunica.barba.sombrero @doce ; p.pie.tunica.barba.sombrero @apóstoles ; i.kimono~oro @ropas ; i.handheld-fan @atributos
+u01f0060 +: p.cae.habito ; p.senala.habito.cruz~espejo @acusaron ; p.firme.tunica.barba.sombrero @doce ; p.firme.tunica.barba.sombrero @apóstoles ; i.kimono~oro @ropas ; i.handheld-fan @atributos
 u01f0061: p.saluda.tunica.barba.sombrero ; i.scales @justicia ; vs @verlos#2 ; i.puppet @ídolos ; i.hammer-break @destrocen ; p.martilla~grito~espejo @iconoclastas
 u01f0062 +: i.puppet ; i.puppet @monigotes ; <- @apedreen ; i.throwing-ball~oro *1.3 @badulaques ; i.clock-tower *1.2 @Londres
 u01f0063: p.mira.sombrero ; i.pagoda @culto ; i.pope-crown~oro @mitras ; = @altísimos ; p.camina.tunica.mitra @bonzos
 u01f0064 +: i.wizard-staff ; = @varas ; i.snake-totem @serpiente ; p.camina.tunica.baston @procesión | i.open-book @oraciones ; = @rueda ; i.t.wheel~gira @oraciones#2 ; i.jerusalem-cross~oro~gira @Cruz
 u01f0065: p.sentado ; i.cavalry @estribos ; p.cae.sombrero @perderlos ; cabeza(i.brain-leak) @juicio
 u01f0066: p.tapaoidos.sombrero ; i.poison-cloud~oro *1.4 @atmósfera ; i.h.church-outline~tacha @negación ; i.maze @escapar
-u01f0067: p.mira ; i.earth-asia-oceania *1.1 @continente ; i.ringed-planet~oro *1.3 @planeta
-u01f0068: p.saluda ; p.pie.tunica.sombrero.baston~espejo @bonzos ; vs @siempre ; p.grita.gafas @refunfuñando ; p.pie.mitra.tunica.baston~espejo @obispos
-u01f0069: p.camina ; i.pagoda *1.2 @pagoda ; -> | i.h.church-outline *1.3 @atrio ; p.miraabajo.sombrero~oro @fuerzas ; i.entry-door @entrar ; i.exit-door @salir
-u01f0070: p.brazoscruzados.sombrero ; i.back-forth @obsesión ; nube(p.pie.tunica.barba.sombrero ; p.pie.tunica.barba.sombrero~oro ; p.pie.tunica.barba.sombrero) *1.1 @apóstoles ; i.asian-lantern @chinos
+u01f0067: p.pensador ; i.earth-asia-oceania *1.1 @continente ; i.ringed-planet~oro *1.3 @planeta
+u01f0068: p.saluda ; p.camina.tunica.sombrero.baston~espejo @bonzos ; vs @siempre ; p.grita.gafas @refunfuñando ; p.pie.mitra.tunica.baston~espejo @obispos
+u01f0069: p.camina ; i.pagoda *1.2 @pagoda ; -> | i.h.church-outline *1.3 @atrio ; p.miraabajo.sombrero~oro @fuerzas ; i.open-gate @entrar ; i.exit-door @salir
+u01f0070: p.brazoscruzados.sombrero ; i.back-forth @obsesión ; nube(p.firme.tunica.barba.sombrero ; p.predica.tunica.barba.sombrero~oro ; p.firme.tunica.barba.sombrero) *1.1 @apóstoles ; i.asian-lantern @chinos
 u01f0071: p.senala ; i.scales *1.1 @justicia ; p.reza.tunica.halo~oro @santos ; = @tanta ; r.socrates @sabios
 u01f0072: p.senala *1.2 ; i.bullseye *1.3 @final ; i.heart-beats~oro~late *1.2 @vital
 u01f0073: p.escribe ; marco(p.pie ; i.gothic-cross) @fuera ; <- ; p.mira~espejo @descubrimos | = @realmente ; marco(p.arrodilla ; i.gothic-cross~oro) @dentro
 u01f0074: p.camina.baston~nino ; i.horizon-road @aleja ; p.mira~nino~espejo @ver ; i.giant~oro *2 @gigante
 u01f0075: p.mira.baston ; i.sunrise @Oriente ; i.byzantin-temple~oro *1.5 @Iglesia#2 ; p.predica.tunica.pelo.barba @Cristo
-u01f0076: i.scales *1.2 ; p.pie @imparciales ; -> ; p.lucha.lanza @toma ; i.cross-shield~oro *1.2 @partido
+u01f0076: i.scales *1.2 ; p.brazoscruzados @imparciales ; -> ; p.lucha.lanza @toma ; i.cross-shield~oro *1.2 @partido
 u01f0077: p.lee ; ? @examen ; i.magnifying-glass~oro *1.3 @examinarla
 u01f0078: p.pensador ; cabeza(i.stone-block) @sólido ; i.lighthouse *1.1 @solitario ; i.sunbeams~oro *1.2 @divina
-u01f0079 +: i.stone-block ; p.camina.lanza @humana ; p.camina.casco @conducido ; p.camina.corona @historia#2 | i.tree-roots *1.2 @raíz ; i.sunbeams~oro @divina
-u01f0080: i.scales ; i.totem *.9 @comparada ; i.greek-temple *.9 @vida ; i.shinto-shrine *.9 @religiosa ; i.byzantin-temple~oro~crece *1.6 @humanidad
+u01f0079 +: i.stone-block ; p.camina.lanza @humana ; p.conquista.casco @conducido ; p.rey.corona @historia#2 | i.tree-roots *1.2 @raíz ; i.sunbeams~oro @divina
+u01f0080: i.scales ; i.totem *.9 @notable ; i.greek-temple *.9 @vida ; i.shinto-shrine *.9 @religiosa ; i.byzantin-temple~oro~crece *1.6 @humanidad
 u01f0081: i.sheep ; i.deer @humanidad ; i.beaver @notable ; p.firme~oro *1.4 @comparamos ; i.forest *1.2 @naturaleza
 u01f0082: p.escribe.gafas ; i.scroll-unfurled @historia ; i.maze~oro *1.2 @sofisma
 u01f0083: i.monkey ; i.paint-roller @suavizar ; i.stairs~apaga @brusca ; p.pie @hombres | p.baila.tunica.corona @luego ; i.stairs~apaga @brusca#2 ; p.reza.cruz~oro @cristianos
 u01f0084: p.lee ; i.magnifying-glass @realista ; i.monkey @transiciones | p.salta~miedo @bruscas ; i.cliff-crossing~oro *1.5 @parecerán
-u01f0085: p.mira.gafas ; i.path-distance @distancia ; i.measure-tape @guardar | i.duality @blanco ; i.t.eye-off @miran ; i.light-bulb~oro @luz
-u01f0086: p.brazoscruzados.gafas ; i.paint-bucket @blanco ; i.poison-cloud~apaga @gris ; p.grita.gafas @reacción ; i.revolt~oro @rebeldía
+u01f0085: p.mira.gafas ; i.path-distance @distancia ; i.measure-tape @guardar | i.duality @blanco ; i.blindfold @miran ; i.light-bulb~oro @luz
+u01f0086: p.brazoscruzados.gafas ; i.paint-bucket @blanco ; i.poison-cloud~apaga @gris ; p.grita.gafas @reacción ; i.revolt~oro *1.2 @rebeldía
 u01f0087: p.abraza ; p.grita.gafas~espejo @rebeldía ; corazon(i.revolt) @simpatía | i.microscope~tacha~oro *1.2 @científica
-u01f0088: p.martilla~grito *1.2 ; i.broken-pottery @indignado ; p.martilla.corona @justicia | i.scales~tacha~oro *1.2 @imparcial
-u01f0089: p.habla.birrete ; p.predica.birrete.gafas @nueve ; p.lee.birrete.barba @maestros ; i.fossil~apaga @evolucionistas | i.drama-masks~oro @hipocresía ; i.unbalanced @imparciales
-u01f0090: i.scales ; ? @imparcial ; i.earth-africa-europe @mundo ; i.sword-clash @guerra | i.dragon-head *1.2 @devoradora ; vs @esperanza ; i.sunrise~oro *1.2 @divina
+u01f0088: p.martilla~grito *1.2 ; i.broken-pottery @indignado ; p.martilla.corona @justicia | i.unbalanced~oro *1.2 @imparcial
+u01f0089: p.habla.birrete ; p.predica.birrete.gafas @nueve ; p.lee.birrete.barba @maestros ; i.fossil~apaga @evolucionistas | i.drama-masks~oro @hipocresía ; i.scales~tacha @imparciales
+u01f0090: p.piensa ; ? @imparcial ; i.earth-africa-europe @mundo ; i.sword-clash @guerra | i.dragon-head *1.2 @devoradora ; vs @esperanza ; i.sunrise~oro *1.2 @divina
 u01f0091: p.senala ; i.scales~tacha @imparcial ; p.arrodilla @fe ; cabeza(i.anchor)~oro @fije ; p.alegre @satisface
-u01f0092: r.chesterton ; i.scales~oro @imparcial ; globo(i.scroll-unfurled) @historia | p.pie.corona @partes ; p.pie.cruz @todas ; p.duda.gafas~espejo @pueden
+u01f0092: r.chesterton ; i.scales~oro @imparcial ; globo(i.scroll-unfurled) @historia | p.habla.corona @partes ; p.habla.cruz @todas ; p.duda.gafas~espejo @pueden
 u01f0093: p.miraabajo ; p.sentado.tunica.sombrero @Lama ; i.mountains @Tíbet ; = @tonterías ; p.saluda.tunica.mitra @Papa | p.firme.tunica.barba.corona @Juliano ; vs @simpatía ; r.loyola @Compañía
-u01f0094: p.empuja.gafas ; i.unbalanced~oro *1.4 @balanza ; i.monkey @evolución ; -> @transición ; p.pie
+u01f0094: p.empuja.gafas ; i.unbalanced~oro *1.4 @balanza ; i.monkey @evolución ; -> @transición
 u01f0095: p.habla.birrete ; i.fog~apaga *1.2 @grises ; i.sunset~oro *1.3 @crepúsculo ; i.greek-temple~apaga @dioses
 u01f0096: p.brazoscruzados ; i.sunset @crepúsculo ; != @es ; i.sunbeams~oro *1.4 @luz ; p.camina @hombres
-u01f0097: i.sunbeams *1.2 ; p.pie @extrañas ; p.predica.tunica.pelo.barba~oro @únicas | i.fog *1.2 @falso ; p.pie~apaga @imaginario ; = @parezcan ; i.monkey~apaga @algo
-u01f0098: p.firme *1.3 @hombre ; ... @segunda ; p.predica.tunica.pelo.barba~oro *1.3 @Cristo
-u01f0099: i.open-book *1.2 ; i.caveman @primera ; -> @aventura ; p.camina.tunica.casco @raza ; i.greek-temple~oro @pagana
-u01f0100 +: p.reza.tunica ; i.h.church-outline~oro *1.2 @cristiana
-u01f0101: p.trepa ; i.tangled-something ; ? @definir
+u01f0097: i.sunbeams *1.2 ; p.firme @extrañas ; p.predica.tunica.pelo.barba~oro @únicas | i.fog *1.2 @falso ; p.miraabajo~apaga @imaginario ; = @parezcan ; i.monkey~apaga @algo
+u01f0098: p.saluda *1.3 ; ... @segunda ; p.predica.tunica.pelo.barba~oro *1.3 @Cristo
+u01f0099: i.open-book *1.2 ; i.caveman @primera ; -> @aventura ; p.lucha.tunica.casco.lanza @raza ; i.greek-temple~oro @pagana
+u01f0100 +: ... ; p.arrodilla.tunica @diferencia ; i.crucifix~oro *1.3 @cristiana
+u01f0101: p.trepa ; i.knot *1.1 @manejar ; ? @definir ; i.compass~oro *1.2 @método
 u01f0102: p.martilla ; i.scales @imparcialidad ; -> @necesario ; i.light-bulb~oro *1.4 @novedad
-u01f0103: p.mira *1.1 ; i.big-egg @cosas ; i.scales @justicia ; i.baby-face~oro *1.2 @primera
+u01f0103: p.mira *1.1 ; i.big-egg @cosas ; i.sparkles @justicia ; i.baby-face~oro *1.2 @primera
 u01f0104: p.sentado~nino ; i.white-book @dogmas ; p.alegre~nino @pocas ; i.h.church-outline @Iglesia
 u01f0105: i.h.church-outline ; p.empuja @trabajar ; p.lucha.cruz~oro @luchar ; p.firme.barba @hombres ; p.salta~nino @niños
 u01f0106: p.siembra ; p.da.barba @tradición ; p.pide~nino~espejo @familiaridad ; i.clockwork~gira~oro @rutina
 u01f0107: p.cava ; i.stone-block @fundamentos ; i.stone-tower~oro *1.4 @sano
 u01f0108: i.broken-wall ; p.duda.sombrero @duda ; -> @procurar ; p.saluda~nino~oro *1.4 @niño ; i.rainbow-star @asombro ; i.sprout @inocencia
 u01f0109: p.empuja ; i.dust-cloud @nube ; i.big-egg @nueva ; p.mira~miedo @viéndola ; i.octopus~oro *1.1 @antinatural
-u01f0110: p.abraza ; i.house @familiares ; corazon(i.candle-flame) @afecto | p.brazoscruzados.gafas~triste @dejen ; i.house~apaga @familiaridad#2 ; i.cold-heart~oro @desprecio
+u01f0110: p.abraza ; p.saluda~nino~espejo @familiares ; corazon(i.candle-flame) @afecto | p.brazoscruzados.gafas~triste @dejen ; p.miraabajo~nino~espejo @familiaridad#2 ; i.cold-heart~oro @desprecio
 u01f0111: i.mountains~oro *1.6 ; p.brazoscruzados.sombrero *.8 @consideramos ; i.thumb-down @desprecio ; i.cancel @error
 u01f0112: i.thumb-down ; = @ser ; i.magick-trick~oro *1.3 @ilusión
 u01f0113: p.clama ; i.pegasus~flota *1.2 @indómita ; i.t.eye~oro *1.4 @ver
-u01f0114: p.senala ; i.palette @ejemplo ; i.rose @hermoso ; i.sparkles~oro *1.2 @maravilloso
-u01f0115: p.habla.sombrero ; i.biplane~sube *1.4 @elevarse ; p.aplaude @maravilla | vs @maravillosa ; i.t.horse @caballo ; i.cavalry~oro *1.6 @monte
+u01f0114: p.senala ; i.palette @ejemplo ; i.rose @hermoso ; i.rainbow-star~oro *1.2 @maravilloso
+u01f0115: p.habla.sombrero ; i.biplane~sube *1.4 @elevarse ; p.aplaude @maravilla | vs @maravillosa ; i.t.horse @caballo ; i.cloaked-figure-on-horseback~oro *1.6 @monte
 u01f0116: p.senala.sombrero ; i.cavalry~oro *1.9 @caballo ; i.laurel-crown @noble
 u01f0117: corazon(i.horse-head)~oro ; p.alegre @sienta ; i.thumb-up @bien#2
 u01f0118: p.da.barba.sombrero ; i.stable *1.3 @tradición ; p.abraza @animales ; i.t.horse~oro *1.1 @caballos
@@ -125,17 +125,77 @@ u01f0119: p.mira~nino ; nube(i.cavalry) *1.2~oro @padre ; p.da.sombrero @trataba
 u01f0120: p.grita~nino ; i.t.horse @caballos ; i.whip~tacha @maltrato ; -> ; i.cavalry~oro *1.3 @monte
 u01f0121: p.tapaoidos~nino ; p.predica.birrete.barba~espejo @filósofo ; globo(i.t.horse ; p.carga~oro) @caballo
 u01f0122: r.swift ; p.miraabajo @despreciar ; = @hombres ; i.monkey @monos | p.arrodilla @adorar ; i.horse-head~oro *1.4 @caballos
-u01f0123: i.t.horse ; + ; p.pie @hombre ; = @forman ; i.cavalry~oro *1.4 @imagen ; i.village @civilizada
+u01f0123: p.senala~nino ; i.horse-head ; + ; p.firme @hombre ; = @forman ; i.cavalry~oro *1.4 @imagen ; i.village @civilizada
 u01f0124 +: i.cavalry~sube ; -> ; i.cloud-ring~flota @nubes ; i.mounted-knight~oro *1.7 @Jorge
 u01f0125: p.mira~nino ; i.pegasus~oro~flota *1.4 @alado ; r.ariosto @Ariosto ; i.saddle @silla ; i.falling-star @cielo
-u01f0126: i.t.horse ; -> ; i.mounted-knight~oro *1.6 @elevado ; t.caballería *1.2 @caballería
+u01f0126: i.chess-knight ; -> ; i.mounted-knight~oro *1.6 @elevado ; t.caballería *1.2 @caballería
 u01f0127: i.horse-head ; -> @temple ; i.visored-helm @alto | p.saluda.sombrero @mejor ; globo(i.chess-knight~oro) @cumplido ; p.alegre~espejo @llamarlo
 u01f0128: p.sentado~triste ; i.sparkles~apaga @asombro ; -> @cura ; i.back-forth~oro *1.2 @extremo
 u01f0129: p.miraabajo.sombrero ; i.cavalry~apaga *1.2 @caballo ; = @significa ; p.sentado @alguien#2 ; i.wooden-chair~oro @silla
 u01f0130: p.senala.sombrero ; i.stone-bust @estatua ; i.mounted-knight~apaga *1.3 @jinete ; p.sentado~triste @convención ; i.sleepy~oro @aburrimiento
-u01f0131 +: p.pie.falda.sombrero @moda ; i.empty-hourglass @pasado ; i.discussion @hablado ; i.megaphone~apaga @mala
+u01f0131 +: p.saluda.falda.sombrero ; i.empty-hourglass @pasado ; i.discussion @hablado ; i.megaphone~apaga @mala
 u01f0132: p.mira.sombrero ; i.stable *1.3 @caballos ; p.huye.sombrero~miedo @riesgo ; i.bottle-vapors~oro @oler
 u01f0133: p.brazoscruzados.sombrero~triste ; i.horse-head~apaga *1.2 @caballo ; = @importa ; i.easel~oro *1.2 @caballete
 u01f0134: marco(i.cavalry~oro) *1.4 ; i.cannon @Balaclava ; i.dust-cloud @polvorienta ; i.t.album @álbum ; marco(p.pie.barba ; p.pie.falda.pelo) @retratos
 u01f0135: p.lee.sombrero ; i.t.album *1.2 @álbum ; i.dust-cloud @polvo ; i.blindfold~oro *1.2 @cegarla
-u01f0136: i.blindfold ; i.cavalry~apaga @caballo ; -> @hasta ; p.salta~miedo @desconocido ; i.ringed-planet~oro *1.2 @mundo
+u01f0136: i.blindfold ; i.horse-head~apaga @caballo ; -> @hasta ; p.salta~miedo @desconocido ; i.ringed-planet~oro *1.2 @mundo
+u01f0137: i.forest *1.4 ; i.sunrise @aurora ; i.footprint~apaga @movimientos ; i.trojan-horse~tiembla~oro *1.5 @criaturas ; p.salta~miedo~espejo *.9 @prehistóricas
+u01f0138: p.mira.barba~miedo ; i.horse-head~oro *1.8 @cabeza ; = @asoma ; i.gargoyle *1.3 @gárgola
+u01f0139 +: i.beard *1.2 ; ? @barba ; -> @equivocado
+u01f0140: i.horseshoe *1.2 ; = @sólida ; i.spiked-mace @maza | i.cow @ganado ; vs @miedo ; p.huye~miedo @miedo ; i.horseshoe~oro *1.2 @hender
+u01f0141: p.senala.barba ; i.unicorn *1.2 @fantasía ; = @monstruo ; i.t.horse~oro *1.8 @único
+u01f0142: i.caveman *1.1 ; i.trojan-horse~tiembla *1.4 @vemos ; ! @hombre | p.salta.barba @imaginativo ; i.cloaked-figure-on-horseback~oro *1.6 @montara
+u01f0143: p.duerme ; nube(i.spiked-dragon-head) *1.3 @feo ; p.trepa.barba~nino~oro @enano ; i.trojan-horse *1.7 @subírsele
+u01f0144: p.camina.baston ; i.trail *1.2 @errante ; i.horizon-road @volveremos ; i.cavalry~oro *1.5 @caballo ; p.aplaude~espejo @maravillosa
+u01f0145: i.sunbeams ; p.firme.casco.lanza @Jorge ; i.cross-shield @glorioso | i.sea-dragon~oro *2 @dragón
+u01f0146: p.senala *1.2 ; i.t.horse *1.2 @ejemplo
+u01f0147 +: p.mira.barba~miedo ; nube(i.spiked-dragon-head) @pesadilla ; i.forest @bosque | = @verdadera ; p.mira.sombrero @civilizada ; i.stable~oro *1.2 @cuadra
+u01f0148: i.dragon-head ; <-> @extremos ; i.stable~oro *1.4 @mejor ; p.da.barba @tradicional ; p.pide~nino~espejo @asir
+u01f0149 +: i.stable @verdad ; p.salta~miedo @uno ; i.fog~apaga *1.2 @pierde ; p.duerme.sombrero @fatiga ; i.cobweb~oro @olvido
+u01f0150: p.salta~miedo ; i.trojan-horse~oro *1.5 @monstruo ; vs @solo | p.sentado.sombrero~triste @lento ; i.t.horse~apaga @sustituto ; i.city-car *1.2 @automóvil
+u01f0151: p.sentado.sombrero~triste ; i.horse-head~apaga @caballo ; -> @mejor ; p.huye~miedo @asuste ; i.charging-bull~apaga ; i.trojan-horse~oro~tiembla *1.5 @fresco
+u01f0152: i.trojan-horse *1.3 ; = @pasa#2 ; p.firme~oro *1.4 @hombre ; ! @hombre
+u01f0153: r.chesterton ; p.mira @mirado ; -> @siempre ; p.firme.corona~oro *1.3 @hombre
+u01f0154: p.alegre.cruz ; i.crucifix @cristiana ; i.earth-africa-europe @universal ; i.vitruvian-man~oro *1.4 @cuerda
+u01f0155: p.duda ; i.spectacles~cae @perdido ; -> @recobrarla ; p.salta~miedo @loca | marco(p.camina) *1.2~oro @animal ; ? @extraño#2
+u01f0156: i.trojan-horse~tiembla *1.2 ; -> @llevarnos ; i.cavalry *1.4 @señorío ; p.aplaude~espejo~oro @hombre
+u01f0157 +: p.mira.gafas ; i.binoculars @distanciada ; -> @llevará ; p.arrodilla @fe ; i.hand-of-god~oro *1.4 @Dios
+u01f0158: i.trojan-horse ; -> @alabamos ; i.cloaked-figure-on-horseback @monta | p.camina @bípedo ; -> @alabamos#2 ; i.hand-of-god~oro *1.3 @Providencia
+u01f0159: p.mira.gafas ; i.magnifying-glass @tesis ; marco(p.camina ; i.monkey) @animal ; -> @sabemos ; p.firme.corona~oro *1.3 @animal#2
+u01f0160: p.piensa ; nube(i.centaur) *1.5~oro @caballo
+u01f0161 +: ! ; i.cloud-ring~flota @pronto ; i.pegasus~oro~sube *1.8 @alado
+u01f0162: p.camina.baston ; i.trail @caminos ; i.coliseum~oro *1.3 @Roma | i.crossroad @rutas ; i.fairy @hadas ; i.wireframe-globe~gira @mundo
+u01f0163: p.alegre.sombrero ; i.house @tierra ; i.cloaked-figure-on-horseback~oro *1.4 @caballo ; p.lucha.lanza @cazadores ; i.sunbeams @Señor
+u01f0164: p.empuja *1.2 ; i.boulder-dash~oro *1.4 @pesado ; i.crucifix @cristiano ; i.sleepy @fatiga
+u01f0165: p.predica ; globo(i.open-book~apaga) @hechos ; p.duerme.sombrero @familiares ; p.cae @caídos ; i.sleepy~oro @fatiga
+u01f0166: p.habla ; i.scroll-unfurled @historia ; p.predica.tunica.barba.pelo~oro @Cristo ; = @héroe | i.pagoda @chino ; i.sunbeams *1.2 @Cielo
+u01f0167 +: p.escribe.tunica.sombrero ; i.sewing-needle @hilo ; i.kimono @bordados ; i.porcelain-vase~oro *1.2 @cerámica
+u01f0168: marco(p.predica.tunica.barba.pelo.halo) *1.1 ; -> @habría ; i.porcelain-vase @testimonio | p.aplaude @unánime ; p.aplaude.falda.pelo~espejo ; i.dove~oro~flota @pureza
+u01f0169: p.grita.gafas ; i.scales~tacha @injusticia ; i.gothic-cross @expiación | p.carga @peso ; i.boulder-dash @pecado ; i.gears~oro @leyes
+u01f0170: i.fluffy-cloud~flota ; p.cae.tunica.halo @cayó ; p.lucha.lanza.tunica.halo~oro *1.2 @luchar ; i.double-dragon *1.4 @dragones ; p.huye~miedo @malvados
+u01f0171: p.sentado.tunica.barba.sombrero ; i.yin-yang @china ; i.cracked-mask @imperfección ; -> @imperfección#2 ; p.clama~oro *1.2 @clama ; i.sun-cloud~flota @cielo
+u01f0172: p.senala.tunica.barba.sombrero ; i.galaxy~oro *1.4 @cósmicas ; i.stone-tablet @conocemos
+u01f0173: p.aplaude ; p.aplaude.sombrero @creemos ; i.indian-palace @India ; i.magick-trick~oro *1.3 @prestidigitador ; i.cobra @hablarnos
+u01f0174: p.baila.falda.sombrero ; i.handheld-fan @moda ; i.asian-lantern @oriental ; -> @nunca ; p.aplaude~espejo @reprocharía ; i.crucifix~oro @fe
+u01f0175: r.javier ; i.caravel @ejemplo ; i.back-forth @contraria | p.firme.tunica.barba @apóstoles ; -> @doce ; p.firme.tunica.barba.sombrero~oro @mandarines ; i.asian-lantern @mandarines
+u01f0176 +: p.saluda.tunica.barba.sombrero ; p.saluda~espejo @nativos ; ? @extranjeros
+u01f0177: p.alegre ; i.open-book @Evangelio ; i.h.church-outline @Iglesia ; -> | i.theater-curtains~oro *1.5 @decorado ; i.pagoda @pagodas ; p.saluda.tunica.barba.sombrero @coletas
+u01f0178 +: p.mira~alegre ; p.aplaude.gafas @admiraba ; i.pagoda @pagana ; vs @condena ; p.grita.gafas~oro @condena ; i.gothic-cross @cristiana
+u01f0179: p.escribe ; i.palette @estilo ; i.big-egg~oro *1.2 @nuevo | i.gargoyle *1.2 @grotesco ; i.jester-hat @fantasioso
+u01f0180: p.senala ; p.mira.libro @lector ; i.byzantin-temple~oro *1.4 @cristiandad ; i.castle-ruins~apaga @históricas | p.camina @humanidad ; i.mountains @fondo#2 ; i.forest @naturales
+u01f0181: p.senala ; i.mountains~apaga @fondo ; i.byzantin-temple~oro *1.4 @destacan ; i.hand-of-god *1.2 @sobrenaturales
+u01f0182: i.palette~apaga ; vs @impresionismo ; i.shield @heráldica | i.cross-shield~oro *1.5 @cruz ; i.griffin-shield *1.5 @león ; p.firme.casco.lanza @oro
+u01f0183: i.forest *1.2 ; p.firme.barba @Barro ; ... @Cristo ; p.predica.tunica.pelo.barba~oro *1.3 @Cristo
+u01f0184: p.camina.baston ; i.horizon-road @verlas ; p.mira~espejo @enteras ; i.giant~oro *1.5 @enteras
+u01f0185: i.sprout ; -> @desarrollaron ; i.fruit-tree~crece *1.3 @empezaron ; ? @increíble | p.duerme~nino @empezó ; -> @desarrollara ; i.byzantin-temple~oro *1.4 @así#2
+u01f0186: p.pensador ; nube(i.crossroad) @imaginar ; nube(i.octopus)~oro @seres
+u01f0187: p.piensa ; nube(i.monkey ; = ; i.elephant) *1.1 @igualdad | p.salta~miedo @encare ; i.meteor-impact @pasó ; p.firme.corona~oro *1.3 @prodigio
+u01f0188: i.caveman *1.1 ; ? @animal ; -> @fantasear ; i.cow @carrera ; i.elephant~oro *1.2 @animal#2
+u01f0189: i.elephant ; p.martilla.casco @construyeran ; i.elven-castle~oro *1.5 @torres ; i.elephant-head @trompas ; i.tower-bridge *1.3 @ciudades ; p.mira~miedo *.6 @coloso
+u01f0190: i.cow *1.6 ; -> @indumentaria ; i.boots @cuatro ; i.boots @botas ; i.trousers~oro @dos ; i.trousers @pantalones
+u01f0191: i.monkey~oro *1.8 ; p.martilla.corona *.9 @Superhombre | i.stone-bust @esculpiera ; i.palette @pintara ; i.cooking-pot @cocinara ; i.hand-saw @carpintería ; i.barefoot @pies
+u01f0192: i.monkey~apaga ; i.elephant~apaga @hombre ; ... @atrás ; p.corre~oro *1.3 @distancia | i.galaxy *1.2 @astronómicos ; i.rocket @velocidad ; i.light-bulb @luz
+u01f0193: i.coliseum *1.2 ; p.lucha.tunica.casco @turba ; i.sword-clash @riñen ; p.lucha.tunica.corona~espejo @matan ; i.crucifix~oro @final
+u01f0194 +: i.tombstone *1.2 ; i.castle-ruins~apaga @refriega ; i.totem~oro *1.3 @culto
+u01f0195: p.salta~miedo ; i.hourglass @años ; i.church *1.2 @encontramos | p.corre.alas ; i.supersonic-arrow~oro *1.4 @rayo ; i.heart-wings @entusiasmo
+u01f0196: i.byzantin-temple~oro *1.8 ; i.tree-roots @vieja ; i.sprout @nueva

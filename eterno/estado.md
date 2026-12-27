@@ -11,3 +11,10 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `eterno/`. Loop horario: trig_014bb
 3. Voz (Actions). 4. Guiones gráficos. 5. Encuadre con tiempos reales. 6. Dibujo. 7. Comprobar y entregar. 8. Libro entero.
 ## Avance
 - Paso 1 en curso.
+
+## Avance (último)
+- Traducción: 16 de 16 unidades, con segunda revisión, APROBADO. `libro.json` con 4.818 frases y «habla».
+- Voz: flujo e_voz_rapida 52175759410 (60 partes). Al terminar: bajar partes, montar con `montar_voz.py`, correr `encuadre.py` con tiempos reales y corregir guiones ANTES de dibujar.
+- Retratos: 226 listos (`retratos.json`).
+- Guiones gráficos: unidades 1 a 9 en curso; faltan 10 a 16. Al cerrar cada uno: `objetos.py` para agregar sus objetos a figuras.json.
+- Luego: `lanzar/e_capNN.json` con {"cap":N,"voz":[[52175759410,60]],"trozos":16}, revisar y entregar uno a uno; al final el libro entero.
