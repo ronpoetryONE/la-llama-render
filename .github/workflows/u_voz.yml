@@ -18,9 +18,9 @@ jobs:
   voz:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 345
     strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.par) }}", matrix: {k: "${{ fromJSON(needs.plan.outputs.m) }}"}}
-    env: {GH_TOKEN: "${{ github.token }}", SOLO: "${{ needs.plan.outputs.solo }}"}
+    env: {GH_TOKEN: "${{ github.token }}", SOLO: "${{ needs.plan.outputs.solo }}", MALLOC_ARENA_MAX: "2"}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

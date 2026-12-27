@@ -16,7 +16,7 @@ F = F[len(F) * k // n:len(F) * (k + 1) // n]; TX = json.load(open("voz/textos_id
 FASE = sys.argv[4] if len(sys.argv) > 4 else ""; V = int(sys.argv[5]) if FASE else 0; CAND = f"{out}_cand"; os.makedirs(CAND, exist_ok=True); DA = f"{out}/datos_{k:03d}.json"; R = json.load(open(DA)) if os.path.exists(DA) else {}
 # primero lo que no tiene toma, después lo que falló (hasta TOMAS intentos); dentro, por largo, para que cada tanda sea pareja
 hechas = lambda f: R.get(f["id"], {}).get("tomas", 0); falta = lambda f: f["id"] not in R or (R[f["id"]]["falla"] and hechas(f) < TOMAS)
-Q = sorted((f for f in F if falta(f)), key=lambda f: (hechas(f), len(f["habla"]))); TAM = int(os.environ.get("TAM", 6)); LETRAS = int(os.environ.get("LETRAS", 900))   # tope de tamaño de la tanda: la memoria crece con el largo
+Q = sorted((f for f in F if falta(f)), key=lambda f: (hechas(f), len(f["habla"]))); TAM = int(os.environ.get("TAM", 6)); LETRAS = int(os.environ.get("LETRAS", 420))   # tope de tamaño de la tanda: la memoria crece con el largo
 # generar y medir van en procesos separados: juntos no caben en la memoria del ejecutor
 if FASE == "genera":
     from qwen_tts import Qwen3TTSModel
