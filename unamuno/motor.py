@@ -197,7 +197,7 @@ class Capitulo:
         # se recorre con un filtro de segundo orden: nunca se detiene en seco
         n = int(s.dur * 30) + 2; t = np.arange(n) / 30; obj = np.stack([np.interp(t, s.kt, s.kv[:, j]) for j in range(3)], 1); pos = np.zeros_like(obj); x = obj[0].copy(); v = np.zeros(3); w = 4.4
         ad = np.minimum(np.arange(n) + 10, n - 1)
-        for i in range(n): a = w * w * (obj[ad[i]] - x) - 2 * w * v; v = v + a / 30; x = x + v / 30; pos[i] = x
+        for i in range(n): a = w * w * (obj[ad[i]] - x) - 2 * w * v; v = v + a / 30; q = math.hypot(v[0], v[1]) / math.exp(x[2]); v[:2] *= min(1., 2.6 / max(q, 1e-9)); x = x + v / 30; pos[i] = x
         s.cam = pos
     # ---------- dibujo ----------
     def cuadro(s, t, W=1920):
