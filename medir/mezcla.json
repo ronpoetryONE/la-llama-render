@@ -1,0 +1,117 @@
+{
+ "referencia": {
+  "variación de tono (st)": [
+   2.159,
+   4.406
+  ],
+  "rango de tono (st)": [
+   6.951,
+   14.07
+  ],
+  "sílabas/s hablando": [
+   4.037,
+   5.648
+  ],
+  "sílabas/s total": [
+   3.385,
+   4.53
+  ],
+  "proporción de pausa": [
+   0.126,
+   0.221
+  ],
+  "pausa mediana (s)": [
+   0.31,
+   0.47
+  ],
+  "pausa máxima (s)": [
+   0.61,
+   1.53
+  ],
+  "pausas por minuto": [
+   19.223,
+   33.891
+  ]
+ },
+ "segmentos": 24,
+ "capitulos": {
+  "1": {
+   "palabras": 79,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "2": {
+   "palabras": 104,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "3": {
+   "palabras": 99,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "4": {
+   "palabras": 134,
+   "diferencias": 5,
+   "detalle": [
+    [
+     "",
+     "gracias por ver el video"
+    ]
+   ]
+  },
+  "5": {
+   "palabras": 90,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "6": {
+   "palabras": 107,
+   "diferencias": 2,
+   "detalle": [
+    [
+     "entelequia",
+     "en telekia"
+    ]
+   ]
+  },
+  "7": {
+   "palabras": 107,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "8": {
+   "palabras": 85,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "9": {
+   "palabras": 178,
+   "diferencias": 3,
+   "detalle": [
+    [
+     "del afuera",
+     "d la fuera"
+    ]
+   ]
+  },
+  "10": {
+   "palabras": 86,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "11": {
+   "palabras": 68,
+   "diferencias": 0,
+   "detalle": []
+  },
+  "12": {
+   "palabras": 80,
+   "diferencias": 0,
+   "detalle": []
+  }
+ },
+ "fallos": [],
+ "coincidencia": 99.18,
+ "nombres": {}
+}

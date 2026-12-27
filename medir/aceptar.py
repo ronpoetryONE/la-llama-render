@@ -15,7 +15,7 @@ tot = er = 0; ap = collections.defaultdict(lambda: [0, 0])
 for n in sorted(WH):
     c = int(re.search(r"(\d\d)", n)[1]); h = norma(" ".join(f["habla"] for f in G["frases"] if f["cap"] == c)); e, d = errores(h, norma(WH[n]["texto"])); tot += len(h); er += e; z = dict(palabras=len(h), diferencias=e, detalle=d)
     if n in AC:
-        x = AC[n]; z.update({k: round(f(x), 3) for k, f in MET.items()}, mos=round(x["mos"], 2)); fu = [k for k in MET if not RG[k][0] - .005 <= z[k] <= RG[k][1] + .005]; out["fallos"] += [(c, k, z[k]) for k in fu]; fo = plano(x["fonemas"])
+        x = AC[n]; z.update({k: round(f(x), 3) for k, f in MET.items()}, mos=round(x["mos"], 2)); fu = [k for k in MET if not RG[k][0] <= z[k] <= RG[k][1]]; out["fallos"] += [(c, k, z[k]) for k in fu]; fo = plano(x["fonemas"])
         for p in set(h) & set(NOM): q = len(re.findall(NOM[p], fo)); ap[p][0] += min(q, h.count(p)); ap[p][1] += h.count(p)
         print(f"cap {c:2d} dif {e:2d}/{len(h)}", " ".join(f"{z[k]:.2f}" for k in MET), "FUERA " + ", ".join(fu) if fu else "dentro", d)
     else: print(f"cap {c:2d} dif {e:2d}/{len(h)}", d)
