@@ -1,1 +1,1 @@
-{"tareas":"voz/tareas_narracion.json","motores":{"base":18},"medir":{"whisper":14,"acustica":4,"alinear":1}}
+{"tareas":"voz/tareas_narracion.json","motores":{"base":18},"medir":{"whisper":14,"acustica":4,"alinear":1},"tanda":2}

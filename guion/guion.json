@@ -945,8 +945,8 @@
   {
    "id": "c09f12",
    "cap": 9,
-   "texto": "El primero: una ameba, con la membrana que separa el adentro del afuera.",
-   "habla": "El primero: una ameba, con la membrana que separa el adentro del afuera.",
+   "texto": "El primero: una ameba, con la membrana que separa el interior del exterior.",
+   "habla": "El primero: una ameba, con la membrana que separa el interior del exterior.",
    "emocion": "calma",
    "ritmo": "lento",
    "pausa": 0.9,

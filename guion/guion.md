@@ -126,7 +126,7 @@ Páginas de la Revista MAD 47 (2022), 36-49. Cada frase: texto, página que la r
 | c09f09 | Así conserva su identidad, y se distingue del medio. | 42 | calma | medio | 0.9 | identidad |
 | c09f10 | Aquí, la causa ya no va antes del efecto. Suceden al mismo tiempo. | 47 | asombro | lento | 1.3 | tiempo |
 | c09f11 | Y hay tres niveles de sistemas autopoiéticos. | 42 | calma | medio | 0.8 | niveles |
-| c09f12 | El primero: una ameba, con la membrana que separa el adentro del afuera. | 43 | calma | lento | 0.9 | ameba |
+| c09f12 | El primero: una ameba, con la membrana que separa el interior del exterior. | 43 | calma | lento | 0.9 | ameba |
 | c09f13 | El segundo: un ser humano, a quien el entorno ya no solo lo afecta con estímulos, sino también con el significado. | 43 | calma | medio | 1.0 | humano |
 | c09f14 | Y el tercero: la familia, la sociedad, compuestas por seres humanos. | 43 | calma | lento | 1.1 | sociedad |
 | c09f15 | Entre esos niveles, la causalidad viaja en dos direcciones. | 43 | curiosidad | medio | 0.8 | direcciones |
