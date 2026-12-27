@@ -1,0 +1,53 @@
+name: u_entera
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/u_entera.json]
+permissions: {contents: read, actions: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}", kb: "${{ steps.p.outputs.kb }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 -c "
+          import json
+          d=json.load(open('lanzar/u_entera.json')); print('m='+json.dumps(d['caps'])); print('kb=%d'%d['kb'])" >> $GITHUB_OUTPUT
+  capitulo:   # une los trozos de cada capítulo con su audio (1080p) y hace la versión compacta
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {GH_TOKEN: "${{ github.token }}"}
+    strategy: {fail-fast: false, matrix: {x: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; mkdir -p a t fin; b(){ for n in 1 2 3 4; do gh run download "$@" && return 0; sleep 6; done; return 1; }
+          C=${{ matrix.x.c }}; N=$(printf %02d $C); b ${{ matrix.x.audio }} -n audio-$C -D a
+          if [ "${{ matrix.x.tipo }}" = z ]; then for g in 0 1 2 3; do b ${{ matrix.x.run }} -n z-$C-$g -D t; done; else for k in $(seq 0 15); do b ${{ matrix.x.run }} -n trozo-$k -D t; done; fi
+          python3 -c "
+          import json,glob
+          J=[json.load(open(f)) for f in sorted(glob.glob('t/*.json'))]; d=json.load(open('a/tiempos.json'))['dur']; assert len(J)==16 and J[0]['a']==0 and all(x['b']==y['a'] for x,y in zip(J,J[1:])) and J[-1]['b']==round(d*30), 'faltan trozos'"
+          for f in t/*.mp4; do echo "file '$PWD/$f'"; done > l.txt
+          ffmpeg -v error -y -f concat -safe 0 -i l.txt -i a/audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -ar 48000 -ac 2 -b:a 112k -shortest -movflags +faststart fin/unamuno_$N.mp4
+          for k in 1 2; do ffmpeg -v error -y -i fin/unamuno_$N.mp4 -vf fps=15,scale=960:540:flags=lanczos,format=yuv420p -c:v libx264 -preset slow -b:v ${{ needs.plan.outputs.kb }}k -pass $k -passlogfile p -tune animation -g 300 -c:a aac -ar 48000 -ac 1 -b:a 28k -movflags +faststart fin/unamuno_${N}_compacto.mp4; done
+          ls -la fin; for f in fin/*.mp4; do ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 $f; done
+      - uses: actions/upload-artifact@v4
+        with: {name: "parte-${{ matrix.x.c }}", path: fin, retention-days: 5, compression-level: 0}
+  entera:
+    needs: capitulo
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "parte-*", path: p, merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 unamuno/entera.py p compacto _compacto && python3 unamuno/entera.py p entero && rm -r p && ls -la compacto entero
+      - uses: actions/upload-artifact@v4
+        with: {name: libro-compacto, path: compacto, retention-days: 90, compression-level: 0}
+      - uses: actions/upload-artifact@v4
+        with: {name: libro-entero-1080p, path: entero, retention-days: 90, compression-level: 0}
