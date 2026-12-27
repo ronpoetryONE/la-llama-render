@@ -23,3 +23,10 @@ Cada elección se tomó por calidad, sin consultar. Las cifras salen de las medi
 - Todos superan a la referencia en UTMOS (3,4 a 3,8), así que decidió el acento: se contaron los fonemas ajenos al español latino de los lectores humanos.
 - Gana n01, barítono documental de 45 años: 2,9 % de fonemas ajenos y la distribución más cercana a la humana. Los dos de CustomVoice tenían el mejor UTMOS o la mejor constancia de timbre, pero 6 y 10 % de fonemas ajenos, señal de acento extranjero.
 - VoiceDesign cambia de timbre entre semillas (similitud de hablante entre 0,3 y 0,7). Por eso la identidad no sale de cinco clips sueltos: se generaron 300 candidatos, 60 por emoción, para quedarse con cinco de timbre coincidente.
+- Transcripción de la audición (200 palabras por narrador): entre 0,5 y 3 % de diferencias en todos menos n11 (18 %, descartado). En n01 fueron 2,5 %, casi todas en «Heinz» y «Foerster».
+- Los clips de identidad con una sola zeta castellana quedaron excluidos, aunque tuvieran mejor puntaje. Los cinco elegidos: calma 304, curiosidad 802, asombro 1102, duda 204, énfasis 1100; similitud de hablante entre ellos de 0,62 a 0,70.
+- La voz de la narración la genera Qwen3-TTS Base a partir de esos clips. La mitad de las tomas usa la huella del clip de su emoción y la otra mitad la mezcla con el promedio de los cinco.
+
+## Imagen y sincronía
+- La sincronía se mide en el propio dibujo: `medir/gestos.py` registra cuándo arranca o llega cada movimiento y lo compara con la palabra. Al principio 36 de 260 gestos fallaban; se corrigieron todos.
+- Se quitaron las palabras ancla que no nombraban un movimiento (cinco) de la lista de gestos.
