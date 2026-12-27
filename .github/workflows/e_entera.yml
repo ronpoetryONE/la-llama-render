@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; mkdir -p a t fin; b(){ for n in 1 2 3 4; do gh run download "$@" && return 0; sleep 6; done; return 1; }
+          bash eterno/instala.sh ffmpeg; mkdir -p a t fin; b(){ for n in 1 2 3 4; do gh run download "$@" && return 0; sleep 6; done; return 1; }
           C=${{ matrix.x.c }}; N=$(printf %02d $C); b ${{ matrix.x.audio }} -n audio-$C -D a
           if [ "${{ matrix.x.tipo }}" = z ]; then for g in 0 1 2 3; do b ${{ matrix.x.run }} -n z-$C-$g -D t; done; else for k in $(seq 0 15); do b ${{ matrix.x.run }} -n trozo-$k -D t; done; fi
           python3 -c "
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "parte-*", path: p, merge-multiple: true}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          bash eterno/instala.sh ffmpeg
           python3 eterno/entera.py p compacto _compacto && python3 eterno/entera.py p entero && rm -r p && ls -la compacto entero
       - uses: actions/upload-artifact@v4
         with: {name: libro-compacto, path: compacto, retention-days: 90, compression-level: 0}
