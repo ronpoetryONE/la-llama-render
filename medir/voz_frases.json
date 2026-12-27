@@ -1,0 +1,61 @@
+{
+ "naturalidad": {
+  "mejor_humano": 3.357,
+  "narracion_media": 4.243,
+  "narracion_minimo": 3.833
+ },
+ "hablante": {
+  "umbral_ecapa": 0.25,
+  "pares": 5565,
+  "minimo_par": 0.36,
+  "pares_bajo_umbral": 0,
+  "media_par": 0.648,
+  "minimo_al_centro": 0.684,
+  "maximo_con_otras_personas": 0.393,
+  "maximo_entre_personas_distintas": 0.512
+ },
+ "emociones": {
+  "calma": {
+   "frases": 45,
+   "f0": -1.8,
+   "f0_sd": 2.54,
+   "db": -24.14,
+   "vel": 5.29
+  },
+  "curiosidad": {
+   "frases": 17,
+   "f0": 0.06,
+   "f0_sd": 3.53,
+   "db": -22.24,
+   "vel": 5.49
+  },
+  "asombro": {
+   "frases": 17,
+   "f0": 0.9,
+   "f0_sd": 3.61,
+   "db": -20.79,
+   "vel": 5.23
+  },
+  "duda": {
+   "frases": 7,
+   "f0": 0.3,
+   "f0_sd": 3.28,
+   "db": -22.07,
+   "vel": 5.56
+  },
+  "énfasis": {
+   "frases": 20,
+   "f0": 2.75,
+   "f0_sd": 3.36,
+   "db": -22.47,
+   "vel": 5.78
+  }
+ },
+ "prueba_kruskal_p": {
+  "f0": 1.8e-16,
+  "f0_sd": 1.8e-11,
+  "db": 3.3e-12,
+  "vel": 0.0013
+ },
+ "clics_max": 10
+}
