@@ -1,0 +1,37 @@
+name: u_voz
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/u_voz.json]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}", n: "${{ steps.p.outputs.n }}", solo: "${{ steps.p.outputs.solo }}", par: "${{ steps.p.outputs.par }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 -c "
+          import json
+          d=json.load(open('lanzar/u_voz.json')); print('m='+json.dumps(d.get('partes') or list(range(d['n'])))); print('n=%d'%d['n']); print('solo='+d.get('solo','')); print('par=%d'%d.get('par',18))" >> $GITHUB_OUTPUT
+  voz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.plan.outputs.par) }}", matrix: {k: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - run: |
+          sudo mkdir -p /mnt/modelo /mnt/whisper && sudo chown $USER /mnt/modelo /mnt/whisper
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1
+          uv venv v && . v/bin/activate && export UV_TORCH_BACKEND=cpu
+          uv pip install -q torch==2.6.0 torchaudio==2.6.0 qwen-tts==0.1.1 faster-whisper==1.2.0 speechbrain==1.0.3 "huggingface_hub<0.36" librosa soundfile num2words requests "setuptools<81"
+          for i in 1 2 3 4 5; do git clone -q --depth 1 -b v1.2.0 https://github.com/tarepan/SpeechMOS ~/mos && break; sleep 5; done
+          python herramientas/descargar.py Qwen/Qwen3-TTS-12Hz-1.7B-Base /mnt/modelo & python herramientas/descargar.py Systran/faster-whisper-large-v3 /mnt/whisper --hf Systran/faster-whisper-large-v3 & wait
+          df -h / /mnt; free -g
+      - run: . v/bin/activate && SOLO="${{ needs.plan.outputs.solo }}" python unamuno/voz.py ${{ matrix.k }} ${{ needs.plan.outputs.n }} salida
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "uvoz-${{ matrix.k }}", path: salida, retention-days: 90, compression-level: 0}
