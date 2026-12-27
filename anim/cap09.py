@@ -140,8 +140,8 @@ def dibuja(t):
                     z = sale(t, (n if max(u_, v_) < 3 else n2) + .25 + .06 * (u_ + v_), .6)
                     if z > 0 and (u_ + v_) % 2: P = curva([cz[u_], (cz[u_] + cz[v_]) / 2 + A(0, .25 + .12 * abs(u_ - v_)), cz[v_]]); r += traza(P, z, ORO, 1.5, .8 * o); qq = (t * .5 + u_ * .3 + v_ * .17) % 1; r.append(disco(en(P, qq), .035, ORO, o * z))
             q = sale(t, n2 - .1, 1.2); r += traza(circ((X3 + .08, .02), 1.62, 120, PI / 2, PI / 2 - TAU), q, VIVO, 2.6, o)
-        dm = entre(t, l, o1 - .8, .3); nm = (("ameba", X1, l), ("ser humano", X2, m), ("sociedad", X3, n2))
-        for tx, x, tt in nm: r += texto(tx, x, -2.45, .24, sale(t, tt, .4) * ab * (1 - s(t, p2 - .4, .4)), CREMA, True)
+        dm = entre(t, l, p1 - .7, .3, .5); nm = (("ameba", X1, l), ("ser humano", X2, m), ("sociedad", X3, n2))
+        for tx, x, tt in nm: r += texto(tx, x, -2.45, .24, sale(t, tt, .4) * ab * (1 - s(t, p1 - .6, .4)), CREMA, True)
         # causalidad ascendente y descendente
         for ta, tb, y, sg, cc, tx in ((p1 - .1, p2, -2.25, 1, ORO, "causalidad ascendente"), (q1 - .1, q2, 3.0, -1, VIVO, "causalidad descendente")):
             z = sale(t, ta, .3) * ab

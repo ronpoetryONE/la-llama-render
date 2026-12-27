@@ -51,7 +51,7 @@ def dibuja(t):
         for sg in (-1, 1): r += traza(np.array([ojo, C + R * A(-.35, sg * .937)]), sale(t, b - .15, .7), ORO, 1.5, .55 * o)
         for m in range(4): z_ = (t * .45 + m / 4) % 1; r.append(disco(mez(C - A(R, 0), ojo, z_), .035, ORO, o * math.sin(PI * z_)))
     # la separación
-    o = entre(t, c - .1, d + .4, .4, .7)
+    o = entre(t, c - .1, d - 1.0, .4, .6)
     if o > .01:
         q = sale(t, c - .1, .7); xs = -1.25; an = .10 * entre(t, c3, d, .3); r.append(linea([(xs, -3.1 * q), (xs, 3.3 * q)], CREMA, 2, o * .8)); r += [linea([(xs + an * 1.8, -3.1 * q), (xs + an * 1.8, 3.3 * q)], CREMA, 2, o * .8)] if an > .005 else []
         r += texto("fuera", -2.35, 2.95, .25, entre(t, c, d - .9, .4, .3), CREMA, True)
@@ -80,8 +80,8 @@ def dibuja(t):
         r += texto("construcciones", C[0], C[1] - 2.75, .25, entre(t, h2, i - .3, .4), ORO, True, rev=u(t, h2, .6))
     o = entre(t, h3 - .3, i - .1, .25, .9)   # el espejo que no es
     if o > .01:
-        x = 5.55; k = s(t, h3 + .25, 1.0); r += [linea([(x - .6, -1.6), (x - .6, 2.1)], CREMA, 2, .6 * o)]
-        for m in range(10): w0 = m * TAU / 10; q = circ(C + A(2.95 - .0 + .0, 0), 1.0, 14, w0, w0 + TAU / 10 * .9) if False else circ((x + .45, .25), .85, 12, w0, w0 + TAU / 10 * .92); r.append(linea(q + k * .7 * A(math.cos(w0 + .3), math.sin(w0 + .3) - .4 * k), GRIS, 2, o * (1 - k)))
+        x = 5.45; k = s(t, h3 + .25, 1.0); r += [linea([(x - .6, -1.6), (x - .6, 2.1)], CREMA, 2, .6 * o)]
+        for m in range(10): w0 = m * TAU / 10; q = circ(C + A(2.95 - .0 + .0, 0), 1.0, 14, w0, w0 + TAU / 10 * .9) if False else circ((x + .42, .25), .78, 12, w0, w0 + TAU / 10 * .92); r.append(linea(q + k * .3 * A(math.cos(w0 + .3), math.sin(w0 + .3) - .4 * k), GRIS, 2, o * (1 - k)))
     # un solo sistema: bucle
     if t > i - .2:
         o = 1 - fin; q1, q2 = sale(t, i3 - .5, .9), sale(t, i3 + .1, .9); w = np.linspace(PI * .86, PI * .14, 60); X = np.stack([-.95 + 3.7 * np.cos(w), .9 + 2.35 * np.sin(w)], 1); Y_ = np.stack([-.95 - 3.7 * np.cos(w), -.75 - 2.35 * np.sin(w)], 1)

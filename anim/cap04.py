@@ -65,7 +65,7 @@ def dibuja(t):
     q = sale(t, e1 - .1, .8) * ap
     if q > .01 and t > e1 - .1:
         x3 = mez(X[2] - 1.78, -3.0, s(t, g3 - 1.3, 1.1)); es = mez(.72, .98, s(t, g3 - 1.3, 1.1)); gol = max(0, math.sin((t - e2) * 7)) ** 3 * (entre(t, e2 - .05, f - .6, .2) + entre(t, h, i - .4, .2))
-        o = q * max(act[2], .34 if t < h - .9 else mez(.34, 1, s(t, h - .9, .6)))
+        o = (1 - .92 * math.sin(PI * u(t, g3 - 1.3, 1.1)) ** 2) * q * max(act[2], .34 if t < h - .9 else mez(.34, 1, s(t, h - .9, .6)))
         m1, m2 = A(.70 - .25 * gol, 2.95 + .18 * gol), A(.98, 2.62); r += dib_persona(persona("escultor", m1, m2, incl=.09 + .05 * gol), x3 - .5 * (1 - q), Y, es, op=o)
         ph = A(x3 - .5 * (1 - q), Y); r += cincel(ph + es * (m2 + A(.32, 0)), PI / 2 + .1, o, es) + mazo(ph + es * (m1 + A(.1, .1)), -.9 + .7 * gol, o, es)
         z = entre(t, e2, f - .6, .15) + entre(t, h, h2, .15); 

@@ -18,6 +18,7 @@ def serpiente(rot, f, t, op):
     r = [linea(C, VIVO, 2.6, op, rel="#16302F", rop=op, cerrada=True)]
     for i in range(34, m - 14, 5):
         q = gr[i]; r.append(linea(curva([cu[i] + N[i] * q * .8, cu[min(m - 1, i + 3)], cu[i] - N[i] * q * .8], n=6), VIVO, 1.3, .6 * op))
+    if m < 30: return r
     ho = cu[14] + N[14] * .10; r += [disco(ho, .042, ORO, op), linea([cu[0], cu[11] - N[11] * .05], VIVO, 1.8, op), linea(curva([cu[24] + N[24] * gr[24], cu[27], cu[24] - N[24] * gr[24]]), VIVO, 1.6, .8 * op)]
     return r
 def bobina(k, am, t):

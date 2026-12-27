@@ -42,7 +42,7 @@ def dibuja(t):
     # 3. las fichas del comienzo, ahora en círculo
     if t > d0 - .7:
         nace = s(t, d0 - .7, 1.2); x = s(t, f0 - .5, max(1.0, f - f0 + .8)); cr = s(t, CR - .9, 1.6)
-        zc = mez(1.2, 1.38, x) * mez(1, .92, cr); camara(zc, mez(0, 2.9, cr), mez(-.55, mez(-.2, -.2, cr), x))
+        zc = mez(1.2, 1.38, x) * mez(1, .92, cr); camara(zc, mez(0, 3.0, cr), mez(-.55, mez(-.2, -.2, cr), x))
         P = dobla(x, L, Y, -.2); ext = 1 - x
         if ext > .01:
             (pa, ta), (pb, tb) = sobre(P, 0), sobre(P, 1); q = 8 * ext ** 2; r += [linea([pa - A(math.cos(ta), math.sin(ta)) * q, pa], CREMA, 2.4, .85 * nace), linea([pb, pb + A(math.cos(tb), math.sin(tb)) * q], CREMA, 2.4, .85 * nace)]
@@ -70,7 +70,7 @@ def dibuja(t):
     # 4. créditos
     def cr_(t0, t1, filas):
         o = entre(t, t0, t1, .6, .6)
-        return [texto(tx, .55, y, al, o, co, it, anc="i") for tx, y, al, co, it in filas] if o > .01 else []
+        return [texto(tx, .15, y, al, o, co, it, anc="i") for tx, y, al, co, it in filas] if o > .01 else []
     p3 = (T.dur - CR - 1.0) / 3; q0 = CR + .5
     r += cr_(q0, q0 + p3 - .5, [("Basado en el artículo de", 2.0, .18, CREMA, True), ("Ricardo De la Cruz Gil", 1.3, .27, ORO, False), ("«Cibernética y causalidad aristotélica", .5, .165, CREMA, True), ("en la biología cognitiva", .02, .165, CREMA, True), ("de Humberto Maturana»", -.46, .165, CREMA, True), ("Revista MAD 47 (2022), 36-49", -1.15, .175, CREMA, False), ("DOI 10.5354/0719-0527.2023.71661", -1.7, .175, CREMA, False), ("Licencia CC BY-NC 3.0 CL", -2.25, .175, CREMA, False)])
     r += cr_(q0 + p3, q0 + 2 * p3 - .5, [("Animación", 1.75, .175, ORO, True), ("Manim Community y FFmpeg", 1.2, .2, CREMA, False), ("Voz sintética", .35, .175, ORO, True), (VOZ, -.2, .2, CREMA, False), ("Tipografía", -1.05, .175, ORO, True), ("EB Garamond", -1.6, .2, CREMA, False)])
