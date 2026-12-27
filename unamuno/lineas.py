@@ -24,6 +24,7 @@ def caminos(sk):
             L = L[::-1]
         R.append(np.array(L, float)[:, ::-1])
     return R
+FONDO = dict(ritschl=(.48, .36, .15), tomas=(.42, .48, .17), pablo=(.42, .4, .16), wordsworth=(.48, .42, .17), browning=(.5, .32, .14), plinio=(.5, .42, .14), agustin=(.3, .34, .13))   # clave: centro y radio de la cara (fracciones)
 def linea(f):
     k = os.path.basename(f)[:-4]; im = cv2.imread(f)
     if im is None: return k, None
@@ -31,7 +32,12 @@ def linea(f):
     g = cv2.createCLAHE(2.6, (6, 6)).apply(cv2.bilateralFilter(g, 9, 38, 7)).astype(np.float32) / 255; H, W = g.shape; T = np.zeros((H, W), bool)
     for s, u in ((2.1, .022), (3.6, .03)):
         d = cv2.GaussianBlur(g, (0, 0), s) - .985 * cv2.GaussianBlur(g, (0, 0), s * 1.6); T |= d < np.minimum(-u + .015, np.percentile(d, 13))
-    T = remove_small_objects(T, 70); sk = skeletonize(T); C = [p for p in caminos(sk) if len(p) > 11]; C.sort(key=lambda p: -len(p)); R = []; ac = 0
+    if k in FONDO:   # fondo recargado: se separa a la persona antes de trazar
+        m = np.full((H, W), cv2.GC_PR_BGD, np.uint8); m[:4] = m[:, :3] = m[:, -3:] = cv2.GC_BGD; cx = FONDO[k]; cv2.ellipse(m, (int(cx[0] * W), int(cx[1] * H)), (int(cx[2] * W), int(cx[2] * W * 1.3)), 0, 0, 360, cv2.GC_FGD, -1)
+        cv2.ellipse(m, (int(cx[0] * W), H), (int(.42 * W), int(H - (cx[1] * H + cx[2] * W * 1.5))), 0, 180, 360, cv2.GC_PR_FGD, -1); cv2.ellipse(m, (int(cx[0] * W), H), (int(.2 * W), int(.16 * H)), 0, 180, 360, cv2.GC_FGD, -1); cv2.grabCut(im, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
+        F_ = np.isin(m, (1, 3)).astype(np.uint8); F_ = cv2.morphologyEx(F_, cv2.MORPH_OPEN, np.ones((9, 9))); n_, l_, st, _ = cv2.connectedComponentsWithStats(F_); F_ = (l_ == 1 + st[1:, 4].argmax()).astype(np.uint8); T &= cv2.dilate(F_, np.ones((7, 7))) > 0
+        b_ = cv2.morphologyEx(F_, cv2.MORPH_GRADIENT, np.ones((3, 3))) > 0; b_[-6:] = b_[:, :6] = b_[:, -6:] = False; T |= b_
+    T = remove_small_objects(T, 70 if k not in FONDO else 110); sk = skeletonize(T); C = [p for p in caminos(sk) if len(p) > 11]; C.sort(key=lambda p: -len(p)); R = []; ac = 0
     from objetos_simple import simple
     for p in C:
         if ac > 7200: break
@@ -40,7 +46,7 @@ def linea(f):
 if __name__ == "__main__":
     from multiprocessing import Pool
     J = json.load(open(sys.argv[1] + "/licencias.json"))
-    MAL = set("homero ciceron agustin boecio origenes lucrecio virgilio atanasio".split())   # imágenes sin rostro legible
+    MAL = set("homero ciceron boecio origenes lucrecio virgilio atanasio".split())   # imágenes sin rostro legible
     F = [f for f in sorted(glob.glob(sys.argv[1] + "/*.jpg")) if os.path.basename(f)[:-4] not in MAL and (len(sys.argv) < 4 or os.path.basename(f)[:-4] in sys.argv[3].split(","))]
     F = [f for f in F if J.get(os.path.basename(f)[:-4], {}).get("usable")]
     with Pool() as p: R = {k: v for k, v in p.map(linea, F) if v}
