@@ -7,8 +7,12 @@ Leer antes de seguir. Rama `claude/gifted-shannon-yk4lbi`. Loop horario: trig_01
 ## Aprobado
 - Rama limpia. Pruebas de CI de Manim, VoiceDesign, CustomVoice y Chatterbox (ejecución 52104969748).
 - Guion: 106 frases, 1217 palabras; 4 citas idénticas al PDF.
+- Narrador n01 y sus cinco clips de identidad (`voz/identidad/`). Gestos: 255 a 0,15 s o menos con tiempos estimados (`medir/gestos.py`).
 ## En curso
-- 52105157989 referencia humana; 52105495480 audición (audios listos), medición en `medir`.
-- Capítulos 1 a 11 en borrador, falta 12.
+- 52111239272 (`voz`): 1060 tomas de la narración y su medición (artefactos voz-base-*, med-*).
+- Los 12 capítulos en borrador, revisados y corregidos.
 ## Siguiente
-- Elegir referencia y narrador; clips de identidad; narración con 5 tomas o más por frase.
+1. `voz/elegir.py <audios> <mediciones>`; repetir frases malas con `voz/narracion.py <tomas> <semilla> <frases>`; `voz/montar.py`.
+2. Medir la narración por capítulo (`lanzar/medir.json` con run 0 y patron voz/narracion).
+3. `medir/gestos.py` con tiempos reales; `lanzar/render.json`; `medir/imagen.py`; mirar todas las hojas.
+4. `lanzar/montaje.json` {"runs":[...]}; verificacion.md; entregar; borrar el loop.
