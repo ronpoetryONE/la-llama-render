@@ -1,0 +1,56 @@
+name: voz
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/voz.json]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {v: "${{ steps.p.outputs.v }}", m: "${{ steps.p.outputs.m }}", t: "${{ steps.p.outputs.t }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'P'
+          import json
+          d=json.load(open("lanzar/voz.json")); Q="Qwen/Qwen3-TTS-12Hz-1.7B-"
+          R=dict(design=Q+"VoiceDesign",custom=Q+"CustomVoice",base=Q+"Base",chatterbox="ResembleAI/chatterbox")
+          print("v="+json.dumps([dict(motor=m,repo=R[m],k=k,n=n) for m,n in d["motores"].items() for k in range(n)]))
+          print("m="+json.dumps([dict(tipo=t,k=k,n=n) for t,n in d["medir"].items() for k in range(n)]))
+          print("t="+d["tareas"])
+          P
+  voz:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {x: "${{ fromJSON(needs.plan.outputs.v) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - uses: ./.github/actions/motor
+        with: {motor: "${{ matrix.x.motor }}", repo: "${{ matrix.x.repo }}"}
+      - run: . v/bin/activate && python voz/generar.py ${{ matrix.x.motor }} /mnt/modelo ${{ needs.plan.outputs.t }} ${{ matrix.x.k }} ${{ matrix.x.n }} salida
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "voz-${{ matrix.x.motor }}-${{ matrix.x.k }}", path: salida}
+  medir:
+    needs: [plan, voz]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {x: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "voz-*", merge-multiple: true, path: audios}
+      - uses: ./.github/actions/medidor
+        with: {tipo: "${{ matrix.x.tipo }}"}
+      - run: |
+          . v/bin/activate
+          S=$([ ${{ matrix.x.tipo }} = whisper ] && echo transcribir || echo acustica)
+          python medir/$S.py audios m_${{ matrix.x.k }}.json ${{ matrix.x.k }} ${{ matrix.x.n }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "med-${{ matrix.x.tipo }}-${{ matrix.x.k }}", path: "m_*.json"}

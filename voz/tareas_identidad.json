@@ -1,0 +1,782 @@
+[
+ {
+  "motor": "design",
+  "id": "id_calma_00",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_00",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_00",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_00",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_00",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_01",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_01",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_01",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_01",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_01",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   100,
+   101,
+   102,
+   103,
+   104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_02",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   200,
+   201,
+   202,
+   203,
+   204
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_02",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   200,
+   201,
+   202,
+   203,
+   204
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_02",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   200,
+   201,
+   202,
+   203,
+   204
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_02",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   200,
+   201,
+   202,
+   203,
+   204
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_02",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   200,
+   201,
+   202,
+   203,
+   204
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_03",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   300,
+   301,
+   302,
+   303,
+   304
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_03",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   300,
+   301,
+   302,
+   303,
+   304
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_03",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   300,
+   301,
+   302,
+   303,
+   304
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_03",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   300,
+   301,
+   302,
+   303,
+   304
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_03",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   300,
+   301,
+   302,
+   303,
+   304
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_04",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   400,
+   401,
+   402,
+   403,
+   404
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_04",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   400,
+   401,
+   402,
+   403,
+   404
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_04",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   400,
+   401,
+   402,
+   403,
+   404
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_04",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   400,
+   401,
+   402,
+   403,
+   404
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_04",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   400,
+   401,
+   402,
+   403,
+   404
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_05",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_05",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_05",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_05",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_05",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   500,
+   501,
+   502,
+   503,
+   504
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_06",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   600,
+   601,
+   602,
+   603,
+   604
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_06",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   600,
+   601,
+   602,
+   603,
+   604
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_06",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   600,
+   601,
+   602,
+   603,
+   604
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_06",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   600,
+   601,
+   602,
+   603,
+   604
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_06",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   600,
+   601,
+   602,
+   603,
+   604
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_07",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   700,
+   701,
+   702,
+   703,
+   704
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_07",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   700,
+   701,
+   702,
+   703,
+   704
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_07",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   700,
+   701,
+   702,
+   703,
+   704
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_07",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   700,
+   701,
+   702,
+   703,
+   704
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_07",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   700,
+   701,
+   702,
+   703,
+   704
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_08",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   800,
+   801,
+   802,
+   803,
+   804
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_08",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   800,
+   801,
+   802,
+   803,
+   804
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_08",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   800,
+   801,
+   802,
+   803,
+   804
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_08",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   800,
+   801,
+   802,
+   803,
+   804
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_08",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   800,
+   801,
+   802,
+   803,
+   804
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_09",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   900,
+   901,
+   902,
+   903,
+   904
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_09",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   900,
+   901,
+   902,
+   903,
+   904
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_09",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   900,
+   901,
+   902,
+   903,
+   904
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_09",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   900,
+   901,
+   902,
+   903,
+   904
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_09",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   900,
+   901,
+   902,
+   903,
+   904
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_10",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_10",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_10",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_10",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_10",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_calma_11",
+  "texto": "Hay preguntas que no tienen prisa. Uno las deja reposar, como el agua de un lago, y poco a poco el fondo se vuelve visible.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Calm, warm and unhurried delivery, with soft natural breaths and gentle falling cadences.",
+  "tomas": [
+   1100,
+   1101,
+   1102,
+   1103,
+   1104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_curiosidad_11",
+  "texto": "¿Alguna vez te has preguntado por qué recordamos un olor, y no el nombre de una calle? Hay algo escondido ahí, y vale la pena mirarlo de cerca.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Intrigued, inviting delivery, as if sharing a secret; lively rising melody and a hint of a smile.",
+  "tomas": [
+   1100,
+   1101,
+   1102,
+   1103,
+   1104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_asombro_11",
+  "texto": "Era de noche, y el cielo entero se movía. Millones de estrellas, en silencio, y todas, todas, brillaban al mismo tiempo.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Quiet awe and wonder; breathy, expansive melody, with a slow, amazed emphasis.",
+  "tomas": [
+   1100,
+   1101,
+   1102,
+   1103,
+   1104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_duda_11",
+  "texto": "Quizás no era así. ¿Y si lo que vemos no es lo que hay? Tal vez, solo tal vez, estábamos mirando desde el lado equivocado.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Reflective doubt; questioning, slightly hesitant, slower and softer, with a thoughtful pause.",
+  "tomas": [
+   1100,
+   1101,
+   1102,
+   1103,
+   1104
+  ]
+ },
+ {
+  "motor": "design",
+  "id": "id_enfasis_11",
+  "texto": "Esto lo cambia todo. No es un detalle, es el centro del problema: sin memoria, no hay historia, y sin historia, no hay nadie.",
+  "instruct": "Male narrator, 45 years old, deep warm baritone, documentary storyteller, intimate and expressive. Native Latin American Spanish speaker with a neutral pan-American accent (Mexico City / Bogotá dubbing standard), with seseo; never a Spain accent. Studio-quality, clean close microphone recording. Firm conviction; more energy and projection, clearly stressing the key words.",
+  "tomas": [
+   1100,
+   1101,
+   1102,
+   1103,
+   1104
+  ]
+ }
+]
