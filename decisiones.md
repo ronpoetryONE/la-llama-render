@@ -34,7 +34,7 @@ Cada elección se tomó por calidad, sin consultar. Las cifras salen de las medi
 ## Duración: decisión del usuario
 - La narración aprobada dura 9:40. El encargo pedía de 10 a 12 minutos; se había lanzado una segunda tanda de tomas más pausadas para llegar. El usuario indicó expresamente usar la primera («no importa si es menos, no la deseches por esos pocos segundos»), así que la segunda tanda se canceló.
 - En el montaje, la escala de las pausas entre frases se ajusta por capítulo hasta que proporción, mediana y cantidad de pausas caen dentro del rango humano. En el capítulo 2 se eligió además la combinación de tomas con menos cortes internos.
-- Después, al revisar los cuadros, se vio que los capítulos cerraban antes de que se leyera su última idea. Se dejaron 2,4 s de respiro musical al final de cada uno. Con la misma narración, el video quedó en 10:10, dentro de lo pedido.
+- Después, al revisar los cuadros, se vio que los capítulos cerraban antes de que se leyera su última idea. Se dejaron 2,4 s de respiro musical al final de cada uno. Con la misma narración, el video quedó en 10:11, dentro de lo pedido.
 
 ## Tomas finales
 - 1060 tomas: 10 por frase (el encargo pedía 5). Cada una se midió con las mismas herramientas que los lectores humanos.

@@ -10,9 +10,6 @@ Leer antes de seguir. Rama `claude/gifted-shannon-yk4lbi`. Loop horario: trig_01
 - Narrador n01 y sus cinco clips de identidad (`voz/identidad/`). Gestos: 255 a 0,15 s o menos con tiempos estimados (`medir/gestos.py`).
 - Narración definitiva por capítulo dentro del rango humano (última corrección: toma de c06f01, control sin margen).
 - Los 12 capítulos dibujados, mirados cuadro por cuadro y corregidos.
-## En curso
-- 52129387771 medir: narración con la toma nueva. 52129521046 render del capítulo 6. 52129703161 montaje definitivo (renders en `lanzar/montaje.json`).
+- Película montada y verificada: ejecución 52130330930, artefactos `pelicula` (140 MB) y `liviana` (56 MB). Todos los criterios aprobados en verificacion.md.
 ## Siguiente
-1. `medir/aceptar.py` sobre 52129387771 (voz) y sobre `mezcla-whisper` de 52129703161 (mezcla).
-2. Mirar el capítulo 6 y la película montada; completar los campos @...@ de `verificacion.md`.
-3. Entregar video, .srt, guion/guion.md, decisiones.md y verificacion.md; después, borrar el loop.
+1. Entregar los archivos y borrar el loop.

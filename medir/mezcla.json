@@ -67,18 +67,18 @@
   },
   "6": {
    "palabras": 107,
-   "diferencias": 2,
-   "detalle": [
-    [
-     "entelequia",
-     "en telekia"
-    ]
-   ]
+   "diferencias": 0,
+   "detalle": []
   },
   "7": {
    "palabras": 107,
-   "diferencias": 0,
-   "detalle": []
+   "diferencias": 1,
+   "detalle": [
+    [
+     "uroboro",
+     "uroboros"
+    ]
+   ]
   },
   "8": {
    "palabras": 85,
@@ -112,6 +112,6 @@
   }
  },
  "fallos": [],
- "coincidencia": 99.18,
+ "coincidencia": 99.26,
  "nombres": {}
 }

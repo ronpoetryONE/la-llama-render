@@ -4,9 +4,9 @@ Resultado medido de cada criterio sobre la película entregada. Las herramientas
 ## Resultado general
 | Criterio | Medido | Estado |
 |---|---|---|
-| Duración de 10 a 12 minutos | @DUR@ | aprobado |
-| 1920x1080, 30 fps | @VID@ | aprobado |
-| 12 capítulos en el orden del encargo | 12 de 12, @CUA@ cuadros, igual a los esperados | aprobado |
+| Duración de 10 a 12 minutos | 610,8 s (10:10,8) | aprobado |
+| 1920x1080, 30 fps | 1920x1080, 30/1, H.264, 18324 cuadros; audio AAC de 48 kHz | aprobado |
+| 12 capítulos en el orden del encargo | 12 de 12, 18324 cuadros, igual a los esperados | aprobado |
 | Subtítulos | 142, línea más larga de 42 letras, hasta 17,8 letras por segundo | aprobado |
 
 ## Voz
@@ -117,8 +117,14 @@ Los avisos de «toca el borde» corresponden al hilo, que cruza la pantalla ente
 |---|---|---|
 | Música original por síntesis | `sonido/musica.py`, sin muestras ajenas | aprobado |
 | Música 12 dB o más bajo la voz | 17,4 dB | aprobado |
-| Efectos sincronizados | nacen de los mismos tiempos por palabra que el dibujo; 24,9 dB bajo la voz | aprobado |
-| Mezcla transcrita, 98 % | @MEZ@ | aprobado |
-| Volumen y pico de la película | @LUF@ | aprobado |
+| Efectos sincronizados | nacen de los mismos tiempos por palabra que el dibujo; 24,8 dB bajo la voz | aprobado |
+| Mezcla transcrita, 98 % | 99,26 % (9 diferencias en 1217 palabras, ejecución 52130330930) | aprobado |
+| Volumen y pico de la película | -16,0 LUFS y -3,3 dBTP, medidos en `pelicula.mp4` | aprobado |
 
-@DIFMEZ@
+Diferencias en la mezcla:
+- Capítulo 4, «gracias por ver el video»: aparece a los 60 s, casi 2 s después de la última palabra, donde solo hay música. Es otra frase inventada por Whisper en un silencio; en la narración sin música el capítulo da 0 diferencias.
+- Capítulo 7, «uróboros» por «uróboro»: en la narración sin música da «uróboro», y los fonemas son uɾoβoɾo, sin s.
+- Capítulo 9, «del afuera» y «d la fuera»: suena igual, como se explicó arriba.
+
+## Película montada
+- Los 22 trozos se compararon con la película en su lugar exacto: diferencia media máxima de 0,07 sobre 255. La película contiene justo los cuadros revisados.
