@@ -7,7 +7,7 @@ M, E = lee(sys.argv[1]), lee(sys.argv[2]); tmp = os.environ.get("TMPDIR", "/tmp"
 def lufs(x, n="t"):
     p = f"{tmp}/_{n}.wav"; sf.write(p, x, SR, subtype="FLOAT"); s = subprocess.run(["ffmpeg", "-hide_banner", "-i", p, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; s = s[s.rindex("Summary"):]
     return float(s.split("I:")[1].split()[0]), float(s.split("Peak:")[1].split()[0])
-v2 = np.stack([V, V], 1) * .7071 * 1.0; Lv, _ = lufs(v2); Lm, _ = lufs(M); M *= 10 ** ((Lv - 15.0 - Lm) / 20)
+v2 = np.stack([V, V], 1) * .7071 * 1.0; Lv, _ = lufs(v2); Lm, _ = lufs(M); M *= 10 ** ((Lv - 11.0 - Lm) / 20)
 h = 480; e = np.sqrt(np.add.reduceat(V ** 2, np.arange(0, N, h)) / h); hab = maximum_filter1d((e > 10 ** (-45 / 20)).astype(float), 45); g = 10 ** (-6.5 * gaussian_filter1d(hab, 28) / 20)
 M *= np.interp(np.arange(N), np.arange(len(g)) * h, g)[:, None]; Le, _ = lufs(E); E *= 10 ** ((Lv - 25.0 - Le) / 20)
 on = np.repeat(hab > 0, h)[:N]; r = dict(voz=Lv, musica_bajo_voz=round(Lv - lufs(M[on])[0], 2), musica_total=round(Lv - lufs(M)[0], 2), efectos=round(Lv - lufs(E)[0], 2))
