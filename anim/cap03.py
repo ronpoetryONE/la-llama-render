@@ -36,7 +36,7 @@ def dibuja(t):
         # talla: el bloque baja como un velo de arriba hacia abajo
         corte = mez(4.6, -.05, esc) * E0 + yb
         bl = Polygon(B).intersection(Polygon([(-3, -5), (3, -5), (3, corte), (-3, corte + .25)])) if esc < .999 else None
-        gh = sale(t, g2 - .15, .8) if t < i - .8 else .8 * sale(t, i1, .6)
+        gh = sale(t, g2 - .1, .8) if t < i - .8 else .8 * sale(t, i1, .6)
         if esc > 0: r += dib_estatua(0, yb, E0, op=min(1, esc * 3), esf=s(t, g4 - .2, .8) * (1 - s(t, i - .8, .3)) + s(t, i3 + .5, .6), t=t)
         if bl is not None and not bl.is_empty:
             Q = np.array(bl.exterior.coords)[:-1]; r += [linea(Q, CREMA, 0, 0, rel=SOMBRA, rop=.93 * m, cerrada=True)] + traza(np.vstack([Q, Q[:1]]), m, CREMA, 2.4, 1)

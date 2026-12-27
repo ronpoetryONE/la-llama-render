@@ -63,8 +63,8 @@ def dibuja(t):
     # afuera y adentro nacen juntos
     z = entre(t, d - .1, e - 1.0, .4)
     if z > .01:
-        w = np.linspace(PI * .82, PI * .16, 60); X = np.stack([.75 + 3.4 * np.cos(w), 1.15 + 1.75 * np.sin(w)], 1); q = sale(t, d3 - .15, .9); r += traza(X, q, ORO, 3, z) if t > d3 - .15 else []
-        if t > d3 - .15:
+        w = np.linspace(PI * .82, PI * .16, 60); X = np.stack([.75 + 3.4 * np.cos(w), 1.15 + 1.75 * np.sin(w)], 1); q = sale(t, d3 - .1, .9); r += traza(X, q, ORO, 3, z) if t > d3 - .1 else []
+        if t > d3 - .1:
             for m in range(4): k = (t * .45 + m / 4) % 1; r += pulso(en(X, k), .06, z * math.sin(PI * k))
         r += texto("externo", 4.1, -2.75, .24, entre(t, d, e - 1.0, .4), CREMA, True) + texto("interno", -3.2, -3.4, .24, entre(t, d2, e - 1.0, .4) * 0, CREMA, True) + texto("interno", CX - .05, 2.85, .24, entre(t, d2, e - 1.0, .4), ORO, True)
     # vivir ya es conocer: el pez come, caza y huye

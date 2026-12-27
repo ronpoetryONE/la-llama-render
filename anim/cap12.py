@@ -8,7 +8,7 @@ N = 15; R = 2.0; L = SEP * N; Y = -1.2; CR = g4 + 1.1
 def dibuja(t):
     r = []; W0 = PI / 2 - .9 * t
     # 1. el círculo se abre en flecha: la causalidad que no vuelve
-    ab = s(t, a - 1.7, 1.5); ci = s(t, b - .1, 1.0); mz = s(t, b2 - .15, 1.2); mz2 = s(t, b3 - .15, 1.2); am = .22 * mz + .30 * mz2; o1 = 1 - s(t, c5 - .8, .7)
+    ab = s(t, a - 1.7, 1.5); ci = s(t, b - .1, 1.0); mz = s(t, b2 - .1, 1.2); mz2 = s(t, b3 - .15, 1.2); am = .22 * mz + .30 * mz2; o1 = 1 - s(t, c5 - .8, .7)
     if t < c5 + .2:
         yr = -.6
         if t < b - .15:
