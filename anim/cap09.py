@@ -81,7 +81,7 @@ def dibuja(t):
     if ac > .01 or t > f2 - .2:
         ac = max(ac, entre(t, f2 - .1, g - .6, .4))
         for u_ in range(8):
-            w = u_ * TAU / 8 + .2; q = (t * .6 + u_ * .37) % 1; q = q if u_ % 2 else 1 - q; pz = C0 + rad * mez(.78, 1.75, q) * A(math.cos(w), math.sin(w)); r.append(disco(pz, .055, ORO if u_ % 2 else CREMA, ac * math.sin(PI * q)))
+            w = u_ * TAU / 8 + .2; q = (t * .6 + u_ * .37) % 1; q = q if u_ % 2 else 1 - q; pz = C0 + rad * mez(.78, 1.75, q) * A(math.cos(w), math.sin(w)); r.append(disco(pz, .055, ORO if u_ % 2 else CREMA, min(1, max(0, (pz[1] + 2.85) / .3)) * ac * math.sin(PI * q)))
     for tg, w in golpes:   # golpes del medio
         q = u(t, tg - .5, .5)
         if 0 < q and t < tg + 1.0: v = A(math.cos(w), math.sin(w)); pz = C0 + v * mez(5.2, rad * 1.02, q ** 1.5); r += pulso(pz, .09, 1 - s(t, tg, .4), CREMA) + ([aro(C0 + v * rad, .1 + .9 * u(t, tg, .8), CREMA, 2, 1 - u(t, tg, .8))] if t > tg else [])
