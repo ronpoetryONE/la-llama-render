@@ -24,6 +24,7 @@ La traducción se va a **oír**, no a leer: una voz la narra completa. Debe sona
 - Falsos amigos: actually = en realidad; eventually = al final; sensible = sensato; to realise = darse cuenta; ultimate = último, definitivo; casual = despreocupado; to pretend = fingir; argument = razonamiento o discusión; sympathy = compasión o simpatía según el caso; to ignore = no hacer caso; vicious = despiadado; popular = del pueblo o popular; evidence = pruebas; character = carácter o personaje.
 - «One» y «you» generales → «uno» con moderación, o «se». Tratamiento: **ustedes**, nunca vosotros. Español culto y neutro, sin localismos.
 - «May / might / would»: variar («puede que», «quizá», «tal vez»); no llenar de «podría».
+- Otros calcos (G. Aguado, «Interferencias lingüísticas»): «can» suele sobrar («se ve», no «se puede ver»); el pasado inglés es a veces «hizo» y a veces «hacía»; «under» no siempre es «bajo»; «not until X» = «hasta X no…»; «no matter how» = «por muy… que»; «but» a veces solo es «y».
 - Puntuación española: comillas « », raya de inciso con moderación (mejor comas), signos ¿ ? ¡ !, sin coma entre sujeto y verbo. Decimales, siglos y números escritos en palabras. Mayúsculas a la española: «inglés», «cristiano», «la Iglesia» (institución), «la cristiandad», «Dios», «Él» solo si el original lo destaca.
 - `_cursiva_` del original: si es énfasis, resolverlo con el orden o conservar `_palabra_`. Latín y francés breves se conservan entre `_ _` como en el original.
 
