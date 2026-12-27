@@ -32,6 +32,6 @@ Rama `claude/gifted-shannon-yk4lbi`, carpeta `unamuno/`. Loop horario: trig_01LA
 
 ## CAMBIO DE VOZ (orden del usuario): voz rápida
 - Ejecución de voz buena: 52153834752 (60 partes). Cada capítulo se lanza con `{"cap":N,"voz":[[52153834752,60]],"trozos":16}`. Capítulo 1: ejecución 52155501710.
-- Entregados al usuario: 1 a 8. El envío admite hasta 400 MiB: los capítulos 3 a 7 y 9 se recomprimen con `u_comprime.yml` (3-6: ejecución 52160460979); 8, 10, 11 y 12 se relanzaron livianos (52160477155, 52160488445, 52160501168, 52160512702).
+- Entregados al usuario: 1 a 9. El envío admite hasta 400 MiB: los capítulos 3 a 7 y 9 se recomprimen con `u_comprime.yml` (3-6: ejecución 52160460979); 8, 10, 11 y 12 se relanzaron livianos (52160477155, 52160488445, 52160501168, 52160512702).
 - Todo el libro se narra con Kokoro em_alex (`u_voz_rapida.yml`, 60 partes). La voz anterior queda descartada: no mezclar ejecuciones viejas en "voz". Prioridad del usuario: lo visual y la rapidez.
 - Libro entero: `u_entera.yml`, se lanza con `lanzar/u_entera.json` `{"kb":K,"caps":[{"c":1,"run":R,"tipo":"trozo|z","audio":A},...]}` cuando estén los 12: deja `libro-compacto` (540p, menos de 400 MiB, para enviar) y `libro-entero-1080p`.
