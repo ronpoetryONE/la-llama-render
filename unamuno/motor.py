@@ -153,6 +153,7 @@ class Capitulo:
             for a, b in zip(ks, ks[1:]):
                 ta = el[a].t if a >= 0 else f["ini"] - .12; tb = el[b].t if b < len(el) else max(ta + .5, f["fin"] - .7)
                 for i in range(a + 1, b): e = el[i]; e.t = ta + (max(tb, ta) - ta) * ((i - a) / (b - a) if a >= 0 else (i - a - 1) / (b - a))
+            for e in el: e.t = min(e.t, max(f["ini"], f["fin"] - .75))   # lo de la última palabra alcanza a trazarse
             for e in el:
                 if e.tipo == "cont" and e.hijos: e.t = min([e.t] + [h.t for h in plano(e.hijos)])
             if suma and s.V and s.V[-1]["par"] == par[fid] and len(s.V[-1]["filas"]) < 4: s.V[-1]["filas"] += filas; s.V[-1]["fin"] = f["fin"]
@@ -289,7 +290,7 @@ class Capitulo:
         elif n == "+": L = [np.array([[-a, 0], [a, 0]]), np.array([[0, -a], [0, a]])]
         elif n == "...": [(c.arc(x, 0, 2.2, 0, 7), c.set_source_rgba(*col, op * sua(t * 3 - i)), c.fill()) for i, x in enumerate((-a * .7, 0, a * .7))]; return
         else:
-            G, w = letras({"vs": "o"}.get(n, n), 30. if n != "vs" else 18.); c.translate(-w / 2, 15 if n != "vs" else 9)
+            G, w = letras(n, 30. if n != "vs" else 20.); c.translate(-w / 2, 15 if n != "vs" else 9)
             for P in (P for q in G for P in q): c.move_to(*P[0]); [c.line_to(*z) for z in P[1:]]
             c.set_source_rgba(*col, op * sua(t * 3)); c.fill(); return
         s.tra(c, L, t / .5, col, op, g)

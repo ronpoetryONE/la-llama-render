@@ -7,7 +7,7 @@ u10f0004: corazon(i.sun~oro) @sentimiento ; p.reza @fe ; p.mira @esperanza ; p.a
 u10f0005: i.sun~oro *1.2 ; -> ; p.reza @fe ; -> ; p.da @hombres ; p.pide~espejo @caridad | i.shaking-hands @esperanza
 u10f0006 +: r.ciceron @Cicerón ; i.scroll-quill @natura ; p.arrodilla @pietas ; i.scales @yusticia ; p.da @caridad ; p.pide~espejo @hombres
 u10f0007: i.sunbeams~oro *1.4 ; circulo(p.pie ; p.sentado) @Humanidad ; circulo(i.galaxy) @Universo ; -> @espiritualizado ; corazon(i.t.universe) @intimado | t.todo_en_todos @todo#2
-u10f0008: r.teresa ; p.predica.habito.barba @Molinos ; -> ; nube(p.arrodilla ; i.sun~oro) @alma
+u10f0008: r.teresa ; p.predica.habito.barba @Molinos ; -> ; nube(p.arrodilla ; i.t.sun-high~oro) @alma
 u10f0009: p.pide *1.2 ; i.linked-rings~oro *1.2 @unión ; i.sunbeams *1.3 @Él | t.religión @religión
 u10f0010: p.piensa *1.3 ; ? ; i.church *1.3 @religión
 u10f0011: i.church ; != @diferencia ; corazon(i.candle-flame) @religiosidad | p.duda @relaciones
@@ -32,8 +32,8 @@ u10f0029: p.camina.baston ; i.horizon-road @futuro ; i.infinity~oro *1.2 @eterna
 u10f0030: p.camina ; i.trail @caminos ; i.path-distance @religiosos ; i.railway @religiosos ; -> ; i.infinity~oro *1.3 @esencia
 u10f0031: p.baila.falda.lanza ; i.totem *1.5 @fetiche ; -> ; i.galaxy @Universo
 u10f0032 +: p.senala.falda ; i.galaxy~oro @Universo ; -> ; cabeza(i.candle-flame) @conciencia ; i.finish-line @fin
-u10f0033: i.church~apaga ; != ; p.pide @unión ; i.linked-rings~oro @Dios ; i.sun *1.3 @sintiendo
-u10f0034: i.sunbeams~oro *1.3 ; -> ; p.camina @vida ; i.horizon-road @trascendentes | p.reza ; p.manocorazon @relación ; p.arrodilla @creemos
+u10f0033: i.byzantin-temple~apaga ; != ; p.pide @unión ; i.linked-rings~oro @Dios ; i.sun *1.3 @sintiendo
+u10f0034: i.sunrise~oro *1.3 ; -> ; p.camina @vida ; i.horizon-road @trascendentes | p.reza ; p.manocorazon @relación ; p.arrodilla @creemos
 u10f0035: i.sun~oro ; = @tanto ; p.alegre @hombre#2 ; ... ; p.sentado.falda @dió ; p.duerme~nino @humanándose ; corazon(i.sun-cloud) @amor
 u10f0036: p.pide ; i.erlenmeyer~tacha @ciencia ; i.palette~tacha @arte ; i.heart-organ~oro~late *1.3 @vida
 u10f0037: r.goethe @Guéte ; i.microscope ; + ; i.palette @arte ; = ; i.greek-temple @religión | p.pide @quien ; -> ; i.church @tenga
@@ -46,14 +46,14 @@ u10f0043: p.pie.habito.barba *1.3 ; i.spain @español ; t.Molinos @Miguel
 u10f0044 +: i.open-book @Guía ; i.trail @conduce ; cabeza(i.open-gate) @interior ; i.open-treasure-chest~oro @tesoro
 u10f0045: p.camina.habito ; i.t.unlink @despegar ; i.stairs *1.2 @ciencia | p.saluda~apaga @criaturas ; i.empty-hourglass~apaga @temporales
 u10f0046 +: p.da.habito ; i.dove~apaga @Espíritu ; i.mirror-mirror~apaga @sí ; i.sun~apaga~oro *1.2 @Dios
-u10f0047: p.camina.habito ; i.t.unlink @despegar ; -> ; i.at-sea @perder ; i.sun @Dios ; -> ; p.alegre.habito~oro @hallar
+u10f0047: p.camina.habito ; i.t.unlink @despegar ; -> ; i.at-sea @perder ; i.t.sun @Dios ; -> ; p.alegre.habito~oro @hallar
 u10f0048: p.pie.habito.barba ; t.España @española ; i.meditation @quietismo ; -> ; i.plain-circle @nihilismo ; i.invisible~apaga @aniquilación
-u10f0049: p.brazoscruzados.habito.barba ; vs ; p.lucha.habito.libro~espejo *1.2 @jesuítas | i.wireframe-globe~oro @todo ; vs ; i.plain-circle~apaga @nada
+u10f0049: p.brazoscruzados.habito.barba ; <-> ; p.lucha.habito.libro~espejo *1.2 @jesuítas | i.wireframe-globe~oro @todo ; <-> ; i.plain-circle~apaga @nada
 u10f0050: i.church ; i.plain-circle~tacha @aniquilarse ; i.jigsaw-box~oro @totalizarse | p.salta @vida ; i.tombstone~tacha @muerte
 u10f0051: p.arrodilla ; corazon(p.duerme)~oro *1.2 @ensueño ; i.inner-self @ser ; i.heart-beats~late @vida ; r.flaubert @Flobér
 u10f0052 +: i.white-book ; t.Flaubert @shan
 u10f0053: i.stone-bust~sube ; i.sunrise @Renacimiento ; i.mounted-knight~oro *1.4 @caballeresco ; i.crowned-heart @amor ; i.shield @honor
-u10f0054: i.greek-temple ; + ; i.water-drop @cristianizado ; = ; i.church @bautizado
+u10f0054: i.greek-temple ; + ; i.water-drop @cristianizado ; = ; i.byzantin-temple @bautizado
 u10f0055: p.arrodilla.casco ; i.rose @dama ; p.pie.falda.pelo.corona~oro *1.3 @divinidad ; i.visored-helm @rudos
 u10f0056: p.lee ; i.scroll-unfurled @memorias ; p.pie.falda.pelo.halo @mujer ; i.queen-crown @omnipotencia | circulo(i.galaxy) @Universo ; = ; i.t.woman~oro *1.3 @mujer#2
 u10f0057: i.castle *1.3 ; i.european-flag~apaga ; i.fleur-de-lys @Francia ; i.lyre @Provenza ; i.spain @España ; i.italia @Italia
@@ -72,15 +72,15 @@ u10f0069: i.mounted-knight~apaga *1.2 ; -> ; r.platon @platonismo ; nube(i.t.tri
 u10f0070: p.senala.gafas ; i.magnifying-glass @descubrir ; cabeza(?) @misterio ; i.world @mundo ; i.sprout @vida
 u10f0071: p.escribe ; -> ; i.life-buoy~oro *1.2 @salvar ; p.arrodilla @culto ; i.rose @mujer
 u10f0072: cabeza(i.candle-light) ; -> @penetrar ; i.sunbeams~oro *1.3 @Universal | p.cae @supiéralo ; i.life-buoy @salvarse
-u10f0073: i.sunbeams~oro ; <- ; p.manocorazon @sentimiento ; nube(i.sun-cloud) @imaginación | i.candles *1.2 @salvar ; i.umbrella @conciencias
+u10f0073: i.t.sun-high~oro ; <- ; p.manocorazon @sentimiento ; nube(i.sun-cloud) @imaginación | i.candles *1.2 @salvar ; i.umbrella @conciencias
 u10f0074: p.duda *1.3 ; ?
-u10f0075: p.habla.barba.gafas ; p.pide @anhelo ; i.infinity~oro @inmortalidad ; i.candle-light @conciencia | + @religión ; p.reza @anhelo#2 ; i.sun *1.2 @Dios
-u10f0076: i.infinity ; i.linked-rings~oro *1.2 @uno ; i.sun @otro ; = @fondo ; i.yin-yang @misma
-u10f0077: corazon(i.infinity) ; -> ; p.escribe @concretar ; i.pencil-ruler @racionalizar | i.maze~oro *1.3 @dificultades ; p.abatido @tratar ; i.sun~apaga @Dios
-u10f0078: i.brain ; vs ; corazon(i.infinity) @anhelo | p.senala ; p.senala.tunica ; p.senala.falda @humano ; p.senala.sombrero @omnium ; r.ciceron @Cicerón ; i.scroll-unfurled @tusculáne
-u10f0079: r.ciceron ; p.lee.tunica @leía ; i.scroll-unfurled @Fedón ; nube(i.butterfly)~oro @inmortalidad
-u10f0080 +: i.thumb-up @Asentía ; i.book-cover~cae @dejaba ; p.pensador.tunica @mente ; i.butterfly~sube~apaga @escapaba
-u10f0081: r.swedenborg @Suédenborg ; p.firme.sombrero @demás ; i.magic-portal~oro *1.3 @mundo
+u10f0075: p.habla.barba.gafas ; p.pide @anhelo ; i.infinity~oro @inmortalidad ; i.candle-light @conciencia | + @religión ; p.reza @anhelo#2 ; i.t.sun-high *1.2 @Dios
+u10f0076: i.t.infinity ; i.linked-rings~oro *1.2 @uno ; i.sun @otro ; = @fondo ; i.yin-yang @misma
+u10f0077: corazon(i.t.infinity) ; -> ; p.escribe @concretar ; i.pencil-ruler @racionalizar | i.maze~oro *1.3 @dificultades ; p.abatido @tratar ; i.sun~apaga @Dios
+u10f0078: i.brain ; -> ; corazon(i.infinity) @anhelo | p.senala ; p.senala.tunica ; p.senala.falda @humano ; p.senala.sombrero @omnium ; r.ciceron @Cicerón ; i.scroll-unfurled @tusculáne
+u10f0079: r.ciceron ; p.lee.tunica @leía ; i.scroll-unfurled @Fedón ; nube(i.heart-wings)~oro @inmortalidad
+u10f0080 +: i.thumb-up @Asentía ; i.book-cover~cae @dejaba ; p.pensador.tunica @mente ; i.heart-wings~sube~apaga @escapaba
+u10f0081: p.firme.sombrero ; r.swedenborg @Suédenborg ; i.magic-portal~oro *1.3 @mundo
 u10f0082 +: p.habla~sereno ; -> ; i.angel-wings @muerto ; p.alegre~oro @goce ; i.angel-wings @ángeles
 u10f0083: p.pensador *1.2 ; i.wing-cloak @alma ; i.t.link @unión ; i.vitruvian-man @cuerpo ; ? @hipótesis
 u10f0084 +: i.think ; i.direction-signs @dudas ; i.angel-wings~apaga @desaparece ; i.white-book @celo ; t.Swedenborg @inferno
@@ -90,46 +90,238 @@ u10f0087: p.camina ; i.blindfold @desnuda ; -> ; i.infinity~oro @eterna ; marco(
 u10f0088: p.brazoscruzados ; marco(i.plain-circle)~tacha *1.2 @imposible ; p.abatido @hacernos
 u10f0089: p.pie.cruz.sombrero *1.2 ; i.portrait~apaga *1.2 @representación ; i.cobweb @lado
 u10f0090: p.lee.gafas ; i.bookshelf *1.2 @libro ; i.church @protestantismo ; i.brain @racionalista ; i.book-cover~oro *1.2 @dogmátik
-u10f0091 +: p.escribe.gafas.barba @Káftan ; i.book-pile *1.4 @seiscientos ; i.papers @páginas ; -> ; i.paper~oro *.7 @última
-u10f0092: p.predica.tunica.pelo.barba ; t.alfa @principio ; i.t.timeline @medio ; t.omega~oro @fin
-u10f0093 +: p.camina ; p.camina.falda ; -> ; i.sun-cloud @plenitud | i.paper ; i.silence~oro @palabra ; ? @ser
-u10f0094: i.paper ; i.small-fire @infierno ; i.scales~oro @moral ; p.senala.habito @exige ; p.mira~miedo @esperanza
-u10f0095: i.scales ; != @no ; i.sunbeams~oro @religioso ; p.duda.barba.gafas @sé
+u10f0091 +: p.escribe.gafas.barba @Káftan ; i.book-pile *1.4 @seiscientos ; i.papers @páginas ; -> ; i.t.note~oro @última
+u10f0092: p.predica.tunica.pelo.barba ; t.alfa @principio ; i.crucifix @medio ; t.omega~oro @fin
+u10f0093 +: p.camina ; p.camina.falda ; -> ; i.sun-cloud @plenitud | i.t.note ; i.nothing-to-say~oro @palabra ; ? @ser
+u10f0094: i.t.note ; i.small-fire @infierno ; i.scales~oro @moral ; p.senala.habito @exige ; p.mira~miedo @esperanza
+u10f0095: i.scales ; != @no ; i.t.sun-high~oro @religioso ; p.duda.barba.gafas @sé
 u10f0096: p.escribe.gafas ; i.t.eraser @parsimonia ; p.miraabajo.gafas @agnóstica
 u10f0097: p.brazoscruzados.gafas *1.1 ; cabeza(i.scales) @racional ; p.reza @piadoso | i.closed-doors~oro *1.3 @misterios ; i.padlock @vedados
 u10f0098 +: p.escribe ; i.easel @plástica ; i.heaven-gate @gloria ; r.dante @Divina
 u10f0099: p.reza ; p.duerme @reposar ; i.open-palm~oro *1.4 @confianza ; p.predica.tunica.pelo.barba @Cristo ; p.camina~alegre @vivir
 u10f0100 +: i.hand-of-god~oro *1.3 ; p.cae~sereno @abandonemos ; i.open-palm @seguros | i.sprout @vida ; i.wing-cloak @espíritu ; i.galaxy @universo
 u10f0101: i.open-book ; i.hourglass @siglos ; r.lutero @Lutero ; -> ; r.kant @Kant
-u10f0102: p.pensador ; nube(i.night-sky ; i.infinity)~oro @representarse ; p.escribe @intentarlo | i.t.robot~tacha @máquinas ; i.gears~apaga @pensar
+u10f0102: p.pensador ; nube(i.night-sky ; i.infinity)~oro @representarse ; p.escribe @intentarlo | i.megabot~tacha @máquinas ; i.gears~apaga @pensar
 u10f0103: i.book-pile *1.2 ; p.lee.habito @teología ; i.angel-wings @bienaventurados ; ? @disquisiciones
-u10f0104 +: p.alegre.halo~oro ; i.vitruvian-man @cuerpo ; i.invisible~apaga @cuerpo#2 ; i.wing-cloak @alma
+u10f0104 +: p.alegre.halo~oro ; i.vitruvian-man @cuerpo ; i.invisible~apaga @cuerpo#2 ; ? @alma
 u10f0105: p.pide ; marco(i.heaven-gate) @representación ; -> ; i.round-table *1.2 @espiritismo ; i.ghost-ally~oro~flota @espiritismo ; i.candle-holder @vitalidad
-u10f0106 +: p.pie ; -> @metempsicosis ; i.butterfly @trasmigración ; -> ; i.ringed-planet @astros | i.tombstone @muertas ; -> ; i.ground-sprout~oro @renacen
+u10f0106 +: p.pie ; -> @metempsicosis ; i.wing-cloak @trasmigración ; -> ; i.ringed-planet @astros | i.tombstone @muertas ; -> ; i.ground-sprout~oro @renacen
 u10f0107: p.empuja.gafas ; i.chest @ellas ; -> ; p.arrodilla @buscar ; i.open-chest @meollo ; i.gems~oro @permanente
 u10f0108: p.firme *1.2 ; i.large-paint-brush @concretar ; marco(i.sunrise)~oro *1.2 @vida
 u10f0109: p.piensa ; i.coffin ; -> @vida ; i.infinity~oro @fin ; ? @muerte
 u10f0110: i.wing-cloak~flota *1.3 ; ? ; i.muscular-torso~tacha @desencarnado
 u10f0111 +: i.invisible *1.2 ; ? @así
 u10f0112 +: i.candle-flame~flota~oro ; ? @pura ; i.vitruvian-man~apaga @organismo
-u10f0113: r.descartes ; cabeza(i.gears) @pensamiento ; vs ; i.cube @extensión | i.church @dogma ; i.butterfly~oro @inmortalidad
+u10f0113: r.descartes ; cabeza(i.gears) @pensamiento ; <-> ; i.cube @extensión | i.pope-crown @dogma ; i.t.infinity~oro @inmortalidad
 u10f0114: i.cube ; -> ; cabeza(i.candle-flame) @piensa ; vs ; cabeza(i.brain) @pensamiento ; -> ; i.stone-block~crece @materializa
 u10f0115: i.philosopher-bust ; i.chess-knight @ociosas ; i.discussion @discusiones | p.mira @darnos ; i.tombstone @posibilidad ; ? ; i.infinity~oro @inmortalidad
-u10f0116: p.escribe.gafas ; i.white-book @metafísica ; -> @explicar ; i.arch-bridge~oro *1.3 @realizarse ; corazon(i.infinity) @anhelo
-u10f0117: p.lucha.gafas ; i.brain @racional ; <-> @conflicto ; i.heart-organ~oro @vital ; p.lucha~espejo @perenne | i.food-chain @causa ; vs ; i.stone-block @sustancia
+u10f0116: p.escribe.gafas ; i.white-book @metafísica ; -> @explicar ; i.arch-bridge~oro *1.3 @realizarse ; corazon(i.t.infinity) @anhelo
+u10f0117: p.lucha.gafas ; i.brain @racional ; <-> @conflicto ; i.heart-organ~oro @vital ; p.lucha~espejo @perenne | i.pendulum-swing @causa ; <-> ; i.stone-block @sustancia
 u10f0118: p.pie ; i.infinity *1.2 @personal ; = @terrible ; i.crowned-skull~oro @negación ; p.tapaoidos~miedo @negación
-u10f0119: p.llora.falda.pelo @Calipso ; i.island *1.3 @consolarse ; i.drakkar~apaga @Ulises ; i.infinity~oro @inmortal | r.fenelon @Fenelón ; i.white-book @Telémaco
+u10f0119: p.llora.falda.pelo @Calipso ; i.island *1.3 @consolarse ; i.drakkar~apaga @Ulises ; i.t.infinity~oro @inmortal | r.fenelon @Fenelón ; i.white-book @Telémaco
 u10f0120: i.stone-throne ; p.encadenado.corona.barba~oro *1.2 @dioses ; i.devil-mask @demonios ; i.sacrificial-dagger~tacha @suicidarse
-u10f0121: p.camina.tunica.pelo.barba ; p.camina.tunica.barba @Pedro ; p.camina.tunica @Jacobo ; p.camina.tunica @Juan ; i.summits *1.3 @monte | i.sunbeams @trasfiguró ; p.predica.tunica.pelo.barba.halo~oro *1.3 @resplandeciente
+u10f0121: p.camina.tunica.pelo.barba ; p.camina.tunica.barba @Pedro ; p.camina.tunica @Jacobo ; p.camina.tunica @Juan ; i.summits *1.3 @monte | i.sun-radiations @trasfiguró ; p.predica.tunica.pelo.barba.halo~oro *1.3 @resplandeciente
 u10f0122 +: p.habla.tunica.barba ; i.stone-tablet @Moisés ; p.habla.tunica.barba~espejo @Elías ; i.small-fire @Elías ; p.arrodilla.tunica.barba @Pedro
 u10f0123: p.senala.tunica.barba ; i.camping-tent~oro @pabellones ; i.camping-tent @Moisés ; i.camping-tent @Elías ; i.empty-hourglass @eternizar
-u10f0124: i.mountaintop ; p.camina.tunica.pelo.barba~espejo @mandó ; i.silence @nadie | i.cave-entrance @resucitado ; -> ; i.sunrise~oro @muertos
+u10f0124: i.mountaintop ; p.camina.tunica.pelo.barba~espejo @mandó ; i.silenced @nadie | i.cave-entrance @resucitado ; -> ; i.sunrise~oro @muertos
 u10f0125: p.habla.tunica.barba ; ? @altercaban ; p.duda.tunica~espejo @resucitar ; p.piensa.tunica @entendían ; i.coffin~apaga @muertos
-u10f0126: p.predica.tunica.pelo.barba @Jesús ; p.arrodilla.tunica~espejo @padre ; p.yace~nino @chico ; i.unlit-candelabra @mudo | corazon(+ ; ?)~oro *1.2 @Creo
+u10f0126: p.predica.tunica.pelo.barba ; p.arrodilla.tunica~espejo @padre ; p.yace~nino @chico ; i.unlit-candelabra @mudo | corazon(+ ; ?)~oro *1.2 @Creo
 u10f0127 +: i.open-book ; t.Marcos_9
 u10f0128: p.duda.tunica ; p.piensa.tunica.barba @tres ; p.duda.tunica~espejo @apóstoles ; ? @entendían ; i.raise-zombie~apaga @resucitar
-u10f0129: p.habla.tunica.sombrero ; p.pie.falda.pelo @mujer ; i.ring @maridos ; i.ring ; i.ring ; ? | p.predica.tunica.pelo.barba @Mateo ; i.sun~oro @Dios ; i.graveyard~tacha @muertos ; p.salta @vivos
+u10f0129: p.habla.tunica.sombrero ; p.pie.falda.pelo @mujer ; i.ring @maridos ; i.ring ; i.ring ; ? | p.predica.tunica.pelo.barba @Mateo ; i.t.sun-high~oro @Dios ; i.graveyard~tacha @muertos ; p.salta @vivos
 u10f0130: p.pie ; nube(i.house ; i.fruit-tree)~oro *1.2 @vida ; = ; i.house @terrena ; i.fruit-tree @pasajera
-u10f0131: r.pablo @Pablo ; i.plant-seed @grano ; -> ; i.wheat~oro *1.2 @trigo | i.graveyard @resucitarán ; ? @muertos
+u10f0131: i.t.seedling ; r.pablo @Pablo ; i.plant-seed @grano ; -> ; i.wheat~oro *1.2 @trigo | i.graveyard @resucitarán ; ? @muertos
 u10f0132 +: i.wing-cloak ; i.vitruvian-man @cuerpo ; ? @vendrán
 u10f0133 +: i.scroll-quill ; t.I_Corintios_15 @Corintios
+u10f0134: p.alegre ; i.sunrise @Dios ; i.t.infinity @eternamente | i.wing-cloak~oro @alma ; i.finger-print @individual ; i.at-sea @perderse
+u10f0135 +: p.piensa ; i.dripping-honey @gozar ; i.t.sun-high @Dios
+u10f0136: i.pocket-watch ; != @oposición ; i.ouroboros~oro *1.2 @tiempo
+u10f0137: p.pie.halo ; i.cycle @no ; ? @vida
+u10f0138: i.frozen-block *1.2 ; p.duda~espejo @vive
+u10f0139 +: p.pie~nino ; -> ; p.camina @conserva ; -> ; p.camina.barba.baston @individualidad ; i.finger-print~oro @tiempo
+u10f0140: i.horizon-road ; r.cournot @Curnó ; i.cube~tacha @espacio ; i.sands-of-time~oro *1.2 @tiempo ; i.night-sky
+u10f0141: i.heaven-gate ; i.cycle @cambio ; r.swedenborg @Suédenborg | i.angel-wings~oro @ángeles ; i.dripping-honey @deleite ; i.empty-hourglass~apaga @perdería
+u10f0142 +: i.angel-wings ; = ; p.pie @hombres
+u10f0143 +: i.self-love~oro ; p.alegre @alteraciones ; -> ; p.abatido @estado ; p.llora.tunica.alas @entristecen
+u10f0144 +: r.swedenborg ; p.habla.sombrero @habló ; p.miraabajo.tunica.alas~espejo @tristes ; i.white-book @celo
+u10f0145: p.firme ; i.frozen-block~tacha @imposible ; i.t.wave-sine~oro @cambio | i.ground-sprout @crecimiento ; i.falling-leaf @mengua ; p.llora @tristeza ; p.salta @alegría ; i.charm @amor ; i.broken-heart @odio
+u10f0146: p.pensador ; cabeza(i.t.infinity)~tacha @impensable ; p.duerme.halo~alegre @felicidad ; i.t.eye~oro *1.2 @visión ; i.t.sun-high @beatífica
+u10f0147: p.duda ; i.t.eye~oro *1.4 @visión ; ?
+u10f0148 +: i.binoculars ; p.mira~oro @visión ; != ; p.martilla~apaga @acción ; i.armchair @pasivo
+u10f0149: i.t.eye ; -> ; cabeza(i.candle-light~apaga) @conciencia ; ? @conciencia
+u10f0150: p.reza.halo ; r.bossuet @Bosué ; p.reza.halo~apaga @siente ; -> ; i.sunbeams~oro *1.4 @Dios ; i.vortex @abismado
+u10f0151 +: i.t.shadow~apaga ; p.cae.halo~sereno @fuera ; i.lasso @sujeto ; i.waterfall~oro @fuente ; i.smitten @dicha
+u10f0152: r.bossuet ; <-> ; i.meditation~apaga *1.2 @antiquietista
+u10f0153: i.t.eye ; -> ; i.concentration-orb~oro *1.3 @absorción
+u10f0154: p.alegre.halo ; i.sunbeams @Dios ; i.mirror-mirror~tacha @sí ; i.family-tree~apaga @acordarse | i.candle-flame~apaga @conciencia ; p.cae.tunica~sereno~sube~oro @éxtasis ; t.ἔκστασις @ékstasis ; p.pie~apaga @fuera
+u10f0155: p.arrodilla.habito ; i.wing-cloak~sube~oro @éxtasis ; i.quill-ink @describen
+u10f0156: i.t.eye ; -> @muere ; i.sun @Dios#2 ; = ; i.tombstone~oro @muerte | i.scroll-unfurled @Jueces ; p.duerme~apaga @desfallecimiento ; ? @personalidad
+u10f0157: r.teresa ; i.open-book @Vida ; p.reza.habito.capucha @oración ; -> | p.cae.habito~sereno~sube @éxtasis ; i.fluffy-cloud @nube ; i.eagle-emblem~oro *1.3 @águila
+u10f0158 +: p.cae.habito~sereno~sube ; i.uncertainty @dónde ; i.dripping-honey @deleite ; cabeza(i.candle-light)~oro @conciencia
+u10f0159: i.hand-of-god~oro ; p.cae.tunica~sereno~sube @alma ; + @cuerpo ; i.vitruvian-man @cuerpo ; i.rock @tierra
+u10f0160: i.wing-cloak ; i.big-wave~oro *1.4 @engolfa#2 ; i.fist @voluntad ; + ; i.brain~apaga @inteligencia
+u10f0161: i.t.eye~tacha ; i.linked-rings~oro @unión ; i.brain~apaga @entendimiento | p.duerme @dormido ; nube(i.night-sky) @soñado ; p.sentado~sereno @despertar
+u10f0162: i.dove~oro~flota *1.4 ; i.feather~flota @deleitoso ; i.t.volume-3 @ruido
+u10f0163: i.dove~flota ; cabeza(i.candle-light)~oro @conciencia ; <-> @distinto ; i.sun-cloud @Dios
+u10f0164: r.teresa ; i.stairs *1.3 @sube ; p.predica.tunica.pelo.barba~oro *1.3 @Cristo | p.abraza.habito @humano ; != ; nube(i.t.triangle)~apaga @idea
+u10f0165: i.open-book ; i.look-at @vista ; i.heaven-gate @cielo
+u10f0166 +: p.alegre.halo ; p.salta.halo @glorificados ; p.predica.tunica.pelo.barba~oro *1.3 @Jesucristo ; p.arrodilla.habito.capucha~espejo @Señor
+u10f0167: r.teresa ; i.t.eye~tacha @ojos ; i.third-eye~oro *1.2 @alma
+u10f0168: p.mira.halo ; i.t.sun @Dios ; -> ; circulo(i.world ; i.fruit-tree ; p.salta)~oro *1.3 @todo ; i.expanded-rays @abarca
+u10f0169: circulo(i.world)~oro ; r.boehme @Béme
+u10f0170: r.teresa ; i.castle *1.2 @Moradas ; cabeza(p.reza)~oro @centro ; i.t.sun-high @Dios
+u10f0171: i.wing-cloak ; = @cosa ; i.sun @Dios | i.candle-light @velas ; + @juntasen ; i.candle-light @extremo ; -> ; i.small-fire~oro *1.2 @luz#2
+u10f0172 +: i.candle-light ; <-> @apartar ; i.candle-light @quedar
+u10f0173: i.raining ; -> ; i.river~oro *1.4 @río ; i.droplet-splash @agua#2 ; i.t.scissors~tacha @dividir ; i.water-drop~cae @cayó
+u10f0174 +: i.river *.9 ; -> ; i.at-sea~oro *1.3 @mar | i.t.window @ventanas ; + ; i.t.window @luz ; -> @dividida ; i.sun-radiations @luz#2
+u10f0175: r.teresa ; <-> ; p.sentado.habito.barba @Molinos ; i.t.volume-3 @silencio#2 | cabeza(i.nothing-to-say)~oro @pensamiento
+u10f0176 +: i.open-book ; t.Guía_espiritual
+u10f0177: i.plain-circle ; -> @camino ; i.stairs @alto ; p.alegre.habito~oro @ánimo ; ? @reformado
+u10f0178 +: i.open-book ; t.Guía_XX @veinte
+u10f0179: r.amiel @Amiel ; p.escribe @usara ; i.quill-ink @palabra ; t.nada~oro *2 @nada ; i.white-book @Diario ; t.rien~apaga @lengua ; t.nichts~apaga @otra
+u10f0180: p.lee ; r.teresa @doctora ; i.dripping-honey @sensitivo ; corazon(i.candle-light)~oro @conciencia
+u10f0181 +: p.arrodilla.habito ; -> ; i.sun-cloud @Dios ; -> @absorberlo ; p.alegre.halo~oro @divinidad
+u10f0182: p.mira ; i.t.eye @visión ; i.t.sun-high *1.2 @Dios | i.invisible~apaga @aniquilamiento ; vs ; p.sentado~triste @tedio ; i.sleepy @prolongado
+u10f0183: p.habla ; i.duality-mask @satíricas ; p.alegre~espejo @irreverencia ; p.tapaoidos.habito @impiedad
+u10f0184 +: i.heaven-gate~oro *1.3 ; p.sentado.halo~triste @morada ; p.duerme.halo @aburrimiento ; i.t.zzz @aburrimiento
+u10f0185: p.senala.sombrero ; i.trash-can @desdeñar ; <- ; i.heart-inside~oro @naturales ; p.predica.habito~espejo @denigrarlos
+u10f0186: p.sentado~triste ; ? @cuenta ; cabeza(i.candle-light) @placer ; -> ; cabeza(i.small-fire)~oro *1.2 @conciencia
+u10f0187: i.locked-chest~apaga ; != ; p.lee~nino~alegre @aprender ; i.sprout~oro @aprender
+u10f0188 +: i.light-bulb ; -> ; i.light-bulb~apaga @olvidarla ; i.cave-entrance~apaga @inconsciente
+u10f0189: p.salta ; i.magnifying-glass @aprender ; i.gift-of-knowledge~oro *1.2 @conocimiento ; i.divergence @diferenciación
+u10f0190: p.escribe.gafas ; t.Lessing @Lésing ; p.corre @citado ; i.archery-target~apaga
+u10f0191: p.camina.barba.baston ; i.conqueror @Balboa ; i.summits *1.4 @cumbre | i.at-sea @dieron ; p.arrodilla.barba~oro @rodillas ; i.at-sea @Océanos
+u10f0192 +: p.reza.barba~alegre ; i.sun-cloud @Dios ; i.tombstone~tacha @morir ; i.waves @maravilla
+u10f0193: p.sentado.barba ; i.at-sea @quedado ; i.cobweb @pronto ; i.at-sea~apaga @dejado ; p.sentado.barba~triste @placer
+u10f0194 +: i.spyglass ; i.treasure-map~oro *1.2 @descubrimiento
+u10f0195: p.mira ; i.sun~crece *1.5 @Verdad ; p.cae.gafas~miedo @resistiría
+u10f0196 +: p.trepa ; i.stairs~oro *1.3 @continuo ; i.old-lantern @aprender ; -> ; i.stairs @esfuerzo ; cabeza(i.lantern-flame)~late @conciencia
+u10f0197: i.meditation *1.2 ; i.t.eye @pleno ; i.lotus~oro *1.2 @nirvana ; i.t.blur~apaga @nirvana
+u10f0198 +: i.smoking-orb ; -> @disipación ; i.sun-radiations @Dios ; cabeza(i.candle-light~apaga) @inconsciencia ; i.flint-spark~tacha @choque ; i.t.equal @actividad
+u10f0199: i.linked-rings ; -> @destruye ; p.pide~apaga @destruye ; i.heart-wings~oro~cae @anhelo
+u10f0200: p.pie ; -> ; i.sunbeams @Dios ; <-> @absorberle ; i.t.sun @absorberle ; -> ; corazon(p.pie)~oro @sí
+u10f0201: i.river ; -> ; i.at-sea @mar ; vs @mar#2 ; i.at-sea @mar#2 ; -> ; i.river~oro @arroyico#2
+u10f0202 +: i.t.equal *1.2 ; p.duda
+u10f0203: p.manocorazon ; i.wavy-chains~oro *1.2 @continuidad ; i.breaking-chain~tacha @romper ; i.film-strip @recuerdos
+u10f0204 +: i.finger-print~oro ; p.camina @vayamos ; -> ; i.sun-radiations @absorbiéndonos ; i.gems @enriqueciéndole
+u10f0205: p.sentado.barba.baston @ochenta ; i.wavy-chains @encadenamiento ; p.corre~nino @ocho ; nube(p.salta~nino) @acuerda
+u10f0206: p.manocorazon ; ? @problema ; i.sunrise~oro *1.2 @Dios ; <- ; i.galaxy @Universo ; p.pie @humana
+u10f0207: p.piensa ; i.archery-target~oro *1.3 @finalidad ; ?
+u10f0208: p.pie~nino ; globo(?) @por ; globo(? ; ?) @qué#2 ; -> ; i.matryoshka-dolls~oro *1.3 @cabe#2 ; i.path-distance @para
+u10f0209: i.sun-cloud~oro *1.3 ; -> ; ? @para ; p.duda @Dios#2
+u10f0210 +: i.return-arrow ; i.t.sun-high @mismo
+u10f0211: p.brazoscruzados ; cabeza(i.candle-light)~oro @conciencia ; = ; cabeza(i.candle-light~apaga) @conciencia#2 ; p.duda~espejo
+u10f0212: p.piensa.tunica.barba ; r.plotino @Plotino ; i.scroll-quill @Enéadas ; i.world @mundo ; = ; i.wing-cloak~oro @alma ; ?
+u10f0213 +: i.back-forth ; t.διὰ_τί @diá ; -> ; i.bullseye~oro @para
+u10f0214: p.mira~apaga ; <- @fuera ; p.pie~apaga @mismo ; i.telescope @objetiva ; i.android-mask @inhumana ; -> ; i.archery-target~apaga~oro *1.2 @inasequible ; ? @absurdo
+u10f0215: p.duda ; i.archery-target~tacha @finalidad
+u10f0216: i.galaxy ; -> @destinado ; i.finish-line~tacha @finalidad ; i.scales @lógica ; p.duda.gafas~espejo @sobrehumana
+u10f0217: cabeza(i.gears) ; i.orrery~oro *1.3 @existir ; i.falling-leaf~cae @pasando
+u10f0218: p.mira~apaga ; i.telescope @fuera ; <-> | p.manocorazon @vive ; p.llora @sufre ; p.pide @anhela ; i.half-dead~oro *1.3 @vida
+u10f0219: p.camina.vela *1.2 ; -> ; i.mirror-mirror~oro *1.3 @mismo
+u10f0220: p.pie ; i.mirror-mirror ; = @encuentra ; i.plain-circle~oro~apaga *1.2 @nada ; p.abatido
+u10f0221: p.camina ; i.maze @buscándose ; -> ; i.self-love @mismo ; p.llora~oro @desgraciado ; r.bossuet @Bosué | i.white-book ; t.Bossuet @treté
+u10f0222: p.camina.vela ; i.mirror-mirror @mismo ; <- @empieza ; i.greek-temple @conócete ; t.γνῶθι_σαυτόν~oro @conócete
+u10f0223: r.carlyle @Carláil ; i.white-book @past ; p.predica.barba @evangelio | p.martilla~oro *1.2 @obra ; i.anvil @obra ; i.check-mark @cúmplela
+u10f0224: i.greek-temple ; p.miraabajo @mismo ; t.γνῶθι~oro *1.2 @Conócete
+u10f0225 +: p.sentado~triste ; i.maze~oro *1.2 @tuyo ; p.lucha @atormentado ; i.locked-door *1.2 @conocerlo
+u10f0226: p.habla.barba ; i.mirror-mirror~tacha @conocerte ; i.finger-print~apaga @inconocible | p.martilla @hazlo ; p.lucha.barba~oro *1.2 @Hércules ; i.lion *1.2 @Hércules
+u10f0227 +: i.thumb-up
+u10f0228: p.martilla ; i.sand-castle~oro *1.2 @haga ; <- ; i.big-wave *1.2 @perderá
+u10f0229 +: i.sand-castle~apaga ; p.duda @qué
+u10f0230: p.siembra ; i.plow @obra ; i.wheat @obra#2 ; i.mirror-mirror~tacha @mí ; -> ; corazon(i.t.sun)~oro *1.2 @Dios
+u10f0231: corazon(i.t.sun) ; ? *1.3 @qué
+u10f0232: p.arrodilla ; i.nested-hearts~oro @mí ; -> ; i.sunrise @Dios | i.life-in-the-balance @más ; i.self-love @mismo
+u10f0233: i.tombstone ; -> ; p.camina~oro @viviendo ; i.house @vida ; i.fruit-tree @mortal | i.bandaged~tacha @males ; i.cobweb~tacha @tedio ; i.coffin~tacha @muerte
+u10f0234: r.seneca @Séneca ; i.scroll-quill @Consolación ; p.llora.falda @Marcia ; i.cycle~oro *1.2 @volver
+u10f0235: p.arrodilla.barba @Job ; i.bandaged @pedía ; -> ; i.sun~oro @Dios ; i.vitruvian-man @carne ; i.spectre~tacha @espíritu
+u10f0236: i.ouroboros~oro *1.3 ; r.nietzsche @Níche ; i.drama-masks @cómica ; p.pide @hambriento ; i.meal @hambriento ; i.t.infinity @inmortalidad
+u10f0237: p.mira.halo ; i.t.eye @visión ; i.pope-crown @católica ; -> ; i.drowning @anegar ; i.candle-holder~oro @conciencia
+u10f0238: p.duerme *1.2 ; nube(i.fluffy-cloud ; ?)~oro *1.2 @soñamos
+u10f0239: p.brazoscruzados ; i.person-in-bed @vida ; i.t.infinity @eterna ; ?
+u10f0240: i.clockwork ; p.pensador~apaga @sin ; != ; p.manocorazon @sentirse ; cabeza(i.candle-holder)~oro @serse
+u10f0241: i.t.infinity ; = ; i.candle-holder @conciencia ; p.mira ; -> @ver ; i.sun @Dios | i.mirror-mirror @viéndose ; p.pie~espejo ; <-> @distinto ; i.sun-cloud~oro @Él
+u10f0242: p.duerme ; i.heart-beats~late @vive ; i.unlit-candelabra @conciencia ; i.person-in-bed @sueño ; i.t.infinity~tacha @eterno ; p.huye @nadie
+u10f0243: p.senala.falda.pelo.corona ; i.cauldron @Circe ; p.camina.tunica.barba.casco @Ulises ; -> ; i.crypt-entrance *1.3 @muertos ; p.sentado.tunica.barba.baston~oro @Tiresias
+u10f0244 +: p.pie.tunica~apaga~tiembla ; p.camina.tunica~apaga~tiembla @muertos ; cabeza(i.candle-holder)~oro @sentido ; p.cae.tunica~apaga~tiembla @sombras ; r.homero @Odisea
+u10f0245: p.pie.tunica~apaga ; p.pie.tunica~apaga @Tiresias ; != ; p.conquista @vencieron ; i.skull-crossed-bones~oro @muerte ; ?
+u10f0246 +: p.camina.tunica~apaga~tiembla ; i.maze~apaga @errar ; ? @sentido
+u10f0247: p.camina ; i.house @terrena ; -> ; i.heaven-gate @otra ; = @respecto | p.duerme @sueño ; -> ; i.sunrise~oro @vigilia
+u10f0248: p.duerme ; nube(p.camina ; i.house)~oro @vida ; -> ; i.tombstone @muerte ; p.salta @despertar
+u10f0249 +: i.open-gate *1.2 ; ? @qué
+u10f0250: nube(i.world ; p.pie)~oro *1.6 ; i.sun-cloud @Dios ; -> ; i.sunrise @despertara
+u10f0251 +: nube(i.world~apaga) *1.2 ; ? @ensueño
+u10f0252: r.aristoteles @Aristóteles ; i.scroll-unfurled @Ética ; p.mira.tunica.barba~oro @contemplativa ; t.βίος_θεωρητικός @bíos | cabeza(i.t.eye) @racionalistas ; = ; i.trophy-cup @dicha
+u10f0253: p.mira.halo ; i.t.eye @visión ; i.t.sun @Dios ; <- @origen ; i.brain @racionalista ; cabeza(i.t.triangle)~oro @idea ; r.aristoteles @aristotelismo
+u10f0254: i.t.eye ; + ; i.grapes~oro @delectación ; i.scales~tacha @racional ; p.manocorazon @sintiéndose ; <-> @distinto ; i.sun-cloud @Dios
+u10f0255: r.tomas @Tomás ; p.pie.habito.barba @teólogo ; i.pencil-ruler @racionalizar ; corazon(i.crucifix)~oro @sentimiento
+u10f0256 +: i.book-cover @Summa ; i.wine-glass~oro @delectación ; = ; p.alegre @felicidad
+u10f0257: p.corre ; -> ; i.meal @apetito ; p.sentado~alegre @descansa ; i.fruit-tree @conseguido | i.trophy-cup~oro @sumo ; + @felicidad#2 ; i.grapes @delectación#2
+u10f0258: p.duerme *1.2 ; i.wine-glass~apaga @delectación ; ? @descansa
+u10f0259 +: i.person-in-bed ; = @dormir ; i.unlit-candelabra~oro @conciencia
+u10f0260: i.t.eye ; i.t.sun @Dios ; -> ; i.dripping-honey~oro @delectación
+u10f0261 +: p.pie ; <-> @distinta ; i.sun-cloud @Dios ; ?
+u10f0262: p.sentado.libro ; i.gears @intelecto ; <- ; i.wine-glass~oro @conforta ; r.tomas @luego
+u10f0263: p.senala ; i.light-bulb @está
+u10f0264 +: ? ; p.abatido @dicha
+u10f0265: i.grapes ; <-> @dolor ; i.crown-of-thorns @dolor ; i.muscular-torso @material | i.wing-cloak @alma ; i.linked-rings~oro @unida ; i.vitruvian-man @cuerpo
+u10f0266: i.invisible ; ? @cómo ; i.grapes~apaga @deleite
+u10f0267: i.wing-cloak~apaga ; != ; i.t.infinity @inmortalidad#2 ; p.pie.halo~oro @periespíritu ; i.t.infinity @verdadera
+u10f0268: p.pide ; i.house @vida ; p.martilla @carne ; p.llora @dolor ; p.grita @maldecimos ; i.sands-of-time~oro *1.2 @acaba
+u10f0269: p.miraabajo ; i.exit-door~tacha @quitarían ; p.camina @seguridad ; -> ; i.world @tierra ; i.t.infinity~oro @nunca
+u10f0270: p.miraabajo *1.2 ; i.pocket-watch @esperar ; i.tombstone~apaga @morirse
+u10f0271: r.dante ; i.stairs *1.2 @visión ; i.sun-radiations~oro @Dios | p.duerme @soñando ; nube(i.sparkles) @sueño ; -> ; i.heartburn @pasión
+u10f0272 +: i.t.eye~apaga ; -> @destila ; i.heart-drop~oro *1.2 @corazón ; i.honey-jar @dulce
+u10f0273: r.dante ; i.t.eye~apaga @visióne ; i.dripping-honey~oro @distíla
+u10f0274 +: i.heart-drop~oro *1.4 ; i.droplets~cae @dólche
+u10f0275: i.t.sun *1.2 ; -> ; i.snowing @nieve ; i.melting-ice-cube~oro @sol
+u10f0276: i.snowman *1.3 ; i.t.sun~oro *1.3 @sol ; i.water-splash @disiyíla
+u10f0277: i.t.eye~apaga~sube ; i.brain~apaga @intelectual ; -> ; i.heartburn~oro *1.2 @deleite ; i.muscular-torso @corporal
+u10f0278: p.baila ; i.grapes @deleite ; i.wine-glass @deleite ; + @espiritual ; i.third-eye @visión ; p.alegre~oro @apetecemos
+u10f0279: i.brain ; -> ; i.at-sea @anegarse ; p.sentado~triste @satisfacer ; r.spinoza *1.2 @Spinoza
+u10f0280 +: i.white-book @Ética ; i.t.triangle @proposiciones ; i.sun~oro @Dios ; i.self-love @ama ; i.t.infinity @infinito
+u10f0281: cabeza(i.candle-holder) ; -> ; i.sun~oro *1.2 @Dios ; <-> @mismo ; i.self-love @ama
+u10f0282 +: i.galaxy~apaga ; -> ; cabeza(i.sparkles)~oro @mente ; i.ouroboros @eternidad
+u10f0283 +: i.nested-hearts~oro *1.3 ; p.pide @mente ; i.sun-cloud @Dios
+u10f0284: i.closed-doors ; i.white-book @libro ; i.crown @corona ; i.tear-tracks~oro @tragedia ; r.spinoza @Ética
+u10f0285 +: i.trophy-cup~tacha @premio ; p.da~oro @virtud#2 ; = ; p.alegre @gozamos | p.empuja @comprimir ; i.lion @apetitos ; p.sentado~sereno @gozar ; i.lion~apaga @comprimirlos
+u10f0286: cabeza(i.charm) *1.5
+u10f0287: corazon(i.brain)~oro *1.3
+u10f0288 +: p.duda ; i.brain @amor ; + ; i.smitten @intelectual
+u10f0289: i.lips ; i.palette @rojo ; vs ; i.trumpet @sonido ; i.lemon @amargo ; vs ; i.rose @aromático | i.t.triangle @triángulo ; i.cupidon-arrow @enamorado ; i.t.oval @elipse ; i.angry-eyes @encolerizada ; -> ; i.drama-masks~oro @trágica
+u10f0290: i.drama-masks ; i.heart-organ~oro @corazón ; globo(i.scales) @razones
+u10f0291: corazon(i.scales)~oro *1.3
+u10f0292 +: cabeza(i.lovers) *1.2
+u10f0293: cabeza(i.grapes) *1.2
+u10f0294 +: i.wine-glass ; + ; i.gears @deleitosa
+u10f0295: i.drama-masks ; p.llora @tragedia#2 ; p.tapaoidos~grito~oro *1.3 @tragedia#3
+u10f0296: p.lee~alegre ; i.shining-heart~oro @amor ; i.light-bulb @entender ; r.aristoteles @Aristóteles ; i.telescope @contemplativa
+u10f0297 +: p.abraza ; i.book-aura @comprender ; i.t.eye @visión ; -> ; i.puzzle~oro *1.2 @total
+u10f0298: i.burning-passion *1.3 ; -> ; i.magnifying-glass~oro @curiosidad ; ?
+u10f0299: p.pide.falda.pelo ; i.shiny-apple~oro @fruto ; i.fruit-tree *1.4 @árbol ; i.temptation @mal ; p.pide.barba~espejo @padres | p.cae @dioses ; p.cae.pelo @dioses ; i.enlightenment @ciencia#2
+u10f0300: p.mira ; i.sun-radiations @Dios ; = @decir ; circulo(i.galaxy) @Universo ; -> ; i.heartburn~apaga~oro *1.2 @apagaría ; ? @anhelo
+u10f0301: p.brazoscruzados.sombrero @groseros ; i.meal @satisfacer | p.pie~nino @goce ; -> ; p.firme @hombre ; -> ; p.conquista.halo~oro *1.2 @dios ; cabeza(i.small-fire) @conciencia
+u10f0302: cabeza(i.charm) ; r.platon @platónico ; -> ; p.conquista @dominar ; i.open-chest~oro @poseer
+u10f0303 +: p.lee ; i.key~oro *1.2 @conocimiento ; i.locked-chest @conoce ; i.open-treasure-chest @posee
+u10f0304: p.mira ; i.linked-rings~oro @une ; i.world @conocido
+u10f0305: p.mira~alegre ; i.look-at @contemplo ; p.pie.falda.pelo~espejo @hago ; i.charm~oro @contemplarte ; t.te_contemplo @fórmula
+u10f0306: p.trepa ; i.t.sun-high @Dios ; -> ; p.abraza ; i.sunrise~oro @poseerlo
+u10f0307 +: p.pie.halo~oro *1.2 ; i.sun-radiations @Dios#2
+u10f0308: i.book-pile ; t.Brunhes @Brin ; i.battery-25 @degradasión | p.habla.sombrero @Saró ; -> ; p.escribe.gafas @contado
+u10f0309 +: p.camina.habito @Gratrí ; p.camina.gafas~oro @Coshí ; r.cauchy @matemático ; i.park-bench @jardines ; i.discussion @departiendo ; i.t.math @matemático
+u10f0310: p.alegre.halo ; i.enlightenment~oro @verdades ; i.theater-curtains @velo | p.trepa @trabajosamente ; i.stairs @trabajosamente ; i.world @mundo
+u10f0311: r.cauchy ; i.light-projector @reflexión ; i.mirror-mirror @luz ; p.habla.habito @Gratrí | i.prism~oro *1.3 @goces ; i.secret-book @secreto ; i.unlocking @luz#2
+u10f0312: r.cauchy @Coshí ; p.brazoscruzados.gafas ; i.t.prism-light @saber ; i.check-mark @sabía
+u10f0313 +: p.escribe.gafas ; cabeza(i.prism) @inteligencia ; i.mirror-mirror @reflexión | i.gears~oro @teoría ; i.t.prism-light @fenómeno
+u10f0314: p.reza.gafas ; i.hand-of-god @hacer ; <- @hacer#2 ; i.t.math~oro *1.2 @mejor
+u10f0315: i.open-book *1.2 ; i.split-arrows @dos ; p.piensa @interesan
+u10f0316: p.lee.birrete ; cabeza(i.shining-heart)~oro @contemplación ; i.burning-passion @pasión | p.senala.gafas @otra ; i.orrery *1.2 @explicación ; i.big-gear @mecanicista
+u10f0317: cabeza(i.big-gear) ; t.0~tacha *2 @crea ; i.hole~tacha @pierde ; i.recycle~oro *1.2 @trasforma | i.water-mill @conservación ; i.light-bulb @energía
+u10f0318 +: p.empuja ; i.steam-locomotive~oro *1.3 @utilizable ; -> ; i.steam~apaga @disipa ; i.heat-haze~apaga @calor | i.battery-25 @degrada ; i.t.grid-dots @homogéneo
+u10f0319: i.t.grid-dots ; <-> ; i.palette~oro @diferencial | i.grapes @cualitativo ; i.t.equal~apaga @cantidad ; i.invisible~apaga @existiese
+u10f0320: circulo(i.galaxy) *1.1 ; -> ; i.t.trending-down @camina ; i.fruit-tree @organismos ; p.empuja~oro~espejo @hombre
+u10f0321 +: i.waves ; -> ; i.t.grid-dots~apaga @homogeneidad ; i.white-book ; t.Brunhes @Brin
+u10f0322: i.concentration-orb~oro ; i.contract @concentrarse ; <-> ; i.expand @energía ; i.dust-cloud @difundirse
+u10f0323: p.piensa ; i.linked-rings @relación ; i.tombstone @problema ; -> ; i.sprout~oro @problema ; ?
+u10f0324: i.microscope ; i.orrery @filosofía ; -> ; i.t.grid-dots~apaga @estabilidad | <-> @ensueño ; nube(i.sunrise ; p.abraza)~oro *1.3 @místico ; t.apocatástasis @apocatástasis ; ?
+u10f0325: i.exploding-planet~apaga *1.4 ; -> ; p.conquista.halo @triunfo ; i.wing-cloak~sube @espíritu ; i.sunbeams~oro *1.6 @Dios ; ?

@@ -39,7 +39,7 @@ def linea(f):
     R.sort(key=lambda p: min(z[1] for z in p)); return k, dict(w=W, h=H, p=R)
 if __name__ == "__main__":
     from multiprocessing import Pool
-    J = json.load(open(sys.argv[1] + "/licencias.json")); F = [f for f in sorted(glob.glob(sys.argv[1] + "/*.jpg")) if J[os.path.basename(f)[:-4]]["usable"]]
+    J = json.load(open(sys.argv[1] + "/licencias.json")); F = [f for f in sorted(glob.glob(sys.argv[1] + "/*.jpg")) if J.get(os.path.basename(f)[:-4], {}).get("usable")]
     with Pool() as p: R = {k: v for k, v in p.map(linea, F) if v}
     json.dump(R, open("unamuno/retratos.json", "w"), separators=(",", ":")); print(len(R), "retratos", os.path.getsize("unamuno/retratos.json") // 1024, "KB")
     if len(sys.argv) > 2:
