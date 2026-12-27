@@ -222,6 +222,10 @@ class Capitulo:
         ad = np.minimum(np.arange(n) + 10, n - 1); tope = np.full(n, 2.6); wn = np.full(n, 4.4)
         for v_ in s.V:   # a una frase corta hay que llegar antes
             if v_["fin"] - v_["ini"] < 1.9: a, b = max(0, int((v_["ini"] - .5) * 30)), int((v_["ini"] + .7) * 30); tope[a:b] = 4.2; wn[a:b] = 6.4
+        for u_, v_ in zip(s.V, s.V[1:]):   # y si la lámina siguiente queda lejos, la cámara corre según la distancia
+            if v_["par"] == u_["par"] or v_["fin"] - v_["ini"] > 5: continue
+            m = (s.kt >= v_["ini"]) & (s.kt <= v_["fin"] + .5); D = math.hypot(v_["x"] - u_["x"], v_["y"] - u_["y"]) / math.exp(s.kv[m, 2].min() if m.any() else 5.); q = min(14., D / .6)
+            if q > 2.6: a, b = max(0, int((v_["ini"] - .6) * 30)), int((v_["ini"] + .9) * 30); tope[a:b] = np.maximum(tope[a:b], q); wn[a:b] = np.maximum(wn[a:b], 7.)
         for i in range(n): w = wn[i]; a = w * w * (obj[ad[i]] - x) - 2 * w * v; v = v + a / 30; q = math.hypot(v[0], v[1]) / math.exp(x[2]); v[:2] *= min(1., tope[i] / max(q, 1e-9)); x = x + v / 30; pos[i] = x
         s.cam = pos
     # ---------- dibujo ----------
