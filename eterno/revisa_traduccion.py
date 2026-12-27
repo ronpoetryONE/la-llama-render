@@ -16,5 +16,5 @@ for m in re.finditer(r"[\"“”‘’]|\b(vosotros|vuestr\w+|os)\b|\d+|\b(the|a
 S = [s for s in re.split(r"(?<=[.!?…»])\s+(?=[A-ZÁÉÍÓÚ¿¡«])", t)]
 for s in S:
     if len(re.findall(r"\w{3,}mente\b", s)) > 2: mal.append("muchos -mente: " + s[:90])
-print(f"unidad {n}: {len(B)} párrafos, {len(' '.join(A).split())} -> {w} palabras, frase más larga {max(len(s.split()) for s in S)}, «ser» pasivo {len(re.findall(r'\\b(fue|fueron|era|eran|es|son|sido) \\w+[ai]d[oa]s?\\b', t))}, -mente {len(re.findall(r'\\w{3,}mente\\b', t))}, su/sus {len(re.findall(r'\\bsus?\\b', t))}")
+print(f"unidad {n}: {len(B)} párrafos, {len(' '.join(A).split())} -> {w} palabras, frase más larga {max(len(s.split()) for s in S)}, «ser» pasivo {len(re.findall(r'\b(fue|fueron|era|eran|es|son|sido) \w+[ai]d[oa]s?\b', t))}, -mente {len(re.findall(r'\w{3,}mente\b', t))}, su/sus {len(re.findall(r'\bsus?\b', t))}")
 print("\n".join(mal[:40])); print("APROBADO" if not mal else f"{len(mal)} avisos")
