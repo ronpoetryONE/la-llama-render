@@ -208,7 +208,7 @@ u06f0204 +: i.wind-slap ; nube(?)~oro @poderes ; p.escribe.tunica @inventa
 u06f0205: r.pablo ; i.star-altar *1.3 @altar ; ?~oro *1.3 @desconocido
 u06f0206: i.heavy-lightning ; ? @dioses#1 ; i.trident @dioses#2 ; ? ; i.lyre @desconocidos ; ?~oro
 u06f0207: r.pablo *1.1 ; i.earth-crack @ruptura ; p.predica.tunica.barba @anunció ; i.sun~oro *1.4 @adorado ; p.arrodilla.tunica~espejo @saberlo
-u06f0208: p.senala.gafas ; i.greek-temple @paganismo ; -> ; i.acorn~oro @resumirse
+u06f0208: p.senala.gafas ; i.greek-temple @sustancia ; i.acorn~oro @paganismo
 u06f0209: p.trepa.tunica ; i.ladder @alcanzar ; nube(i.elven-castle) @imaginación ; i.sunbeams~oro *1.2 @divina | cabeza(i.gears)~apaga @razón ; i.hand~tacha @frena
 u06f0210: p.pensador.tunica.barba ; cabeza(i.gears) @razón ; i.brick-wall~oro @separado ; p.reza.tunica~espejo @religión ; i.greek-temple @civilizaciones
 u06f0211: i.castle-ruins ; p.piensa.tunica.barba @neoplatónicos ; p.sentado.tunica.barba @brahmanes ; i.lotus | i.totem-mask @racionalizarlos ; -> ; i.puppet~oro @alegorizarlos
