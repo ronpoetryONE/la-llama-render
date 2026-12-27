@@ -13,7 +13,7 @@ def piano(m):   # piano de fieltro
 @functools.lru_cache(None)
 def cuerda(m, d):   # cuerdas graves, con ataque lento
     t = np.arange(int(d * SR)) / SR; f = hz(m); x = sum(np.sin(6.2832 * f * z * k * t + .9 * np.sin(6.2832 * 4.6 * t + k) * .06 * k) / k ** 1.7 for z in (.9985, 1.0016) for k in range(1, 6)); e = np.minimum(1, t / (d * .38)) * np.minimum(1, (d - t) / (d * .42)); return (x * np.sin(np.pi / 2 * np.clip(e, 0, 1)) ** 2).astype("float32") * .07
-TON = [50, 45, 52, 48, 43, 47, 53, 50, 55, 46, 48, 50][n - 1]; MODO = [(0, 2, 3, 5, 7, 9, 10), (0, 2, 3, 5, 7, 8, 10), (0, 2, 4, 5, 7, 9, 11), (0, 1, 3, 5, 7, 8, 10), (0, 2, 4, 5, 7, 9, 10)]; t = .4; sec = 0
+TON = [50, 45, 52, 48, 43, 47, 53, 50, 55, 46, 48, 50, 45, 52, 47, 50][n - 1]; MODO = [(0, 2, 3, 5, 7, 9, 10), (0, 2, 3, 5, 7, 8, 10), (0, 2, 4, 5, 7, 9, 11), (0, 1, 3, 5, 7, 8, 10), (0, 2, 4, 5, 7, 9, 10)]; t = .4; sec = 0
 gra = lambda M_, g: TON + 12 * (g // 7) + M_[g % 7]
 while t < D - 9:   # secciones de 4 a 6 minutos, cada una con su modo, densidad y un respiro de silencio
     mo = MODO[(n + sec * 2) % (5 if sec % 3 == 2 else 4)]; lar = min(D - 6 - t, G.uniform(230, 350)); fin = t + lar; den = [.5, .8, .35, .65][sec % 4]; ac = [[0, 3, 4, 0], [0, 5, 2, 4], [0, 2, 5, 3], [0, 6, 3, 4]][(n + sec) % 4]; i = 0; mel = 9
