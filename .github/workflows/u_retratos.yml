@@ -1,0 +1,15 @@
+name: u_retratos
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [unamuno/retratos.py]
+jobs:
+  baja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 unamuno/retratos.py retratos
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: retratos, path: retratos, retention-days: 90}
