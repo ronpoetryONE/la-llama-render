@@ -178,17 +178,18 @@ class Capitulo:
             s.L.append(dict(ini=L[0]["ini"], fin=L[-1]["fin"], x0=X, x1=X + xs[-1] - 54, y0=y0, y1=y0 + H - 46, V=L)); X += xs[-1] + 80
     def camino(s):
         """claves de cámara: (t, x, y, alto visible). Se acerca a cada viñeta y, al cerrar la lámina, se aleja para verla entera"""
-        K = []
+        K = []; prim = lambda v: min([e.t for e in plano(v['filas'])], default=v['ini']); sigue = {id(a): prim(b) for a, b in zip(s.V, s.V[1:])}; sigue[id(s.V[-1])] = None
         for li, L in enumerate(s.L):
             for i, v in enumerate(L["V"]):
                 El = sorted(((min(h.t for h in plano([[e]])), e, r) for r, f in enumerate(v["filas"]) for e in f), key=lambda q: q[0]); ult = -9
                 for j, (t, e, r) in enumerate(El):   # encuadra lo ya trazado en esta fila y la anterior, y lo que viene enseguida
                     if t - ult < .9 and j: continue
-                    ult = t; Q = [q for q in El[:j + 1] if q[2] >= r - 1] + [q for q in El[j + 1:] if q[0] < t + 1.5]
+                    ult = t; Q = [q for q in El[:j + 1] if q[2] >= r - 1] + [q for q in El[j + 1:] if q[0] < t + 2. or (El[-1][0] - El[0][0] < 3.4 and len(v['filas']) < 3)]
                     x0, x1 = min(q[1].x - q[1].w / 2 for q in Q), max(q[1].x + q[1].w / 2 for q in Q); y0, y1 = min(q[1].y - q[1].h / 2 for q in Q), max(q[1].y + q[1].h / 2 for q in Q)
-                    K.append((t - (.0 if j == 0 else .25), v["x"] + (x0 + x1) / 2, v["y"] + (y0 + y1) / 2, max((y1 - y0) * 1.36, (x1 - x0) * 1.2 / 16 * 9, 150)))
+                    K.append((t + .3 if j == 0 else max(t - .35, K[-1][0] + .2), v["x"] + (x0 + x1) / 2, v["y"] + (y0 + y1) / 2, max((y1 - y0) * 1.36, (x1 - x0) * 1.24 / 16 * 9, 150)))
                 x, y, z = K[-1][1:]; sg = 1 if (li + i) % 2 else -1
-                if v["fin"] - .1 > K[-1][0] + .8: K.append((v["fin"] - .1, x + sg * z * .04, y - 2, z * .93))
+                sg_ = min(v["fin"] + .1, (sigue[id(v)] or v["fin"] + 9) - .25)   # se queda hasta que la frase termina
+                if sg_ > K[-1][0] + .15: d = min(1., (sg_ - K[-1][0]) / 2.5); K.append((sg_, x + sg * z * .04 * d, y - 2 * d, z * (1 - .05 * d)))
             if len(L["V"]) > 2:
                 w, h = L["x1"] - L["x0"], L["y1"] - L["y0"]; sig = s.L[li + 1]["ini"] if li + 1 < len(s.L) else s.dur; t = L["fin"] + .15
                 K.append((min(t + .5, (t + sig) / 2 + .2), (L["x0"] + L["x1"]) / 2, (L["y0"] + L["y1"]) / 2, max(h * 1.2, w * 1.12 / 16 * 9)))
