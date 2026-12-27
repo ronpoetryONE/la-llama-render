@@ -1,0 +1,256 @@
+{
+ "referencia": {
+  "variación de tono (st)": [
+   2.159,
+   4.406
+  ],
+  "rango de tono (st)": [
+   6.951,
+   14.07
+  ],
+  "sílabas/s hablando": [
+   4.037,
+   5.648
+  ],
+  "sílabas/s total": [
+   3.385,
+   4.53
+  ],
+  "proporción de pausa": [
+   0.126,
+   0.221
+  ],
+  "pausa mediana (s)": [
+   0.31,
+   0.47
+  ],
+  "pausa máxima (s)": [
+   0.61,
+   1.53
+  ],
+  "pausas por minuto": [
+   19.223,
+   33.891
+  ]
+ },
+ "segmentos": 24,
+ "capitulos": {
+  "1": {
+   "palabras": 79,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.019,
+   "rango de tono (st)": 9.949,
+   "sílabas/s hablando": 5.394,
+   "sílabas/s total": 4.305,
+   "proporción de pausa": 0.202,
+   "pausa mediana (s)": 0.39,
+   "pausa máxima (s)": 0.62,
+   "pausas por minuto": 29.668,
+   "mos": 3.91
+  },
+  "2": {
+   "palabras": 104,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.649,
+   "rango de tono (st)": 11.725,
+   "sílabas/s hablando": 5.149,
+   "sílabas/s total": 4.075,
+   "proporción de pausa": 0.209,
+   "pausa mediana (s)": 0.37,
+   "pausa máxima (s)": 0.7,
+   "pausas por minuto": 32.602,
+   "mos": 3.82
+  },
+  "3": {
+   "palabras": 99,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.62,
+   "rango de tono (st)": 12.21,
+   "sílabas/s hablando": 5.402,
+   "sílabas/s total": 4.308,
+   "proporción de pausa": 0.203,
+   "pausa mediana (s)": 0.42,
+   "pausa máxima (s)": 0.73,
+   "pausas por minuto": 26.692,
+   "mos": 3.97
+  },
+  "4": {
+   "palabras": 134,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.496,
+   "rango de tono (st)": 11.82,
+   "sílabas/s hablando": 5.147,
+   "sílabas/s total": 4.106,
+   "proporción de pausa": 0.202,
+   "pausa mediana (s)": 0.38,
+   "pausa máxima (s)": 0.63,
+   "pausas por minuto": 32.359,
+   "mos": 3.89
+  },
+  "5": {
+   "palabras": 90,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.535,
+   "rango de tono (st)": 11.841,
+   "sílabas/s hablando": 5.411,
+   "sílabas/s total": 4.311,
+   "proporción de pausa": 0.203,
+   "pausa mediana (s)": 0.345,
+   "pausa máxima (s)": 0.72,
+   "pausas por minuto": 32.893,
+   "mos": 3.79
+  },
+  "6": {
+   "palabras": 107,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 4.0,
+   "rango de tono (st)": 13.803,
+   "sílabas/s hablando": 5.652,
+   "sílabas/s total": 4.513,
+   "proporción de pausa": 0.202,
+   "pausa mediana (s)": 0.425,
+   "pausa máxima (s)": 0.84,
+   "pausas por minuto": 26.287,
+   "mos": 3.97
+  },
+  "7": {
+   "palabras": 107,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.48,
+   "rango de tono (st)": 11.4,
+   "sílabas/s hablando": 5.064,
+   "sílabas/s total": 3.988,
+   "proporción de pausa": 0.212,
+   "pausa mediana (s)": 0.37,
+   "pausa máxima (s)": 0.75,
+   "pausas por minuto": 30.069,
+   "mos": 4.0
+  },
+  "8": {
+   "palabras": 85,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.698,
+   "rango de tono (st)": 11.831,
+   "sílabas/s hablando": 5.582,
+   "sílabas/s total": 4.448,
+   "proporción de pausa": 0.203,
+   "pausa mediana (s)": 0.35,
+   "pausa máxima (s)": 0.78,
+   "pausas por minuto": 30.547,
+   "mos": 3.89
+  },
+  "9": {
+   "palabras": 178,
+   "diferencias": 4,
+   "detalle": [
+    [
+     "del afuera",
+     "d la fuera"
+    ],
+    [
+     "",
+     "gracias"
+    ]
+   ],
+   "variación de tono (st)": 3.565,
+   "rango de tono (st)": 11.542,
+   "sílabas/s hablando": 5.346,
+   "sílabas/s total": 4.266,
+   "proporción de pausa": 0.202,
+   "pausa mediana (s)": 0.43,
+   "pausa máxima (s)": 0.73,
+   "pausas por minuto": 26.645,
+   "mos": 3.74
+  },
+  "10": {
+   "palabras": 86,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.489,
+   "rango de tono (st)": 11.245,
+   "sílabas/s hablando": 5.45,
+   "sílabas/s total": 4.419,
+   "proporción de pausa": 0.189,
+   "pausa mediana (s)": 0.445,
+   "pausa máxima (s)": 0.83,
+   "pausas por minuto": 24.955,
+   "mos": 3.91
+  },
+  "11": {
+   "palabras": 68,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.439,
+   "rango de tono (st)": 11.261,
+   "sílabas/s hablando": 5.367,
+   "sílabas/s total": 4.461,
+   "proporción de pausa": 0.169,
+   "pausa mediana (s)": 0.45,
+   "pausa máxima (s)": 0.74,
+   "pausas por minuto": 21.613,
+   "mos": 3.89
+  },
+  "12": {
+   "palabras": 80,
+   "diferencias": 0,
+   "detalle": [],
+   "variación de tono (st)": 3.952,
+   "rango de tono (st)": 13.122,
+   "sílabas/s hablando": 5.267,
+   "sílabas/s total": 4.208,
+   "proporción de pausa": 0.201,
+   "pausa mediana (s)": 0.39,
+   "pausa máxima (s)": 0.68,
+   "pausas por minuto": 28.053,
+   "mos": 3.83
+  }
+ },
+ "fallos": [],
+ "coincidencia": 99.67,
+ "nombres": {
+  "maturana": [
+   8,
+   8
+  ],
+  "eidos": [
+   2,
+   2
+  ],
+  "entelequia": [
+   2,
+   2
+  ],
+  "uroboro": [
+   1,
+   1
+  ],
+  "wiener": [
+   1,
+   1
+  ],
+  "foerster": [
+   1,
+   1
+  ],
+  "von": [
+   1,
+   1
+  ],
+  "autopoiesis": [
+   0,
+   1
+  ],
+  "autopoieticos": [
+   1,
+   1
+  ]
+ }
+}
