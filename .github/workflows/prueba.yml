@@ -1,0 +1,42 @@
+name: prueba
+on:
+  push:
+    branches: [claude/gifted-shannon-yk4lbi]
+    paths: [lanzar/prueba.txt]
+jobs:
+  manim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev ffmpeg pkg-config
+      - run: uv venv v && . v/bin/activate && uv pip install manim==0.22.1 "setuptools<81"
+      - run: |
+          cat > p.py <<'P'
+          from manim import *
+          config.background_color="#0D1117"
+          class P(Scene):
+              def construct(self):
+                  c=Circle(color="#4FB8AE"); self.play(Create(c)); self.play(c.animate.scale(2)); 
+          P
+          . v/bin/activate && manim render -r 1920,1080 --fps 30 -o p p.py P && ffprobe -v error -show_entries stream=width,height,duration,r_frame_rate $(find media -name p.mp4)
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {motor: design, repo: Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign}
+          - {motor: custom, repo: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice}
+          - {motor: chatterbox, repo: ResembleAI/chatterbox}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.11"}
+      - uses: ./.github/actions/motor
+        with: {motor: "${{ matrix.motor }}", repo: "${{ matrix.repo }}"}
+      - run: . v/bin/activate && python voz/generar.py ${{ matrix.motor }} /mnt/modelo voz/tareas_prueba.json 0 1 salida
+      - uses: actions/upload-artifact@v4
+        with: {name: "prueba-${{ matrix.motor }}", path: salida, retention-days: 30}

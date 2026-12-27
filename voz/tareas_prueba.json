@@ -1,0 +1,35 @@
+[
+ {
+  "motor": "design",
+  "id": "d",
+  "texto": "¿Y si la causa no estuviera siempre en el pasado? La autopoiesis, según Maturana, dibuja un círculo.",
+  "instruct": "Voz masculina madura, cálida y grave, con acento latinoamericano neutro de México. Narrador de documental, curioso y sereno.",
+  "tomas": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "motor": "custom",
+  "id": "c",
+  "texto": "¿Y si la causa no estuviera siempre en el pasado? La autopoiesis, según Maturana, dibuja un círculo.",
+  "speaker": "Ryan",
+  "instruct": "Narrador de documental, español latinoamericano neutro, curioso y sereno.",
+  "tomas": [
+   1,
+   2
+  ]
+ },
+ {
+  "motor": "chatterbox",
+  "id": "x",
+  "texto": "¿Y si la causa no estuviera siempre en el pasado? La autopoiesis, según Maturana, dibuja un círculo.",
+  "tomas": [
+   1,
+   2
+  ]
+ }
+]
