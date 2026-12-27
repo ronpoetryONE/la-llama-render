@@ -7,7 +7,7 @@ permissions: {contents: read, actions: read}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {c: "${{ steps.p.outputs.c }}", m: "${{ steps.p.outputs.m }}", v: "${{ steps.p.outputs.v }}", e: "${{ steps.p.outputs.e }}"}
+    outputs: {c: "${{ steps.p.outputs.c }}", m: "${{ steps.p.outputs.m }}", v: "${{ steps.p.outputs.v }}", e: "${{ steps.p.outputs.e }}", ar: "${{ steps.p.outputs.ar }}"}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
@@ -15,7 +15,7 @@ jobs:
         run: |
           F=$(git diff --name-only HEAD~1 HEAD -- 'lanzar/u_cap*.json' | head -1); python3 -c "
           import json,sys
-          d=json.load(open('$F')); print('c=%d'%d['cap']); print('m='+json.dumps(list(range(d.get('trozos',16))))); print('v='+' '.join('%d:%d'%tuple(x) for x in d['voz'])); print('e='+' '.join(map(str,d.get('extra',[]))))" >> $GITHUB_OUTPUT
+          d=json.load(open('$F')); print('c=%d'%d['cap']); print('m='+json.dumps(list(range(d.get('trozos',16))))); print('v='+' '.join('%d:%d'%tuple(x) for x in d['voz'])); print('e='+' '.join(map(str,d.get('extra',[])))); print('ar=%s'%d.get('audio',''))" >> $GITHUB_OUTPUT
   audio:
     needs: plan
     runs-on: ubuntu-latest
@@ -25,7 +25,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with: {python-version: "3.12"}
-      - run: |
+      - if: needs.plan.outputs.ar != ''
+        run: gh run download ${{ needs.plan.outputs.ar }} -n audio-${{ needs.plan.outputs.c }} -D a && ls -la a
+      - if: needs.plan.outputs.ar == ''
+        run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
           uv venv v && . v/bin/activate && uv pip install -q numpy scipy soundfile librosa pycairo shapely fonttools
           C=${{ needs.plan.outputs.c }}; mkdir -p voz_u a

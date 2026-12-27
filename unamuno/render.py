@@ -7,7 +7,7 @@ def uno(i):
     su = C.cuadro(i / 30); a = np.ndarray((H, W, 4), np.uint8, su.get_data()); g = a[::4, ::4, 1].astype(np.int16); return a.tobytes(), int((g > 70).sum()), g
 if __name__ == "__main__":
     N = round(json.load(open(tj))["dur"] * 30); a, b = N * k // m, N * (k + 1) // m
-    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-tune", "animation", "-g", "120", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "24" if N < 87000 else "26" if N < 117000 else "28", "-tune", "animation", "-g", "120", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     vac = quieto = 0; pv = pq = (0, 0); ant = None
     with mp.get_context("spawn").Pool(4, ini) as p:
         for i, (x, t, g) in enumerate(p.imap(uno, range(a, b), 4), a):
