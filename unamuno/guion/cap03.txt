@@ -94,7 +94,7 @@ u03f0091: p.corre @desenfrenado ; i.heart-battery~late~oro @vida ; i.ouroboros @
 u03f0092: i.person~apaga ; p.yace @muero ; -> ; i.world~apaga~oro *1.2 @mundo
 u03f0093: i.theater-curtains @acabarse ; i.halt @cuanto ; i.h.fetus-outline~oro @nuevas | p.carga @padecer ; i.weight @pesadumbroso ; i.fishing-lure @engaño ; i.carnival-mask~apaga @aparencial
 u03f0094: i.cracked-mask @ilusión ; p.camina @vivir ; i.cycle @mismo ; -> ; p.yace @morirse | corazon(circulo() *1.3) @alma ; ?~oro @qué
-u03f0095: i.medicine-pills ; = ; i.grim-reaper~oro @remedio
+u03f0095: i.candle-flame~apaga ; -> ; p.duerme~sereno~oro @remedio
 u03f0096: p.reza ; i.grave-flowers @reposo ; nube(i.hole) @miedo | i.grim-reaper @muerte ; -> ; i.breaking-chain~oro @liberadora
 u03f0097: r.leopardi @dolor ; p.escribe.pluma @aniquilamiento ; i.magick-trick~apaga @engaño ; i.infinity~tacha @eterno
 u03f0098: i.lyre ; i.broken-ribbon~oro @estrémo ; i.infinity~apaga @ketérno
