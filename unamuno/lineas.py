@@ -1,5 +1,5 @@
 """Convierte los retratos en dibujos de línea: recorte del rostro, trazos por diferencia de gaussianas, esqueleto y polilíneas. uso: lineas.py <carpeta de fotos> [hoja.png]"""
-import sys, glob, os, json, cv2, numpy as np; from skimage.morphology import skeletonize, remove_small_objects
+import warnings; warnings.filterwarnings("ignore"); import sys, glob, os, json, cv2, numpy as np; from skimage.morphology import skeletonize, remove_small_objects
 sys.path.insert(0, "unamuno")
 AJ = json.load(open("unamuno/recortes.json")) if os.path.exists("unamuno/recortes.json") else {}   # recortes a mano: clave -> [x0,y0,x1,y1] en fracción
 def recorta(im, k):
@@ -39,9 +39,13 @@ def linea(f):
     R.sort(key=lambda p: min(z[1] for z in p)); return k, dict(w=W, h=H, p=R)
 if __name__ == "__main__":
     from multiprocessing import Pool
-    J = json.load(open(sys.argv[1] + "/licencias.json")); F = [f for f in sorted(glob.glob(sys.argv[1] + "/*.jpg")) if J.get(os.path.basename(f)[:-4], {}).get("usable")]
+    J = json.load(open(sys.argv[1] + "/licencias.json"))
+    MAL = set("agustin boecio origenes lucrecio virgilio atanasio".split())   # imágenes sin rostro legible
+    F = [f for f in sorted(glob.glob(sys.argv[1] + "/*.jpg")) if os.path.basename(f)[:-4] not in MAL and (len(sys.argv) < 4 or os.path.basename(f)[:-4] in sys.argv[3].split(","))]
+    F = [f for f in F if J.get(os.path.basename(f)[:-4], {}).get("usable")]
     with Pool() as p: R = {k: v for k, v in p.map(linea, F) if v}
-    json.dump(R, open("unamuno/retratos.json", "w"), separators=(",", ":")); print(len(R), "retratos", os.path.getsize("unamuno/retratos.json") // 1024, "KB")
+    TODO = json.load(open("unamuno/retratos.json")) if len(sys.argv) > 3 else {}; TODO.update(R)
+    json.dump({k: TODO[k] for k in sorted(TODO)}, open("unamuno/retratos.json", "w"), separators=(",", ":")); print(len(R), "retratos", os.path.getsize("unamuno/retratos.json") // 1024, "KB")
     if len(sys.argv) > 2:
         import cairo; C = 12; s = 200; K = list(R); su = cairo.ImageSurface(cairo.FORMAT_RGB24, C * s, -(-len(K) // C) * s); c = cairo.Context(su); c.set_source_rgb(.035, .037, .045); c.paint(); c.set_line_width(1.1)
         for i, k in enumerate(K):

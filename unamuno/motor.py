@@ -40,7 +40,8 @@ def _fila(s):
                     if e.n not in FIG and not FALTA_OK: raise ValueError(f"objeto desconocido {w}")
                 elif z[0] == "r":
                     e = E("r", z[1])
-                    if e.n not in RET and not FALTA_OK: raise ValueError(f"retrato desconocido {w}")
+                    if e.n not in RET and not FALTA_OK:   # sin imagen libre o legible: una figura vestida según su época, nunca una cara inventada
+                        k = e.n; e = E("p", ("pie", "habla", "firme", "brazoscruzados")[sum(map(ord, k)) % 4]); e.ropa = VISTE.get(k, ("barba",)); e.k = 1.05
                 elif z[0] == "t": e = E("t", w[2:].replace("_", " "))
                 else: raise ValueError(f"no entiendo «{w}»")
         while True:
@@ -55,6 +56,7 @@ def _fila(s):
         r.append(e)
     return r
 FALTA_OK = False
+VISTE = {k: v for g, v in (("homero heraclito ciceron seneca esquilo jenofonte aristofanes pindaro lucrecio virgilio origenes boecio", ("tunica", "barba")), ("marcoaurelio", ("tunica", "barba", "corona")), ("agustin atanasio", ("tunica", "barba", "mitra")), ("eckart tauler buenaventura escoto bruno campanella", ("habito",)), ("carlosi felipeii", ("barba", "corona")), ("dante boccaccio velazquez calderon vives pomponazzi", ("birrete",)), ("maistre senancour amiel desanctis melanchthon schleiermacher malebranche holberg", ("pelo",)), ("carlyle rohde hartmann joaquincosta menendezpelayo", ("barba", "sombrero"))) for k in g.split()}
 def _nivel(s):  # separa por | solo fuera de paréntesis
     r = [""]; n = 0
     for c in s:

@@ -8,7 +8,8 @@ def pide(u, j=True):
             d = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read(); return json.loads(d) if j else d
         except Exception as e: time.sleep(4 * (i + 1)); x = e
     print("fallo", u[:120], x); return None
-T = dict(l.split(":", 1) for l in P); t0 = time.time(); Q = list(T.items())
+T = dict(l.split(":", 1) for l in P); HAY = set(json.load(open("unamuno/retratos.json"))); T = {k: v for k, v in T.items() if k not in HAY}   # solo los que faltan
+t0 = time.time(); Q = list(T.items())
 def lote(host, **k): d = pide(f"https://{host}/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", **k))); return (d or {}).get("query", {})
 def guarda(): json.dump(J, open(f"{o}/licencias.json", "w"), ensure_ascii=False, indent=1)
 F = {}
@@ -27,6 +28,12 @@ for i in range(0, len(L), 40):
         if not ii: print(k, "no está en Commons"); continue
         m = ii[0].get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", ""); autor = re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", ""))[:120].strip()
         ok = bool(re.search(r"public domain|cc0|^pd|no restrictions", lic, re.I)); J[k] = dict(archivo=f, licencia=lic, autor=autor, usable=ok, bajado=False); U[k] = ii[0].get("thumburl") or ii[0]["url"]; print(k, lic, ok, flush=True)
+    time.sleep(2)
+for k in [k for k, _ in Q if not J.get(k, {}).get("usable")]:   # sin licencia libre: se busca otra imagen de dominio público con su nombre en el título
+    ap = re.sub(r" of .*| the .*", "", T[k]).split()[-1].lower(); q = lote("commons.wikimedia.org", generator="search", gsrsearch=f"{T[k]} portrait engraving filetype:bitmap", gsrnamespace=6, gsrlimit=15, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=960)
+    for p in sorted(q.get("pages", {}).values(), key=lambda p: p.get("index", 99)):
+        m = p["imageinfo"][0].get("extmetadata", {}); lic = m.get("LicenseShortName", {}).get("value", "")
+        if ap in p["title"].lower() and re.search(r"public domain|cc0|^pd|no restrictions", lic, re.I): J[k] = dict(archivo=p["title"], licencia=lic, autor=re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", ""))[:120].strip(), usable=True, bajado=False); U[k] = p["imageinfo"][0]["thumburl"]; print(k, "otra:", p["title"]); break
     time.sleep(2)
 guarda(); print(len(Q), "personas", len(F), "con imagen", sum(v["usable"] for v in J.values()), "usables", flush=True); pend = [k for k in U if J[k]["usable"]]; esp = 1.5
 while pend and time.time() - t0 < 1500:
