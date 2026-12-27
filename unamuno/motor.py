@@ -16,7 +16,7 @@ MOD = "oro azul tacha late tiembla flota gira cae sube crece apaga espejo lleno 
 def limpia(x): return "".join(c for c in unicodedata.normalize("NFD", x.lower()) if c.isalnum())
 # ---------- lectura del guion gráfico ----------
 class E:  # elemento
-    __slots__ = "tipo n ropa mod k pal vez hijos w h x y t dur id par".split()
+    __slots__ = "tipo n ropa mod k pal vez hijos w h x y t dur id par q".split()
     def __init__(s, tipo, n=""): s.tipo, s.n, s.ropa, s.mod, s.k, s.pal, s.vez, s.hijos, s.t, s.dur, s.par = tipo, n, (), set(), 1., None, 1, [], None, 1., None
 def _fila(s):
     r = []; i = 0; s = s.strip(); s = re.sub(r"\)\s*(?=[^\s~*@;|)])", ") ; ", s)
@@ -161,7 +161,13 @@ class Capitulo:
             if suma and s.V and s.V[-1]["par"] == par[fid] and len(s.V[-1]["filas"]) < 4: s.V[-1]["filas"] += filas; s.V[-1]["fin"] = f["fin"]
             else: s.V.append(dict(filas=filas, ini=max(f["ini"] - .1, min([e.t for e in el])) if el else f["ini"], fin=f["fin"], par=par[fid], id=fid))
         for a, b in zip(s.V, s.V[1:]): a['fin'] = max(a['fin'], b['ini'] - .3)   # la mirada no se va hasta que hay algo nuevo que ver
+        for v in s.V:   # nada queda a medio trazar: si la frase acaba pronto, el dibujo va más rápido
+            for e in plano(v["filas"]): e.q = max(1., (s.tarda(e) + (.4 if "tacha" in e.mod else 0)) / max(.45, v["fin"] - .3 - e.t))
         s.sinpal = sinpal; s.coloca(); s.camino()
+    def tarda(s, e):
+        if e.tipo == "i": f = FIG.get(e.n); return min(2.2, .55 + sum(np.hypot(*np.diff(np.array(P, float), axis=0).T).sum() for P in f["p"]) * 78 / 700) if f else .5
+        if e.tipo == "t": n = len(e.n); return n * min(.055, 1.1 / n) + .28
+        return dict(r=2.8, p=1.15, rel=.5, cont=.8)[e.tipo]
     def coloca(s):
         """cada párrafo es una lámina; las viñetas van en zigzag y las láminas siguen una a otra, siempre hacia lugar libre"""
         G = {}; 
@@ -228,7 +234,7 @@ class Capitulo:
                 for P in L: c.move_to(*P[0]); [c.line_to(*z) for z in P[1:]]
             c.set_source_rgba(*col, op * (1 if h > 20 else .8)); c.fill(); c.restore()
     def dib(s, c, e, esc):
-        t = s.t - e.t + .08
+        t = (s.t - e.t + .08) * e.q
         if t <= 0: return
         c.save(); c.translate(e.x, e.y); m = e.mod; vi = s.viva; w = s.t * 2 * math.pi; ph = (e.x * 7 + e.y * 3) % 6
         if "tiembla" in m: c.translate(vi * 1.1 * math.sin(w * 7 + ph), vi * .8 * math.sin(w * 9))

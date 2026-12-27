@@ -48,7 +48,7 @@ u08f0036 +: i.h.people-outline @humanidad ; i.galaxy *1.2 @universo ; t.Yavé~or
 u08f0037: i.crown @monarquía ; + @monoteísmo ; i.battle-gear~oro *1.2 @guerrero
 u08f0038: p.camina.casco.lanza ; p.camina.casco.lanza @guerra ; p.habla.barba.libro @Róbertson ; i.book-cover @prófets
 u08f0039: p.camina.tunica.capucha @Uno ; i.camel @nómada ; i.barracks-tent @autoridad ; i.compass @organización | i.locked-chest~oro @arca ; i.rally-the-troops *1.2 @hueste ; i.sunbeams @Jehová
-u08f0040: t.Israel @nombre ; i.crossed-swords @marcial ; = ; t.Dios_pelea @Dios | t.iavé_sebaót~oro @iavé ; i.rally-the-troops @ejércitos
+u08f0040: t.Israel @nombre ; i.crossed-swords @marcial ; = ; t.Dios_pelea @Dios | t.Iahwé_Zebahât~oro @iavé ; i.rally-the-troops @ejércitos
 u08f0041: p.lucha.casco ; p.lucha.casco~espejo @batalla ; i.sun-radiations~oro @presencia | p.conquista.casco.lanza @caudillo ; -> ; p.sentado.barba.baston @juez ; i.scales @paz
 // 10
 u08f0042: corazon(i.t.sun) @Dios ; -> ; i.sword-clash @guerrero ; i.crown @monárquico ; i.three-friends @social

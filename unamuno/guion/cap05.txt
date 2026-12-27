@@ -237,7 +237,7 @@ u05f0233: p.llora *1.1 ; ... ; cabeza(i.ice-cube) *1.3 @facultad ; p.brazoscruza
 u05f0234: r.lucrecio~oro *1.3 ; p.sentado.tunica~sereno @serenidad ; corazon(p.llora~grito @desesperación) *1.2 | p.mira.tunica @contemplarlo ; i.night-sky @todo
 u05f0235: r.lucrecio ; p.escribe.tunica @escribió | i.temple-gate @religión ; -> ; i.sacrificial-dagger @males ; t.tantum_religio @tantum
 u05f0236: i.crucifix~oro *1.2 ; r.pablo @Apóstol | p.tapaoidos.barba @judíos ; p.duda.gafas @locura
-u05f0237: r.tacito *1.2 ; p.escribe.tunica @cristiana ; t.exicialis_superstitio @exicialis | p.reza ; <- ; p.senala.tunica~espejo @odio ; i.three-friends @humano
+u05f0237: r.tacito *1.2 ; p.escribe.tunica @cristiana ; t.exitialis_superstitio @exicialis | p.reza ; <- ; p.senala.tunica~espejo @odio ; i.three-friends @humano
 u05f0238: i.ancient-columns *1.1 ; r.flaubert~oro *1.2 @Flobér ; p.escribe @escribía ; -> ; i.envelope @palabras
 u05f0239: r.flaubert ; r.lucrecio~oro *1.3 @Lucrecio ; r.byron @Báiron | i.weight @gravedad ; p.miraabajo.tunica~triste @tristeza
 u05f0240: p.pensador.tunica *1.3 @antigua ; i.hole @agujero | p.sentado.sombrero @modernos ; i.hole @negro ; -> ; i.sunrise @inmortalidad

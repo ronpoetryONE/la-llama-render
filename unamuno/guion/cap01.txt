@@ -102,7 +102,7 @@ u01f0077: r.butler*1.2 ; p.pie.mitra @hombre ; r.kant*1.2 @hombre#2 ; p.pie.pelo
 
 u01f0078: p.firme*1.3 ; = ; i.stone-block @concreto ; t.res*1.6~oro @cosa
 u01f0079: r.spinoza*1.4 ; t.Spinoza*1.3 @spinoza | i.t.jewish-star @judío ; i.caravel @portugués ; -> ; i.windmill @holanda ; p.escribe @escribió
-u01f0080: i.t.book*1.1 ; t.Ética @ética ; t.in_suo_ese_perseverare @suo | i.rock @cosa ; i.oak @sí ; p.empuja~oro*1.2 @esfuerza ; i.wind-slap @perseverar
+u01f0080: i.t.book*1.1 ; t.Ética @ética ; t.in_suo_esse_perseverare @suo | i.rock @cosa ; i.oak @sí ; p.empuja~oro*1.2 @esfuerza ; i.wind-slap @perseverar
 u01f0081: i.rock*1.3 ; circulo(i.rock)*1.3 @sí ; t.substantia @sustancia | p.firme @según ; i.ouroboros*1.2 @id ; t.in_se_est @est ; nube(i.ouroboros)*1.2~oro @concibe
 u01f0082: i.t.book ; t.Ética,_7 @séptima ; t.conatus*1.6~oro @conatus | p.empuja @perserverare ; i.boulder-dash @nihil ; = @actualem ; t.essentia*1.2 @esenciam
 u01f0083: p.trepa*1.2~oro @esfuerzo ; i.mountaintop @perseverar ; = @sino ; i.heart-organ~late @esencia
