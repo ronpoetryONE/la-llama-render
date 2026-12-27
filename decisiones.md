@@ -30,3 +30,7 @@ Cada elección se tomó por calidad, sin consultar. Las cifras salen de las medi
 ## Imagen y sincronía
 - La sincronía se mide en el propio dibujo: `medir/gestos.py` registra cuándo arranca o llega cada movimiento y lo compara con la palabra. Al principio 36 de 260 gestos fallaban; se corrigieron todos.
 - Se quitaron las palabras ancla que no nombraban un movimiento (cinco) de la lista de gestos.
+
+## Duración: decisión del usuario
+- La narración aprobada dura 9:40. El encargo pedía de 10 a 12 minutos; se había lanzado una segunda tanda de tomas más pausadas para llegar. El usuario indicó expresamente usar la primera («no importa si es menos, no la deseches por esos pocos segundos»), así que la segunda tanda se canceló.
+- En el montaje, la escala de las pausas entre frases se ajusta por capítulo hasta que proporción, mediana y cantidad de pausas caen dentro del rango humano. En el capítulo 2 se eligió además la combinación de tomas con menos cortes internos.

@@ -9,7 +9,7 @@ Leer antes de seguir. Rama `claude/gifted-shannon-yk4lbi`. Loop horario: trig_01
 - Guion: 106 frases, 1217 palabras; 4 citas idénticas al PDF.
 - Narrador n01 y sus cinco clips de identidad (`voz/identidad/`). Gestos: 255 a 0,15 s o menos con tiempos estimados (`medir/gestos.py`).
 ## En curso
-- 52111239272 terminada: 1060 tomas; elegidas y montadas, pero duran 9:43 (faltan segundos). Segunda tanda más pausada en curso (semillas 11 a 20, `voz/identidad_lenta`).
+- Narración definitiva montada (9:40, aceptada por el usuario aunque no llegue a 10:00). En curso: render final 1080p y medición definitiva por capítulo.
 - Los 12 capítulos en borrador, revisados y corregidos.
 ## Siguiente
 1. `voz/elegir.py <audios> <mediciones>`; repetir frases malas con `voz/narracion.py <tomas> <semilla> <frases>`; `voz/montar.py`.
