@@ -29,7 +29,7 @@ def dibuja(t):
     # preguntarse por la causa: la luz recorre las fichas hacia atrás hasta la primera
     atras = N * (1 - s(t, t_preg - .5, max(.7, t_causa - t_preg + .5)))
     for i in range(N):
-        p, ta = sobre(P, (i + .5) / N); q = th(i, t) * (1 - levanta); op = 1 - s(t, t_tit - 1.1 + .03 * i, .5)
+        p, ta = sobre(P, (i + .5) / N); q = th(i, t) * (1 - levanta); op = 1 - s(t, t_tit - 1.1 + .03 * i, .5); bx = (p[0] - CAM["c"][0]) * CAM["z"]; op *= u(6.85 - .2 * CAM["z"] - bx, 0, 1.3) if x < .02 else 1
         b = max(0, 1 - 1.2 * abs(i - atras)) if t_preg - .5 < t < t_causa + .1 else 0
         if i == 0: b = max(b, entre(t, .0, t_emp + .3, .8) * .9, entre(t, t_causa, t_det, .25, .8), entre(t, t_pri, t_tit - .6, .12, .5))
         if i == N - 1: b = max(b, entre(t, t_ult, t_pri + .5, .25))

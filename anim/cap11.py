@@ -69,7 +69,8 @@ def dibuja(t):
     z = sale(t, f - .15, .7) * (1 - s(t, T.dur - 1.5, .6))
     if z > .01:
         v = np.linspace(-.62, .62, 50); h = 2.35; A1 = np.stack([.0 + (np.cos(v) - math.cos(.62)) * 3.0, h * np.sin(v) / math.sin(.62)], 1); LN = np.vstack([A1, (A1 * A(-1, 1))[::-1]]); r += [linea(LN * A(1, sale(t, f - .15, .7)), CREMA, 2.8, z, rel="#1A2A3A", rop=.75 * z, cerrada=True), linea(mov(A1 * A(.5, .8), -.0), CREMA, 1.2, .5 * z)]
-        q = sale(t, f2 - .1, 1.0); r += flecha(A(-7.4, 0), A(-.75, 0), ORO, 4, z, q, t=.28) if t > f2 - .1 else []
+        q = sale(t, f2 - .1, 1.0); r += flecha(A(-6.7, 0), A(-.75, 0), ORO, 4, z, q, t=.28) if t > f2 - .1 else []
+        kp = s(t, f - .2, max(.6, f2 - f + .1)); an = PI * kp; r += pulso(A(3.6, 0) + A(-5.15 * (1 - math.cos(an)), 2.6 * math.sin(an)), .09, z * (1 - sale(t, f2, .6))) if t < f2 + .6 else []
         r += texto("lineal", -4.2, .5, .26, z * sale(t, f2, .4), ORO, True) + texto("circular", 3.6, -2.35, .26, z * sale(t, f3, .4), ORO, True)
     q = sale(t, f3 - .1, 1.0)
     if t > f3 - .1:

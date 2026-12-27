@@ -76,7 +76,7 @@ def dibuja(t):
             y = -3.6 + .9 * u_; xx = np.linspace(-7.4, 7.4, 160); yy = y + .13 * np.sin(xx * 1.3 + t * 1.5 + u_ * .8); ds = np.hypot(xx - C0[0], yy - C0[1]); em = np.clip((rad * 1.42 - ds), 0, None); yy = yy + np.sign(y - C0[1] + 1e-6) * em * .95
             ds = np.hypot(xx - C0[0], yy - C0[1]); ok = (ds > rad * 1.12) & ~((np.abs(xx) < 2.6) & (yy < -2.55)); tr = np.split(np.stack([xx, yy], 1), np.where(np.diff(ok.astype(int)) != 0)[0] + 1)
             r += [linea(q, CREMA, 1.5, .30 * med) for q in tr if len(q) > 2 and np.hypot(*(q[len(q) // 2] - C0)) > rad * 1.12]
-    r += texto("medio", 5.5, 3.05, .25, entre(t, c2, f - .4, .4), CREMA, True); r += texto("organismo", 0, -3.15, .25, entre(t, c - .2, f - .5, .4) * (t > c - .3), VIVO, True)
+    r += texto("medio", 5.5, 3.05, .25, entre(t, c2, f - .4, .4), CREMA, True, placa=True); r += texto("organismo", 0, -3.15, .25, entre(t, c - .2, f - .5, .4) * (t > c - .3), VIVO, True, placa=True)
     ac = entre(t, c - .1, d - .3, .4)      # acoplados: flujo de ida y vuelta
     if ac > .01 or t > f2 - .2:
         ac = max(ac, entre(t, f2 - .1, g - .6, .4))
@@ -93,7 +93,7 @@ def dibuja(t):
     if z > .01:
         r += traza(circ(C0, rad * 1.22, 160, PI / 2, PI / 2 - TAU), sale(t, f - .1, 1.1), ORO, 3, z); q = entre(t, f3 - .1, g - .3, .4)
         for u_ in range(3): w = -t * 1.6 + u_ * TAU / 3; r += [linea(circ(C0, rad * .62, 30, w, w + 1.5), ORO, 3, .8 * q)] if q > .01 else []
-    r += texto("clausura operativa", 0, -3.15, .27, entre(t, f, g - .4, .4), ORO, rev=u(t, f, .8))
+    r += texto("clausura operativa", 0, -3.15, .27, entre(t, f, g - .4, .4), ORO, rev=u(t, f, .8), placa=True)
     # --- no importa estructuras: una pieza de fuera rebota ---
     z = entre(t, g - .7, g2 + .2, .3, .5)
     if z > .01: q = u(t, g - .7, .7); q2_ = u(t, g, 1.2); x = mez(6.6, rad * 1.36, q ** 1.4) + 2.4 * q2_; r += [linea(mov(A([-.3, -.3], [.3, -.3], [.3, .3], [-.3, .3]), x, .2 + 1.3 * q2_ ** 2 * .6, 1, t * 1.2 * q2_), CREMA, 2.6, z * (1 - q2_ * .8), cerrada=True)]

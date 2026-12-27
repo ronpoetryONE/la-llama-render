@@ -5,10 +5,10 @@ c, c2 = T("c10f03", "percibe"), T("c10f03", "preparado"); d, d2, d3 = T("c10f04"
 e, e2, e3, e4 = T("c10f05", "Alimentarse"), T("c10f05", "presa"), T("c10f05", "depredador"), T("c10f05", "conocimiento"); e25 = T("c10f05", "huir")
 f, f2, f3 = T("c10f06", "vivos"), T("c10f06", "cognitivos"), T("c10f06", "vida"); g, g1, g2, g3, g4 = T("c10f07", "Varela"), T("c10f07", "conocer"), T("c10f07", "vivir"), T("c10f07", "vivir", 2), T("c10f07", "conocer", 2)
 CAB = une(cabeza("observador", A(0, 0)) + [cap((-.10, -.15), (-.13, -.62), .125, .13), pol((-.42, -.80), (-.24, -.50), (.0, -.42), (.12, -.62), (.16, -.80))], .008)
-CX, CY, CE = -3.0, .35, 6.0
+CX, CY, CE = -3.0, .62, 5.2
 Kc = lambda P: mov(P, CX, CY, CE)
 _g = np.random.default_rng(9); _pc = Polygon(Kc(CAB)).buffer(-.22)
-NEU = np.array([p for p in _g.uniform((-4.5, -.9), (-1.6, 2.1), (400, 2)) if _pc.contains(Point(*p))])
+NEU = np.array([p for p in _g.uniform((-4.5, -.5), (-1.6, 2.4), (400, 2)) if _pc.contains(Point(*p))])
 _s = []
 for p in NEU:
     if all(np.linalg.norm(p - q) > .30 for q in _s): _s.append(p)
@@ -34,10 +34,10 @@ def dibuja(t):
     # el árbol del mundo
     dob = s(t, d - .35, .3) * (1 - 0); reb = sale(t, d - .05, 1.7)
     fe = sale(t, a - .3, 1.5) * (1 if t < d - .1 else mez(.25, 1, reb))
-    if t > a - .3 and oc > .01: r.append(linea([(1.6, -2.15), (7.4, -2.15)], CREMA, 2.2, .8 * oc * sale(t, a - .3, .6))); r += dib_arbol(4.4, -2.15, fe, t, .92, oc)
+    if t > a - .3 and oc > .01: r.append(linea([(1.45, -2.15), (6.75, -2.15)], CREMA, 2.2, .8 * oc * sale(t, a - .3, .6))); r += dib_arbol(4.1, -2.15, fe, t, .92, oc)
     # la copia que viaja a la cabeza y se deshace
     if a2 - .1 < t < b0 + 1.2:
-        k = s(t, a2 - .1, max(1.0, a3 - a2 + .1)); q = u(t, b0 - .05, 1.0); p = mez(A(4.4, -2.15), A(-3.1, -.35), k) + A(0, 1.0 * math.sin(PI * k)); ee = mez(.92, .40, k)
+        k = s(t, a2 - .1, max(1.0, a3 - a2 + .1)); q = u(t, b0 - .05, 1.0); p = mez(A(4.1, -2.15), A(-3.1, .0), k) + A(0, 1.0 * math.sin(PI * k)); ee = mez(.92, .35, k)
         if q <= 0: r += dib_arbol(p[0], p[1], 1, t, ee, .9 * sale(t, a2 - .1, .3), CREMA, hoja=GRIS)
         else:
             for m, (P, n, _k) in enumerate(arbol()):
@@ -49,15 +49,15 @@ def dibuja(t):
         for m, (i, j) in enumerate(ARI): act = max(0, math.sin(t * 3.1 + m * 1.7)) ** 8; r.append(linea([NEU[i], NEU[j]], color(VIVO, ORO, act), 1.4 + act, o * apagar * (.45 + .5 * act) * sale(q, .5 * (m % 10) / 10, .5)))
         r += [disco(p, .045, VIVO, o * apagar) for p in NEU]
         ff = sale(t, b2 - .1, 1.6) if t < d2 - .1 else mez(.25, 1, sale(t, d2 - .05, 1.5))
-        if t > b2 - .1: r += arbol_nodos(-3.1, -.65, .62, ff, t, oc)
+        if t > b2 - .1: r += arbol_nodos(-3.1, -.25, .54, ff, t, oc)
     r += texto("significados", CX, 2.85, .27, entre(t, b3, c - .4, .4), ORO, True, rev=u(t, b3, .6))
     # solo percibe aquello para lo que está preparado
     z = entre(t, c - .3, d - .4, .4)
     if z > .01:
         for m in range(9):
-            y = -1.2 + .42 * m; bueno = m in (3, 6); q = ((t - c + .3) * .42 + m * .27) % 1; xx = mez(2.4, -7.6 if not bueno else -1.75, q); L = np.linspace(0, .75, 24)
+            y = -1.2 + .42 * m; bueno = m in (3, 6); q = ((t - c + .3) * .42 + m * .27) % 1; xx = mez(2.4, -7.6 if not bueno else -1.95, q); L = np.linspace(0, .75, 24)
             yy = y + (.12 * np.sin(L * 22) if m % 3 == 0 else .12 * np.sign(np.sin(L * 17)) if m % 3 == 1 else .12 * (2 * ((L * 3.2) % 1) - 1)); X = np.stack([xx + L, yy], 1)
-            if bueno: r.append(linea(X, ORO, 3, z * math.sin(PI * min(1, q * 1.02)) ** .5)); r += [aro((-1.75, y), .5 * u(q, .86, .14), ORO, 2.4, z * (1 - u(q, .86, .14)))] if q > .86 else []
+            if bueno: r.append(linea(X, ORO, 3, z * math.sin(PI * min(1, q * 1.02)) ** .5)); r += [aro((-1.95, y), .5 * u(q, .86, .14), ORO, 2.4, z * (1 - u(q, .86, .14)))] if q > .86 else []
             else:
                 pn = mez(2.4, -1.35, min(1, q * 2)); X = np.stack([pn + L, yy + (y - .3) * 1.5 * max(0, q * 2 - 1)], 1); r.append(linea(X, GRIS, 2, z * .8 * (1 - u(q, .45, .3)) * min(1, q * 8)))
     # afuera y adentro nacen juntos
@@ -66,7 +66,7 @@ def dibuja(t):
         w = np.linspace(PI * .82, PI * .16, 60); X = np.stack([.75 + 3.4 * np.cos(w), 1.15 + 1.75 * np.sin(w)], 1); q = sale(t, d3 - .15, .9); r += traza(X, q, ORO, 3, z) if t > d3 - .15 else []
         if t > d3 - .15:
             for m in range(4): k = (t * .45 + m / 4) % 1; r += pulso(en(X, k), .06, z * math.sin(PI * k))
-        r += texto("externo", 4.4, -2.75, .24, entre(t, d, e - 1.0, .4), CREMA, True) + texto("interno", -3.2, -3.4, .24, entre(t, d2, e - 1.0, .4) * 0, CREMA, True) + texto("interno", CX - .05, 2.85, .24, entre(t, d2, e - 1.0, .4), ORO, True)
+        r += texto("externo", 4.1, -2.75, .24, entre(t, d, e - 1.0, .4), CREMA, True) + texto("interno", -3.2, -3.4, .24, entre(t, d2, e - 1.0, .4) * 0, CREMA, True) + texto("interno", CX - .05, 2.85, .24, entre(t, d2, e - 1.0, .4), ORO, True)
     # vivir ya es conocer: el pez come, caza y huye
     z = entre(t, e - .7, f - .4, .8, .6)
     if z > .01:

@@ -46,17 +46,17 @@ def dibuja(t):
         cae = 1 - s(t, c0 - .4, .9); osc = .10 * math.sin((t - c_mue) * 5) * math.exp(-(t - c_mue) * 1.1) if t > c_mue else 0
         # empujón durante la cita
         emp = sale(t, d_movi, 1.1); xB = mez(0, 1.1, emp) - 1.1 * s(t, d_fin + .1, .8) + osc
-        apA = s(t, d_fin + .1, .9); xA = -6.5 + 2.6 * apA; toque = -2 * R
+        apA = s(t, d_fin + .1, .9); xA = -4.6 + .7 * apA; toque = -2 * R
         xA = mez(xA, .0 + toque, u(t, e_emp - .28, .30) ** 2) if t < e_mue + .02 else mez(toque, toque + .55, sale(t, e_mue, 1.4))
         xB = xB + 3.4 * (1 - (1 - u(t, e_mue - .02, 2.2)) ** 2.2)
         # en el tiempo: A queda en el pasado, B llega al presente
         z = s(t, f_pas - .8, 1.0); xA = mez(xA, -3.4, z); xB = mez(xB, 3.4, z); fin = s(t, i0 + .1, 1.0); o = 1 - s(t, i_fle - .5, .6)
         xA = mez(xA, -1.6, fin); xB = mez(xB, 1.6, fin)
-        yb = Y + R + 6 * cae ** 2
+        yb = Y + R + 1.3 * cae ** 2; oB = 1 - cae
         if o > .01:
             va = entre(t, f_pas, 1e9, .5)
-            if t > d_fin: r += bola((xA, Y + R), R, color(CREMA, ORO, entre(t, e_A, f_pre, .3)), o * mez(1, .55, va * (1 - sale(t, h_cau, .4))), giro=-xA / R)
-            r += bola((xB, yb), R, color(CREMA, ORO, .9 * max(entre(t, e_B, f_pas, .3), entre(t, d_movi, d_fin, .3), entre(t, f_pre, g_inf, .3))), o, giro=-xB / R)
+            if t > d_fin: r += bola((xA, Y + R), R, color(CREMA, ORO, entre(t, e_A, f_pre, .3)), o * apA * mez(1, .55, va * (1 - sale(t, h_cau, .4))), giro=-xA / R)
+            r += bola((xB, yb), R, color(CREMA, ORO, .9 * max(entre(t, e_B, f_pas, .3), entre(t, d_movi, d_fin, .3), entre(t, f_pre, g_inf, .3))), o * oB, giro=-xB / R)
             r += texto("A", xA, Y + R, .30, o * sale(t, e_A, .3), CREMA, cam=True) + texto("B", xB, yb, .30, o * sale(t, e_B, .3), CREMA, cam=True)
         if t < e_A and t > c_mue: r += texto("¿?", 0, Y + 2.2, .34, entre(t, c_mue, d0 - .1, .4, .4), ORO, True)
         # lo que empuja en la cita: una mano de luz

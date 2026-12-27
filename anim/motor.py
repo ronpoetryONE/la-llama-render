@@ -114,7 +114,7 @@ def _glifos(tx, it, peso):
     m.center(); g = [x.points.copy() for x in m.submobjects if len(x.points)]
     e = Text("x", font="EB Garamond", font_size=120, weight=peso).height
     return [x / e for x in g]
-def texto(tx, x=0, y=0, alto=.2, op=1., col=CREMA, it=False, peso=MEDIUM, anc="c", cam=False, aire=0., rev=None):
+def texto(tx, x=0, y=0, alto=.2, op=1., col=CREMA, it=False, peso=MEDIUM, anc="c", cam=False, aire=0., rev=None, placa=False):
     """alto = altura de la x en unidades (1 unidad = 135 px en 1080p). rev 0..1 descubre letra a letra."""
     if op <= .01: return []
     G = _glifos(tx, it, peso); xs = np.concatenate([g[:, 0] for g in G]); x0, x1 = xs.min(), xs.max()
@@ -130,6 +130,8 @@ def texto(tx, x=0, y=0, alto=.2, op=1., col=CREMA, it=False, peso=MEDIUM, anc="c
         m = VMobject(); m.points = q; m.set_stroke(width=0); m.set_fill(col, opacity=op * o); r.append(m)
     if juntos:
         m = VMobject(); m.points = np.vstack(juntos); m.set_stroke(width=0); m.set_fill(col, opacity=op); r.append(m)
+    if placa:  # apaga con suavidad lo que pasa por detrás del texto
+        a, b, c, d = caja; r = [forma([(a - k, b - k), (c + k, b - k), (c + k, d + k), (a - k, d + k)], FONDO, .42 * op * (rev if rev is not None else 1)) for k in (.08, .14, .20, .26)] + r
     TEXTOS.append(dict(tx=tx, caja=[round(float(v), 3) for v in caja], alto=alto * z, op=op)); return r
 
 # ---------- ambiente ----------

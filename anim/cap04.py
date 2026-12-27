@@ -76,7 +76,7 @@ def dibuja(t):
     if t > f - .1:
         r += rayos(mov([S], X[3] * sep, yb, E)[0], sale(t, f, .5) * (1 - jun), t, op=max(act[3], .3) * ap)
         if q > 0: r += plaza(x4, Y, e4, q, t, o)
-    if t > h2 - .5: r += dib_estatua(x4, Y + .12, .52, op=sale(t, h2 - .5, .6) * ap * .8, w=1.6, t=t)
+    if t > h2 - .5: r += pedestal(x4, Y, .52, sale(t, h2 - .5, .6) * ap * .8) + dib_estatua(x4, Y + .104, .52, op=sale(t, h2 - .5, .6) * ap * .8, w=1.6, t=t)
     # nombres de las cuatro causas
     for n, (tx, tt) in enumerate((("materia", c), ("forma", d), ("motor", e1), ("fin", f))):
         o = sale(t, tt, .4) * lab * max(.55, act[n]); r += texto(tx, X[n], -3.25, .25, o, ORO if act[n] > .3 else CREMA, rev=u(t, tt, .5))
