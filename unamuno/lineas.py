@@ -24,7 +24,7 @@ def caminos(sk):
             L = L[::-1]
         R.append(np.array(L, float)[:, ::-1])
     return R
-FONDO = dict(ritschl=(.48, .36, .15), tomas=(.42, .48, .17), pablo=(.42, .4, .16), wordsworth=(.48, .42, .17), browning=(.5, .32, .14), plinio=(.5, .42, .14), agustin=(.3, .34, .13), leibniz=(.53, .45, .2), velazquez=(.48, .45, .2), pascal=(.5, .4, .17), savonarola=(.27, .45, .11), voltaire=(.53, .42, .19), lope=(.55, .42, .17), boccaccio=(.47, .3, .1), ruysbroeck=(.58, .42, .19))   # clave: centro y radio de la cara (fracciones)
+FONDO = dict(ritschl=(.48, .36, .15), tomas=(.42, .48, .17), pablo=(.42, .4, .16), wordsworth=(.48, .42, .17), browning=(.5, .32, .14), plinio=(.5, .42, .14), agustin=(.3, .34, .13), leibniz=(.53, .45, .2), velazquez=(.48, .45, .2), pascal=(.5, .4, .17), savonarola=(.27, .45, .11), voltaire=(.53, .42, .19), lope=(.55, .42, .17), boccaccio=(.47, .3, .1), ruysbroeck=(.58, .42, .19), tacito=(.49, .3, .1), spener=(.47, .45, .19), francisco=(.5, .45, .2), tolstoi=(.52, .5, .2))   # clave: centro y radio de la cara (fracciones)
 OSCUROS = set('leibniz velazquez pascal savonarola voltaire lope'.split())   # pintura oscura: se aclara antes de trazar
 def linea(f):
     k = os.path.basename(f)[:-4]; im = cv2.imread(f)
